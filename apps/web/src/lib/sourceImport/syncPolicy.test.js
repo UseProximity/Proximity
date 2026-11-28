@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { bareCoveredPlan, churnCheck, decideSyncChange, DENY, smallPriceMove } from "./syncPolicy.js";
+import { bareCoveredPlan, churnCheck, decideSyncChange, DENY, smallPriceMove, uniformRepricing } from "./syncPolicy.js";
 
 const full = { snapshot: { unitListComplete: true } };
 const partial = { snapshot: { unitListComplete: false } };
@@ -173,4 +173,32 @@ test("a new unit only code found waits for the weekly read (PR 483 review)", () 
   assert.deepEqual(v, { apply: false, reason: DENY.recipeAdded });
   // The unit's own page still speaks for it.
   assert.equal(decide({ kind: "unit_new", detail: { recipeAdded: true, fromUnitPage: true } }).apply, true);
+});
+
+test("a building repricing every plan by one step, read by code, is no churn", () => {
+  const apply = { verdict: { apply: true } };
+  const move = (from, to, extra = {}) => ({ kind: "rent_change", field: "rent", old: { rent: from }, new: { rent: to }, ...apply, ...extra });
+  // Union at the Grove, 2026-11-28: sixteen rents each down $125.
+  const union = [[1700, 1575], [1775, 1650], [1520, 1395], [2200, 2075], [2225, 2100], [1535, 1410]].map(([a, b]) => move(a, b));
+  const base = { existingLeases: 60, existingUnits: 60 };
+  assert.ok(churnCheck({ changes: [...union, ...union, ...union], ...base }));
+  assert.equal(churnCheck({ changes: [...union, ...union, ...union], ...base, codeRead: true }), null);
+  // The same share works too (every plan up 8%).
+  assert.equal(uniformRepricing([move(1000, 1080), move(1500, 1620), move(2000, 2160)], { codeRead: true }), true);
+  // A model read, mixed steps, mixed directions or other apartments: held as before.
+  assert.equal(uniformRepricing(union, { codeRead: false }), false);
+  assert.equal(uniformRepricing([move(1000, 875), move(1500, 1400), move(2000, 1990)], { codeRead: true }), false);
+  assert.equal(uniformRepricing([move(1000, 875), move(1500, 1625), move(2000, 1875)], { codeRead: true }), false);
+  const moved = move(1000, 875, { new: { rent: 875, apartments: "Apt 7B" } });
+  assert.equal(uniformRepricing([moved, move(1500, 1375), move(2000, 1875)], { codeRead: true }), false);
+  // Two moves are not a pattern.
+  assert.equal(uniformRepricing([move(1000, 875), move(1500, 1375)], { codeRead: true }), false);
+  // Leases appearing or vanishing still count.
+  const gone = Array.from({ length: 20 }, () => ({ kind: "lease_withdrawn", ...apply }));
+  assert.ok(churnCheck({ changes: [...union, ...gone], ...base, codeRead: true }));
+});
+
+test("an unnamed plan is a note, never a new unit", () => {
+  const d = decide({ kind: "unit_new", unnamedPlan: true, detail: { op: "none", draft: true } });
+  assert.deepEqual(d, { apply: false, reason: DENY.unnamedPlan });
 });

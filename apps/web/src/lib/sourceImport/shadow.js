@@ -226,7 +226,7 @@ export function shadowRows({ changes, snapshot, state, learnings, landlordEdits 
     if (c.kind === "property_updated") verdict = { ...verdict, apply: false, borderline: false, reason: "descriptions and specials change on the weekly read, not the daily sync" };
     // The listing gate (billing, agreement) and units owned elsewhere stand whatever the score.
     // So does the hold on a unit that may be a new one renamed: neither side is acted on until the landlord settles it.
-    const blocked = (c.gated && c.kind !== "unit_new") || c.elsewhere || c.lookalike ? c.note ?? "blocked by the listing gate" : null;
+    const blocked = (c.gated && c.kind !== "unit_new") || c.elsewhere || c.lookalike || c.unnamedPlan ? c.note ?? "blocked by the listing gate" : null;
     if (blocked) verdict = { ...verdict, apply: false, borderline: false, reason: blocked };
 
     rows.push({

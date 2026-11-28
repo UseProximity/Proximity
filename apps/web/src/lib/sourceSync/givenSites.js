@@ -13,53 +13,9 @@
  * on it, so a given portal page only allows pages under its own path.
  */
 import supabase from "@/lib/supabase";
-import { registrableDomain, isPortalHost, isSharedSiteHost, sharedSiteRoot } from "./classify.js";
+import { givenSiteFilter } from "./givenSiteRules.js";
 
-function parse(url) {
-  try {
-    const u = new URL(String(url).trim());
-    if (!/^https?:$/.test(u.protocol)) return null;
-    return u;
-  } catch {
-    return null;
-  }
-}
-
-const trimPath = (p) => p.replace(/\/+$/, "");
-
-/* Pure: does `url` fall under one of the `given` URLs? */
-export function onGivenSite(url, given) {
-  const u = parse(url);
-  if (!u) return false;
-  for (const g of given ?? []) {
-    const gu = parse(g);
-    if (!gu) continue;
-    if (isPortalHost(gu.hostname)) {
-      if (u.hostname.replace(/^www\./, "") !== gu.hostname.replace(/^www\./, "")) continue;
-      const base = trimPath(gu.pathname);
-      const path = trimPath(u.pathname);
-      if (path === base || path.startsWith(`${base}/`)) return true;
-      continue;
-    }
-    // A site on a shared host (Google Sites): only its own pages.
-    if (isSharedSiteHost(gu.hostname) || isSharedSiteHost(u.hostname)) {
-      if (u.hostname.replace(/^www\./, "") !== gu.hostname.replace(/^www\./, "")) continue;
-      const root = sharedSiteRoot(gu.pathname);
-      if (root && (u.pathname.toLowerCase() === root || u.pathname.toLowerCase().startsWith(`${root}/`))) return true;
-      continue;
-    }
-    if (registrableDomain(u.hostname) === registrableDomain(gu.hostname)) return true;
-  }
-  return false;
-}
-
-/* A predicate for one listing's given URLs. */
-export function givenSiteFilter(given) {
-  const list = [...new Set((given ?? []).filter(Boolean))];
-  const allow = (url) => onGivenSite(url, list);
-  allow.given = list;
-  return allow;
-}
+export { onGivenSite, givenSiteFilter, offSiteFileAllowed } from "./givenSiteRules.js";
 
 /* Every URL a landlord gave us for this listing. */
 export async function givenUrlsFor(listingId) {

@@ -37,6 +37,7 @@ export const DENY = {
   notFromSite: "not on the website, left as is: the website has never shown this unit",
   churn: "too much changed at once, so the whole run was skipped",
   recipeAdded: "a new name only code found on the page; the weekly read confirms it is a unit before it is added",
+  unnamedPlan: "the website does not name this plan, so it is not added as a new unit next to the listing's own (a note for the team)",
   unknown: "not a change the sync makes on its own",
 };
 
@@ -50,6 +51,7 @@ export function decideSyncChange(c, { snapshot }) {
   // Holds set while planning, each with its own reason in the note.
   if (c.protected) return { apply: false, reason: DENY.landlord };
   if (c.elsewhere) return { apply: false, reason: c.note ?? DENY.unknown };
+  if (c.unnamedPlan) return { apply: false, reason: DENY.unnamedPlan };
   if (c.gated && c.kind !== "unit_new") return { apply: false, reason: c.note ?? "the landlord cannot publish yet" };
   // A unit's own page speaks for that unit alone and is always taken.
   const fromUnitPage = !!d.fromUnitPage;
@@ -164,13 +166,43 @@ const priceDirection = (c) => {
   return before > 0 && after > 0 ? Math.sign(after - before) : 0;
 };
 
-export function churnCheck({ changes, existingLeases, existingUnits, policyRun = true, portalPriced = false }) {
+/*
+ * A building repricing every plan by the same amount (Union at the Grove,
+ * 2026-11-28: sixteen rents each down $125 with "Up to 3 Months Free",
+ * held by this guard and every one of them right on the page). True when the
+ * run was read by code alone from the building's own site or feed (each
+ * price from its unit's own block, no model), at least UNIFORM_MIN_MOVES
+ * known rents move, all the same way, and all by the same dollar amount or
+ * the same share, with no apartment numbers changing. Another building's
+ * prices (the Coronado/Lindell mix-up) do not land on one shared step.
+ */
+const UNIFORM_MIN_MOVES = 3;
+export function uniformRepricing(moves, { codeRead = false } = {}) {
+  if (!codeRead || moves.length < UNIFORM_MIN_MOVES) return false;
+  const steps = [];
+  for (const c of moves) {
+    if (c.old?.rentIsPerPerson !== undefined || c.new?.rentIsPerPerson !== undefined) return false;
+    if (c.new?.apartments !== undefined) return false;
+    const before = Number(c.old?.rent);
+    const after = Number(c.new?.rent);
+    if (!(before > 0) || !(after > 0) || before === after) return false;
+    steps.push({ dollars: after - before, share: (after - before) / before });
+  }
+  const sameWay = new Set(steps.map((s) => Math.sign(s.dollars))).size === 1;
+  const spread = (xs) => Math.max(...xs) - Math.min(...xs);
+  const sameDollars = spread(steps.map((s) => s.dollars)) <= 1;
+  const sameShare = spread(steps.map((s) => s.share)) <= 0.005;
+  return sameWay && (sameDollars || sameShare);
+}
+
+export function churnCheck({ changes, existingLeases, existingUnits, policyRun = true, portalPriced = false, codeRead = false }) {
   const counted = changes.filter((c) => !c.detail?.fromUnitPage && (!policyRun || c.verdict?.apply));
   const goesLive = (c) => c.kind === "unit_new" && !c.detail?.draft;
   const movesRent = (c) => c.kind === "rent_change" || (c.kind === "lease_updated" && /\brent\b/.test(c.field ?? ""));
   // Prices going both up and down in one run: no move is small.
   const directions = new Set(counted.filter(movesRent).map(priceDirection).filter(Boolean));
-  const small = (c) => directions.size < 2 && smallPriceMove(c);
+  const uniform = uniformRepricing(counted.filter(movesRent), { codeRead });
+  const small = (c) => uniform || (directions.size < 2 && smallPriceMove(c));
   const touched = portalPriced
     ? 0
     : counted.reduce((n, c) => {

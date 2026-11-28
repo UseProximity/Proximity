@@ -84,7 +84,7 @@ const isMine = (lease, ownerIds) => !lease.owner_id || ownerIds.includes(lease.o
 
 // ---------------------------------------------------------------- matching
 
-import { matchUnits, sameName, nameMatchAliases, norm, nameWithin, genericName, stableJson } from "./match.js";
+import { matchUnits, sameName, nameMatchAliases, norm, nameWithin, genericName, namesAUnit, stableJson } from "./match.js";
 import { saveShadowScores, ledgerDecides } from "./shadowStore.js";
 import { changeKey } from "./shadow.js";
 import { checkStuck } from "./checker.js";
@@ -359,6 +359,21 @@ export function planChanges({ state, snapshot, mode, ownerIds, withdrawnBySync =
     const label = snap.name ?? `${snap.bedrooms ?? "?"} bed / ${snap.bathrooms ?? "?"} bath`;
     if (!db) {
       if (mode === "sync" && bareCoveredPlan(snap, state.listing_units)) continue;
+      /*
+       * A plan the website does not name ("1 bed / 1 bath", "Studio") says
+       * nothing reliable about which home it is, so a sync never adds it as
+       * a new unit to a listing that already has units (Wyatt, 2026-11-28:
+       * University Square's page showing three bare layouts next to Tokyo,
+       * London and Rome). It is kept as a note. A listing with no units yet
+       * still takes it, or a site that never names its plans could never be
+       * listed.
+       */
+      if (mode === "sync" && state.listing_units.length && !namesAUnit(snap.name, place)) {
+        push({ kind: "unit_new", unitKey: snap.key, field: "unit", old: null, unnamedPlan: true, note: DENY.unnamedPlan,
+          new: { name: snap.name, bedrooms: snap.bedrooms, bathrooms: snap.bathrooms, area: snap.area, offers: (snap.offers ?? []).length },
+          detail: { op: "none", label, draft: true } });
+        continue;
+      }
       const misshapen = mode === "sync" && formatConflict(listingFormat, snap.name);
       const hiddenNew = listingNoPrice ? cheapestOffer(snap.offers, snap.bedrooms) : null;
       const noPublicPrice = pricesUnknown || listingNoPrice;
@@ -1002,6 +1017,26 @@ async function settleHeldForTeam({ listingId, current }) {
   }
 }
 
+/*
+ * A held change nobody decided within HELD_DAYS expires (Wyatt, 2026-11-28:
+ * six changes sat waiting from Nov 24 to 28). Expired is rejected with no
+ * person's verdict and a note, so nothing on the listing moves and the next
+ * read proposes it again if the website still says it.
+ */
+export const HELD_DAYS = 7;
+export async function expireHeldChanges({ now = Date.now() } = {}) {
+  const before = new Date(now - HELD_DAYS * 86400000).toISOString();
+  const { data: old } = await supabase.from("listing_source_events").select("id, detail")
+    .eq("status", "open").eq("applied", false).contains("detail", { churnHeld: true }).lt("created_at", before).limit(500);
+  const at = new Date(now).toISOString();
+  for (const e of old ?? []) {
+    await supabase.from("listing_source_events")
+      .update({ status: "rejected", verdict: "rejected", verdict_at: at, detail: { ...e.detail, clearedBy: "expired", autoDenied: `nobody decided it within ${HELD_DAYS} days` } })
+      .eq("id", e.id).eq("status", "open");
+  }
+  return (old ?? []).length;
+}
+
 async function recordEvents({ monitorId, listingId, changes, applied, status }) {
   if (!monitorId || !changes.length) return [];
   let fresh = changes;
@@ -1382,7 +1417,10 @@ export async function applySnapshot({ snapshot, listingId, userId = null, mode =
   let churn = null;
   if (mode === "sync" && !holdReason && churnGuard) {
     const existing = state.listing_units.flatMap((u) => u.unit_leases.filter((l) => isMine(l, ownerIds))).length;
-    churn = churnCheck({ changes, existingLeases: existing, existingUnits: state.listing_units.length, policyRun: policyRun || !!takeover, portalPriced });
+    // Read by code alone (a recipe or the building's feed): a same-step
+    // repricing across the building is let through (syncPolicy.uniformRepricing).
+    const codeRead = !!snapshot.trace?.codeOnly;
+    churn = churnCheck({ changes, existingLeases: existing, existingUnits: state.listing_units.length, policyRun: policyRun || !!takeover, portalPriced, codeRead });
     if (churn) holdReason = "churn_hold";
   }
 

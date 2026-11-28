@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { nameMatchAliases, naturalName, matchUnits, stableJson } from "./match.js";
+import { nameMatchAliases, naturalName, matchUnits, stableJson, namesAUnit } from "./match.js";
 
 const db = [
   { id: "u1", name: "Pershing", bedrooms: 2, bathrooms: 2, area: 900 },
@@ -68,4 +68,10 @@ test("a plan renamed by a merge still pairs with the unit under its other name",
 
 test("stableJson ignores key order", () => {
   assert.equal(stableJson({ b: 1, a: [{ d: 2, c: 3 }] }), stableJson({ a: [{ c: 3, d: 2 }], b: 1 }));
+});
+
+test("a website name that tells one home or plan apart", () => {
+  const place = "7350 Lindell Blvd, St. Louis, MO 63130 ";
+  for (const n of [null, "", "Studio", "1 bed / 1 bath", "2 Bedroom", "7350 Lindell Blvd Studio"]) assert.equal(namesAUnit(n, place), false, String(n));
+  for (const n of ["302", "7350 Lindell Blvd. -302", "Tokyo", "BlakeA1", "Unit 4B"]) assert.equal(namesAUnit(n, place), true, n);
 });

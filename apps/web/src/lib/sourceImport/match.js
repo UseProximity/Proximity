@@ -29,6 +29,24 @@ export function nameWithin(a, b, place = "") {
 export const genericName = (n) => /^(?:studio|\d+\s*(?:bed(?:room)?s?|br|bd)(?:\s*[\/,|]?\s*\d+(?:\.\d)?\s*(?:bath(?:room)?s?|ba))?)$/i.test(String(n ?? "").trim());
 
 /*
+ * Whether a website's name for a plan tells one home or plan apart from
+ * another (Wyatt, 2026-11-28). No name, a layout alone ("1 bed / 1 bath",
+ * "Studio") or the building's address with a layout ("7350 Lindell Blvd
+ * Studio") does not; "302", "Tokyo" and "BlakeA1" do.
+ *   place   the listing's address and title, whose words may lead the name
+ */
+export function namesAUnit(name, place = "") {
+  const n = String(name ?? "").trim();
+  if (!n) return false;
+  if (genericName(n)) return false;
+  const words = (t) => String(t ?? "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean);
+  const placeWords = new Set(words(place));
+  const rest = words(n).filter((w) => !placeWords.has(w)).join(" ");
+  if (!rest) return false;
+  return !genericName(rest);
+}
+
+/*
  * Pair the snapshot's units with the listing's. Name first; then, among units
  * of the same layout, the closest size within 5%; then the only unit of that
  * layout on each side. Returns [{ snap, db }] with db null for new units, plus
