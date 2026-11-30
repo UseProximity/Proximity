@@ -289,7 +289,16 @@ export async function connectVersion(db, documenso, version, bytes = null, { rea
       fileName: version.file_name || "marketing-agreement.pdf",
       externalId: `agreement-version:${version.id}`,
     });
-    if (boxes.length && documenso.addTemplateBoxes) await documenso.addTemplateBoxes(templateId, boxes);
+    if (boxes.length && documenso.addTemplateBoxes) {
+      try {
+        await documenso.addTemplateBoxes(templateId, boxes);
+      } catch (err) {
+        // The template is useless without its boxes: delete it, so a failed try
+        // leaves no stray empty template in Documenso. Connect again makes a new one.
+        if (documenso.discard) await documenso.discard(templateId, "Its boxes could not be added.").catch(() => {});
+        throw err;
+      }
+    }
     const envelope = await documenso.getEnvelope(templateId).catch(() => ({ id: templateId }));
     const { data, error } = await db
       .from("agreement_versions")

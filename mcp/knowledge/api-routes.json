@@ -1,6 +1,6 @@
 {
   "_description": "All Next.js API routes. auth (route-level = strongest across methods; methodAuth = per HTTP method): public=no auth, optional=personalizes for a session but serves anonymous a safe response, any=any signed-in user, landlord+=landlord or super, super=super admin only.",
-  "_generated": "2026-11-27T00:47:27.348Z",
+  "_generated": "2026-11-30T18:55:12.135Z",
   "count": 292,
   "routes": [
     {
@@ -1342,10 +1342,12 @@
     {
       "path": "/api/auth/change-password",
       "methods": [
+        "GET",
         "POST"
       ],
       "auth": "any",
       "methodAuth": {
+        "GET": "any",
         "POST": "any"
       },
       "tables": [
