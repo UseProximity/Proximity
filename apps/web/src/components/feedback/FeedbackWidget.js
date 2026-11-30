@@ -90,6 +90,9 @@ export default function FeedbackWidget() {
     }
   }
 
+  // Front Desk (/frontdesk) is a separate section for landlords: no student feedback button.
+  if (pathname === "/frontdesk" || pathname?.startsWith("/frontdesk/")) return null;
+
   return (
     <>
       {/* Floating launcher, desktop only; never over a listing's Contact tab (ListingModalInfo sets the flag) */}

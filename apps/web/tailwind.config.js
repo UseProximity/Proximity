@@ -15,6 +15,11 @@ module.exports = {
           "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
       },
       keyframes: {
+        // Front Desk pages: soft fade when a tab or drawer panel changes.
+        "fd-fade": {
+          "0%": { opacity: "0", transform: "translateY(6px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
         "slot-nudge": {
           "0%, 100%": { opacity: "0" },
           "50%": { opacity: "1" },

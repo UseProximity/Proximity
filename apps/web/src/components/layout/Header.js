@@ -152,6 +152,9 @@ export function Header({ session }) {
   ];
   const moreActive = moreLinks.some(({ href }) => isActive(href));
 
+  // Front Desk (/frontdesk) is its own section with its own nav.
+  if (pathname === "/frontdesk" || pathname?.startsWith("/frontdesk/")) return null;
+
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-lg border-b border-gray-100">
       <div className="relative w-full flex items-center justify-between h-[83px] md:h-[104px] px-4 sm:px-8 md:px-12">
