@@ -514,7 +514,7 @@ const boxValues = ({ name, company, email, street, suite, city }) => ({
 // Whether a copy's boxes still hold what the form says now (matched to the template's boxes by place).
 function copyBoxesMatch(templateEnvelope, copyEnvelope, values) {
   const boxes = copyBoxesByKind(templateEnvelope, copyEnvelope);
-  return Object.entries(values).every(([kind, value]) => (boxes[kind] ?? []).every((f) => String(f.fieldMeta?.text ?? "") === (value ?? "")));
+  return Object.entries(values).every(([kind, value]) => (boxes[kind] ?? []).every((f) => String(f.fieldMeta?.text ?? "").trim() === String(value ?? "").trim()));
 }
 
 /*
