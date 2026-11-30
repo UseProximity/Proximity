@@ -1,0 +1,11 @@
+# Kept on this Mac only: heavy files that the components do not need.
+sections/**/behavior.webm
+pages/*/source.html
+pages/*/rendered.html
+pages/*/assets/*.js
+pages/*/assets/*.mjs
+pages/*/assets/*.gz
+pages/*/assets/*.php
+pages/*/assets/*.ashx
+pages/*/assets/*.mp3
+sections/**/screenshot.jpg

@@ -1,0 +1,735 @@
+[
+ {
+  "tag": "div",
+  "cls": "framer-je42am",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1ti8g3f",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1oxbqvz",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-11kr7ll",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1xcualb",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: "
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text framer-styles-preset-1y4w4ln",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment:right;--framer-text-color:var(--extracted-r6o4lv, var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)))"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1bg648s",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1k6wmnx-container",
+  "transition": "all",
+  "inlineStyle": "mask: linear-gradient(0deg, rgba(0, 0, 0, 0) 46%, rgb(0, 0, 0) 47%); opacity: 1;"
+ },
+ {
+  "tag": "section",
+  "cls": "framer-slideshow framer-slideshow-axis-y",
+  "transition": "all",
+  "inlineStyle": "display:flex;flex-direction:row;width:100%;height:100%;max-width:100%;max-height:100%;place-items:center;margin:0;padding:0px;list-style-type:none;text-indent:none;-webkit-mask-image:linear-gradient(t"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "width:100%;height:100%;margin:0;padding:inherit;position:absolute;inset:0;overflow:hidden;border-radius:0;user-select:none;perspective:1200px"
+ },
+ {
+  "tag": "ul",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: flex; flex-direction: column; width: 100%; height: 100%; max-width: 100%; max-height: 100%; place-items: flex-start; margin: 0px; padding: 0px; list-style-type: none; gap: 0px; cursor: auto; "
+ },
+ {
+  "tag": "div",
+  "cls": "framer-6hqqt2",
+  "transition": "all",
+  "inlineStyle": "flex-shrink: 0; user-select: none; width: 100%; height: calc(18.5185% + 0px); opacity: 1; visibility: visible; transform: none; transform-origin: 50% 100% 0px;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-ocwhr7",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: "
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text framer-styles-preset-1y4w4ln",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment:left;--framer-text-color:var(--extracted-r6o4lv, var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)))"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1epr7vm",
+  "transition": "all",
+  "inlineStyle": "flex-shrink: 0; user-select: none; width: 100%; height: calc(18.5185% + 0px); opacity: 1; visibility: visible; transform: none; transform-origin: 50% 100% 0px;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-iq4dwo",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: "
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text framer-styles-preset-1y4w4ln",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment:left;--framer-text-color:var(--extracted-r6o4lv, var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)))"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-izs6cu",
+  "transition": "all",
+  "inlineStyle": "flex-shrink: 0; user-select: none; width: 100%; height: calc(18.5185% + 0px); opacity: 1; visibility: visible; transform: none; transform-origin: 50% 100% 0px;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-jrc9wc",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: "
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text framer-styles-preset-1y4w4ln",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment:left;--framer-text-color:var(--extracted-r6o4lv, var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)))"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1x4gsor",
+  "transition": "all",
+  "inlineStyle": "flex-shrink: 0; user-select: none; width: 100%; height: calc(18.5185% + 0px); opacity: 1; visibility: visible; transform: none; transform-origin: 50% 100% 0px;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-ht03eo",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: "
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text framer-styles-preset-1y4w4ln",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment:left;--framer-text-color:var(--extracted-r6o4lv, var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)))"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-lgl4a0",
+  "transition": "all",
+  "inlineStyle": "flex-shrink: 0; user-select: none; width: 100%; height: calc(18.5185% + 0px); opacity: 1; visibility: visible; transform: none; transform-origin: 50% 100% 0px;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-b8hapu",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: "
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text framer-styles-preset-1y4w4ln",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment:left;--framer-text-color:var(--extracted-r6o4lv, var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)))"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1wk9cc1",
+  "transition": "all",
+  "inlineStyle": "flex-shrink: 0; user-select: none; width: 100%; height: calc(18.5185% + 0px); opacity: 1; visibility: visible; transform: none; transform-origin: 50% 100% 0px;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-lmdi9m",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: "
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text framer-styles-preset-1y4w4ln",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment:left;--framer-text-color:var(--extracted-r6o4lv, var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)))"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-6hqqt2",
+  "transition": "all",
+  "inlineStyle": "flex-shrink: 0; user-select: none; width: 100%; height: calc(18.5185% + 0px); opacity: 1; visibility: visible; transform: none; transform-origin: 50% 100% 0px;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-ocwhr7",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: "
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text framer-styles-preset-1y4w4ln",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment: left; --framer-text-color: var(--extracted-r6o4lv, var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)));"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1epr7vm",
+  "transition": "all",
+  "inlineStyle": "flex-shrink: 0; user-select: none; width: 100%; height: calc(18.5185% + 0px); opacity: 1; visibility: visible; transform: none; transform-origin: 50% 77.2727% 0px;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-iq4dwo",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: "
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text framer-styles-preset-1y4w4ln",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment: left; --framer-text-color: var(--extracted-r6o4lv, var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)));"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-izs6cu",
+  "transition": "all",
+  "inlineStyle": "flex-shrink: 0; user-select: none; width: 100%; height: calc(18.5185% + 0px); opacity: 1; visibility: visible; transform: none; transform-origin: 50% 54.5455% 0px;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-jrc9wc",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: "
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text framer-styles-preset-1y4w4ln",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment: left; --framer-text-color: var(--extracted-r6o4lv, var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)));"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1x4gsor",
+  "transition": "all",
+  "inlineStyle": "flex-shrink: 0; user-select: none; width: 100%; height: calc(18.5185% + 0px); opacity: 1; visibility: visible; transform: none; transform-origin: 50% 31.8182% 0px;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-ht03eo",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: "
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text framer-styles-preset-1y4w4ln",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment: left; --framer-text-color: var(--extracted-r6o4lv, var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)));"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-lgl4a0",
+  "transition": "all",
+  "inlineStyle": "flex-shrink: 0; user-select: none; width: 100%; height: calc(18.5185% + 0px); opacity: 1; visibility: visible; transform: none; transform-origin: 50% 9.09091% 0px;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-b8hapu",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: "
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text framer-styles-preset-1y4w4ln",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment: left; --framer-text-color: var(--extracted-r6o4lv, var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)));"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1wk9cc1",
+  "transition": "all",
+  "inlineStyle": "flex-shrink: 0; user-select: none; width: 100%; height: calc(18.5185% + 0px); opacity: 1; visibility: visible; transform: none; transform-origin: 50% 0% 0px;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-lmdi9m",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: "
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text framer-styles-preset-1y4w4ln",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment: left; --framer-text-color: var(--extracted-r6o4lv, var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)));"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-6hqqt2",
+  "transition": "all",
+  "inlineStyle": "flex-shrink: 0; user-select: none; width: 100%; height: calc(18.5185% + 0px); opacity: 1; visibility: visible; transform: none; transform-origin: 50% 0% 0px;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-ocwhr7",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: "
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text framer-styles-preset-1y4w4ln",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment: left; --framer-text-color: var(--extracted-r6o4lv, var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)));"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1epr7vm",
+  "transition": "all",
+  "inlineStyle": "flex-shrink: 0; user-select: none; width: 100%; height: calc(18.5185% + 0px); opacity: 1; visibility: visible; transform: none; transform-origin: 50% 0% 0px;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-iq4dwo",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: "
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text framer-styles-preset-1y4w4ln",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment: left; --framer-text-color: var(--extracted-r6o4lv, var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)));"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-izs6cu",
+  "transition": "all",
+  "inlineStyle": "flex-shrink: 0; user-select: none; width: 100%; height: calc(18.5185% + 0px); opacity: 1; visibility: visible; transform: none; transform-origin: 50% 0% 0px;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-jrc9wc",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: "
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text framer-styles-preset-1y4w4ln",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment: left; --framer-text-color: var(--extracted-r6o4lv, var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)));"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1x4gsor",
+  "transition": "all",
+  "inlineStyle": "flex-shrink: 0; user-select: none; width: 100%; height: calc(18.5185% + 0px); opacity: 1; visibility: visible; transform: none; transform-origin: 50% 0% 0px;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-ht03eo",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: "
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text framer-styles-preset-1y4w4ln",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment: left; --framer-text-color: var(--extracted-r6o4lv, var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)));"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-lgl4a0",
+  "transition": "all",
+  "inlineStyle": "flex-shrink: 0; user-select: none; width: 100%; height: calc(18.5185% + 0px); opacity: 1; visibility: visible; transform: none; transform-origin: 50% 0% 0px;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-b8hapu",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: "
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text framer-styles-preset-1y4w4ln",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment: left; --framer-text-color: var(--extracted-r6o4lv, var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)));"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1wk9cc1",
+  "transition": "all",
+  "inlineStyle": "flex-shrink: 0; user-select: none; width: 100%; height: calc(18.5185% + 0px); opacity: 1; visibility: visible; transform: none; transform-origin: 50% 0% 0px;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-lmdi9m",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: "
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text framer-styles-preset-1y4w4ln",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment: left; --framer-text-color: var(--extracted-r6o4lv, var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)));"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-6hqqt2",
+  "transition": "all",
+  "inlineStyle": "flex-shrink: 0; user-select: none; width: 100%; height: calc(18.5185% + 0px); opacity: 1; visibility: visible; transform: none; transform-origin: 50% 0% 0px;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-ocwhr7",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: "
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text framer-styles-preset-1y4w4ln",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment: left; --framer-text-color: var(--extracted-r6o4lv, var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)));"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1epr7vm",
+  "transition": "all",
+  "inlineStyle": "flex-shrink: 0; user-select: none; width: 100%; height: calc(18.5185% + 0px); opacity: 1; visibility: visible; transform: none; transform-origin: 50% 0% 0px;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-iq4dwo",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: "
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text framer-styles-preset-1y4w4ln",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment: left; --framer-text-color: var(--extracted-r6o4lv, var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)));"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-izs6cu",
+  "transition": "all",
+  "inlineStyle": "flex-shrink: 0; user-select: none; width: 100%; height: calc(18.5185% + 0px); opacity: 1; visibility: visible; transform: none; transform-origin: 50% 0% 0px;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-jrc9wc",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: "
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text framer-styles-preset-1y4w4ln",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment: left; --framer-text-color: var(--extracted-r6o4lv, var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)));"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1x4gsor",
+  "transition": "all",
+  "inlineStyle": "flex-shrink: 0; user-select: none; width: 100%; height: calc(18.5185% + 0px); opacity: 1; visibility: visible; transform: none; transform-origin: 50% 0% 0px;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-ht03eo",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: "
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text framer-styles-preset-1y4w4ln",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment: left; --framer-text-color: var(--extracted-r6o4lv, var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)));"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-lgl4a0",
+  "transition": "all",
+  "inlineStyle": "flex-shrink: 0; user-select: none; width: 100%; height: calc(18.5185% + 0px); opacity: 1; visibility: hidden; transform: none; transform-origin: 50% 0% 0px;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-b8hapu",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: "
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text framer-styles-preset-1y4w4ln",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment: left; --framer-text-color: var(--extracted-r6o4lv, var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)));"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1wk9cc1",
+  "transition": "all",
+  "inlineStyle": "flex-shrink: 0; user-select: none; width: 100%; height: calc(18.5185% + 0px); opacity: 1; visibility: hidden; transform: none; transform-origin: 50% 0% 0px;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-lmdi9m",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: "
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text framer-styles-preset-1y4w4ln",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment: left; --framer-text-color: var(--extracted-r6o4lv, var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)));"
+ },
+ {
+  "tag": "fieldset",
+  "cls": "framer--slideshow-controls",
+  "transition": "all",
+  "inlineStyle": "display:flex;justify-content:space-between;align-items:center;position:absolute;pointer-events:none;user-select:none;top:0;left:0;right:0;bottom:0;border:0;padding:0;margin:0"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all",
+  "willChange": "transform",
+  "inlineStyle": "position: absolute; display: flex; flex-direction: column; justify-content: space-between; gap: unset; opacity: 1; align-items: center; inset: 20px; will-change: transform;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-omhkqw",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1vgkocs",
+  "transition": "all",
+  "inlineStyle": "mask: none; border-radius: 8px; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-6gl57y",
+  "transition": "all",
+  "inlineStyle": "background-color: var(--token-4a9f6d37-e5e2-479a-afb2-f96db2d413b3, rgb(224, 242, 254)); border-radius: 16px; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1jsmsdv",
+  "transition": "all",
+  "inlineStyle": "filter:blur(4px);-webkit-filter:blur(4px);opacity:0.05"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1fkw68e",
+  "transition": "all",
+  "inlineStyle": "height: auto; aspect-ratio: 3.38462 / 1; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1jhiygi",
+  "transition": "all",
+  "inlineStyle": "background-color: var(--token-52a2e02d-d432-4ee8-b7e2-31414de116cb, rgb(242, 230, 254)); border-radius: 12px; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-8zxfth",
+  "transition": "all",
+  "inlineStyle": "height: auto; aspect-ratio: 1.975 / 1; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-kfcuvk",
+  "transition": "all",
+  "inlineStyle": "filter:blur(4px);-webkit-filter:blur(4px);opacity:0.05"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-tn8fpq",
+  "transition": "all",
+  "inlineStyle": "background-color: var(--token-32363ec6-4143-45b6-b71b-3f013a297c8d, rgb(255, 228, 231)); border-radius: 16px; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-a1ljp3",
+  "transition": "all",
+  "inlineStyle": "filter:blur(4px);-webkit-filter:blur(4px);opacity:0.05"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1rdxws",
+  "transition": "all",
+  "inlineStyle": "height: auto; aspect-ratio: 2.09346 / 1; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1imvejz",
+  "transition": "all",
+  "inlineStyle": "background-color: var(--token-52a2e02d-d432-4ee8-b7e2-31414de116cb, rgb(242, 230, 254)); border-radius: 12px; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-cvbp3z",
+  "transition": "all",
+  "inlineStyle": "height: auto; aspect-ratio: 1 / 1; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-gnyfro",
+  "transition": "all",
+  "inlineStyle": "filter:blur(4px);-webkit-filter:blur(4px);opacity:0.05"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-18zdlb8",
+  "transition": "all",
+  "inlineStyle": "background-color: var(--token-4a9f6d37-e5e2-479a-afb2-f96db2d413b3, rgb(224, 242, 254)); border-radius: 16px; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1lmbhzq",
+  "transition": "all",
+  "inlineStyle": "filter:blur(4px);-webkit-filter:blur(4px);opacity:0.05"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1d3ttra",
+  "transition": "all",
+  "inlineStyle": "height: auto; aspect-ratio: 2.75 / 1; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover"
+ }
+]

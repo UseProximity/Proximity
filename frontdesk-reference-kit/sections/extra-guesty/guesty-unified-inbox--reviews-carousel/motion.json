@@ -1,0 +1,346 @@
+[
+ {
+  "tag": "section",
+  "cls": "ReviewsCarouselBlock_reviews_carousel_block__F_i7y",
+  "transition": "all",
+  "inlineStyle": "background-color:#F7F5F2"
+ },
+ {
+  "tag": "div",
+  "cls": "content_wrapper",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "ReviewsCarouselBlock_top_row__cHA_K",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "ReviewsCarouselBlock_text_on_left__bCR2_",
+  "transition": "all"
+ },
+ {
+  "tag": "h2",
+  "cls": "ReviewsCarouselBlock_headline__CVf8a",
+  "transition": "all"
+ },
+ {
+  "tag": "em",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "content_wrapper",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "ReviewsCarouselBlock_cards_wrapper__ulJHx",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "ReviewCard_review_card__XP5Ar ReviewCard_in_grid__cshzv undefined",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "ReviewCard_avatar_person_info__WoE3O",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "ReviewCard_avatar__ElX__",
+  "transition": "all",
+  "inlineStyle": "background-image:url(https://cms-cdn.guesty.com/wp-content/uploads/2025/09/review-bonnie-li.png)"
+ },
+ {
+  "tag": "div",
+  "cls": "ReviewCard_person_info__mNxHA",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "ReviewCard_name_company__lssSS",
+  "transition": "all"
+ },
+ {
+  "tag": "span",
+  "cls": "ReviewCard_name__n4TXZ",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "ReviewCard_location__eltiU",
+  "transition": "all"
+ },
+ {
+  "tag": "blockquote",
+  "cls": "ReviewCard_testimonial__fC362",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "ReviewCard_rating__utRI8",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "ReviewCard_review_card__XP5Ar ReviewCard_in_grid__cshzv undefined",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "ReviewCard_avatar_person_info__WoE3O",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "ReviewCard_avatar__ElX__",
+  "transition": "all",
+  "inlineStyle": "background-image:url(https://cms-cdn.guesty.com/wp-content/uploads/2025/09/review-kristie-wolfe.png)"
+ },
+ {
+  "tag": "div",
+  "cls": "ReviewCard_person_info__mNxHA",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "ReviewCard_name_company__lssSS",
+  "transition": "all"
+ },
+ {
+  "tag": "span",
+  "cls": "ReviewCard_name__n4TXZ",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "ReviewCard_location__eltiU",
+  "transition": "all"
+ },
+ {
+  "tag": "blockquote",
+  "cls": "ReviewCard_testimonial__fC362",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "ReviewCard_rating__utRI8",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "ReviewCard_review_card__XP5Ar ReviewCard_in_grid__cshzv undefined",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "ReviewCard_avatar_person_info__WoE3O",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "ReviewCard_avatar__ElX__",
+  "transition": "all",
+  "inlineStyle": "background-image:url(https://cms-cdn.guesty.com/wp-content/uploads/2025/09/review-david-lederman.png)"
+ },
+ {
+  "tag": "div",
+  "cls": "ReviewCard_person_info__mNxHA",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "ReviewCard_name_company__lssSS",
+  "transition": "all"
+ },
+ {
+  "tag": "span",
+  "cls": "ReviewCard_name__n4TXZ",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "span",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "ReviewCard_location__eltiU",
+  "transition": "all"
+ },
+ {
+  "tag": "blockquote",
+  "cls": "ReviewCard_testimonial__fC362",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "ReviewCard_rating__utRI8",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ }
+]

@@ -1,0 +1,15 @@
+SECTION.wp-block-wrapper wp-block-guesty-pricing-plans
+SECTION.PricingPlansBlock_plans_wrapper__a1_JB PricingPlansBlock_ext
+SECTION.wp-block-wrapper wp-block-guesty-feature-drawer
+SECTION.FeatureDrawerBlock_features_drawer_block__MQ7Kt
+SECTION.wp-block-wrapper wp-block-guesty-pricing-comparison-table
+SECTION.PricingComparisonTableBlock_comparison_table_wrapper__VuNNv 
+SECTION.wp-block-wrapper wp-block-guesty-highlight-offer
+SECTION.HighlightOfferBlock_highlight_offer_block__OTMAe
+SECTION.wp-block-wrapper wp-block-guesty-addons-slider
+SECTION.AddonsSliderBlock_addons_slider_block__wqvpV
+SECTION.wp-block-wrapper wp-block-guesty-reviews-carousel
+SECTION.ReviewsCarouselBlock_reviews_carousel_block__F_i7y
+SECTION.wp-block-wrapper wp-block-guesty-faqs
+SECTION.FaqsBlock_faqs_block__6IQ4h
+SCRIPT.

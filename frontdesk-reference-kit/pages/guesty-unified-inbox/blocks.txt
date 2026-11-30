@@ -1,0 +1,17 @@
+SECTION.wp-block-wrapper wp-block-guesty-feature-hero
+SECTION.FeatureHeroBlock_feature_hero__hN9a7
+SECTION.wp-block-wrapper wp-block-guesty-animated-cards
+SECTION.AnimatedCardsBlock_animated_cards_block___KBT9
+SECTION.wp-block-wrapper wp-block-guesty-feature-slider-timeline
+SECTION.FeatureSliderTimelineBlock_feature_slider_timeline_block__JN
+SECTION.wp-block-wrapper wp-block-guesty-feature-slider
+SECTION.FeatureSliderBlock_feature_slider_block__C1GFt
+SECTION.wp-block-wrapper wp-block-guesty-testimonial-banner
+SECTION.TestimonialBannerBlock_testimonial_banner_block__nFVa8
+SECTION.wp-block-wrapper wp-block-guesty-reviews-carousel
+SECTION.ReviewsCarouselBlock_reviews_carousel_block__F_i7y
+SECTION.wp-block-wrapper wp-block-guesty-faqs
+SECTION.FaqsBlock_faqs_block__6IQ4h
+SECTION.wp-block-wrapper wp-block-guesty-resources-list
+SECTION.ResourcesListBlock_resources_list_block__2Mxi9
+SCRIPT.

@@ -1,0 +1,2292 @@
+[
+ {
+  "tag": "section",
+  "cls": "PlatformBodyBlock_platform_outer_wrapper__kEhYy",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformBodyBlock_sidebar__ld0vT",
+  "transition": "all"
+ },
+ {
+  "tag": "ul",
+  "cls": "PlatformBodyBlock_menu__MNOqC",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "PlatformBodyBlock_active__DR4i2",
+  "transition": "opacity 0.26s ease-out"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "span",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "",
+  "transition": "opacity 0.26s ease-out"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "span",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "",
+  "transition": "opacity 0.26s ease-out"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "span",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformBodyBlock_main__W_0SI",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformBodyBlock_inner_wrapper__uuJLO",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeaturesGroup_features_group__w2C_H",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeaturesGroup_headline_wrapper__m_tFy",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeaturesGroup_text_wrapper__VfvbL",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "PlatformFeaturesGroup_label__Ogx6z",
+  "transition": "all"
+ },
+ {
+  "tag": "h2",
+  "cls": "PlatformFeaturesGroup_headline__4hAEM",
+  "transition": "all"
+ },
+ {
+  "tag": "em",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeaturesGroup_buttons_wrapper__eZvQ1",
+  "transition": "all"
+ },
+ {
+  "tag": "button",
+  "cls": "Button_button__5Fngg Button_quaternary__3_ASb Button_with_arrow__2goz1",
+  "transition": "background-color 0.26s, color 0.26s, border-color 0.26s"
+ },
+ {
+  "tag": "span",
+  "cls": "Button_text__BqBkN",
+  "transition": "transform 0.26s"
+ },
+ {
+  "tag": "span",
+  "cls": "Button_arrow__Pi_KL",
+  "transition": "visibility 0.26s, opacity 0.26s, transform 0.26s"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Button_button__5Fngg Button_primary__swzAa Button_with_arrow__2goz1 cta-hero-en",
+  "transition": "background-color 0.26s, color 0.26s, border-color 0.26s"
+ },
+ {
+  "tag": "span",
+  "cls": "Button_text__BqBkN",
+  "transition": "transform 0.26s"
+ },
+ {
+  "tag": "span",
+  "cls": "Button_arrow__Pi_KL",
+  "transition": "visibility 0.26s, opacity 0.26s, transform 0.26s"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeaturesGroup_features_wrapper__gj_iN",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "PlatformFeature_feature__JMPTB   PlatformFeature_text_position_bottom__t0hIC  PlatformFeat",
+  "transition": "all",
+  "inlineStyle": "--hover-color:#d5f2f2;display:block"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_inner_height__zIA2c",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_hover_image__nuw7K",
+  "transition": "opacity 0.26s",
+  "willChange": "opacity",
+  "inlineStyle": "background-image:url(https://cms-cdn.guesty.com/wp-content/uploads/2025/10/platform-feature-unified-inbox_n.jpg)"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_shape_border__8Kn_w",
+  "transition": "all",
+  "willChange": "opacity"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_text_wrapper__tFuOe",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "PlatformFeature_title__afoEM",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "PlatformFeature_subtitle__U2xGw",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_icon_wrapper__7RmHi",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "PlatformFeature_feature__JMPTB   PlatformFeature_text_position_bottom__t0hIC  PlatformFeat",
+  "transition": "all",
+  "inlineStyle": "--hover-color:#072c23;display:block"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_inner_height__zIA2c",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_hover_image__nuw7K",
+  "transition": "opacity 0.26s",
+  "willChange": "opacity",
+  "inlineStyle": "background-image:url(https://cms-cdn.guesty.com/wp-content/uploads/2025/10/platform-feature-multi-calendar-n.jpg)"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_shape_border__8Kn_w",
+  "transition": "all",
+  "willChange": "opacity"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_text_wrapper__tFuOe",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "PlatformFeature_title__afoEM",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "PlatformFeature_subtitle__U2xGw",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_icon_wrapper__7RmHi",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "PlatformFeature_feature__JMPTB   PlatformFeature_text_position_bottom__t0hIC  PlatformFeat",
+  "transition": "all",
+  "inlineStyle": "--hover-color:#ffffff;display:block"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_inner_height__zIA2c",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_hover_image__nuw7K",
+  "transition": "opacity 0.26s",
+  "willChange": "opacity",
+  "inlineStyle": "background-image:url(https://cms-cdn.guesty.com/wp-content/uploads/2025/10/platform-feature-marketplace.jpg)"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_shape_border__8Kn_w",
+  "transition": "all",
+  "willChange": "opacity"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_text_wrapper__tFuOe",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "PlatformFeature_title__afoEM",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "PlatformFeature_subtitle__U2xGw",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_icon_wrapper__7RmHi",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "PlatformFeature_feature__JMPTB   PlatformFeature_text_position_bottom__t0hIC  PlatformFeat",
+  "transition": "all",
+  "inlineStyle": "--hover-color:#ffb4ad;display:block"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_inner_height__zIA2c",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_hover_image__nuw7K",
+  "transition": "opacity 0.26s",
+  "willChange": "opacity",
+  "inlineStyle": "background-image:url(https://cms-cdn.guesty.com/wp-content/uploads/2025/10/platform-feature-guest-communication-services_n.jpg)"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_shape_border__8Kn_w",
+  "transition": "all",
+  "willChange": "opacity"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_text_wrapper__tFuOe",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "PlatformFeature_title__afoEM",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "PlatformFeature_subtitle__U2xGw",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_icon_wrapper__7RmHi",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "PlatformFeature_feature__JMPTB   PlatformFeature_text_position_bottom__t0hIC  PlatformFeat",
+  "transition": "all",
+  "inlineStyle": "--hover-color:#eefad0;display:block"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_inner_height__zIA2c",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_hover_image__nuw7K",
+  "transition": "opacity 0.26s",
+  "willChange": "opacity",
+  "inlineStyle": "background-image:url(https://cms-cdn.guesty.com/wp-content/uploads/2025/10/platform-feature-guesty-crm-2.jpg)"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_shape_border__8Kn_w",
+  "transition": "all",
+  "willChange": "opacity"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_text_wrapper__tFuOe",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "PlatformFeature_title__afoEM",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "PlatformFeature_subtitle__U2xGw",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_icon_wrapper__7RmHi",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "PlatformFeature_feature__JMPTB   PlatformFeature_text_position_bottom__t0hIC  PlatformFeat",
+  "transition": "all",
+  "inlineStyle": "--hover-color:#9ebcff;display:block"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_inner_height__zIA2c",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_hover_image__nuw7K",
+  "transition": "opacity 0.26s",
+  "willChange": "opacity",
+  "inlineStyle": "background-image:url(https://cms-cdn.guesty.com/wp-content/uploads/2025/10/platform-feature-direct-reservations_n2.jpg)"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_shape_border__8Kn_w",
+  "transition": "all",
+  "willChange": "opacity"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_text_wrapper__tFuOe",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "PlatformFeature_title__afoEM",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "PlatformFeature_subtitle__U2xGw",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_icon_wrapper__7RmHi",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "PlatformFeature_feature__JMPTB     PlatformFeature_shape_default__7DlzV",
+  "transition": "all",
+  "inlineStyle": "--hover-color:#eefad0;display:block"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_inner_height__zIA2c",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_hover_image__nuw7K",
+  "transition": "opacity 0.26s",
+  "willChange": "opacity",
+  "inlineStyle": "background-image:url(https://cms-cdn.guesty.com/wp-content/uploads/2025/11/guestverify2.jpg)"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_shape_border__8Kn_w",
+  "transition": "all",
+  "willChange": "opacity"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_text_wrapper__tFuOe",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "PlatformFeature_title__afoEM",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "PlatformFeature_subtitle__U2xGw",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_icon_wrapper__7RmHi",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "PlatformFeature_feature__JMPTB  PlatformFeature_double_width___RgJx  PlatformFeature_opene",
+  "transition": "all",
+  "inlineStyle": "--hover-color:#ebf0ff;display:block"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_inner_height__zIA2c",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_hover_image__nuw7K",
+  "transition": "opacity 0.26s",
+  "willChange": "opacity",
+  "inlineStyle": "background-image:url(https://cms-cdn.guesty.com/wp-content/uploads/2025/11/guestapp.jpg)"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_shape_border__8Kn_w",
+  "transition": "all",
+  "willChange": "opacity"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent;transform:scaleY(-1)"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_text_wrapper__tFuOe",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "PlatformFeature_title__afoEM",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "PlatformFeature_subtitle__U2xGw",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_icon_wrapper__7RmHi",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "PlatformFeature_feature__JMPTB     PlatformFeature_shape_default__7DlzV",
+  "transition": "all",
+  "inlineStyle": "display:block"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_inner_height__zIA2c",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_hover_image__nuw7K",
+  "transition": "opacity 0.26s",
+  "willChange": "opacity",
+  "inlineStyle": "background-image:url(https://cms-cdn.guesty.com/wp-content/uploads/2026/01/Guesty-CRM-1.png)"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_shape_border__8Kn_w",
+  "transition": "all",
+  "willChange": "opacity"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_text_wrapper__tFuOe",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "PlatformFeature_title__afoEM",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "PlatformFeature_subtitle__U2xGw",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_icon_wrapper__7RmHi",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeaturesGroup_quote_wrapper__3UnLq",
+  "transition": "all"
+ },
+ {
+  "tag": "blockquote",
+  "cls": "PlatformFeaturesGroup_quote__HP5e_",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeaturesGroup_quotee__0bD12",
+  "transition": "all"
+ },
+ {
+  "tag": "span",
+  "cls": "PlatformFeaturesGroup_name__DvAR3",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "span",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeaturesGroup_features_group__w2C_H",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeaturesGroup_headline_wrapper__m_tFy",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeaturesGroup_text_wrapper__VfvbL",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "PlatformFeaturesGroup_label__Ogx6z",
+  "transition": "all"
+ },
+ {
+  "tag": "h2",
+  "cls": "PlatformFeaturesGroup_headline__4hAEM",
+  "transition": "all"
+ },
+ {
+  "tag": "em",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeaturesGroup_buttons_wrapper__eZvQ1",
+  "transition": "all"
+ },
+ {
+  "tag": "button",
+  "cls": "Button_button__5Fngg Button_quaternary__3_ASb Button_with_arrow__2goz1",
+  "transition": "background-color 0.26s, color 0.26s, border-color 0.26s"
+ },
+ {
+  "tag": "span",
+  "cls": "Button_text__BqBkN",
+  "transition": "transform 0.26s"
+ },
+ {
+  "tag": "span",
+  "cls": "Button_arrow__Pi_KL",
+  "transition": "visibility 0.26s, opacity 0.26s, transform 0.26s"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Button_button__5Fngg Button_primary__swzAa Button_with_arrow__2goz1 cta-hero-en",
+  "transition": "background-color 0.26s, color 0.26s, border-color 0.26s"
+ },
+ {
+  "tag": "span",
+  "cls": "Button_text__BqBkN",
+  "transition": "transform 0.26s"
+ },
+ {
+  "tag": "span",
+  "cls": "Button_arrow__Pi_KL",
+  "transition": "visibility 0.26s, opacity 0.26s, transform 0.26s"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeaturesGroup_features_wrapper__gj_iN",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "PlatformFeature_feature__JMPTB   PlatformFeature_text_position_bottom__t0hIC  PlatformFeat",
+  "transition": "all",
+  "inlineStyle": "--hover-color:#ffffff;display:block"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_inner_height__zIA2c",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_hover_image__nuw7K",
+  "transition": "opacity 0.26s",
+  "willChange": "opacity",
+  "inlineStyle": "background-image:url(https://cms-cdn.guesty.com/wp-content/uploads/2025/10/platform-feature-channel-distribution.jpg)"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_shape_border__8Kn_w",
+  "transition": "all",
+  "willChange": "opacity"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_text_wrapper__tFuOe",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "PlatformFeature_title__afoEM",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "PlatformFeature_subtitle__U2xGw",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_icon_wrapper__7RmHi",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "PlatformFeature_feature__JMPTB   PlatformFeature_text_position_bottom__t0hIC  PlatformFeat",
+  "transition": "all",
+  "inlineStyle": "--hover-color:#eefad0;display:block"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_inner_height__zIA2c",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_hover_image__nuw7K",
+  "transition": "opacity 0.26s",
+  "willChange": "opacity",
+  "inlineStyle": "background-image:url(https://cms-cdn.guesty.com/wp-content/uploads/2025/10/platform-feature-guesty-websites.jpg)"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_shape_border__8Kn_w",
+  "transition": "all",
+  "willChange": "opacity"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_text_wrapper__tFuOe",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "PlatformFeature_title__afoEM",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "PlatformFeature_subtitle__U2xGw",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_icon_wrapper__7RmHi",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "PlatformFeature_feature__JMPTB   PlatformFeature_text_position_bottom__t0hIC  PlatformFeat",
+  "transition": "all",
+  "inlineStyle": "--hover-color:#fa877d;display:block"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_inner_height__zIA2c",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_hover_image__nuw7K",
+  "transition": "opacity 0.26s",
+  "willChange": "opacity",
+  "inlineStyle": "background-image:url(https://cms-cdn.guesty.com/wp-content/uploads/2025/10/platform-feature-task-management.jpg)"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_shape_border__8Kn_w",
+  "transition": "all",
+  "willChange": "opacity"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_text_wrapper__tFuOe",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "PlatformFeature_title__afoEM",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "PlatformFeature_subtitle__U2xGw",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_icon_wrapper__7RmHi",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "PlatformFeature_feature__JMPTB  PlatformFeature_double_width___RgJx PlatformFeature_text_p",
+  "transition": "all",
+  "inlineStyle": "--hover-color:#ffb4ad;display:block"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_inner_height__zIA2c",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_hover_image__nuw7K",
+  "transition": "opacity 0.26s",
+  "willChange": "opacity",
+  "inlineStyle": "background-image:url(https://cms-cdn.guesty.com/wp-content/uploads/2025/10/platform-feature-mobile-app-n.jpg)"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_shape_border__8Kn_w",
+  "transition": "all",
+  "willChange": "opacity"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_text_wrapper__tFuOe",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "PlatformFeature_title__afoEM",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "PlatformFeature_subtitle__U2xGw",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_icon_wrapper__7RmHi",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "PlatformFeature_feature__JMPTB   PlatformFeature_text_position_bottom__t0hIC  PlatformFeat",
+  "transition": "all",
+  "inlineStyle": "--hover-color:#eefad0;display:block"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_inner_height__zIA2c",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_hover_image__nuw7K",
+  "transition": "opacity 0.26s",
+  "willChange": "opacity",
+  "inlineStyle": "background-image:url(https://cms-cdn.guesty.com/wp-content/uploads/2025/10/platform-feature-automation-workflows-n.jpg)"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_shape_border__8Kn_w",
+  "transition": "all",
+  "willChange": "opacity"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_text_wrapper__tFuOe",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "PlatformFeature_title__afoEM",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "PlatformFeature_subtitle__U2xGw",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_icon_wrapper__7RmHi",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "PlatformFeature_feature__JMPTB   PlatformFeature_text_position_bottom__t0hIC  PlatformFeat",
+  "transition": "all",
+  "inlineStyle": "--hover-color:#eefad0;display:block"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_inner_height__zIA2c",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_hover_image__nuw7K",
+  "transition": "opacity 0.26s",
+  "willChange": "opacity",
+  "inlineStyle": "background-image:url(https://cms-cdn.guesty.com/wp-content/uploads/2025/10/platform-feature-multi-unit-management-n.jpg)"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_shape_border__8Kn_w",
+  "transition": "all",
+  "willChange": "opacity"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_text_wrapper__tFuOe",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "PlatformFeature_title__afoEM",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "PlatformFeature_subtitle__U2xGw",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_icon_wrapper__7RmHi",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "PlatformFeature_feature__JMPTB   PlatformFeature_text_position_bottom__t0hIC  PlatformFeat",
+  "transition": "all",
+  "inlineStyle": "--hover-color:#9ebcff;display:block"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_inner_height__zIA2c",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_hover_image__nuw7K",
+  "transition": "opacity 0.26s",
+  "willChange": "opacity",
+  "inlineStyle": "background-image:url(https://cms-cdn.guesty.com/wp-content/uploads/2025/10/platform-feature-franchise-hq-management.jpg)"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_shape_border__8Kn_w",
+  "transition": "all",
+  "willChange": "opacity"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_text_wrapper__tFuOe",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "PlatformFeature_title__afoEM",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "PlatformFeature_subtitle__U2xGw",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_icon_wrapper__7RmHi",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "PlatformFeature_feature__JMPTB   PlatformFeature_text_position_bottom__t0hIC  PlatformFeat",
+  "transition": "all",
+  "inlineStyle": "--hover-color:#072c23;display:block"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_inner_height__zIA2c",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_hover_image__nuw7K",
+  "transition": "opacity 0.26s",
+  "willChange": "opacity",
+  "inlineStyle": "background-image:url(https://cms-cdn.guesty.com/wp-content/uploads/2025/10/platform-feature-guesty-locks-manager_n.jpg)"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_shape_border__8Kn_w",
+  "transition": "all",
+  "willChange": "opacity"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_text_wrapper__tFuOe",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "PlatformFeature_title__afoEM",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "PlatformFeature_subtitle__U2xGw",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_icon_wrapper__7RmHi",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeaturesGroup_quote_wrapper__3UnLq",
+  "transition": "all"
+ },
+ {
+  "tag": "blockquote",
+  "cls": "PlatformFeaturesGroup_quote__HP5e_",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeaturesGroup_quotee__0bD12",
+  "transition": "all"
+ },
+ {
+  "tag": "span",
+  "cls": "PlatformFeaturesGroup_name__DvAR3",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "span",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeaturesGroup_features_group__w2C_H PlatformFeaturesGroup_last__t2RDa",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeaturesGroup_headline_wrapper__m_tFy",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeaturesGroup_text_wrapper__VfvbL",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "PlatformFeaturesGroup_label__Ogx6z",
+  "transition": "all"
+ },
+ {
+  "tag": "h2",
+  "cls": "PlatformFeaturesGroup_headline__4hAEM",
+  "transition": "all"
+ },
+ {
+  "tag": "em",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeaturesGroup_buttons_wrapper__eZvQ1",
+  "transition": "all"
+ },
+ {
+  "tag": "button",
+  "cls": "Button_button__5Fngg Button_quaternary__3_ASb Button_with_arrow__2goz1",
+  "transition": "background-color 0.26s, color 0.26s, border-color 0.26s"
+ },
+ {
+  "tag": "span",
+  "cls": "Button_text__BqBkN",
+  "transition": "transform 0.26s"
+ },
+ {
+  "tag": "span",
+  "cls": "Button_arrow__Pi_KL",
+  "transition": "visibility 0.26s, opacity 0.26s, transform 0.26s"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Button_button__5Fngg Button_primary__swzAa Button_with_arrow__2goz1 cta-hero-en",
+  "transition": "background-color 0.26s, color 0.26s, border-color 0.26s"
+ },
+ {
+  "tag": "span",
+  "cls": "Button_text__BqBkN",
+  "transition": "transform 0.26s"
+ },
+ {
+  "tag": "span",
+  "cls": "Button_arrow__Pi_KL",
+  "transition": "visibility 0.26s, opacity 0.26s, transform 0.26s"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeaturesGroup_features_wrapper__gj_iN",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "PlatformFeature_feature__JMPTB   PlatformFeature_text_position_bottom__t0hIC  PlatformFeat",
+  "transition": "all",
+  "inlineStyle": "--hover-color:#eefad0;display:block"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_inner_height__zIA2c",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_hover_image__nuw7K",
+  "transition": "opacity 0.26s",
+  "willChange": "opacity",
+  "inlineStyle": "background-image:url(https://cms-cdn.guesty.com/wp-content/uploads/2025/10/platform-feature-guesty-priceoptimizer.jpg)"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_shape_border__8Kn_w",
+  "transition": "all",
+  "willChange": "opacity"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_text_wrapper__tFuOe",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "PlatformFeature_title__afoEM",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "PlatformFeature_subtitle__U2xGw",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_icon_wrapper__7RmHi",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "PlatformFeature_feature__JMPTB   PlatformFeature_text_position_bottom__t0hIC  PlatformFeat",
+  "transition": "all",
+  "inlineStyle": "--hover-color:#5f1632;display:block"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_inner_height__zIA2c",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_hover_image__nuw7K",
+  "transition": "opacity 0.26s",
+  "willChange": "opacity",
+  "inlineStyle": "background-image:url(https://cms-cdn.guesty.com/wp-content/uploads/2025/10/platform-feature-guesty-trust-accounting.jpg)"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_shape_border__8Kn_w",
+  "transition": "all",
+  "willChange": "opacity"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_text_wrapper__tFuOe",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "PlatformFeature_title__afoEM",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "PlatformFeature_subtitle__U2xGw",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_icon_wrapper__7RmHi",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "PlatformFeature_feature__JMPTB   PlatformFeature_text_position_bottom__t0hIC  PlatformFeat",
+  "transition": "all",
+  "inlineStyle": "--hover-color:#101010;display:block"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_inner_height__zIA2c",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_hover_image__nuw7K",
+  "transition": "opacity 0.26s",
+  "willChange": "opacity",
+  "inlineStyle": "background-image:url(https://cms-cdn.guesty.com/wp-content/uploads/2025/10/platform-feature-revenue-management.jpg)"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_shape_border__8Kn_w",
+  "transition": "all",
+  "willChange": "opacity"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_text_wrapper__tFuOe",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "PlatformFeature_title__afoEM",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "PlatformFeature_subtitle__U2xGw",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_icon_wrapper__7RmHi",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "PlatformFeature_feature__JMPTB   PlatformFeature_text_position_bottom__t0hIC  PlatformFeat",
+  "transition": "all",
+  "inlineStyle": "--hover-color:#101010;display:block"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_inner_height__zIA2c",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_hover_image__nuw7K",
+  "transition": "opacity 0.26s",
+  "willChange": "opacity",
+  "inlineStyle": "background-image:url(https://cms-cdn.guesty.com/wp-content/uploads/2025/10/platform-feature-owner-management.jpg)"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_shape_border__8Kn_w",
+  "transition": "all",
+  "willChange": "opacity"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_text_wrapper__tFuOe",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "PlatformFeature_title__afoEM",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "PlatformFeature_subtitle__U2xGw",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_icon_wrapper__7RmHi",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "PlatformFeature_feature__JMPTB  PlatformFeature_double_width___RgJx PlatformFeature_text_p",
+  "transition": "all",
+  "inlineStyle": "--hover-color:#9ebcff;display:block"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_inner_height__zIA2c",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_hover_image__nuw7K",
+  "transition": "opacity 0.26s",
+  "willChange": "opacity",
+  "inlineStyle": "background-image:url(https://cms-cdn.guesty.com/wp-content/uploads/2025/10/platform-feature-guestypay-payment-solutions-n.jpg)"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_shape_border__8Kn_w",
+  "transition": "all",
+  "willChange": "opacity"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_text_wrapper__tFuOe",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "PlatformFeature_title__afoEM",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "PlatformFeature_subtitle__U2xGw",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_icon_wrapper__7RmHi",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "PlatformFeature_feature__JMPTB   PlatformFeature_text_position_bottom__t0hIC  PlatformFeat",
+  "transition": "all",
+  "inlineStyle": "--hover-color:#eefad0;display:block"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_inner_height__zIA2c",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_hover_image__nuw7K",
+  "transition": "opacity 0.26s",
+  "willChange": "opacity",
+  "inlineStyle": "background-image:url(https://cms-cdn.guesty.com/wp-content/uploads/2025/10/platform-feature-guesty-shield.jpg)"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_shape_border__8Kn_w",
+  "transition": "all",
+  "willChange": "opacity"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_text_wrapper__tFuOe",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "PlatformFeature_title__afoEM",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "PlatformFeature_subtitle__U2xGw",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_icon_wrapper__7RmHi",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "PlatformFeature_feature__JMPTB   PlatformFeature_text_position_bottom__t0hIC  PlatformFeat",
+  "transition": "all",
+  "inlineStyle": "--hover-color:#eefad0;display:block"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_inner_height__zIA2c",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_hover_image__nuw7K",
+  "transition": "opacity 0.26s",
+  "willChange": "opacity",
+  "inlineStyle": "background-image:url(https://cms-cdn.guesty.com/wp-content/uploads/2025/10/platform-feature-guesty-capital-n.jpg)"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_shape_border__8Kn_w",
+  "transition": "all",
+  "willChange": "opacity"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_text_wrapper__tFuOe",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "PlatformFeature_title__afoEM",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "PlatformFeature_subtitle__U2xGw",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_icon_wrapper__7RmHi",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "PlatformFeature_feature__JMPTB     PlatformFeature_shape_default__7DlzV",
+  "transition": "all",
+  "inlineStyle": "--hover-color:#9ebcff;display:block"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_inner_height__zIA2c",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_hover_image__nuw7K",
+  "transition": "opacity 0.26s",
+  "willChange": "opacity",
+  "inlineStyle": "background-image:url(https://cms-cdn.guesty.com/wp-content/uploads/2026/01/Reporting-Analytics.png)"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_shape_border__8Kn_w",
+  "transition": "all",
+  "willChange": "opacity"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;height:100%;width:100%;left:0;top:0;right:0;bottom:0;color:transparent"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_text_wrapper__tFuOe",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "PlatformFeature_title__afoEM",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "PlatformFeature_subtitle__U2xGw",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeature_icon_wrapper__7RmHi",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeaturesGroup_quote_wrapper__3UnLq",
+  "transition": "all"
+ },
+ {
+  "tag": "blockquote",
+  "cls": "PlatformFeaturesGroup_quote__HP5e_",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformFeaturesGroup_quotee__0bD12",
+  "transition": "all"
+ },
+ {
+  "tag": "span",
+  "cls": "PlatformFeaturesGroup_name__DvAR3",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "span",
+  "cls": "",
+  "transition": "all"
+ }
+]

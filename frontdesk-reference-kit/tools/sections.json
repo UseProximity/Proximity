@@ -1,0 +1,52 @@
+{
+ "guesty-unified-inbox": {"url":"https://www.guesty.com/features/unified-inbox/","sections":[
+  {"dir":"00-nav/guesty--header","sel":"header[class*='Header_header']"},
+  {"dir":"01-hero/guesty-unified-inbox--feature-hero","sel":"section[class*='FeatureHeroBlock']"},
+  {"dir":"04-choose-how-much-ai/guesty-unified-inbox--animated-cards","sel":"section[class*='AnimatedCardsBlock']"},
+  {"dir":"04-choose-how-much-ai/guesty-unified-inbox--feature-slider-timeline","sel":"section[class*='FeatureSliderTimelineBlock']"},
+  {"dir":"05-property-knowledge/guesty-unified-inbox--feature-slider","sel":"section[class*='FeatureSliderBlock_']"},
+  {"dir":"extra-guesty/guesty-unified-inbox--reviews-carousel","sel":"section[class*='ReviewsCarouselBlock']"},
+  {"dir":"12-faq/guesty-unified-inbox--faqs","sel":"section[class*='FaqsBlock']"},
+  {"dir":"extra-guesty/guesty-unified-inbox--resources-list","sel":"section[class*='ResourcesListBlock']"},
+  {"dir":"13-footer/guesty--footer","sel":"footer[class*='Footer_footer']"}]},
+ "guesty-new-to-pms": {"url":"https://www.guesty.com/new-to-pms/","sections":[
+  {"dir":"01-hero/guesty-new-to-pms--hero","sel":"section[class*='HeroBlock_hero']"},
+  {"dir":"extra-guesty/guesty-new-to-pms--feature-three-items","sel":"section[class*='FeatureThreeItemsBlock']"},
+  {"dir":"extra-guesty/guesty-new-to-pms--message-banner","sel":"section[class*='FeatureMessageBannerBlock']"},
+  {"dir":"09-signs/guesty-new-to-pms--descriptive-cards","sel":"section[class*='DescriptiveCardsBlock']"},
+  {"dir":"03-core-features/guesty-new-to-pms--tabbed-content","sel":"section[class*='TabbedContentBlock']"},
+  {"dir":"10-why-choose/guesty-new-to-pms--feature-drawer","sel":"section[class*='FeatureDrawerBlock']"},
+  {"dir":"extra-guesty/guesty-new-to-pms--testimonials-row","sel":"section[class*='TestimonialsRowBlock']"}]},
+ "guesty-pricing": {"url":"https://www.guesty.com/pricing/","sections":[
+  {"dir":"11-pricing/guesty-pricing--pricing-plans","sel":"section[class*='PricingPlansBlock']"},
+  {"dir":"11-pricing/guesty-pricing--feature-drawer","sel":"section[class*='FeatureDrawerBlock']"},
+  {"dir":"11-pricing/guesty-pricing--highlight-offer","sel":"section[class*='HighlightOfferBlock']"},
+  {"dir":"11-pricing/guesty-pricing--addons-slider","sel":"section[class*='AddonsSliderBlock']"},
+  {"dir":"12-faq/guesty-pricing--faqs","sel":"section[class*='FaqsBlock']"}]},
+ "guesty-features": {"url":"https://www.guesty.com/features/","sections":[
+  {"dir":"extra-guesty/guesty-features--platform-cover","sel":"section[class*='PlatformCoverBlock']"},
+  {"dir":"03-core-features/guesty-features--platform-body","sel":"section[class*='PlatformBodyBlock']"}]},
+ "hospitable-hosts": {"url":"https://hospitable.com/personas/hosts","sections":[
+  {"dir":"02-everything-in-one-place/hospitable-hosts--syncs-with","text":"Syncs with","closest":"[data-framer-name='Desktop'],[data-framer-name='Content']"},
+  {"dir":"02-everything-in-one-place/hospitable-hosts--hero","sel":"section.framer-upnx86"}]},
+ "hospitable-inboxai": {"url":"https://hospitable.com/features/inboxai","sections":[
+  {"dir":"04-choose-how-much-ai/hospitable-inboxai--hero","sel":".framer-rgnpvb"},
+  {"dir":"04-choose-how-much-ai/hospitable-inboxai--suggest-improve-voice","sel":"section.framer-1y2cvvl"},
+  {"dir":"04-choose-how-much-ai/hospitable-inboxai--auto-reply","sel":"section.framer-q0wbkw"},
+  {"dir":"04-choose-how-much-ai/hospitable-inboxai--inquiry-drafts","sel":".framer-13tt7cg"},
+  {"dir":"05-property-knowledge/hospitable-inboxai--knowledge-hub","sel":".framer-xtj8ke"}]},
+ "doorloop-business-phone": {"url":"https://www.doorloop.com/features/business-phone","sections":[
+  {"dir":"08-business-phone/doorloop-business-phone--hero","sel":"header.section_light-blue-gradient"},
+  {"dir":"08-business-phone/doorloop-business-phone--answers-itself","sel":"section.section_ai-agents"},
+  {"dir":"08-business-phone/doorloop-business-phone--whole-conversation","sel":"section.section-feature"},
+  {"dir":"08-business-phone/doorloop-business-phone--why","sel":"section.section_why-doorloop"},
+  {"dir":"08-business-phone/doorloop-business-phone--faq","sel":"section.section_feature-gradient"}]},
+ "doorloop-leasing-agent": {"url":"https://www.doorloop.com/features/leasing-agent","sections":[
+  {"dir":"06-leasing/doorloop-leasing-agent--hero","sel":"header.section_light-blue-gradient"},
+  {"dir":"06-leasing/doorloop-leasing-agent--why-agents","sel":"section.section_ai-agents"},
+  {"dir":"06-leasing/doorloop-leasing-agent--qualified-leads","sel":"section.section-feature"}]},
+ "doorloop-ai-agents": {"url":"https://www.doorloop.com/ai-agents","sections":[
+  {"dir":"07-assistant-for-tenants/doorloop-ai-agents--hero","sel":"section.section_core-blue-gradient"},
+  {"dir":"07-assistant-for-tenants/doorloop-ai-agents--rules-record-ai","sel":"section.section-feature"},
+  {"dir":"07-assistant-for-tenants/doorloop-ai-agents--why-agents","sel":"section.section_ai-feature"}]}
+}

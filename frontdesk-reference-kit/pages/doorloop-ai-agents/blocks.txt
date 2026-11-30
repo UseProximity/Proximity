@@ -1,0 +1,5 @@
+SECTION.section_core-blue-gradient core-blue-gradient-v2 is-bg-shape
+SECTION.section-feature
+SECTION.section_ai-feature no_bg-shape
+SECTION.home_faq-section background-color-white
+SECTION.section_cta-component top-space-0-10

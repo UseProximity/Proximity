@@ -1,0 +1,13 @@
+{
+ "url": "https://www.doorloop.com/features/business-phone",
+ "selector": "section.section_feature-gradient",
+ "ancestors": [
+  "div.page-wrapper",
+  "div.main-wrapper"
+ ],
+ "size": [
+  1440,
+  428
+ ],
+ "capturedAt": "2026-11-30T17:11:54.201Z"
+}

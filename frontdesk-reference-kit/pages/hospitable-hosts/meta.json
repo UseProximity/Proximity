@@ -1,0 +1,610 @@
+{
+ "slug": "hospitable-hosts",
+ "url": "https://hospitable.com/personas/hosts",
+ "capturedAt": "2026-11-30T17:07:03.628Z",
+ "title": "Free short-term rental software for solo hosts | Hospitable",
+ "outline": [
+  {
+   "tag": "H3",
+   "text": "How Ready Set Stay scales 140 homes across Victoria with Hospitable",
+   "y": 123,
+   "root": {
+    "tag": "DIV",
+    "cls": "framer-krp4e6-container",
+    "id": "JOyPlpU7Z-krp4e6",
+    "path": [
+     1,
+     1,
+     1
+    ],
+    "top": 0,
+    "h": 900
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "We are hiring! Come shape the future of hosting with us",
+   "y": 124,
+   "root": {
+    "tag": "DIV",
+    "cls": "framer-krp4e6-container",
+    "id": "JOyPlpU7Z-krp4e6",
+    "path": [
+     1,
+     1,
+     1
+    ],
+    "top": 0,
+    "h": 900
+   }
+  },
+  {
+   "tag": "H1",
+   "text": "Everything you need to run your rentals on autopilot",
+   "y": 196,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-upnx86",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     0
+    ],
+    "top": 0,
+    "h": 1112
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Save hours every week without cutting corners",
+   "y": 1272,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-16zifaa",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     1
+    ],
+    "top": 1112,
+    "h": 2418
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Automated guest communication",
+   "y": 1944,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-16zifaa",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     1
+    ],
+    "top": 1112,
+    "h": 2418
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "One inbox and one calendar",
+   "y": 1944,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-16zifaa",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     1
+    ],
+    "top": 1112,
+    "h": 2418
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Grow revenue per property",
+   "y": 2570,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-16zifaa",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     1
+    ],
+    "top": 1112,
+    "h": 2418
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Direct booking tools",
+   "y": 2570,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-16zifaa",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     1
+    ],
+    "top": 1112,
+    "h": 2418
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Scheduled messages",
+   "y": 3196,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-16zifaa",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     1
+    ],
+    "top": 1112,
+    "h": 2418
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Put the latest AI to work",
+   "y": 3196,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-16zifaa",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     1
+    ],
+    "top": 1112,
+    "h": 2418
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Loved by hosts from all around the world",
+   "y": 4337,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-dfdxop",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     3,
+     0,
+     0,
+     0
+    ],
+    "top": 4217,
+    "h": 798
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Ready to make hosting easier?",
+   "y": 5200,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-67v91d",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     4
+    ],
+    "top": 5014,
+    "h": 919
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Help is everywhere you look",
+   "y": 6053,
+   "root": {
+    "tag": "DIV",
+    "cls": "framer-1qhnedq",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     5
+    ],
+    "top": 5933,
+    "h": 1106
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Getting started workshop",
+   "y": 6670,
+   "root": {
+    "tag": "DIV",
+    "cls": "framer-1qhnedq",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     5
+    ],
+    "top": 5933,
+    "h": 1106
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "1-on-1 orientation call",
+   "y": 6670,
+   "root": {
+    "tag": "DIV",
+    "cls": "framer-1qhnedq",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     5
+    ],
+    "top": 5933,
+    "h": 1106
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Hospitable community",
+   "y": 6670,
+   "root": {
+    "tag": "DIV",
+    "cls": "framer-1qhnedq",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     5
+    ],
+    "top": 5933,
+    "h": 1106
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Common questions",
+   "y": 7127,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-bui6c framer-PaIzt framer-1n0i69q framer-v-1n0i69q",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     6,
+     0,
+     0,
+     0
+    ],
+    "top": 7127,
+    "h": 633
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Is there free vacation rental software for hosts with just one or two listings?",
+   "y": 7252,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-bui6c framer-PaIzt framer-1n0i69q framer-v-1n0i69q",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     6,
+     0,
+     0,
+     0
+    ],
+    "top": 7127,
+    "h": 633
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "What is the best Airbnb management software for small hosts?",
+   "y": 7328,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-bui6c framer-PaIzt framer-1n0i69q framer-v-1n0i69q",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     6,
+     0,
+     0,
+     0
+    ],
+    "top": 7127,
+    "h": 633
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "How can I automate guest communication on Airbnb and Vrbo?",
+   "y": 7404,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-bui6c framer-PaIzt framer-1n0i69q framer-v-1n0i69q",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     6,
+     0,
+     0,
+     0
+    ],
+    "top": 7127,
+    "h": 633
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "How can I manage Airbnb, Vrbo, and Booking.com without double bookings?",
+   "y": 7480,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-bui6c framer-PaIzt framer-1n0i69q framer-v-1n0i69q",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     6,
+     0,
+     0,
+     0
+    ],
+    "top": 7127,
+    "h": 633
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Why use Hospitable if Airbnb already has scheduled messages?",
+   "y": 7556,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-bui6c framer-PaIzt framer-1n0i69q framer-v-1n0i69q",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     6,
+     0,
+     0,
+     0
+    ],
+    "top": 7127,
+    "h": 633
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "What happens when Hospitable’s 14-day free trial ends?",
+   "y": 7632,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-bui6c framer-PaIzt framer-1n0i69q framer-v-1n0i69q",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     6,
+     0,
+     0,
+     0
+    ],
+    "top": 7127,
+    "h": 633
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Can I still manage guest messages manually with Hospitable?",
+   "y": 7708,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-bui6c framer-PaIzt framer-1n0i69q framer-v-1n0i69q",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     6,
+     0,
+     0,
+     0
+    ],
+    "top": 7127,
+    "h": 633
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Award-winning software, designed to save you time",
+   "y": 7980,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-qw49z framer-1517uzs framer-v-1517uzs",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     7,
+     0,
+     0
+    ],
+    "top": 7880,
+    "h": 643
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Ready to make hosting easier?",
+   "y": 8623,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-dwncl0",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     8
+    ],
+    "top": 8523,
+    "h": 467
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Product",
+   "y": 9138,
+   "root": {
+    "tag": "DIV",
+    "cls": "ssr-variant hidden-tx36j5 hidden-zvycms",
+    "id": "",
+    "path": [
+     1,
+     1,
+     6
+    ],
+    "top": 0,
+    "h": 0
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Resources",
+   "y": 9138,
+   "root": {
+    "tag": "DIV",
+    "cls": "ssr-variant hidden-tx36j5 hidden-zvycms",
+    "id": "",
+    "path": [
+     1,
+     1,
+     6
+    ],
+    "top": 0,
+    "h": 0
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Company",
+   "y": 9138,
+   "root": {
+    "tag": "DIV",
+    "cls": "ssr-variant hidden-tx36j5 hidden-zvycms",
+    "id": "",
+    "path": [
+     1,
+     1,
+     6
+    ],
+    "top": 0,
+    "h": 0
+   }
+  }
+ ],
+ "fonts": [
+  "Figtree 700 normal",
+  "TT Norms Pro Medium 500 normal",
+  "TTNormsPro-Rg-latin-no-hinting Regular 400 normal",
+  "TTNormsPro-DmBd-latin Regular 600 normal",
+  "TTNormsPro_normal_normal_400 Regular 400 normal",
+  "TTNormsPro-Md-latin-no-hinting Regular 500 normal",
+  "TT Norms Pro DemiBold 600 normal",
+  "Figtree Placeholder normal normal",
+  "TT Norms Pro Medium Placeholder normal normal",
+  "TTNormsPro-Rg-latin-no-hinting Regular Placeholder normal normal",
+  "TTNormsPro-DmBd-latin Regular Placeholder normal normal",
+  "TTNormsPro_normal_normal_400 Regular Placeholder normal normal",
+  "TTNormsPro-Md-latin-no-hinting Regular Placeholder normal normal",
+  "TT Norms Pro DemiBold Placeholder normal normal"
+ ],
+ "generator": "Framer b01dfd3",
+ "tech": {
+  "webflow": false,
+  "wfSite": null,
+  "next": false,
+  "nuxt": false,
+  "astro": false,
+  "gsap": false,
+  "scrollTrigger": false,
+  "lottie": false,
+  "swiper": false,
+  "jquery": false,
+  "splide": false,
+  "rive": false
+ },
+ "height": 10433
+}

@@ -1,0 +1,103 @@
+/* Source CSS rules that match this section (102 of 5377). Reference only. */
+html { text-size-adjust: 100%; font-family: sans-serif; }
+body { margin: 0px; }
+article, aside, details, figcaption, figure, footer, header, hgroup, main, menu, nav, section, summary { display: block; }
+a { background-color: rgba(0, 0, 0, 0); }
+a:active, a:hover { outline: 0px; }
+img { border: 0px; }
+* { box-sizing: border-box; }
+html { height: 100%; }
+body { color: rgb(51, 51, 51); background-color: rgb(255, 255, 255); min-height: 100%; margin: 0px; font-family: Arial, sans-serif; font-size: 14px; line-height: 20px; }
+img { vertical-align: middle; max-width: 100%; display: inline-block; }
+.w-inline-block { max-width: 100%; display: inline-block; }
+h1, h2, h3, h4, h5, h6 { margin-bottom: 10px; font-weight: 700; }
+h2 { margin-top: 20px; font-size: 32px; line-height: 36px; }
+h3 { margin-top: 20px; font-size: 24px; line-height: 30px; }
+p { margin-top: 0px; margin-bottom: 10px; }
+.w-dropdown { text-align: left; z-index: 900; margin-left: auto; margin-right: auto; display: inline-block; position: relative; }
+.w-dropdown-btn, .w-dropdown-toggle, .w-dropdown-link { vertical-align: top; color: rgb(34, 34, 34); text-align: left; white-space: nowrap; margin-left: auto; margin-right: auto; padding: 20px; text-decoration: none; position: relative; }
+.w-dropdown-toggle { user-select: none; cursor: pointer; padding-right: 40px; display: inline-block; }
+.w-dropdown-toggle:focus { outline: 0px; }
+.w-dropdown-list { background: rgb(221, 221, 221); min-width: 100%; display: none; position: absolute; }
+.w-richtext::before, .w-richtext::after { content: " "; grid-area: 1 / 1 / 2 / 2; display: table; }
+.w-richtext::after { clear: both; }
+.w-tabs { position: relative; }
+.w-tabs::before, .w-tabs::after { content: " "; grid-area: 1 / 1 / 2 / 2; display: table; }
+.w-tabs::after { clear: both; }
+.w-tab-menu { position: relative; }
+.w-tab-link { vertical-align: top; text-align: left; cursor: pointer; color: rgb(34, 34, 34); background-color: rgb(221, 221, 221); padding: 9px 30px; text-decoration: none; display: inline-block; position: relative; }
+.w-tab-link.w--current { background-color: rgb(200, 200, 200); }
+.w-tab-link:focus { outline: 0px; }
+.w-tab-content { display: block; position: relative; overflow: hidden; }
+.w-tab-pane { display: none; position: relative; }
+.w--tab-active { display: block; }
+@media screen and (max-width: 479px) { .w-tab-link { display: block; } }
+.w-layout-grid { gap: 16px; grid-template-rows: auto auto; grid-template-columns: 1fr 1fr; grid-auto-columns: 1fr; display: grid; }
+:root { --primary-blue: #2f3e83; --medium-sea-green: #01cc74; --white: white; --button-hover: #00a25b; --brand-neon-green: #dffe02; --brand-secondary-blue: #162050; --brand-cta-hover: #c4de08; --color: white; --blue-highlights: #1665d8; --deep-pink: #ff4998; --primary-black: #182c4c; --black: #333; --brand-core-blue: #3185fc; --doorloop-border: #d0d5dd; --navy-600: #1b2c74; --dim-grey: #545454; --light-blue-100: #f3f8ff; --ghost-white-2: #eceef5; --light-blue: #f0f3ff; --light-blue-200: #e7f1ff; --gray-100: #dfdfdf; --ghost-white: #f5f6fa; --only-use-for-icons: #182c4c; --transparent: #fff0; --secondary-blue: #727494; --orange: #f29a16; --brand-cloud-dancer: #f0efeb; --light-blue-2: #dbeaff; --core-blue-200: #77baff; --brand-light-blue: #dbeaff; --alternative-blue-500: #1251ad; --lavender-gray: #727494; --light-blue-600: #b9d8ff; --light-blue-400: #d0e4ff; --pink-100: #ffedf4; --core-blue-100: #bedcff; --neon-green-200: #f3ffa3; --cloud-dancer-400: #dfddd7; --light-blue-800: #a2ccff; --_font-colors---color-black: #050505; --background-light-gray: #eceff8; --h1-xl: 4.5rem; --color-2: white; }
+body { box-shadow: none; color: rgb(51, 51, 51); font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif; font-size: 14px; line-height: 26px; transform: none; }
+h2 { margin-top: 10px; margin-bottom: 10px; font-size: 40px; font-weight: 900; line-height: 48px; }
+h3 { margin-top: 0px; margin-bottom: 0px; font-size: 24px; font-weight: 900; line-height: 32px; }
+p { margin-bottom: 0px; }
+a { text-decoration: underline; }
+img { max-width: 100%; margin-top: 0px; margin-bottom: 20px; font-size: 25px; line-height: 19px; display: inline-block; }
+.w-layout-grid { gap: 16px; grid-template-rows: auto auto; grid-template-columns: 1fr 1fr; grid-auto-columns: 1fr; display: grid; }
+.faq-tabs { padding-top: 0px; }
+.main-wrapper { display: block; position: relative; }
+.page-wrapper { display: block; }
+.container-large { width: 100%; max-width: 75rem; margin-left: auto; margin-right: auto; }
+.padding-global { z-index: 3; padding-left: 5%; padding-right: 5%; position: relative; }
+.padding-global.doorloop-ai-faq-2, .padding-global.no-rel-z-index, .padding-global.doorloop-ai-faq-2 { z-index: 0; position: static; }
+.faq10_component { gap: 1.875rem; grid-template-rows: auto; grid-template-columns: 1fr 1fr; grid-auto-columns: 1fr; align-items: start; display: grid; }
+.faq10_list { row-gap: 1.875rem; flex-direction: column; display: flex; }
+.faq-tab-link { color: rgb(156, 156, 156); background-color: rgba(0, 0, 0, 0); padding: 0px; }
+.faq-tab-link.w--current { color: var(--primary-black); background-color: rgba(0, 0, 0, 0); }
+.faq-tabs-menu-new { column-gap: 4rem; justify-content: center; margin-bottom: 3rem; display: flex; }
+.faq-tabs-menu-new.hide { display: none; }
+.faq-richtext { color: var(--brand-secondary-blue); font-size: 1rem; line-height: 1.5; }
+.faq-richtext p { color: var(--brand-secondary-blue); margin-bottom: 16px; }
+.fs-hide { display: none; }
+.home_faq-section { background-color: var(--ghost-white); }
+.home_faq-section.doorloop-ai-faq-copy { background-color: var(--transparent); border: 1px rgb(186, 212, 248); border-radius: 0px; margin-bottom: 0px; }
+.section_heading-wrapper { gap: 1rem; text-align: center; flex-flow: column; margin-bottom: 4rem; display: flex; }
+.section_heading-wrapper.faq-heading-wrapper { gap: 1rem; max-width: 718px; margin-bottom: 3rem; margin-left: auto; margin-right: auto; }
+.doorloop-ai_faq-content-wrap { background-image: linear-gradient(97deg, rgb(186, 212, 248), rgb(246, 249, 255)); border: 1px solid rgb(186, 212, 248); border-radius: 20px; padding: 40px 180px; }
+.doorloop-ai_faq-content-wrap.feature-page-faq { background-image: none; border-style: none; padding: 0px; }
+.text-color-secondary-blue { color: var(--brand-secondary-blue); }
+.pading-section-faq { padding-bottom: 6rem; }
+.section_feature-gradient { background-color: var(--white); background-image: linear-gradient(rgb(255, 255, 255), rgb(236, 239, 248)); }
+.section_feature-gradient.background_is-gray { background-color: rgba(236, 239, 248, 0); background-image: none; }
+.text-color-navy-600 { color: var(--navy-600); }
+.faq_accordion-toggle { gap: 1rem; justify-content: space-between; align-items: center; width: 100%; padding: 2rem 1.5rem; display: flex; }
+.faq_accordion { z-index: 1; border: .5px solid var(--gray-100); cursor: pointer; background-color: rgb(255, 255, 255); border-radius: 0.3125rem; flex-direction: column; justify-content: flex-start; align-items: stretch; margin-left: 0px; margin-right: 0px; padding: 0px; transition: box-shadow 0.2s ease-in-out; overflow: hidden; }
+.faq_accordion:hover { box-shadow: rgba(24, 44, 76, 0.1) 6px 6px 20px 4px; }
+.faq_icon { width: 2rem; margin-top: 0px; margin-bottom: 0px; }
+.faq_accordion-ans-block { padding-bottom: 1.5rem; padding-left: 1.5rem; padding-right: 1.5rem; }
+.faq_accordion-ans-wrap { background-color: rgb(182, 131, 131); position: static; }
+.dl_heading-h2 { color: var(--brand-secondary-blue); margin-top: 0px; margin-bottom: 0px; font-size: 3rem; font-weight: 700; line-height: 1.2; }
+.dl_faq-question-title { color: var(--brand-secondary-blue); white-space: normal; font-size: 1.125rem; font-weight: 700; line-height: 1.5; }
+@media screen and (max-width: 991px) { .faq-tabs { padding-top: 7px; } }
+@media screen and (max-width: 991px) { .container-large { max-width: 75rem; } }
+@media screen and (max-width: 991px) { .faq10_component { gap: 2rem 3rem; grid-template-columns: 1fr; } }
+@media screen and (max-width: 991px) { .doorloop-ai_faq-content-wrap { padding-left: 60px; padding-right: 60px; } }
+@media screen and (max-width: 767px) { .container-large { max-width: 100%; } }
+@media screen and (max-width: 767px) { .padding-global { z-index: 0; width: 100%; } }
+@media screen and (max-width: 767px) { .faq10_component { gap: 0.9375rem 0rem; grid-template-columns: 1fr; } }
+@media screen and (max-width: 767px) { .faq10_list { row-gap: 0.9375rem; } }
+@media screen and (max-width: 767px) { .faq10_list.first-col { row-gap: 0.9375rem; border-bottom-style: none; } }
+@media screen and (max-width: 767px) { .faq-richtext { padding-top: 0px; } }
+@media screen and (max-width: 767px) { .section_heading-wrapper { gap: 1rem; margin-bottom: 3rem; } }
+@media screen and (max-width: 767px) { .doorloop-ai_faq-content-wrap { padding-left: 20px; padding-right: 20px; } }
+@media screen and (max-width: 767px) { .faq_icon { width: 1.75rem; } }
+@media screen and (max-width: 767px) { .dl_heading-h2, .dl_heading-h3, .dl_heading-h3.text-color-white, .dl_heading-h3.text-color-white { font-size: 2rem; } }
+@media screen and (max-width: 479px) { .main-wrapper { overflow: visible; } }
+@media screen and (max-width: 479px) { .faq10_component { grid-template-columns: 1fr; } }
+@media screen and (max-width: 479px) { .doorloop-ai_faq-content-wrap, .doorloop-ai_faq-content-wrap.ai-assistant-product, .doorloop-ai_faq-content-wrap.ai-assistant-product { padding-left: 16px; padding-right: 16px; } }
+@media screen and (max-width: 479px) { .pading-section-faq { padding-bottom: 4rem; } }
+@media screen and (max-width: 479px) { .faq_accordion-toggle { padding: 1.5rem 1rem; } }
+@media screen and (max-width: 479px) { .faq_accordion-ans-block { padding-left: 1rem; padding-right: 1rem; } }
+#w-node-e07cb4ff-1b4a-b194-9269-4a6ae89a5879-c4e00bac, #w-node-_1632763d-596b-684d-78f2-080925e2a112-c4e00bac, #w-node-_7923e258-72b7-82ad-e322-624b728957e0-728957bb, #w-node-_7923e258-72b7-82ad-e322-624b728957e9-728957bb { grid-area: span 1 / span 1 / span 1 / span 1; }
+.uwy :where(div, span, button, img, svg) { all: revert; }
+.uw-sl :where(div, span, button, img, svg) { all: revert; }
+:root { --aa-search-input-height: 44px; --aa-input-icon-size: 20px; --aa-base-unit: 16; --aa-spacing-factor: 1; --aa-spacing: calc(var(--aa-base-unit)*var(--aa-spacing-factor)*1px); --aa-spacing-half: calc(var(--aa-spacing)/2); --aa-panel-max-height: 650px; --aa-base-z-index: 9999; --aa-font-size: calc(var(--aa-base-unit)*1px); --aa-font-family: inherit; --aa-font-weight-medium: 500; --aa-font-weight-semibold: 600; --aa-font-weight-bold: 700; --aa-icon-size: 20px; --aa-icon-stroke-width: 1.6; --aa-icon-color-rgb: 119,119,163; --aa-icon-color-alpha: 1; --aa-action-icon-size: 20px; --aa-text-color-rgb: 38,38,39; --aa-text-color-alpha: 1; --aa-primary-color-rgb: 62,52,211; --aa-primary-color-alpha: 0.2; --aa-muted-color-rgb: 128,126,163; --aa-muted-color-alpha: 0.6; --aa-panel-border-color-rgb: 128,126,163; --aa-panel-border-color-alpha: 0.3; --aa-input-border-color-rgb: 128,126,163; --aa-input-border-color-alpha: 0.8; --aa-background-color-rgb: 255,255,255; --aa-background-color-alpha: 1; --aa-input-background-color-rgb: 255,255,255; --aa-input-background-color-alpha: 1; --aa-selected-color-rgb: 179,173,214; --aa-selected-color-alpha: 0.205; --aa-description-highlight-background-color-rgb: 245,223,77; --aa-description-highlight-background-color-alpha: 0.5; --aa-detached-media-query: (max-width:680px); --aa-detached-modal-media-query: (min-width:680px); --aa-detached-modal-max-width: 680px; --aa-detached-modal-max-height: 500px; --aa-overlay-color-rgb: 115,114,129; --aa-overlay-color-alpha: 0.4; --aa-panel-shadow: 0 0 0 1px rgba(35,38,59,0.1),0 6px 16px -4px rgba(35,38,59,0.15); --aa-scrollbar-width: 13px; --aa-scrollbar-track-background-color-rgb: 234,234,234; --aa-scrollbar-track-background-color-alpha: 1; --aa-scrollbar-thumb-background-color-rgb: var(--aa-background-color-rgb); --aa-scrollbar-thumb-background-color-alpha: 1; }
+@media (hover: none) and (pointer: coarse) { :root { --aa-spacing-factor: 1.2; --aa-action-icon-size: 22px; } }
+@media (min-width: 1024px) { html, body { overscroll-behavior: none; } }

@@ -1,0 +1,48 @@
+[
+ {
+  "tag": "section",
+  "cls": "FeatureMessageBannerBlock_feature_message_banner_block__pDw2g",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureMessageBannerBlock_background_wrapper__N4lDY",
+  "transition": "all",
+  "inlineStyle": "background-color:#0E0740;background-image:url()"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureMessageBannerBlock_message_wrapper__uZxko",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureMessageBannerBlock_text_wrapper__UuJ3E",
+  "transition": "all"
+ },
+ {
+  "tag": "h2",
+  "cls": "FeatureMessageBannerBlock_headline__HlR4l",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "FeatureMessageBannerBlock_subheadline__BOenI",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureMessageBannerBlock_number_wrapper__Z1Ot1",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "FeatureMessageBannerBlock_number_title__TQH7L",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "FeatureMessageBannerBlock_number_text__Wuy7b",
+  "transition": "all"
+ }
+]

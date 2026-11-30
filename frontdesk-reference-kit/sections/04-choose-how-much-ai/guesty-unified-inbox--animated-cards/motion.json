@@ -1,0 +1,10612 @@
+[
+ {
+  "tag": "section",
+  "cls": "AnimatedCardsBlock_animated_cards_block___KBT9",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "content_wrapper",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "AnimatedCardsBlock_top_row__4aKoG",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "AnimatedCardsBlock_text_wrapper__Whlu0",
+  "transition": "all"
+ },
+ {
+  "tag": "h2",
+  "cls": "AnimatedCardsBlock_headline__RZC_V",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "AnimatedCardsBlock_text__B7lBp",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "AnimatedCardsBlock_cards_row__4kjZM",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "AnimatedCard_card__UxOmB",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "AnimatedCard_media_wrapper__Uf1X6",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "AnimatedCard_inner_height__0iqQ2",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "AnimatedCard_lottie_wrapper__XXyEe",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "width: 100%; height: 100%; transform: translate3d(0px, 0px, 0px); content-visibility: visible;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "image",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "image",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "h4",
+  "cls": "AnimatedCard_card_title__YYOdg",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "AnimatedCard_card_text__iRiG8",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "AnimatedCard_card__UxOmB",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "AnimatedCard_media_wrapper__Uf1X6",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "AnimatedCard_inner_height__0iqQ2",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "AnimatedCard_lottie_wrapper__XXyEe",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "width: 100%; height: 100%; transform: translate3d(0px, 0px, 0px); content-visibility: visible;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "image",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "image",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "image",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "h4",
+  "cls": "AnimatedCard_card_title__YYOdg",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "AnimatedCard_card_text__iRiG8",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "AnimatedCard_card__UxOmB",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "AnimatedCard_media_wrapper__Uf1X6",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "AnimatedCard_inner_height__0iqQ2",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "AnimatedCard_lottie_wrapper__XXyEe",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "width: 100%; height: 100%; transform: translate3d(0px, 0px, 0px); content-visibility: visible;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: inherit;"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display: block;"
+ },
+ {
+  "tag": "image",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "h4",
+  "cls": "AnimatedCard_card_title__YYOdg",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "AnimatedCard_card_text__iRiG8",
+  "transition": "all"
+ }
+]

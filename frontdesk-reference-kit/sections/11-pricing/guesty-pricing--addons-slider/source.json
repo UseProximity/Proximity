@@ -1,0 +1,14 @@
+{
+ "url": "https://www.guesty.com/pricing/",
+ "selector": "section[class*='AddonsSliderBlock']",
+ "ancestors": [
+  "main.main_content",
+  "div.",
+  "section.wp-block-wrapper wp-block-guesty-addons-slider"
+ ],
+ "size": [
+  1440,
+  1021
+ ],
+ "capturedAt": "2026-11-30T17:23:13.472Z"
+}

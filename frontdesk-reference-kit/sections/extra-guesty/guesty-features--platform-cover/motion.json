@@ -1,0 +1,42 @@
+[
+ {
+  "tag": "section",
+  "cls": "PlatformCoverBlock_platform_cover__G_lrc",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformCoverBlock_content_wrapper__5LPb9",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformCoverBlock_text_wrapper__LBL_W",
+  "transition": "all"
+ },
+ {
+  "tag": "h1",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "em",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "PlatformCoverBlock_media_wrapper__RAEyV",
+  "transition": "all"
+ },
+ {
+  "tag": "video",
+  "cls": "",
+  "transition": "all"
+ }
+]

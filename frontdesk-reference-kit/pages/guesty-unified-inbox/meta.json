@@ -1,0 +1,643 @@
+{
+ "slug": "guesty-unified-inbox",
+ "url": "https://www.guesty.com/features/unified-inbox/",
+ "capturedAt": "2026-11-30T17:06:36.102Z",
+ "title": "Improve Guest Communication with Guesty's Unified Inbox",
+ "outline": [
+  {
+   "tag": "H1",
+   "text": "AI guest messaging that answers for you, from one unified inbox",
+   "y": 179,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureHeroBlock_feature_hero__hN9a7",
+    "id": "",
+    "path": [
+     6,
+     0,
+     0,
+     0
+    ],
+    "top": 0,
+    "h": 1093
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Deliver a better guest experience, from one inbox",
+   "y": 1157,
+   "root": {
+    "tag": "SECTION",
+    "cls": "AnimatedCardsBlock_animated_cards_block___KBT9",
+    "id": "",
+    "path": [
+     6,
+     0,
+     1,
+     0
+    ],
+    "top": 1093,
+    "h": 1006
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Purposeful communication, every step of the way",
+   "y": 2163,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureSliderTimelineBlock_feature_slider_timeline_block__JNpCj",
+    "id": "",
+    "path": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "top": 2099,
+    "h": 1263
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Booking",
+   "y": 2548,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureSliderTimelineBlock_feature_slider_timeline_block__JNpCj",
+    "id": "",
+    "path": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "top": 2099,
+    "h": 1263
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Arrival",
+   "y": 2548,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureSliderTimelineBlock_feature_slider_timeline_block__JNpCj",
+    "id": "",
+    "path": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "top": 2099,
+    "h": 1263
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "In-stay",
+   "y": 2548,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureSliderTimelineBlock_feature_slider_timeline_block__JNpCj",
+    "id": "",
+    "path": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "top": 2099,
+    "h": 1263
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Checkout",
+   "y": 2548,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureSliderTimelineBlock_feature_slider_timeline_block__JNpCj",
+    "id": "",
+    "path": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "top": 2099,
+    "h": 1263
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Convert inquiries faster",
+   "y": 2770,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureSliderTimelineBlock_feature_slider_timeline_block__JNpCj",
+    "id": "",
+    "path": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "top": 2099,
+    "h": 1263
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Keep guests informed",
+   "y": 2770,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureSliderTimelineBlock_feature_slider_timeline_block__JNpCj",
+    "id": "",
+    "path": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "top": 2099,
+    "h": 1263
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Simplify check-ins",
+   "y": 2770,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureSliderTimelineBlock_feature_slider_timeline_block__JNpCj",
+    "id": "",
+    "path": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "top": 2099,
+    "h": 1263
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Deliver in-stay support",
+   "y": 2770,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureSliderTimelineBlock_feature_slider_timeline_block__JNpCj",
+    "id": "",
+    "path": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "top": 2099,
+    "h": 1263
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Create repeat customers",
+   "y": 2770,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureSliderTimelineBlock_feature_slider_timeline_block__JNpCj",
+    "id": "",
+    "path": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "top": 2099,
+    "h": 1263
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "What does Guesty's AI do with your guest messages?",
+   "y": 3450,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureSliderBlock_feature_slider_block__C1GFt",
+    "id": "",
+    "path": [
+     6,
+     0,
+     3,
+     0
+    ],
+    "top": 3362,
+    "h": 684
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Answers routine questions on its own",
+   "y": 3771,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureSliderBlock_feature_slider_block__C1GFt",
+    "id": "",
+    "path": [
+     6,
+     0,
+     3,
+     0
+    ],
+    "top": 3362,
+    "h": 684
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Replies in your guest's language",
+   "y": 3771,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureSliderBlock_feature_slider_block__C1GFt",
+    "id": "",
+    "path": [
+     6,
+     0,
+     3,
+     0
+    ],
+    "top": 3362,
+    "h": 684
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Turns requests into tasks",
+   "y": 3771,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureSliderBlock_feature_slider_block__C1GFt",
+    "id": "",
+    "path": [
+     6,
+     0,
+     3,
+     0
+    ],
+    "top": 3362,
+    "h": 684
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Knows when to hand off",
+   "y": 3771,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureSliderBlock_feature_slider_block__C1GFt",
+    "id": "",
+    "path": [
+     6,
+     0,
+     3,
+     0
+    ],
+    "top": 3362,
+    "h": 684
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Makes your saved replies better",
+   "y": 3771,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureSliderBlock_feature_slider_block__C1GFt",
+    "id": "",
+    "path": [
+     6,
+     0,
+     3,
+     0
+    ],
+    "top": 3362,
+    "h": 684
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "SEE HOW LEADING PROPERTY MANAGERS USE GUESTY",
+   "y": 4134,
+   "root": {
+    "tag": "SECTION",
+    "cls": "TestimonialBannerBlock_testimonial_banner_block__nFVa8",
+    "id": "",
+    "path": [
+     6,
+     0,
+     4,
+     0
+    ],
+    "top": 4046,
+    "h": 638
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "More reasons to love the Unified Inbox",
+   "y": 4768,
+   "root": {
+    "tag": "SECTION",
+    "cls": "ReviewsCarouselBlock_reviews_carousel_block__F_i7y",
+    "id": "",
+    "path": [
+     6,
+     0,
+     5,
+     0
+    ],
+    "top": 4684,
+    "h": 832
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "FREQUENTLY ASKED QUESTIONS",
+   "y": 5579,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FaqsBlock_faqs_block__6IQ4h",
+    "id": "",
+    "path": [
+     6,
+     0,
+     6,
+     0
+    ],
+    "top": 5515,
+    "h": 1156
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Here's what some of our customers needed to know before signing up",
+   "y": 5615,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FaqsBlock_faqs_block__6IQ4h",
+    "id": "",
+    "path": [
+     6,
+     0,
+     6,
+     0
+    ],
+    "top": 5515,
+    "h": 1156
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "What is AI guest messaging for vacation rentals?",
+   "y": 5907,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FaqsBlock_faqs_block__6IQ4h",
+    "id": "",
+    "path": [
+     6,
+     0,
+     6,
+     0
+    ],
+    "top": 5515,
+    "h": 1156
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Can Guesty answer guest messages automatically at night?",
+   "y": 6020,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FaqsBlock_faqs_block__6IQ4h",
+    "id": "",
+    "path": [
+     6,
+     0,
+     6,
+     0
+    ],
+    "top": 5515,
+    "h": 1156
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Which communication methods does the Unified Inbox support?",
+   "y": 6134,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FaqsBlock_faqs_block__6IQ4h",
+    "id": "",
+    "path": [
+     6,
+     0,
+     6,
+     0
+    ],
+    "top": 5515,
+    "h": 1156
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Does the AI create tasks from guest messages?",
+   "y": 6248,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FaqsBlock_faqs_block__6IQ4h",
+    "id": "",
+    "path": [
+     6,
+     0,
+     6,
+     0
+    ],
+    "top": 5515,
+    "h": 1156
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Which channels does the Unified Inbox support?",
+   "y": 6362,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FaqsBlock_faqs_block__6IQ4h",
+    "id": "",
+    "path": [
+     6,
+     0,
+     6,
+     0
+    ],
+    "top": 5515,
+    "h": 1156
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "How does a unified inbox prevent missed guest messages?",
+   "y": 6476,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FaqsBlock_faqs_block__6IQ4h",
+    "id": "",
+    "path": [
+     6,
+     0,
+     6,
+     0
+    ],
+    "top": 5515,
+    "h": 1156
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Resources to make the most of your Unified Inbox",
+   "y": 6734,
+   "root": {
+    "tag": "SECTION",
+    "cls": "ResourcesListBlock_resources_list_block__2Mxi9",
+    "id": "",
+    "path": [
+     6,
+     0,
+     7,
+     0
+    ],
+    "top": 6671,
+    "h": 874
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Blog",
+   "y": 6968,
+   "root": {
+    "tag": "SECTION",
+    "cls": "ResourcesListBlock_resources_list_block__2Mxi9",
+    "id": "",
+    "path": [
+     6,
+     0,
+     7,
+     0
+    ],
+    "top": 6671,
+    "h": 874
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Reports & guides",
+   "y": 7080,
+   "root": {
+    "tag": "SECTION",
+    "cls": "ResourcesListBlock_resources_list_block__2Mxi9",
+    "id": "",
+    "path": [
+     6,
+     0,
+     7,
+     0
+    ],
+    "top": 6671,
+    "h": 874
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Events",
+   "y": 7192,
+   "root": {
+    "tag": "SECTION",
+    "cls": "ResourcesListBlock_resources_list_block__2Mxi9",
+    "id": "",
+    "path": [
+     6,
+     0,
+     7,
+     0
+    ],
+    "top": 6671,
+    "h": 874
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Help center",
+   "y": 7304,
+   "root": {
+    "tag": "SECTION",
+    "cls": "ResourcesListBlock_resources_list_block__2Mxi9",
+    "id": "",
+    "path": [
+     6,
+     0,
+     7,
+     0
+    ],
+    "top": 6671,
+    "h": 874
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Customers",
+   "y": 7415,
+   "root": {
+    "tag": "SECTION",
+    "cls": "ResourcesListBlock_resources_list_block__2Mxi9",
+    "id": "",
+    "path": [
+     6,
+     0,
+     7,
+     0
+    ],
+    "top": 6671,
+    "h": 874
+   }
+  }
+ ],
+ "fonts": [
+  "Figtree 300 900 normal",
+  "Copernicus 400 italic",
+  "PP Right Grotesk 500 normal",
+  "Inter 400 normal",
+  "Inter 600 normal"
+ ],
+ "generator": null,
+ "tech": {
+  "webflow": false,
+  "wfSite": null,
+  "next": false,
+  "nuxt": false,
+  "astro": false,
+  "gsap": false,
+  "scrollTrigger": false,
+  "lottie": false,
+  "swiper": false,
+  "jquery": false,
+  "splide": false,
+  "rive": false
+ },
+ "height": 9185
+}

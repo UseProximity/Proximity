@@ -1,0 +1,263 @@
+{
+ "slug": "doorloop-ai-agents",
+ "url": "https://www.doorloop.com/ai-agents",
+ "capturedAt": "2026-11-30T17:07:16.608Z",
+ "title": "AI Property Management Software",
+ "outline": [
+  {
+   "tag": "H1",
+   "text": "Meet the team that never clocks out",
+   "y": 274,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_core-blue-gradient core-blue-gradient-v2 is-bg-shape",
+    "id": "",
+    "path": [
+     1,
+     3,
+     0
+    ],
+    "top": 0,
+    "h": 801
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Your rules. Your record. Your AI.",
+   "y": 913,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section-feature",
+    "id": "",
+    "path": [
+     1,
+     3,
+     1
+    ],
+    "top": 801,
+    "h": 1818
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Every tenant question, answered",
+   "y": 1611,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section-feature",
+    "id": "",
+    "path": [
+     1,
+     3,
+     1
+    ],
+    "top": 801,
+    "h": 1818
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Work orders that close themselves",
+   "y": 1611,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section-feature",
+    "id": "",
+    "path": [
+     1,
+     3,
+     1
+    ],
+    "top": 801,
+    "h": 1818
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Renewals that stay on track",
+   "y": 2303,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section-feature",
+    "id": "",
+    "path": [
+     1,
+     3,
+     1
+    ],
+    "top": 801,
+    "h": 1818
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "And an assistant for everything else",
+   "y": 2303,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section-feature",
+    "id": "",
+    "path": [
+     1,
+     3,
+     1
+    ],
+    "top": 801,
+    "h": 1818
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Why DoorLoop AI agents?",
+   "y": 2764,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_ai-feature no_bg-shape",
+    "id": "",
+    "path": [
+     1,
+     3,
+     2
+    ],
+    "top": 2618,
+    "h": 790
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Your questions answered",
+   "y": 3520,
+   "root": {
+    "tag": "SECTION",
+    "cls": "home_faq-section background-color-white",
+    "id": "",
+    "path": [
+     1,
+     3,
+     3
+    ],
+    "top": 3408,
+    "h": 684
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "What is agentic property management software?",
+   "y": 3661,
+   "root": {
+    "tag": "SECTION",
+    "cls": "home_faq-section background-color-white",
+    "id": "",
+    "path": [
+     1,
+     3,
+     3
+    ],
+    "top": 3408,
+    "h": 684
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "How is an agent different from the AI Assistant?",
+   "y": 3789,
+   "root": {
+    "tag": "SECTION",
+    "cls": "home_faq-section background-color-white",
+    "id": "",
+    "path": [
+     1,
+     3,
+     3
+    ],
+    "top": 3408,
+    "h": 684
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "What happens when an agent gets something wrong?",
+   "y": 3917,
+   "root": {
+    "tag": "SECTION",
+    "cls": "home_faq-section background-color-white",
+    "id": "",
+    "path": [
+     1,
+     3,
+     3
+    ],
+    "top": 3408,
+    "h": 684
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Does this replace me or my team?",
+   "y": 3661,
+   "root": {
+    "tag": "SECTION",
+    "cls": "home_faq-section background-color-white",
+    "id": "",
+    "path": [
+     1,
+     3,
+     3
+    ],
+    "top": 3408,
+    "h": 684
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "How is this different from AI tools that connect to my software?",
+   "y": 3787,
+   "root": {
+    "tag": "SECTION",
+    "cls": "home_faq-section background-color-white",
+    "id": "",
+    "path": [
+     1,
+     3,
+     3
+    ],
+    "top": 3408,
+    "h": 684
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Serious about property management?",
+   "y": 4156,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_cta-component top-space-0-10",
+    "id": "",
+    "path": [
+     1,
+     3,
+     4
+    ],
+    "top": 4092,
+    "h": 387
+   }
+  }
+ ],
+ "fonts": [],
+ "generator": null,
+ "tech": {
+  "webflow": true,
+  "wfSite": "5f073e32d304276cc8b4ff30",
+  "next": false,
+  "nuxt": false,
+  "astro": false,
+  "gsap": false,
+  "scrollTrigger": false,
+  "lottie": false,
+  "swiper": false,
+  "jquery": true,
+  "splide": false,
+  "rive": false
+ },
+ "height": 5565
+}

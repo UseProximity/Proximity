@@ -1,0 +1,157 @@
+[
+ {
+  "tag": "section",
+  "cls": "section_core-blue-gradient core-blue-gradient-v2 is-bg-shape",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "padding-global-2",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "container-large",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "padding-section-ai",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "dl_ai-property-contents-wrapper",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "dl_ai-property-contents-left",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "breadcrumbs",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "breadcrumb-wrapper",
+  "transition": "all"
+ },
+ {
+  "tag": "ul",
+  "cls": "breadcrumb-list-wrap",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "breadcrumb-item",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "breadcrumb-text-link",
+  "transition": "color 0.35s"
+ },
+ {
+  "tag": "li",
+  "cls": "breadcrumb-item no-border",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "breadcrumb-text-link w--current",
+  "transition": "color 0.35s"
+ },
+ {
+  "tag": "h1",
+  "cls": "dl_hero-title text-color-white",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "max-width-530 no-auto-margin",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "dl_hero-subtext text-color-white",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "dl_button-group align_left mt-48 is-mob-100",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "btn-primary-popup w-inline-block",
+  "transition": "background-color 0.3s"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "primary-btn-con w-embed",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "primary-button is-video is-white w-inline-block w-lightbox",
+  "transition": "border 0.3s, color 0.3s, background-color 0.3s"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "btn-video_icon w-embed",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "circle",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "dl_ai-property-contents-right-copy",
+  "transition": "all"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all"
+ }
+]

@@ -1,0 +1,13 @@
+{
+ "url": "https://www.doorloop.com/ai-agents",
+ "selector": "section.section-feature",
+ "ancestors": [
+  "div.page-wrapper",
+  "main.main-wrapper"
+ ],
+ "size": [
+  1440,
+  1818
+ ],
+ "capturedAt": "2026-11-30T17:10:27.059Z"
+}

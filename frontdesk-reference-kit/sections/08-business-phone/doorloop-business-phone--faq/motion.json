@@ -1,0 +1,141 @@
+[
+ {
+  "tag": "section",
+  "cls": "section_feature-gradient background_is-gray",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "home_faq-section doorloop-ai-faq-copy",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "padding-global doorloop-ai-faq-2",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "container-large doorloop-ai-faq-3",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "pading-section-faq",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "doorloop-ai_faq-content-wrap feature-page-faq",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "section_heading-wrapper faq-heading-wrapper",
+  "transition": "all"
+ },
+ {
+  "tag": "h2",
+  "cls": "dl_heading-h2 text-color-navy-600",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "w-layout-grid faq10_component",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "faq10_list first-col",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "faq_accordion w-dropdown",
+  "transition": "box-shadow 0.2s ease-in-out"
+ },
+ {
+  "tag": "div",
+  "cls": "faq_accordion-toggle w-dropdown-toggle",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "dl_faq-question-title",
+  "transition": "all"
+ },
+ {
+  "tag": "img",
+  "cls": "faq_icon",
+  "transition": "all",
+  "inlineStyle": "transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;"
+ },
+ {
+  "tag": "div",
+  "cls": "faq_accordion w-dropdown",
+  "transition": "box-shadow 0.2s ease-in-out"
+ },
+ {
+  "tag": "div",
+  "cls": "faq_accordion-toggle w-dropdown-toggle",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "dl_faq-question-title",
+  "transition": "all"
+ },
+ {
+  "tag": "img",
+  "cls": "faq_icon",
+  "transition": "all",
+  "inlineStyle": "transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;"
+ },
+ {
+  "tag": "div",
+  "cls": "faq10_list",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "faq_accordion w-dropdown",
+  "transition": "box-shadow 0.2s ease-in-out"
+ },
+ {
+  "tag": "div",
+  "cls": "faq_accordion-toggle w-dropdown-toggle",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "dl_faq-question-title",
+  "transition": "all"
+ },
+ {
+  "tag": "img",
+  "cls": "faq_icon",
+  "transition": "all",
+  "inlineStyle": "transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;"
+ },
+ {
+  "tag": "div",
+  "cls": "faq_accordion w-dropdown",
+  "transition": "box-shadow 0.2s ease-in-out"
+ },
+ {
+  "tag": "div",
+  "cls": "faq_accordion-toggle w-dropdown-toggle",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "dl_faq-question-title",
+  "transition": "all"
+ },
+ {
+  "tag": "img",
+  "cls": "faq_icon",
+  "transition": "all",
+  "inlineStyle": "transform: translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg); transform-style: preserve-3d;"
+ }
+]

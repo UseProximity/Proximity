@@ -1,0 +1,2354 @@
+[
+ {
+  "tag": "header",
+  "cls": "Header_header__i_Usm Header_scrolled__mhQmJ",
+  "transition": "background-color 0.26s, border-bottom-color 0.26s, transform 0.3s"
+ },
+ {
+  "tag": "nav",
+  "cls": "Header_header_nav__53nRz",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Header_inner_wrapper__d8qjQ",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Header_below__ekHtn",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Header_logo_and_menu__5sosO",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Header_logo_wrapper__X3Xop",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "height:100%;width:auto;display:block"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Header_menu__HlruT",
+  "transition": "all"
+ },
+ {
+  "tag": "ul",
+  "cls": "Header_menu_list__xS6z1",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Header_menu_item__mHHYu",
+  "transition": "all"
+ },
+ {
+  "tag": "button",
+  "cls": "",
+  "transition": "color 0.16s ease-out"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Header_menu_item__mHHYu",
+  "transition": "all"
+ },
+ {
+  "tag": "button",
+  "cls": "",
+  "transition": "color 0.16s ease-out"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Header_menu_item__mHHYu",
+  "transition": "all"
+ },
+ {
+  "tag": "button",
+  "cls": "",
+  "transition": "color 0.16s ease-out"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Header_menu_item__mHHYu",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "menu_click",
+  "transition": "color 0.16s ease-out"
+ },
+ {
+  "tag": "li",
+  "cls": "Header_menu_item__mHHYu",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "menu_click",
+  "transition": "color 0.16s ease-out"
+ },
+ {
+  "tag": "span",
+  "cls": "Header_menu_item_icon__3_AME",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Header_panel__gztYj",
+  "transition": "all"
+ },
+ {
+  "tag": "button",
+  "cls": "Header_item__hp0y7",
+  "transition": "color 0.26s ease-out"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Header_item__hp0y7",
+  "transition": "color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Header_button_wrapper__GIIn_",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Button_button__5Fngg Button_secondary__pFIlL Button_small__AR0Cb cta-topnav-en",
+  "transition": "background-color 0.26s, color 0.26s, border-color 0.26s"
+ },
+ {
+  "tag": "span",
+  "cls": "Button_text__BqBkN",
+  "transition": "transform 0.26s"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_dropdowns_background__eC3TP ",
+  "transition": "opacity 0.26s ease-out, visibility 0s ease-out 0.26s"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_dropdown__6aZuI undefined ",
+  "transition": "opacity 0.26s ease-out, transform 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_columns__46jOR",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_column__wsk1l",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title_wrapper__QT9Wc",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "ul",
+  "cls": "Dropdown_main_items__i0v7S",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_icon_wrapper__QXk7A",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_text_wrapper__tKbXB",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "Dropdown_description___Ogtg",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_icon_wrapper__QXk7A",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_text_wrapper__tKbXB",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "Dropdown_description___Ogtg",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_icon_wrapper__QXk7A",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_text_wrapper__tKbXB",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "Dropdown_description___Ogtg",
+  "transition": "all"
+ },
+ {
+  "tag": "ul",
+  "cls": "Dropdown_secondary_items__0meog",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_column__wsk1l",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title_wrapper__QT9Wc",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "ul",
+  "cls": "Dropdown_main_items__i0v7S",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_icon_wrapper__QXk7A",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_text_wrapper__tKbXB",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "Dropdown_description___Ogtg",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_icon_wrapper__QXk7A",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_text_wrapper__tKbXB",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "Dropdown_description___Ogtg",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_icon_wrapper__QXk7A",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_text_wrapper__tKbXB",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "Dropdown_description___Ogtg",
+  "transition": "all"
+ },
+ {
+  "tag": "ul",
+  "cls": "Dropdown_secondary_items__0meog",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_column__wsk1l",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title_wrapper__QT9Wc Dropdown_last___5nd6",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "ul",
+  "cls": "Dropdown_main_items__i0v7S",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_icon_wrapper__QXk7A",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_text_wrapper__tKbXB",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "Dropdown_description___Ogtg",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_icon_wrapper__QXk7A",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_text_wrapper__tKbXB",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "Dropdown_description___Ogtg",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_icon_wrapper__QXk7A",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_text_wrapper__tKbXB",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "Dropdown_description___Ogtg",
+  "transition": "all"
+ },
+ {
+  "tag": "ul",
+  "cls": "Dropdown_secondary_items__0meog",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_general_link_wrapper__ld7sm",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_general_link__u4ycB menu_click",
+  "transition": "all"
+ },
+ {
+  "tag": "span",
+  "cls": "Dropdown_text__to1B3",
+  "transition": "all"
+ },
+ {
+  "tag": "span",
+  "cls": "Dropdown_icon_wrapper__QXk7A",
+  "transition": "transform 0.26s ease-out"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_dropdown__6aZuI undefined ",
+  "transition": "opacity 0.26s ease-out, transform 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_columns__46jOR",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_column__wsk1l",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title_wrapper__QT9Wc",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "ul",
+  "cls": "Dropdown_main_items__i0v7S",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_icon_wrapper__QXk7A",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_text_wrapper__tKbXB",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "Dropdown_description___Ogtg",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_icon_wrapper__QXk7A",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_text_wrapper__tKbXB",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "Dropdown_description___Ogtg",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_icon_wrapper__QXk7A",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_text_wrapper__tKbXB",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "Dropdown_description___Ogtg",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_column__wsk1l",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title_wrapper__QT9Wc",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "ul",
+  "cls": "Dropdown_main_items__i0v7S",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_icon_wrapper__QXk7A",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_text_wrapper__tKbXB",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "Dropdown_description___Ogtg",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_icon_wrapper__QXk7A",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_text_wrapper__tKbXB",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "Dropdown_description___Ogtg",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_icon_wrapper__QXk7A",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_text_wrapper__tKbXB",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "Dropdown_description___Ogtg",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_column__wsk1l",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title_wrapper__QT9Wc Dropdown_last___5nd6",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "ul",
+  "cls": "Dropdown_main_items__i0v7S",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_icon_wrapper__QXk7A",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_text_wrapper__tKbXB",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "Dropdown_description___Ogtg",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_icon_wrapper__QXk7A",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_text_wrapper__tKbXB",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "Dropdown_description___Ogtg",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_icon_wrapper__QXk7A",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_text_wrapper__tKbXB",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "Dropdown_description___Ogtg",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_icon_wrapper__QXk7A",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_text_wrapper__tKbXB",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "Dropdown_description___Ogtg",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_icon_wrapper__QXk7A",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_text_wrapper__tKbXB",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "Dropdown_description___Ogtg",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_dropdown__6aZuI undefined ",
+  "transition": "opacity 0.26s ease-out, transform 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_columns__46jOR",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_column__wsk1l",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title_wrapper__QT9Wc",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "ul",
+  "cls": "Dropdown_main_items__i0v7S",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_icon_wrapper__QXk7A",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_text_wrapper__tKbXB",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "Dropdown_description___Ogtg",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_icon_wrapper__QXk7A",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_text_wrapper__tKbXB",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "Dropdown_description___Ogtg",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_icon_wrapper__QXk7A",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_text_wrapper__tKbXB",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "Dropdown_description___Ogtg",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_icon_wrapper__QXk7A",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_text_wrapper__tKbXB",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "Dropdown_description___Ogtg",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_icon_wrapper__QXk7A",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_text_wrapper__tKbXB",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "Dropdown_description___Ogtg",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_icon_wrapper__QXk7A",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_text_wrapper__tKbXB",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "Dropdown_description___Ogtg",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_icon_wrapper__QXk7A",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_text_wrapper__tKbXB",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "Dropdown_description___Ogtg",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_column__wsk1l",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title_wrapper__QT9Wc Dropdown_last___5nd6",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "ul",
+  "cls": "Dropdown_secondary_items__0meog Dropdown_of_resources__7mbd9",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv Dropdown_curated__Q6Tz7 menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "span",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv Dropdown_curated__Q6Tz7 menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "span",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv Dropdown_curated__Q6Tz7 menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "span",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv Dropdown_curated__Q6Tz7 menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "span",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv Dropdown_curated__Q6Tz7 menu_click",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "span",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_column__wsk1l Dropdown_special__YTjjA",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_text_wrapper__tKbXB",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_tag__LyI8u",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_title__FpbSl",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "span",
+  "cls": "Dropdown_copernicus__HOZQH",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_button_wrapper__grsRH",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Button_button__5Fngg Button_quinary__56qa3 Button_extra_small__8fq0I Button_with_arrow__2g",
+  "transition": "background-color 0.26s, color 0.26s, border-color 0.26s"
+ },
+ {
+  "tag": "span",
+  "cls": "Button_text__BqBkN",
+  "transition": "transform 0.26s"
+ },
+ {
+  "tag": "span",
+  "cls": "Button_arrow__Pi_KL",
+  "transition": "visibility 0.26s, opacity 0.26s, transform 0.26s"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "Dropdown_img_wrapper__yhBBQ",
+  "transition": "all"
+ },
+ {
+  "tag": "img",
+  "cls": "object-cover",
+  "transition": "all",
+  "inlineStyle": "color:transparent"
+ },
+ {
+  "tag": "nav",
+  "cls": "Dropdown_dropdown__6aZuI Dropdown_langs__N2uAw ",
+  "transition": "opacity 0.16s ease-out, transform 0.16s ease-out"
+ },
+ {
+  "tag": "ul",
+  "cls": "Dropdown_items__VUnZD",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv",
+  "transition": "background-color 0.26s ease-out"
+ },
+ {
+  "tag": "li",
+  "cls": "Dropdown_item_li__3MF8I",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Dropdown_item__9WEjv",
+  "transition": "background-color 0.26s ease-out"
+ }
+]

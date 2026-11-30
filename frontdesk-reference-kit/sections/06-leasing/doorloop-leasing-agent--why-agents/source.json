@@ -1,0 +1,13 @@
+{
+ "url": "https://www.doorloop.com/features/leasing-agent",
+ "selector": "section.section_ai-agents",
+ "ancestors": [
+  "div.page-wrapper",
+  "div.main-wrapper"
+ ],
+ "size": [
+  1440,
+  915
+ ],
+ "capturedAt": "2026-11-30T17:22:25.416Z"
+}

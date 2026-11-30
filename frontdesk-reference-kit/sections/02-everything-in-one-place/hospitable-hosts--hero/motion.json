@@ -1,0 +1,1562 @@
+[
+ {
+  "tag": "section",
+  "cls": "framer-upnx86",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-zhxxhb",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1ao55tf",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-bxhstf-container",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-0fNW7 framer-1m32e3b framer-v-1ev7lyo",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-iwtkt3",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "--1m6trwb: 1; --21h8s6: rgb(254, 200, 75); --pgex8v: 1.5; opacity: 1;"
+ },
+ {
+  "tag": "use",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-2es079",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1tt8wr3",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-65a00b54-0b4f-4688-b5ed-c19bdfedaa78, rgb(0, 0, 0)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: 1;"
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text",
+  "transition": "all",
+  "inlineStyle": "--font-selector:Q1VTVE9NO1RUTm9ybXNQcm9fbm9ybWFsX25vcm1hbF80MDAgUmVndWxhcg==;--framer-font-family:\"TTNormsPro_normal_normal_400 Regular\", \"TTNormsPro_normal_normal_400 Regular Placeholder\", sans-serif"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-j2mefh",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-12rwksw",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1cz0nhn",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-65a00b54-0b4f-4688-b5ed-c19bdfedaa78, rgb(0, 0, 0)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: 1;"
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text",
+  "transition": "all",
+  "inlineStyle": "--font-selector:Q1VTVE9NO1RUTm9ybXNQcm9fbm9ybWFsX25vcm1hbF80MDAgUmVndWxhcg==;--framer-font-family:\"TTNormsPro_normal_normal_400 Regular\", \"TTNormsPro_normal_normal_400 Regular Placeholder\", sans-serif"
+ },
+ {
+  "tag": "strong",
+  "cls": "framer-text",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1opv2na",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-65a00b54-0b4f-4688-b5ed-c19bdfedaa78, rgb(0, 0, 0)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: 1;"
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text",
+  "transition": "all",
+  "inlineStyle": "--font-selector:Q1VTVE9NO1RUTm9ybXNQcm9fbm9ybWFsX25vcm1hbF80MDAgUmVndWxhcg==;--framer-font-family:\"TTNormsPro_normal_normal_400 Regular\", \"TTNormsPro_normal_normal_400 Regular Placeholder\", sans-serif"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1xwn9zm",
+  "transition": "all",
+  "inlineStyle": "transform:none"
+ },
+ {
+  "tag": "h1",
+  "cls": "framer-text framer-styles-preset-1y4w4ln",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment:center;--framer-text-color:rgb(0, 0, 0)"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-sac1ps",
+  "transition": "all",
+  "inlineStyle": "transform:none"
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text framer-styles-preset-1l5bp5r",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment:center;--framer-text-color:var(--token-484b764b-5256-4337-9303-effe72033683, rgb(83, 87, 91))"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-ojt9mj",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1v2iyiu-container",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "framer-YUbT2 framer-1d1mp8k framer-v-1d1mp8k framer-1wngvc6",
+  "transition": "all",
+  "inlineStyle": "--border-bottom-width: 0px; --border-color: rgba(0, 0, 0, 0); --border-left-width: 0px; --border-right-width: 0px; --border-style: solid; --border-top-width: 0px; backdrop-filter: none; background-col"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1vcwmym",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-vvzx45",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: rgb(255, 255, 255); --framer-paragraph-spacing: 16px; transform: none; opacity: 1;"
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text",
+  "transition": "all",
+  "inlineStyle": "--font-selector:Q1VTVE9NO1RUIE5vcm1zIFBybyBNZWRpdW0=;--framer-font-family:\"TT Norms Pro Medium\", \"TT Norms Pro Medium Placeholder\", sans-serif;--framer-line-height:24px;--framer-text-color:var(--extra"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-p4na6g",
+  "transition": "all",
+  "inlineStyle": "transform:none"
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text framer-styles-preset-1iucpi4",
+  "transition": "all",
+  "inlineStyle": "--framer-text-color:var(--token-a483f582-f5c5-4e42-bc8d-7c603539aee4, rgb(65, 67, 71))"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-14xrbmy-container",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-NEp6l framer-xOj8D framer-SghGx framer-97KKv framer-1h7b9vl framer-v-1h7b9vl",
+  "transition": "all",
+  "inlineStyle": "background-color: rgb(255, 255, 255); width: 100%; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1iit5rs",
+  "transition": "all",
+  "inlineStyle": "overflow-x: clip; display: flex; position: relative; opacity: 1;"
+ },
+ {
+  "tag": "ul",
+  "cls": "",
+  "transition": "all",
+  "willChange": "transform",
+  "inlineStyle": "display: flex; position: relative; list-style-type: none; padding: 0px; margin: 0px; justify-content: flex-start; flex-direction: row; gap: 16px; opacity: 1; align-items: center; width: 100%; height: "
+ },
+ {
+  "tag": "li",
+  "cls": "ticker-item",
+  "transition": "all",
+  "inlineStyle": "flex-grow: 0; flex-shrink: 0; position: relative; height: fit-content; width: fit-content; transform: translateX(3528px);"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-j9w4j7",
+  "transition": "all",
+  "inlineStyle": "border-radius: 12px; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1tk6360",
+  "transition": "all",
+  "inlineStyle": "background-color: var(--token-8cf386ca-d13f-45d6-96c1-0cda5deecf94, rgba(0, 0, 0, 0.4)); opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1xa4bdi",
+  "transition": "all",
+  "inlineStyle": "height: auto; aspect-ratio: 2.09346 / 1; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover"
+ },
+ {
+  "tag": "li",
+  "cls": "ticker-item",
+  "transition": "all",
+  "inlineStyle": "flex-grow: 0; flex-shrink: 0; position: relative; height: fit-content; width: fit-content; transform: translateX(3528px);"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-jwf03n",
+  "transition": "all",
+  "inlineStyle": "background-color: var(--token-4a9f6d37-e5e2-479a-afb2-f96db2d413b3, rgb(224, 242, 254)); border-radius: 16px; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-yt2mv",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-en1z9z",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-mzqn1l",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1jgs38f",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: "
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text",
+  "transition": "all",
+  "inlineStyle": "--font-selector:Q1VTVE9NVjI7VFROb3Jtc1Byby1EbUJkLWxhdGluIFJlZ3VsYXI=;--framer-font-family:\"TTNormsPro-DmBd-latin Regular\", \"TTNormsPro-DmBd-latin Regular Placeholder\", sans-serif;--framer-font-size:58"
+ },
+ {
+  "tag": "img",
+  "cls": "framer-2qMDh framer-11vllur",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1tklq7a",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-cg86db",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "--1m6trwb: 1; --21h8s6: rgb(5, 77, 128); --pgex8v: 1.5; opacity: 1;"
+ },
+ {
+  "tag": "use",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "--1m6trwb: 1; --21h8s6: rgb(5, 77, 128); --pgex8v: 1.5; opacity: 1;"
+ },
+ {
+  "tag": "use",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "--1m6trwb: 1; --21h8s6: rgb(5, 77, 128); --pgex8v: 1.5; opacity: 1;"
+ },
+ {
+  "tag": "use",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "--1m6trwb: 1; --21h8s6: rgb(5, 77, 128); --pgex8v: 1.5; opacity: 1;"
+ },
+ {
+  "tag": "use",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "--1m6trwb: 1; --21h8s6: rgb(5, 77, 128); --pgex8v: 1.5; opacity: 1;"
+ },
+ {
+  "tag": "use",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-ti1nuj",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-emmirs",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-65a00b54-0b4f-4688-b5ed-c19bdfedaa78, rgb(0, 0, 0)); transform: none; opacity: 1;"
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text",
+  "transition": "all",
+  "inlineStyle": "--font-selector:Q1VTVE9NO1RUIE5vcm1zIFBybyBEZW1pQm9sZA==;--framer-font-family:\"TT Norms Pro DemiBold\", \"TT Norms Pro DemiBold Placeholder\", sans-serif;--framer-font-size:12px;--framer-font-weight:600;"
+ },
+ {
+  "tag": "a",
+  "cls": "framer-text framer-styles-preset-153mgfz",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-723snp",
+  "transition": "all",
+  "inlineStyle": "filter:blur(4px);-webkit-filter:blur(4px);opacity:0.05"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover"
+ },
+ {
+  "tag": "li",
+  "cls": "ticker-item",
+  "transition": "all",
+  "inlineStyle": "flex-grow: 0; flex-shrink: 0; position: relative; height: fit-content; width: fit-content; transform: translateX(3528px);"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1tp7mir",
+  "transition": "all",
+  "inlineStyle": "border-radius: 12px; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1b8lmas",
+  "transition": "all",
+  "inlineStyle": "background: linear-gradient(211deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 100%); opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-158rm5k",
+  "transition": "all",
+  "inlineStyle": "image-rendering: pixelated; flex-shrink: 0; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "svgContainer",
+  "transition": "all",
+  "inlineStyle": "width:100%;height:100%;aspect-ratio:inherit"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "width:100%;height:100%;"
+ },
+ {
+  "tag": "use",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1yahlc6",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-42df3482-6971-494c-a22d-ab7081dc541d, rgb(255, 255, 255)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacit"
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text",
+  "transition": "all",
+  "inlineStyle": "--font-selector:Q1VTVE9NVjI7VFROb3Jtc1Byby1EbUJkLWxhdGluIFJlZ3VsYXI=;--framer-font-family:\"TTNormsPro-DmBd-latin Regular\", \"TTNormsPro-DmBd-latin Regular Placeholder\", sans-serif;--framer-font-size:19"
+ },
+ {
+  "tag": "li",
+  "cls": "ticker-item",
+  "transition": "all",
+  "inlineStyle": "flex-grow: 0; flex-shrink: 0; position: relative; height: fit-content; width: fit-content; transform: translateX(3528px);"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1r6pg5b",
+  "transition": "all",
+  "inlineStyle": "background-color: var(--token-52a2e02d-d432-4ee8-b7e2-31414de116cb, rgb(242, 230, 254)); border-radius: 12px; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-x5hcye",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-ja09gp",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: "
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text",
+  "transition": "all",
+  "inlineStyle": "--font-selector:Q1VTVE9NVjI7VFROb3Jtc1Byby1EbUJkLWxhdGluIFJlZ3VsYXI=;--framer-font-family:\"TTNormsPro-DmBd-latin Regular\", \"TTNormsPro-DmBd-latin Regular Placeholder\", sans-serif;--framer-font-size:58"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-gp0xn3",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-484b764b-5256-4337-9303-effe72033683, rgb(83, 87, 91)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; --framer-paragraph-spacing"
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text framer-styles-preset-nbsdc",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment:center;--framer-text-color:var(--extracted-r6o4lv, var(--token-484b764b-5256-4337-9303-effe72033683, rgb(83, 87, 91)))"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1rmn102",
+  "transition": "all",
+  "inlineStyle": "filter:blur(4px);-webkit-filter:blur(4px);opacity:0.05"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover"
+ },
+ {
+  "tag": "li",
+  "cls": "ticker-item",
+  "transition": "all",
+  "inlineStyle": "flex-grow: 0; flex-shrink: 0; position: relative; height: fit-content; width: fit-content; transform: translateX(3528px);"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-gnbuuw",
+  "transition": "all",
+  "inlineStyle": "border-radius: 12px; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-z2cyo3",
+  "transition": "all",
+  "inlineStyle": "background-color: var(--token-8cf386ca-d13f-45d6-96c1-0cda5deecf94, rgba(0, 0, 0, 0.4)); opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-q1gnbk",
+  "transition": "all",
+  "inlineStyle": "height: auto; aspect-ratio: 3.38462 / 1; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover"
+ },
+ {
+  "tag": "li",
+  "cls": "ticker-item",
+  "transition": "all",
+  "inlineStyle": "flex-grow: 0; flex-shrink: 0; position: relative; height: fit-content; width: fit-content; transform: translateX(3528px);"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-eci790",
+  "transition": "all",
+  "inlineStyle": "background-color: var(--token-f6dae156-ba3f-46f5-9707-5907d48825c2, rgb(216, 241, 230)); border-radius: 16px; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1p8tf0r",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1k5jxro",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-13logi5",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-q376f",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: "
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text",
+  "transition": "all",
+  "inlineStyle": "--font-selector:Q1VTVE9NVjI7VFROb3Jtc1Byby1EbUJkLWxhdGluIFJlZ3VsYXI=;--framer-font-family:\"TTNormsPro-DmBd-latin Regular\", \"TTNormsPro-DmBd-latin Regular Placeholder\", sans-serif;--framer-font-size:58"
+ },
+ {
+  "tag": "img",
+  "cls": "framer-9xCX3 framer-ymf48u",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-r9ghas",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-wk2zig",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "--1m6trwb: 1; --21h8s6: rgb(5, 182, 122); --pgex8v: 1.5; opacity: 1;"
+ },
+ {
+  "tag": "use",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "--1m6trwb: 1; --21h8s6: rgb(5, 182, 122); --pgex8v: 1.5; opacity: 1;"
+ },
+ {
+  "tag": "use",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "--1m6trwb: 1; --21h8s6: rgb(5, 182, 122); --pgex8v: 1.5; opacity: 1;"
+ },
+ {
+  "tag": "use",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "--1m6trwb: 1; --21h8s6: rgb(5, 182, 122); --pgex8v: 1.5; opacity: 1;"
+ },
+ {
+  "tag": "use",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "--1m6trwb: 0; --21h8s6: rgb(5, 182, 122); --pgex8v: 1.5; opacity: 1;"
+ },
+ {
+  "tag": "use",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-muql1",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-jglxos",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-65a00b54-0b4f-4688-b5ed-c19bdfedaa78, rgb(0, 0, 0)); transform: none; opacity: 1;"
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text",
+  "transition": "all",
+  "inlineStyle": "--font-selector:Q1VTVE9NO1RUIE5vcm1zIFBybyBEZW1pQm9sZA==;--framer-font-family:\"TT Norms Pro DemiBold\", \"TT Norms Pro DemiBold Placeholder\", sans-serif;--framer-font-size:12px;--framer-font-weight:600;"
+ },
+ {
+  "tag": "a",
+  "cls": "framer-text framer-styles-preset-153mgfz",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1iuw409",
+  "transition": "all",
+  "inlineStyle": "filter:blur(4px);-webkit-filter:blur(4px);opacity:0.05"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover"
+ },
+ {
+  "tag": "li",
+  "cls": "ticker-item",
+  "transition": "all",
+  "inlineStyle": "flex-grow: 0; flex-shrink: 0; position: relative; height: fit-content; width: fit-content; transform: translateX(3528px);"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-ro4l4e",
+  "transition": "all",
+  "inlineStyle": "border-radius: 12px; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1o6uo9m",
+  "transition": "all",
+  "inlineStyle": "background: linear-gradient(211deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 100%); opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1aogkrn",
+  "transition": "all",
+  "inlineStyle": "image-rendering: pixelated; flex-shrink: 0; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "svgContainer",
+  "transition": "all",
+  "inlineStyle": "width:100%;height:100%;aspect-ratio:inherit"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "width:100%;height:100%;"
+ },
+ {
+  "tag": "use",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1vx1c63",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-42df3482-6971-494c-a22d-ab7081dc541d, rgb(255, 255, 255)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacit"
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text",
+  "transition": "all",
+  "inlineStyle": "--font-selector:Q1VTVE9NVjI7VFROb3Jtc1Byby1EbUJkLWxhdGluIFJlZ3VsYXI=;--framer-font-family:\"TTNormsPro-DmBd-latin Regular\", \"TTNormsPro-DmBd-latin Regular Placeholder\", sans-serif;--framer-font-size:19"
+ },
+ {
+  "tag": "li",
+  "cls": "ticker-item",
+  "transition": "all",
+  "inlineStyle": "flex-grow: 0; flex-shrink: 0; position: relative; height: fit-content; width: fit-content; transform: none;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-109l57r",
+  "transition": "all",
+  "inlineStyle": "background-color: var(--token-52a2e02d-d432-4ee8-b7e2-31414de116cb, rgb(242, 230, 254)); border-radius: 12px; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-ck3coz",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1ewcccy",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: "
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text",
+  "transition": "all",
+  "inlineStyle": "--font-selector:Q1VTVE9NVjI7VFROb3Jtc1Byby1EbUJkLWxhdGluIFJlZ3VsYXI=;--framer-font-family:\"TTNormsPro-DmBd-latin Regular\", \"TTNormsPro-DmBd-latin Regular Placeholder\", sans-serif;--framer-font-size:58"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-lgtlbv",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-484b764b-5256-4337-9303-effe72033683, rgb(83, 87, 91)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; --framer-paragraph-spacing"
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text framer-styles-preset-nbsdc",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment:center;--framer-text-color:var(--extracted-r6o4lv, var(--token-484b764b-5256-4337-9303-effe72033683, rgb(83, 87, 91)))"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1sjw2j5",
+  "transition": "all",
+  "inlineStyle": "filter:blur(4px);-webkit-filter:blur(4px);opacity:0.05"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1rhrkn0",
+  "transition": "all",
+  "inlineStyle": "overflow-x: clip; display: flex; position: relative; opacity: 1;"
+ },
+ {
+  "tag": "ul",
+  "cls": "",
+  "transition": "all",
+  "willChange": "transform",
+  "inlineStyle": "display: flex; position: relative; list-style-type: none; padding: 0px; margin: 0px; justify-content: flex-start; flex-direction: row; gap: 16px; opacity: 1; align-items: center; width: 100%; height: "
+ },
+ {
+  "tag": "li",
+  "cls": "ticker-item",
+  "transition": "all",
+  "inlineStyle": "flex-grow: 0; flex-shrink: 0; position: relative; height: fit-content; width: fit-content; transform: none;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-g7rut8",
+  "transition": "all",
+  "inlineStyle": "border-radius: 12px; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-8p4fp2",
+  "transition": "all",
+  "inlineStyle": "background-color: var(--token-8cf386ca-d13f-45d6-96c1-0cda5deecf94, rgba(0, 0, 0, 0.4)); opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1imv9xn",
+  "transition": "all",
+  "inlineStyle": "width: auto; aspect-ratio: 0.867925 / 1; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:contain"
+ },
+ {
+  "tag": "li",
+  "cls": "ticker-item",
+  "transition": "all",
+  "inlineStyle": "flex-grow: 0; flex-shrink: 0; position: relative; height: fit-content; width: fit-content; transform: none;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1l2ewzq",
+  "transition": "all",
+  "inlineStyle": "background-color: var(--token-32363ec6-4143-45b6-b71b-3f013a297c8d, rgb(255, 228, 231)); border-radius: 16px; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-c65kvs",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-nnhw01",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-13duq43",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-11faoq4",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: "
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text",
+  "transition": "all",
+  "inlineStyle": "--font-selector:Q1VTVE9NVjI7VFROb3Jtc1Byby1EbUJkLWxhdGluIFJlZ3VsYXI=;--framer-font-family:\"TTNormsPro-DmBd-latin Regular\", \"TTNormsPro-DmBd-latin Regular Placeholder\", sans-serif;--framer-font-size:58"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-uw09xi",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "img",
+  "cls": "framer-Zu2o0 framer-1g6cgp8",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-65a00b54-0b4f-4688-b5ed-c19bdfedaa78, rgb(0, 0, 0)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: 1;"
+ },
+ {
+  "tag": "foreignobject",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "overflow:visible;transform-origin:center center"
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text",
+  "transition": "all",
+  "inlineStyle": "--font-selector:R0Y7RmlndHJlZS03MDA=;--framer-font-family:\"Figtree\", \"Figtree Placeholder\", sans-serif;--framer-font-size:10px;--framer-font-weight:700;--framer-line-height:14px;--framer-text-color:va"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-9zh07m",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1a9wwt6",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "--1m6trwb: 1; --21h8s6: rgb(255, 73, 44); --pgex8v: 1.5; opacity: 1;"
+ },
+ {
+  "tag": "use",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "--1m6trwb: 1; --21h8s6: rgb(255, 73, 44); --pgex8v: 1.5; opacity: 1;"
+ },
+ {
+  "tag": "use",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "--1m6trwb: 1; --21h8s6: rgb(255, 73, 44); --pgex8v: 1.5; opacity: 1;"
+ },
+ {
+  "tag": "use",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "--1m6trwb: 1; --21h8s6: rgb(255, 73, 44); --pgex8v: 1.5; opacity: 1;"
+ },
+ {
+  "tag": "use",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "--1m6trwb: 1; --21h8s6: rgb(255, 73, 44); --pgex8v: 1.5; opacity: 1;"
+ },
+ {
+  "tag": "use",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-191d814",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-4c23f3",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-65a00b54-0b4f-4688-b5ed-c19bdfedaa78, rgb(0, 0, 0)); transform: none; opacity: 1;"
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text",
+  "transition": "all",
+  "inlineStyle": "--font-selector:Q1VTVE9NO1RUIE5vcm1zIFBybyBEZW1pQm9sZA==;--framer-font-family:\"TT Norms Pro DemiBold\", \"TT Norms Pro DemiBold Placeholder\", sans-serif;--framer-font-size:12px;--framer-font-weight:600;"
+ },
+ {
+  "tag": "a",
+  "cls": "framer-text framer-styles-preset-153mgfz",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1g54j52",
+  "transition": "all",
+  "inlineStyle": "filter:blur(4px);-webkit-filter:blur(4px);opacity:0.05"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover"
+ },
+ {
+  "tag": "li",
+  "cls": "ticker-item",
+  "transition": "all",
+  "inlineStyle": "flex-grow: 0; flex-shrink: 0; position: relative; height: fit-content; width: fit-content; transform: none;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-s4s1ia",
+  "transition": "all",
+  "inlineStyle": "border-radius: 12px; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1vxo4ek",
+  "transition": "all",
+  "inlineStyle": "background: linear-gradient(211deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 100%); opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-cgygfg",
+  "transition": "all",
+  "inlineStyle": "image-rendering: pixelated; flex-shrink: 0; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "svgContainer",
+  "transition": "all",
+  "inlineStyle": "width:100%;height:100%;aspect-ratio:inherit"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "width:100%;height:100%;"
+ },
+ {
+  "tag": "use",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1mangxi",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-42df3482-6971-494c-a22d-ab7081dc541d, rgb(255, 255, 255)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacit"
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text",
+  "transition": "all",
+  "inlineStyle": "--font-selector:Q1VTVE9NVjI7VFROb3Jtc1Byby1EbUJkLWxhdGluIFJlZ3VsYXI=;--framer-font-family:\"TTNormsPro-DmBd-latin Regular\", \"TTNormsPro-DmBd-latin Regular Placeholder\", sans-serif;--framer-font-size:19"
+ },
+ {
+  "tag": "li",
+  "cls": "ticker-item",
+  "transition": "all",
+  "inlineStyle": "flex-grow: 0; flex-shrink: 0; position: relative; height: fit-content; width: fit-content; transform: none;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-31dos4",
+  "transition": "all",
+  "inlineStyle": "background-color: var(--token-52a2e02d-d432-4ee8-b7e2-31414de116cb, rgb(242, 230, 254)); border-radius: 12px; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-13a2f0o",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1n6c1an",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: "
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text",
+  "transition": "all",
+  "inlineStyle": "--font-selector:Q1VTVE9NVjI7VFROb3Jtc1Byby1EbUJkLWxhdGluIFJlZ3VsYXI=;--framer-font-family:\"TTNormsPro-DmBd-latin Regular\", \"TTNormsPro-DmBd-latin Regular Placeholder\", sans-serif;--framer-font-size:58"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-avgsxr",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-484b764b-5256-4337-9303-effe72033683, rgb(83, 87, 91)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; --framer-paragraph-spacing"
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text framer-styles-preset-nbsdc",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment:center;--framer-text-color:var(--extracted-r6o4lv, var(--token-484b764b-5256-4337-9303-effe72033683, rgb(83, 87, 91)))"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-m4b80l",
+  "transition": "all",
+  "inlineStyle": "filter:blur(4px);-webkit-filter:blur(4px);opacity:0.05"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover"
+ },
+ {
+  "tag": "li",
+  "cls": "ticker-item",
+  "transition": "all",
+  "inlineStyle": "flex-grow: 0; flex-shrink: 0; position: relative; height: fit-content; width: fit-content; transform: none;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1atqawn",
+  "transition": "all",
+  "inlineStyle": "border-radius: 12px; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-p1flos",
+  "transition": "all",
+  "inlineStyle": "background-color: var(--token-8cf386ca-d13f-45d6-96c1-0cda5deecf94, rgba(0, 0, 0, 0.4)); opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-2vc8z2",
+  "transition": "all",
+  "inlineStyle": "width: auto; aspect-ratio: 1.072 / 1; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:contain"
+ },
+ {
+  "tag": "li",
+  "cls": "ticker-item",
+  "transition": "all",
+  "inlineStyle": "flex-grow: 0; flex-shrink: 0; position: relative; height: fit-content; width: fit-content; transform: none;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1jnjr4q",
+  "transition": "all",
+  "inlineStyle": "background-color: var(--token-4a9f6d37-e5e2-479a-afb2-f96db2d413b3, rgb(224, 242, 254)); border-radius: 16px; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-iipzgi",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1o4ao94",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-12xu0j8",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-ir4skn",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-50d9ccaf-0c33-40ec-b396-8758a5e5920f, rgb(25, 27, 31)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: "
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text",
+  "transition": "all",
+  "inlineStyle": "--font-selector:Q1VTVE9NVjI7VFROb3Jtc1Byby1EbUJkLWxhdGluIFJlZ3VsYXI=;--framer-font-family:\"TTNormsPro-DmBd-latin Regular\", \"TTNormsPro-DmBd-latin Regular Placeholder\", sans-serif;--framer-font-size:58"
+ },
+ {
+  "tag": "img",
+  "cls": "framer-2qMDh framer-1vlup90",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-mk8xn9",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-6c9qqk",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "--1m6trwb: 1; --21h8s6: rgb(5, 77, 128); --pgex8v: 1.5; opacity: 1;"
+ },
+ {
+  "tag": "use",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "--1m6trwb: 1; --21h8s6: rgb(5, 77, 128); --pgex8v: 1.5; opacity: 1;"
+ },
+ {
+  "tag": "use",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "--1m6trwb: 1; --21h8s6: rgb(5, 77, 128); --pgex8v: 1.5; opacity: 1;"
+ },
+ {
+  "tag": "use",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "--1m6trwb: 1; --21h8s6: rgb(5, 77, 128); --pgex8v: 1.5; opacity: 1;"
+ },
+ {
+  "tag": "use",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "--1m6trwb: 1; --21h8s6: rgb(5, 77, 128); --pgex8v: 1.5; opacity: 1;"
+ },
+ {
+  "tag": "use",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-tj02me",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1x69036",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-65a00b54-0b4f-4688-b5ed-c19bdfedaa78, rgb(0, 0, 0)); transform: none; opacity: 1;"
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text",
+  "transition": "all",
+  "inlineStyle": "--font-selector:Q1VTVE9NO1RUIE5vcm1zIFBybyBEZW1pQm9sZA==;--framer-font-family:\"TT Norms Pro DemiBold\", \"TT Norms Pro DemiBold Placeholder\", sans-serif;--framer-font-size:12px;--framer-font-weight:600;"
+ },
+ {
+  "tag": "a",
+  "cls": "framer-text framer-styles-preset-153mgfz",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-q0818a",
+  "transition": "all",
+  "inlineStyle": "filter:blur(4px);-webkit-filter:blur(4px);opacity:0.05"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover"
+ },
+ {
+  "tag": "li",
+  "cls": "ticker-item",
+  "transition": "all",
+  "inlineStyle": "flex-grow: 0; flex-shrink: 0; position: relative; height: fit-content; width: fit-content; transform: none;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1ngyp4j",
+  "transition": "all",
+  "inlineStyle": "border-radius: 12px; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-tmhjz0",
+  "transition": "all",
+  "inlineStyle": "background: linear-gradient(211deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 100%); opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1v4h78m",
+  "transition": "all",
+  "inlineStyle": "image-rendering: pixelated; flex-shrink: 0; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "svgContainer",
+  "transition": "all",
+  "inlineStyle": "width:100%;height:100%;aspect-ratio:inherit"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "width:100%;height:100%;"
+ },
+ {
+  "tag": "use",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-8ksagj",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-42df3482-6971-494c-a22d-ab7081dc541d, rgb(255, 255, 255)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacit"
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text",
+  "transition": "all",
+  "inlineStyle": "--font-selector:Q1VTVE9NVjI7VFROb3Jtc1Byby1EbUJkLWxhdGluIFJlZ3VsYXI=;--framer-font-family:\"TTNormsPro-DmBd-latin Regular\", \"TTNormsPro-DmBd-latin Regular Placeholder\", sans-serif;--framer-font-size:19"
+ },
+ {
+  "tag": "li",
+  "cls": "ticker-item",
+  "transition": "all",
+  "inlineStyle": "flex-grow: 0; flex-shrink: 0; position: relative; height: fit-content; width: fit-content; transform: none;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-14vreju",
+  "transition": "all",
+  "inlineStyle": "background-color: var(--token-52a2e02d-d432-4ee8-b7e2-31414de116cb, rgb(242, 230, 254)); border-radius: 12px; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1mjdnz1",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-11iep63",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-fe392l",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-65a00b54-0b4f-4688-b5ed-c19bdfedaa78, rgb(0, 0, 0)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; transform: none; opacity: 1;"
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text",
+  "transition": "all",
+  "inlineStyle": "--font-selector:Q1VTVE9NVjI7VFROb3Jtc1Byby1EbUJkLWxhdGluIFJlZ3VsYXI=;--framer-font-family:\"TTNormsPro-DmBd-latin Regular\", \"TTNormsPro-DmBd-latin Regular Placeholder\", sans-serif;--framer-font-size:56"
+ },
+ {
+  "tag": "strong",
+  "cls": "framer-text",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1u95ab5",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--token-484b764b-5256-4337-9303-effe72033683, rgb(83, 87, 91)); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; --framer-paragraph-spacing"
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text framer-styles-preset-nbsdc",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment:center;--framer-text-color:var(--extracted-r6o4lv, var(--token-484b764b-5256-4337-9303-effe72033683, rgb(83, 87, 91)))"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1qg67wh",
+  "transition": "all",
+  "inlineStyle": "filter:blur(4px);-webkit-filter:blur(4px);opacity:0.05"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "position:absolute;border-radius:inherit;corner-shape:inherit;top:0;right:0;bottom:0;left:0"
+ },
+ {
+  "tag": "img",
+  "cls": "",
+  "transition": "all",
+  "inlineStyle": "display:block;width:100%;height:100%;border-radius:inherit;corner-shape:inherit;object-position:center;object-fit:cover"
+ }
+]

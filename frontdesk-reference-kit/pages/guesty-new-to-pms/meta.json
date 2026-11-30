@@ -1,0 +1,661 @@
+{
+ "slug": "guesty-new-to-pms",
+ "url": "https://www.guesty.com/new-to-pms/",
+ "capturedAt": "2026-11-30T17:06:02.026Z",
+ "title": "Guesty PMS: Grow Your Rental Income",
+ "outline": [
+  {
+   "tag": "H2",
+   "text": "A NEW WAY TO HOST",
+   "y": 114,
+   "root": {
+    "tag": "SECTION",
+    "cls": "HeroBlock_hero__o1LdZ",
+    "id": "",
+    "path": [
+     6,
+     0,
+     0,
+     0
+    ],
+    "top": 0,
+    "h": 720
+   }
+  },
+  {
+   "tag": "H1",
+   "text": "The simplest way to start using a property management system",
+   "y": 150,
+   "root": {
+    "tag": "SECTION",
+    "cls": "HeroBlock_hero__o1LdZ",
+    "id": "",
+    "path": [
+     6,
+     0,
+     0,
+     0
+    ],
+    "top": 0,
+    "h": 720
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "YOUR BUSINESS COMMAND CENTER",
+   "y": 784,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureThreeItemsBlock_feature_three_items_block__KERJQ FeatureThreeItemsBlock_sp_normal__ELIe4 ",
+    "id": "",
+    "path": [
+     6,
+     0,
+     1,
+     0
+    ],
+    "top": 720,
+    "h": 643
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "The role of your PMS",
+   "y": 833,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureThreeItemsBlock_feature_three_items_block__KERJQ FeatureThreeItemsBlock_sp_normal__ELIe4 ",
+    "id": "",
+    "path": [
+     6,
+     0,
+     1,
+     0
+    ],
+    "top": 720,
+    "h": 643
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Standardize your processes",
+   "y": 1110,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureThreeItemsBlock_feature_three_items_block__KERJQ FeatureThreeItemsBlock_sp_normal__ELIe4 ",
+    "id": "",
+    "path": [
+     6,
+     0,
+     1,
+     0
+    ],
+    "top": 720,
+    "h": 643
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Eliminate manual work",
+   "y": 1110,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureThreeItemsBlock_feature_three_items_block__KERJQ FeatureThreeItemsBlock_sp_normal__ELIe4 ",
+    "id": "",
+    "path": [
+     6,
+     0,
+     1,
+     0
+    ],
+    "top": 720,
+    "h": 643
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Grow more easily",
+   "y": 1110,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureThreeItemsBlock_feature_three_items_block__KERJQ FeatureThreeItemsBlock_sp_normal__ELIe4 ",
+    "id": "",
+    "path": [
+     6,
+     0,
+     1,
+     0
+    ],
+    "top": 720,
+    "h": 643
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Hosts using Guesty increase their revenue by an average of +28.5% in their first year using the platform",
+   "y": 1551,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureMessageBannerBlock_feature_message_banner_block__pDw2g",
+    "id": "",
+    "path": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "top": 1363,
+    "h": 569
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "28.5%",
+   "y": 1576,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureMessageBannerBlock_feature_message_banner_block__pDw2g",
+    "id": "",
+    "path": [
+     6,
+     0,
+     2,
+     0
+    ],
+    "top": 1363,
+    "h": 569
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "WHY DO YOU NEED A PMS?",
+   "y": 2032,
+   "root": {
+    "tag": "SECTION",
+    "cls": "DescriptiveCardsBlock_descriptive_cards_block__5KyN5",
+    "id": "",
+    "path": [
+     6,
+     0,
+     3,
+     0
+    ],
+    "top": 1932,
+    "h": 1007
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Signs a PMS is right for you",
+   "y": 2068,
+   "root": {
+    "tag": "SECTION",
+    "cls": "DescriptiveCardsBlock_descriptive_cards_block__5KyN5",
+    "id": "",
+    "path": [
+     6,
+     0,
+     3,
+     0
+    ],
+    "top": 1932,
+    "h": 1007
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "You’re losing track of guest messages",
+   "y": 2206,
+   "root": {
+    "tag": "SECTION",
+    "cls": "DescriptiveCardsBlock_descriptive_cards_block__5KyN5",
+    "id": "",
+    "path": [
+     6,
+     0,
+     3,
+     0
+    ],
+    "top": 1932,
+    "h": 1007
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "You’re worried about double bookings",
+   "y": 2206,
+   "root": {
+    "tag": "SECTION",
+    "cls": "DescriptiveCardsBlock_descriptive_cards_block__5KyN5",
+    "id": "",
+    "path": [
+     6,
+     0,
+     3,
+     0
+    ],
+    "top": 1932,
+    "h": 1007
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "You want better guest reviews",
+   "y": 2206,
+   "root": {
+    "tag": "SECTION",
+    "cls": "DescriptiveCardsBlock_descriptive_cards_block__5KyN5",
+    "id": "",
+    "path": [
+     6,
+     0,
+     3,
+     0
+    ],
+    "top": 1932,
+    "h": 1007
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "You want to earn more revenue from your listings",
+   "y": 2562,
+   "root": {
+    "tag": "SECTION",
+    "cls": "DescriptiveCardsBlock_descriptive_cards_block__5KyN5",
+    "id": "",
+    "path": [
+     6,
+     0,
+     3,
+     0
+    ],
+    "top": 1932,
+    "h": 1007
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "You’re ready to grow your business",
+   "y": 2562,
+   "root": {
+    "tag": "SECTION",
+    "cls": "DescriptiveCardsBlock_descriptive_cards_block__5KyN5",
+    "id": "",
+    "path": [
+     6,
+     0,
+     3,
+     0
+    ],
+    "top": 1932,
+    "h": 1007
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "You want more free time",
+   "y": 2562,
+   "root": {
+    "tag": "SECTION",
+    "cls": "DescriptiveCardsBlock_descriptive_cards_block__5KyN5",
+    "id": "",
+    "path": [
+     6,
+     0,
+     3,
+     0
+    ],
+    "top": 1932,
+    "h": 1007
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "GUESTY FEATURES",
+   "y": 3003,
+   "root": {
+    "tag": "SECTION",
+    "cls": "TabbedContentBlock_tabbed_content_block__xk_Mr TabbedContentBlock_v1__VAuXJ TabbedContentBlock_blue__RAQhe TabbedContent",
+    "id": "",
+    "path": [
+     6,
+     0,
+     4,
+     0
+    ],
+    "top": 2939,
+    "h": 945
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Core features every host needs",
+   "y": 3039,
+   "root": {
+    "tag": "SECTION",
+    "cls": "TabbedContentBlock_tabbed_content_block__xk_Mr TabbedContentBlock_v1__VAuXJ TabbedContentBlock_blue__RAQhe TabbedContent",
+    "id": "",
+    "path": [
+     6,
+     0,
+     4,
+     0
+    ],
+    "top": 2939,
+    "h": 945
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Run your listings on autopilot",
+   "y": 3325,
+   "root": {
+    "tag": "SECTION",
+    "cls": "TabbedContentBlock_tabbed_content_block__xk_Mr TabbedContentBlock_v1__VAuXJ TabbedContentBlock_blue__RAQhe TabbedContent",
+    "id": "",
+    "path": [
+     6,
+     0,
+     4,
+     0
+    ],
+    "top": 2939,
+    "h": 945
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Why choose Guesty",
+   "y": 4003,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureDrawerBlock_features_drawer_block__MQ7Kt",
+    "id": "",
+    "path": [
+     6,
+     0,
+     5,
+     0
+    ],
+    "top": 3883,
+    "h": 751
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Trusted by hosts like you",
+   "y": 4164,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureDrawerBlock_features_drawer_block__MQ7Kt",
+    "id": "",
+    "path": [
+     6,
+     0,
+     5,
+     0
+    ],
+    "top": 3883,
+    "h": 751
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Simple onboarding process",
+   "y": 4364,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureDrawerBlock_features_drawer_block__MQ7Kt",
+    "id": "",
+    "path": [
+     6,
+     0,
+     5,
+     0
+    ],
+    "top": 3883,
+    "h": 751
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Unparalleled support",
+   "y": 4419,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureDrawerBlock_features_drawer_block__MQ7Kt",
+    "id": "",
+    "path": [
+     6,
+     0,
+     5,
+     0
+    ],
+    "top": 3883,
+    "h": 751
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Flexible pricing structure",
+   "y": 4475,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureDrawerBlock_features_drawer_block__MQ7Kt",
+    "id": "",
+    "path": [
+     6,
+     0,
+     5,
+     0
+    ],
+    "top": 3883,
+    "h": 751
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Robust community",
+   "y": 4530,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureDrawerBlock_features_drawer_block__MQ7Kt",
+    "id": "",
+    "path": [
+     6,
+     0,
+     5,
+     0
+    ],
+    "top": 3883,
+    "h": 751
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "OUTPERFORM THE MARKET",
+   "y": 4741,
+   "root": {
+    "tag": "SECTION",
+    "cls": "TestimonialsRowBlock_testimonials_row_block__1jOvv",
+    "id": "",
+    "path": [
+     6,
+     0,
+     6,
+     0
+    ],
+    "top": 4635,
+    "h": 752
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Real results from Guesty users",
+   "y": 4777,
+   "root": {
+    "tag": "SECTION",
+    "cls": "TestimonialsRowBlock_testimonials_row_block__1jOvv",
+    "id": "",
+    "path": [
+     6,
+     0,
+     6,
+     0
+    ],
+    "top": 4635,
+    "h": 752
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "One view to rule them all: Guesty success stories",
+   "y": 5471,
+   "root": {
+    "tag": "SECTION",
+    "cls": "ReviewsCarouselBlock_reviews_carousel_block__F_i7y",
+    "id": "",
+    "path": [
+     6,
+     0,
+     7,
+     0
+    ],
+    "top": 5387,
+    "h": 827
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "FREQUENTLY ASKED QUESTIONS",
+   "y": 6278,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FaqsBlock_faqs_block__6IQ4h",
+    "id": "",
+    "path": [
+     6,
+     0,
+     9,
+     0
+    ],
+    "top": 6214,
+    "h": 929
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Here's what our customers needed to know before signing up",
+   "y": 6314,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FaqsBlock_faqs_block__6IQ4h",
+    "id": "",
+    "path": [
+     6,
+     0,
+     9,
+     0
+    ],
+    "top": 6214,
+    "h": 929
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Do I need a large property portfolio to use Guesty?",
+   "y": 6605,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FaqsBlock_faqs_block__6IQ4h",
+    "id": "",
+    "path": [
+     6,
+     0,
+     9,
+     0
+    ],
+    "top": 6214,
+    "h": 929
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "How much does it cost to get started?",
+   "y": 6719,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FaqsBlock_faqs_block__6IQ4h",
+    "id": "",
+    "path": [
+     6,
+     0,
+     9,
+     0
+    ],
+    "top": 6214,
+    "h": 929
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Do I need a big team?",
+   "y": 6833,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FaqsBlock_faqs_block__6IQ4h",
+    "id": "",
+    "path": [
+     6,
+     0,
+     9,
+     0
+    ],
+    "top": 6214,
+    "h": 929
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "What if I outgrow the platform?",
+   "y": 6947,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FaqsBlock_faqs_block__6IQ4h",
+    "id": "",
+    "path": [
+     6,
+     0,
+     9,
+     0
+    ],
+    "top": 6214,
+    "h": 929
+   }
+  }
+ ],
+ "fonts": [
+  "Figtree 300 900 normal",
+  "Copernicus 400 italic",
+  "PP Right Grotesk 500 normal",
+  "Inter 400 normal",
+  "Inter 600 normal"
+ ],
+ "generator": null,
+ "tech": {
+  "webflow": false,
+  "wfSite": null,
+  "next": false,
+  "nuxt": false,
+  "astro": false,
+  "gsap": false,
+  "scrollTrigger": false,
+  "lottie": false,
+  "swiper": false,
+  "jquery": false,
+  "splide": false,
+  "rive": false
+ },
+ "height": 8782
+}

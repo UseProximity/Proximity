@@ -1,0 +1,75 @@
+/* Source CSS rules that match this section (74 of 5486). Reference only. */
+@font-face { font-family: Figtree; font-style: normal; font-weight: 300 900; font-display: swap; src: url("https://www.guesty.com/_next/static/media/d9fef5bf2f64cf9a-s.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Figtree; font-style: normal; font-weight: 300 900; font-display: swap; src: url("../assets/88a8c258d6-de42cfb9a3b980ae-s.p.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Figtree Fallback"; src: local("Arial"); ascent-override: 94.32%; descent-override: 24.82%; line-gap-override: 0%; size-adjust: 100.72%; }
+.__variable_e2cc43 { --font-figtree: "Figtree","Figtree Fallback"; }
+@font-face { font-family: "PP Right Grotesk"; src: url("../assets/6e5493f94e-PPRightGrotesk-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+a, abbr, acronym, address, applet, article, aside, audio, b, big, blockquote, body, canvas, caption, center, cite, code, dd, del, details, dfn, div, dl, dt, em, embed, fieldset, figcaption, figure, footer, form, h1, h2, h3, h4, h5, h6, header, hgroup, html, i, iframe, img, ins, kbd, label, legend, li, mark, menu, nav, object, ol, output, p, pre, q, ruby, s, samp, section, small, span, strike, strong, sub, summary, sup, table, tbody, td, tfoot, th, thead, time, tr, tt, u, ul, var, video { margin: 0px; padding: 0px; border: 0px; font: inherit; vertical-align: baseline; }
+article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, section { display: block; }
+a { text-decoration: none; color: inherit; }
+*, ::after, ::before { box-sizing: border-box; }
+body { line-height: 1.5; font-family: var(--font-figtree),"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; background: rgb(255, 255, 255); color: rgb(16, 16, 16); font-size: 16px; }
+html { scroll-behavior: smooth; }
+.main_content { position: relative; min-height: 100vh; }
+.content_wrapper { position: relative; width: calc(100% - 192px); max-width: 1408px; margin: auto; }
+.main_content { --pageTextScale: 1; }
+@media (max-width: 1440px) { .content_wrapper { width: calc(100% - 128px); } }
+@media (max-width: 1024px) { .content_wrapper { width: calc(100% - 48px); } }
+.Button_button__5Fngg { position: relative; display: inline-flex; align-items: center; justify-content: center; border-radius: 30px; padding: 15px 29px; transition: background-color 0.26s, color 0.26s, border-color 0.26s; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; overflow: hidden; cursor: pointer; }
+.Button_button__5Fngg.Button_primary__swzAa { border-color: rgb(0, 122, 103); background-color: rgb(0, 122, 103); color: rgb(255, 255, 255); }
+.Button_button__5Fngg.Button_primary__swzAa:hover { border-color: rgb(0, 89, 75); background-color: rgb(0, 89, 75); }
+.Button_button__5Fngg.Button_with_arrow__2goz1 { padding: 15px 52px; }
+.Button_button__5Fngg.Button_with_arrow__2goz1:hover .Button_text__BqBkN { transform: translateX(-18px); }
+.Button_button__5Fngg.Button_with_arrow__2goz1:hover .Button_arrow__Pi_KL { transform: translateY(-50%); visibility: visible; opacity: 1; }
+.Button_button__5Fngg.Button_with_arrow__2goz1 .Button_arrow__Pi_KL { position: absolute; right: 34px; top: 50%; transform: translate(100%, -50%); visibility: hidden; opacity: 0; transition: visibility 0.26s, opacity 0.26s, transform 0.26s; height: 8px; width: auto; fill: currentcolor; }
+.Button_button__5Fngg.Button_with_arrow__2goz1 .Button_arrow__Pi_KL svg { display: block; height: 100%; width: auto; }
+.Button_button__5Fngg .Button_text__BqBkN { font-family: var(--font-figtree),"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; font-weight: 400; font-size: calc(var(--pageTextScale, 1)*17px); line-height: calc(var(--pageTextScale, 1)*26px); text-align: center; letter-spacing: 0px; transition: transform 0.26s; }
+@media (max-width: 1023px) { .Button_button__5Fngg { padding: 12px 30px; } }
+@media (max-width: 1023px) { .Button_button__5Fngg.Button_primary__swzAa:hover { border-color: rgb(0, 122, 103); background-color: rgb(0, 122, 103); } }
+@media (max-width: 1023px) { .Button_button__5Fngg.Button_primary__swzAa:active { background-color: rgb(0, 89, 75); } }
+@media (max-width: 1023px) { .Button_button__5Fngg.Button_with_arrow__2goz1 { padding: 12px 30px; } }
+@media (max-width: 1023px) { .Button_button__5Fngg.Button_with_arrow__2goz1:hover .Button_text__BqBkN { transform: translateX(0px); } }
+@media (max-width: 1023px) { .Button_button__5Fngg.Button_with_arrow__2goz1:hover .Button_arrow__Pi_KL { transform: translate(0px); } }
+@media (max-width: 1023px) { .Button_button__5Fngg.Button_with_arrow__2goz1 .Button_arrow__Pi_KL { display: none; } }
+.TestimonialRowCard_testimonial_row_card__K1iPl { position: relative; overflow: hidden; width: 100%; border: 0px; padding: 0px; background: rgba(0, 0, 0, 0); text-align: left; }
+.TestimonialRowCard_testimonial_row_card__K1iPl.TestimonialRowCard_w_bg__yxfk_ .TestimonialRowCard_shape_border__CIy9Q img { opacity: 0; }
+.TestimonialRowCard_testimonial_row_card__K1iPl .TestimonialRowCard_inner_height__196tH { position: relative; height: 262px; }
+.TestimonialRowCard_testimonial_row_card__K1iPl .TestimonialRowCard_bg_image__x7soq, .TestimonialRowCard_testimonial_row_card__K1iPl .TestimonialRowCard_bg_image_hover__4rxL1 { position: absolute; width: 100%; height: 100%; top: 0px; left: 0px; background-size: cover; background-position: 50% center; backface-visibility: hidden; transform: translateZ(0px); mask-size: cover; mask-position: center center; mask-repeat: no-repeat; mask-image: url("../assets/62e6c5a130-testimonial-card-shape-default-mask.svg"); will-change: opacity; transition: opacity 0.26s ease-out; }
+.TestimonialRowCard_testimonial_row_card__K1iPl .TestimonialRowCard_shape_border__CIy9Q { position: absolute; width: 100%; height: 100%; top: 0px; left: 0px; }
+.TestimonialRowCard_testimonial_row_card__K1iPl .TestimonialRowCard_shape_border__CIy9Q.TestimonialRowCard_on_m__QLp0X { display: none; }
+.TestimonialRowCard_testimonial_row_card__K1iPl .TestimonialRowCard_shape_border__CIy9Q svg { position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; object-fit: contain; }
+.TestimonialRowCard_testimonial_row_card__K1iPl .TestimonialRowCard_shape_border__CIy9Q img { object-fit: contain; }
+.TestimonialRowCard_testimonial_row_card__K1iPl .TestimonialRowCard_top_left_content__6rgfq { position: absolute; top: 22px; left: 40px; width: calc(100% - 64px); z-index: 3; }
+.TestimonialRowCard_testimonial_row_card__K1iPl .TestimonialRowCard_bottom_right_content__I_UGA { position: absolute; bottom: 22px; right: 22px; width: calc(100% - 64px); text-align: right; z-index: 3; }
+.TestimonialRowCard_testimonial_row_card__K1iPl .TestimonialRowCard_statistic__8x5Dt { font-family: "PP Right Grotesk", "Segoe UI", Roboto, Arial, sans-serif; font-weight: 500; font-size: calc(var(--pageTextScale, 1)*100px); line-height: calc(var(--pageTextScale, 1)*80px); letter-spacing: 0px; }
+.TestimonialRowCard_testimonial_row_card__K1iPl .TestimonialRowCard_description__ZinGn { font-family: var(--font-figtree),"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; font-weight: 400; font-size: calc(var(--pageTextScale, 1)*18px); line-height: calc(var(--pageTextScale, 1)*26.2px); letter-spacing: 0px; margin: 4px 0px 0px; }
+@media (max-width: 1023px) { .TestimonialRowCard_testimonial_row_card__K1iPl { width: auto; height: 220px; } }
+@media (max-width: 1023px) { .TestimonialRowCard_testimonial_row_card__K1iPl .TestimonialRowCard_inner_height__196tH { height: auto; display: none; } }
+@media (max-width: 1023px) { .TestimonialRowCard_testimonial_row_card__K1iPl .TestimonialRowCard_bg_image__x7soq, .TestimonialRowCard_testimonial_row_card__K1iPl .TestimonialRowCard_bg_image_hover__4rxL1 { mask-image: url("https://www.guesty.com/images/testimonial-card-shape-default-mask-m.svg"); } }
+@media (max-width: 1023px) { .TestimonialRowCard_testimonial_row_card__K1iPl .TestimonialRowCard_shape_border__CIy9Q.TestimonialRowCard_on_m__QLp0X { display: block; position: relative; height: 100%; width: auto; } }
+@media (max-width: 1023px) { .TestimonialRowCard_testimonial_row_card__K1iPl .TestimonialRowCard_shape_border__CIy9Q.TestimonialRowCard_on_m__QLp0X img { height: 100%; position: relative !important; width: auto !important; } }
+@media (max-width: 1023px) { .TestimonialRowCard_testimonial_row_card__K1iPl .TestimonialRowCard_shape_border__CIy9Q.TestimonialRowCard_on_d__pHR19 { display: none; } }
+@media (max-width: 1023px) { .TestimonialRowCard_testimonial_row_card__K1iPl .TestimonialRowCard_top_left_content__6rgfq { top: 20px; left: 20px; width: auto; } }
+@media (max-width: 1023px) { .TestimonialRowCard_testimonial_row_card__K1iPl .TestimonialRowCard_bottom_right_content__I_UGA { bottom: 20px; right: 20px; } }
+@media (max-width: 1023px) { .TestimonialRowCard_testimonial_row_card__K1iPl .TestimonialRowCard_statistic__8x5Dt { font-family: "PP Right Grotesk", "Segoe UI", Roboto, Arial, sans-serif; font-weight: 500; font-size: calc(var(--pageTextScale, 1)*60.5px); line-height: 0.8; letter-spacing: 0px; } }
+@media (max-width: 1023px) { .TestimonialRowCard_testimonial_row_card__K1iPl .TestimonialRowCard_description__ZinGn { font-family: var(--font-figtree),"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; font-weight: 400; font-size: calc(var(--pageTextScale, 1)*16px); line-height: 1.4; letter-spacing: 0px; margin: 4px 0px 0px; max-width: 142px; } }
+.TestimonialsRowBlock_testimonials_row_block__1jOvv { position: relative; padding: 106px 0px 154px; overflow: hidden; }
+.TestimonialsRowBlock_testimonials_row_block__1jOvv .TestimonialsRowBlock_top_row___mAIy { position: relative; display: flex; align-items: flex-end; justify-content: space-between; }
+.TestimonialsRowBlock_testimonials_row_block__1jOvv .TestimonialsRowBlock_top_row___mAIy .TestimonialsRowBlock_text_on_left__Fc2nj { position: relative; max-width: 980px; }
+.TestimonialsRowBlock_testimonials_row_block__1jOvv .TestimonialsRowBlock_top_row___mAIy .TestimonialsRowBlock_text_on_left__Fc2nj .TestimonialsRowBlock_label__FAAVn { font-family: var(--font-figtree),"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; font-weight: 400; font-size: calc(var(--pageTextScale, 1)*18px); line-height: calc(var(--pageTextScale, 1)*26px); letter-spacing: 0px; text-transform: uppercase; }
+.TestimonialsRowBlock_testimonials_row_block__1jOvv .TestimonialsRowBlock_top_row___mAIy .TestimonialsRowBlock_text_on_left__Fc2nj .TestimonialsRowBlock_headline__ytx1H { font-family: var(--font-figtree),"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; font-weight: 400; font-size: calc(var(--pageTextScale, 1)*56px); line-height: calc(var(--pageTextScale, 1)*58px); letter-spacing: -0.01em; margin-top: 10px; }
+.TestimonialsRowBlock_testimonials_row_block__1jOvv .TestimonialsRowBlock_top_row___mAIy .TestimonialsRowBlock_text_on_right__MGb1p { position: relative; flex-shrink: 0; }
+.TestimonialsRowBlock_testimonials_row_block__1jOvv .TestimonialsRowBlock_cards_row_wrapper__1trzq { position: relative; margin: 136px 0px 0px; width: 100%; cursor: grab; padding-left: calc(-704px + 50vw); padding-right: calc(-704px + 50vw); overflow: auto hidden; scrollbar-width: none; }
+.TestimonialsRowBlock_testimonials_row_block__1jOvv .TestimonialsRowBlock_cards_row__BvxWP { position: relative; width: max-content; display: flex; align-items: flex-start; justify-content: flex-start; gap: 28px; }
+.TestimonialsRowBlock_testimonials_row_block__1jOvv .TestimonialsRowBlock_cards_row__BvxWP .TestimonialsRowBlock_card_wrapper__zRjdj { position: relative; width: 450px; flex-shrink: 0; }
+@media (max-width: 1600px) { .TestimonialsRowBlock_testimonials_row_block__1jOvv .TestimonialsRowBlock_cards_row_wrapper__1trzq { padding-left: 96px; padding-right: 96px; } }
+@media (max-width: 1440px) { .TestimonialsRowBlock_testimonials_row_block__1jOvv .TestimonialsRowBlock_cards_row_wrapper__1trzq { padding-left: 64px; padding-right: 64px; } }
+@media (max-width: 1023px) { .TestimonialsRowBlock_testimonials_row_block__1jOvv { padding: 60px 0px; } }
+@media (max-width: 1023px) { .TestimonialsRowBlock_testimonials_row_block__1jOvv .TestimonialsRowBlock_top_row___mAIy { display: block; } }
+@media (max-width: 1023px) { .TestimonialsRowBlock_testimonials_row_block__1jOvv .TestimonialsRowBlock_top_row___mAIy .TestimonialsRowBlock_text_on_left__Fc2nj { width: 100%; } }
+@media (max-width: 1023px) { .TestimonialsRowBlock_testimonials_row_block__1jOvv .TestimonialsRowBlock_top_row___mAIy .TestimonialsRowBlock_text_on_left__Fc2nj .TestimonialsRowBlock_label__FAAVn { font-family: var(--font-figtree),"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; font-weight: 400; font-size: calc(var(--pageTextScale, 1)*14px); line-height: calc(var(--pageTextScale, 1)*20px); letter-spacing: 0px; } }
+@media (max-width: 1023px) { .TestimonialsRowBlock_testimonials_row_block__1jOvv .TestimonialsRowBlock_top_row___mAIy .TestimonialsRowBlock_text_on_left__Fc2nj .TestimonialsRowBlock_headline__ytx1H { font-family: var(--font-figtree),"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; font-weight: 400; font-size: calc(var(--pageTextScale, 1)*30px); line-height: calc(var(--pageTextScale, 1)*34px); letter-spacing: -0.01em; margin-top: 14px; max-width: 272px; } }
+@media (max-width: 1023px) { .TestimonialsRowBlock_testimonials_row_block__1jOvv .TestimonialsRowBlock_top_row___mAIy .TestimonialsRowBlock_text_on_right__MGb1p { width: 100%; margin-top: 20px; } }
+@media (max-width: 1023px) { .TestimonialsRowBlock_testimonials_row_block__1jOvv .TestimonialsRowBlock_cards_row_wrapper__1trzq { margin: 40px 0px 0px; display: block; padding-left: 24px; padding-right: 24px; } }
+@media (max-width: 1023px) { .TestimonialsRowBlock_testimonials_row_block__1jOvv .TestimonialsRowBlock_cards_row_wrapper__1trzq .TestimonialsRowBlock_cards_row__BvxWP { gap: 17px; overflow: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; } }
+@media (max-width: 1023px) { .TestimonialsRowBlock_testimonials_row_block__1jOvv .TestimonialsRowBlock_cards_row_wrapper__1trzq .TestimonialsRowBlock_cards_row__BvxWP .TestimonialsRowBlock_card_wrapper__zRjdj { width: auto; } }

@@ -1,0 +1,14 @@
+{
+ "url": "https://www.guesty.com/features/",
+ "selector": "section[class*='PlatformCoverBlock']",
+ "ancestors": [
+  "main.main_content",
+  "div.",
+  "section.wp-block-wrapper wp-block-guesty-platform-cover"
+ ],
+ "size": [
+  1440,
+  486
+ ],
+ "capturedAt": "2026-11-30T17:22:40.770Z"
+}

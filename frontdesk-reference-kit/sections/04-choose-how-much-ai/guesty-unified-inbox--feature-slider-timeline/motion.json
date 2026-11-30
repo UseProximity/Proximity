@@ -1,0 +1,460 @@
+[
+ {
+  "tag": "section",
+  "cls": "FeatureSliderTimelineBlock_feature_slider_timeline_block__JNpCj",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "content_wrapper",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_top_row__GEnG_",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_text_wrapper__C95vF",
+  "transition": "all"
+ },
+ {
+  "tag": "h2",
+  "cls": "FeatureSliderTimelineBlock_headline__74LO2",
+  "transition": "all"
+ },
+ {
+  "tag": "em",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "FeatureSliderTimelineBlock_text__6dxkB",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_timeline_wrapper__41W2k",
+  "transition": "all",
+  "inlineStyle": "--tl-offset:0px"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_timeline_item__mFjwf FeatureSliderTimelineBlock_n-0__wbG2E  Fea",
+  "transition": "opacity 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_number__eHJ21",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_line__O2xAr",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "FeatureSliderTimelineBlock_headline__74LO2",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "FeatureSliderTimelineBlock_caption__FnWtf",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_timeline_item__mFjwf undefined  ",
+  "transition": "opacity 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_number__eHJ21",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_line__O2xAr",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "FeatureSliderTimelineBlock_headline__74LO2",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "FeatureSliderTimelineBlock_caption__FnWtf",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_timeline_item__mFjwf FeatureSliderTimelineBlock_n-2__RMRm3  ",
+  "transition": "opacity 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_number__eHJ21",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_line__O2xAr",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "FeatureSliderTimelineBlock_headline__74LO2",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "FeatureSliderTimelineBlock_caption__FnWtf",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_timeline_item__mFjwf undefined  ",
+  "transition": "opacity 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_number__eHJ21",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_line__O2xAr",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "FeatureSliderTimelineBlock_headline__74LO2",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "FeatureSliderTimelineBlock_caption__FnWtf",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_arrows__cKUN1",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_arrow_wrapper__fLeEH FeatureSliderTimelineBlock_prev__LoOeD Fea",
+  "transition": "opacity 0.3s"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "circle",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_arrow_wrapper__fLeEH ",
+  "transition": "opacity 0.3s"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "circle",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_items_wrapper__3b7CP",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_items_container__2pbhF",
+  "transition": "transform 0.3s ease-in-out",
+  "willChange": "transform",
+  "inlineStyle": "transform:translate3d(-0px, 0, 0);transition:transform 0.3s ease-in-out"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_item__MFgyE FeatureSliderTimelineBlock_n-0__wbG2E",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_icon_wrapper__Gi6uL",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_text_wrapper__C95vF",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "FeatureSliderTimelineBlock_headline__74LO2",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "FeatureSliderTimelineBlock_description__cpEJ8",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_image_wrapper__IveQK",
+  "transition": "all"
+ },
+ {
+  "tag": "img",
+  "cls": "FeatureSliderTimelineBlock_on_desktop__sBcxx",
+  "transition": "all",
+  "inlineStyle": "color:transparent"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_item__MFgyE undefined",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_icon_wrapper__Gi6uL",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_text_wrapper__C95vF",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "FeatureSliderTimelineBlock_headline__74LO2",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "FeatureSliderTimelineBlock_description__cpEJ8",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_image_wrapper__IveQK",
+  "transition": "all"
+ },
+ {
+  "tag": "img",
+  "cls": "FeatureSliderTimelineBlock_on_desktop__sBcxx",
+  "transition": "all",
+  "inlineStyle": "color:transparent"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_item__MFgyE FeatureSliderTimelineBlock_n-2__RMRm3",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_icon_wrapper__Gi6uL",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_text_wrapper__C95vF",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "FeatureSliderTimelineBlock_headline__74LO2",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "FeatureSliderTimelineBlock_description__cpEJ8",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_image_wrapper__IveQK",
+  "transition": "all"
+ },
+ {
+  "tag": "img",
+  "cls": "FeatureSliderTimelineBlock_on_desktop__sBcxx",
+  "transition": "all",
+  "inlineStyle": "color:transparent"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_item__MFgyE undefined",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_icon_wrapper__Gi6uL",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_text_wrapper__C95vF",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "FeatureSliderTimelineBlock_headline__74LO2",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "FeatureSliderTimelineBlock_description__cpEJ8",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_image_wrapper__IveQK",
+  "transition": "all"
+ },
+ {
+  "tag": "img",
+  "cls": "FeatureSliderTimelineBlock_on_desktop__sBcxx",
+  "transition": "all",
+  "inlineStyle": "color:transparent"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_item__MFgyE undefined",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_icon_wrapper__Gi6uL",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_text_wrapper__C95vF",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "FeatureSliderTimelineBlock_headline__74LO2",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "FeatureSliderTimelineBlock_description__cpEJ8",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderTimelineBlock_image_wrapper__IveQK",
+  "transition": "all"
+ },
+ {
+  "tag": "img",
+  "cls": "FeatureSliderTimelineBlock_on_desktop__sBcxx",
+  "transition": "all",
+  "inlineStyle": "color:transparent"
+ }
+]

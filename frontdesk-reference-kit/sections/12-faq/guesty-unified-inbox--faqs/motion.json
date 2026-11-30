@@ -1,0 +1,323 @@
+[
+ {
+  "tag": "section",
+  "cls": "FaqsBlock_faqs_block__6IQ4h",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "content_wrapper",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_top_row__WwUC1",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "FaqsBlock_label__uexdK",
+  "transition": "all"
+ },
+ {
+  "tag": "h2",
+  "cls": "FaqsBlock_headline__MwR0k",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "em",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_faqs_list__l1QVH",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_item__wrdkK ",
+  "transition": "border-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_question_wrapper__xTkoq",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "FaqsBlock_question__rTTYy",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_plus___HFdq",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_line__O_HGx FaqsBlock_one__OP21_",
+  "transition": "transform 0.28s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_line__O_HGx FaqsBlock_two__cvNGA",
+  "transition": "transform 0.28s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_answer_wrapper__Rp87S",
+  "transition": "max-height 0.26s ease-out",
+  "inlineStyle": "max-height:0"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_answer__Z602t",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_item__wrdkK ",
+  "transition": "border-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_question_wrapper__xTkoq",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "FaqsBlock_question__rTTYy",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_plus___HFdq",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_line__O_HGx FaqsBlock_one__OP21_",
+  "transition": "transform 0.28s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_line__O_HGx FaqsBlock_two__cvNGA",
+  "transition": "transform 0.28s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_answer_wrapper__Rp87S",
+  "transition": "max-height 0.26s ease-out",
+  "inlineStyle": "max-height:0"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_answer__Z602t",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_item__wrdkK ",
+  "transition": "border-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_question_wrapper__xTkoq",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "FaqsBlock_question__rTTYy",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_plus___HFdq",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_line__O_HGx FaqsBlock_one__OP21_",
+  "transition": "transform 0.28s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_line__O_HGx FaqsBlock_two__cvNGA",
+  "transition": "transform 0.28s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_answer_wrapper__Rp87S",
+  "transition": "max-height 0.26s ease-out",
+  "inlineStyle": "max-height:0"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_answer__Z602t",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_item__wrdkK ",
+  "transition": "border-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_question_wrapper__xTkoq",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "FaqsBlock_question__rTTYy",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_plus___HFdq",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_line__O_HGx FaqsBlock_one__OP21_",
+  "transition": "transform 0.28s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_line__O_HGx FaqsBlock_two__cvNGA",
+  "transition": "transform 0.28s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_answer_wrapper__Rp87S",
+  "transition": "max-height 0.26s ease-out",
+  "inlineStyle": "max-height:0"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_answer__Z602t",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_item__wrdkK ",
+  "transition": "border-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_question_wrapper__xTkoq",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "FaqsBlock_question__rTTYy",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_plus___HFdq",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_line__O_HGx FaqsBlock_one__OP21_",
+  "transition": "transform 0.28s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_line__O_HGx FaqsBlock_two__cvNGA",
+  "transition": "transform 0.28s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_answer_wrapper__Rp87S",
+  "transition": "max-height 0.26s ease-out",
+  "inlineStyle": "max-height:0"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_answer__Z602t",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_item__wrdkK ",
+  "transition": "border-color 0.26s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_question_wrapper__xTkoq",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "FaqsBlock_question__rTTYy",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_plus___HFdq",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_line__O_HGx FaqsBlock_one__OP21_",
+  "transition": "transform 0.28s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_line__O_HGx FaqsBlock_two__cvNGA",
+  "transition": "transform 0.28s ease-out"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_answer_wrapper__Rp87S",
+  "transition": "max-height 0.26s ease-out",
+  "inlineStyle": "max-height:0"
+ },
+ {
+  "tag": "div",
+  "cls": "FaqsBlock_answer__Z602t",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "",
+  "transition": "all"
+ }
+]

@@ -1,0 +1,58 @@
+/* Source CSS rules that match this section (57 of 5486). Reference only. */
+@font-face { font-family: Figtree; font-style: normal; font-weight: 300 900; font-display: swap; src: url("https://www.guesty.com/_next/static/media/d9fef5bf2f64cf9a-s.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Figtree; font-style: normal; font-weight: 300 900; font-display: swap; src: url("../assets/88a8c258d6-de42cfb9a3b980ae-s.p.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Figtree Fallback"; src: local("Arial"); ascent-override: 94.32%; descent-override: 24.82%; line-gap-override: 0%; size-adjust: 100.72%; }
+.__variable_e2cc43 { --font-figtree: "Figtree","Figtree Fallback"; }
+@font-face { font-family: Copernicus; src: url("https://www.guesty.com/fonts/Copernicus-Book.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: Copernicus; src: url("../assets/cdf2fdffb2-Copernicus-BookItalic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: Copernicus; src: url("https://www.guesty.com/fonts/Copernicus-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: Copernicus; src: url("https://www.guesty.com/fonts/Copernicus-MediumItalic.woff2") format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
+a, abbr, acronym, address, applet, article, aside, audio, b, big, blockquote, body, canvas, caption, center, cite, code, dd, del, details, dfn, div, dl, dt, em, embed, fieldset, figcaption, figure, footer, form, h1, h2, h3, h4, h5, h6, header, hgroup, html, i, iframe, img, ins, kbd, label, legend, li, mark, menu, nav, object, ol, output, p, pre, q, ruby, s, samp, section, small, span, strike, strong, sub, summary, sup, table, tbody, td, tfoot, th, thead, time, tr, tt, u, ul, var, video { margin: 0px; padding: 0px; border: 0px; font: inherit; vertical-align: baseline; }
+article, aside, details, figcaption, figure, footer, header, hgroup, menu, nav, section { display: block; }
+*, ::after, ::before { box-sizing: border-box; }
+blockquote, q { quotes: none; }
+blockquote::after, blockquote::before, q::after, q::before { content: ""; }
+body { line-height: 1.5; font-family: var(--font-figtree),"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; background: rgb(255, 255, 255); color: rgb(16, 16, 16); font-size: 16px; }
+html { scroll-behavior: smooth; }
+.main_content { position: relative; min-height: 100vh; }
+.content_wrapper { position: relative; width: calc(100% - 192px); max-width: 1408px; margin: auto; }
+em { font-size: calc(var(--pageTextScale, 1)*55px); line-height: calc(var(--pageTextScale, 1)*60.5px); letter-spacing: -0.03em; }
+em, em.smaller { font-family: Copernicus, Georgia, "Times New Roman", serif; font-weight: 400; font-style: italic; }
+.main_content { --pageTextScale: 1; }
+@media (max-width: 1440px) { .content_wrapper { width: calc(100% - 128px); } }
+@media (max-width: 1024px) { .content_wrapper { width: calc(100% - 48px); } }
+@media (max-width: 1024px) { em { font-family: Copernicus, Georgia, "Times New Roman", serif; font-weight: 400; font-style: italic; font-size: calc(var(--pageTextScale, 1)*30px); line-height: calc(var(--pageTextScale, 1)*32px); letter-spacing: -0.01em; } }
+.ReviewCard_review_card__XP5Ar { position: relative; width: 400px; min-height: 429px; flex-shrink: 0; align-self: stretch; background-color: rgb(7, 44, 35); color: rgb(255, 255, 255); border-radius: 12px 12px 12px 30px; padding: 24px 24px 48px; }
+.ReviewCard_review_card__XP5Ar.ReviewCard_in_grid__cshzv { width: calc(33.3333% - 21.3333px); }
+.ReviewCard_review_card__XP5Ar .ReviewCard_avatar_person_info__WoE3O { position: relative; display: flex; align-items: flex-start; }
+.ReviewCard_review_card__XP5Ar .ReviewCard_avatar_person_info__WoE3O .ReviewCard_avatar__ElX__ { position: relative; width: 80px; height: 80px; border-radius: 50%; overflow: hidden; margin-right: 18px; background-size: cover; background-position: 50% center; background-repeat: no-repeat; }
+.ReviewCard_review_card__XP5Ar .ReviewCard_avatar_person_info__WoE3O .ReviewCard_person_info__mNxHA { position: relative; width: calc(100% - 98px); }
+.ReviewCard_review_card__XP5Ar .ReviewCard_avatar_person_info__WoE3O .ReviewCard_person_info__mNxHA .ReviewCard_name_company__lssSS { font-family: var(--font-figtree),"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; letter-spacing: -0.01em; font-size: 20px; line-height: 1.3; font-weight: 300; }
+.ReviewCard_review_card__XP5Ar .ReviewCard_avatar_person_info__WoE3O .ReviewCard_person_info__mNxHA .ReviewCard_name_company__lssSS .ReviewCard_name__n4TXZ { text-transform: uppercase; color: rgb(213, 242, 242); }
+.ReviewCard_review_card__XP5Ar .ReviewCard_avatar_person_info__WoE3O .ReviewCard_person_info__mNxHA .ReviewCard_location__eltiU { margin: 2px 0px 0px; font-family: var(--font-figtree),"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; line-height: calc(var(--pageTextScale, 1)*24.4px); letter-spacing: 0px; font-size: 15px; font-weight: 300; }
+.ReviewCard_review_card__XP5Ar .ReviewCard_testimonial__fC362 { font-family: var(--font-figtree),"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; font-weight: 300; letter-spacing: -0.01em; font-size: 19px; line-height: 26.6px; margin-top: 48px; }
+.ReviewCard_review_card__XP5Ar .ReviewCard_rating__utRI8 { position: absolute; right: 24px; bottom: 24px; display: flex; align-items: center; }
+.ReviewCard_review_card__XP5Ar .ReviewCard_rating__utRI8 svg { display: block; width: 27px; height: auto; }
+@media (max-width: 1023px) { .ReviewCard_review_card__XP5Ar { width: 73vw; min-width: 234px; min-height: 0px; border-radius: 6px 6px 6px 25px; padding: 16px 16px 48px; } }
+@media (max-width: 1023px) { .ReviewCard_review_card__XP5Ar .ReviewCard_avatar_person_info__WoE3O .ReviewCard_avatar__ElX__ { width: 50px; height: 50px; margin-right: 12.4px; background-size: cover; } }
+@media (max-width: 1023px) { .ReviewCard_review_card__XP5Ar .ReviewCard_avatar_person_info__WoE3O .ReviewCard_person_info__mNxHA { width: calc(100% - 62.4px); } }
+@media (max-width: 1023px) { .ReviewCard_review_card__XP5Ar .ReviewCard_avatar_person_info__WoE3O .ReviewCard_person_info__mNxHA .ReviewCard_name_company__lssSS { font-size: 16px; line-height: 22px; } }
+@media (max-width: 1023px) { .ReviewCard_review_card__XP5Ar .ReviewCard_avatar_person_info__WoE3O .ReviewCard_person_info__mNxHA .ReviewCard_location__eltiU { font-size: 12px; line-height: 18px; letter-spacing: 0px; } }
+@media (max-width: 1023px) { .ReviewCard_review_card__XP5Ar .ReviewCard_testimonial__fC362 { font-size: 14px; line-height: 18px; margin-top: 30px; } }
+@media (max-width: 1023px) { .ReviewCard_review_card__XP5Ar .ReviewCard_rating__utRI8 { right: 16px; bottom: 16px; } }
+@media (max-width: 1023px) { .ReviewCard_review_card__XP5Ar .ReviewCard_rating__utRI8 svg { width: 14px; } }
+.ReviewsCarouselBlock_reviews_carousel_block__F_i7y { position: relative; padding: 74px 0px 102px; background-color: rgb(247, 245, 242); }
+.ReviewsCarouselBlock_reviews_carousel_block__F_i7y .ReviewsCarouselBlock_top_row__cHA_K { position: relative; display: flex; align-items: flex-start; justify-content: space-between; }
+.ReviewsCarouselBlock_reviews_carousel_block__F_i7y .ReviewsCarouselBlock_top_row__cHA_K .ReviewsCarouselBlock_text_on_left__bCR2_ { position: relative; max-width: 680px; }
+.ReviewsCarouselBlock_reviews_carousel_block__F_i7y .ReviewsCarouselBlock_top_row__cHA_K .ReviewsCarouselBlock_text_on_left__bCR2_ .ReviewsCarouselBlock_headline__CVf8a { font-family: var(--font-figtree),"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; font-weight: 400; font-size: calc(var(--pageTextScale, 1)*56px); line-height: calc(var(--pageTextScale, 1)*58px); letter-spacing: -0.01em; margin-top: 10px; }
+.ReviewsCarouselBlock_reviews_carousel_block__F_i7y .ReviewsCarouselBlock_top_row__cHA_K .ReviewsCarouselBlock_awards__DRijI { position: relative; display: flex; align-items: flex-start; justify-content: flex-end; gap: 24px; }
+.ReviewsCarouselBlock_reviews_carousel_block__F_i7y .ReviewsCarouselBlock_cards_wrapper__ulJHx { position: relative; margin: 96px 0px 0px; display: flex; align-items: flex-start; justify-content: flex-start; flex-wrap: wrap; gap: 32px; }
+@media (max-width: 1520px) { .ReviewsCarouselBlock_reviews_carousel_block__F_i7y .ReviewsCarouselBlock_top_row__cHA_K .ReviewsCarouselBlock_awards__DRijI { gap: 20px; } }
+@media (max-width: 1400px) { .ReviewsCarouselBlock_reviews_carousel_block__F_i7y .ReviewsCarouselBlock_top_row__cHA_K .ReviewsCarouselBlock_text_on_left__bCR2_ .ReviewsCarouselBlock_headline__CVf8a br { display: none; } }
+@media (max-width: 1023px) { .ReviewsCarouselBlock_reviews_carousel_block__F_i7y { padding: 60px 0px; } }
+@media (max-width: 1023px) { .ReviewsCarouselBlock_reviews_carousel_block__F_i7y .ReviewsCarouselBlock_top_row__cHA_K { display: block; } }
+@media (max-width: 1023px) { .ReviewsCarouselBlock_reviews_carousel_block__F_i7y .ReviewsCarouselBlock_top_row__cHA_K .ReviewsCarouselBlock_text_on_left__bCR2_ { max-width: 100%; } }
+@media (max-width: 1023px) { .ReviewsCarouselBlock_reviews_carousel_block__F_i7y .ReviewsCarouselBlock_top_row__cHA_K .ReviewsCarouselBlock_text_on_left__bCR2_ .ReviewsCarouselBlock_headline__CVf8a { font-family: var(--font-figtree),"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; font-weight: 400; font-size: calc(var(--pageTextScale, 1)*30px); line-height: calc(var(--pageTextScale, 1)*34px); letter-spacing: -0.01em; margin-top: 14px; } }
+@media (max-width: 1023px) { .ReviewsCarouselBlock_reviews_carousel_block__F_i7y .ReviewsCarouselBlock_top_row__cHA_K .ReviewsCarouselBlock_awards__DRijI { position: relative; display: none; } }
+@media (max-width: 1023px) { .ReviewsCarouselBlock_reviews_carousel_block__F_i7y .ReviewsCarouselBlock_cards_wrapper__ulJHx { margin: 30px 0px 0px; display: flex; overflow: hidden; width: 100%; } }
+@media (max-width: 1023px) { .ReviewsCarouselBlock_reviews_carousel_block__F_i7y .ReviewsCarouselBlock_cards_wrapper__ulJHx > * { width: 73vw; min-width: 234px; flex-shrink: 0; } }

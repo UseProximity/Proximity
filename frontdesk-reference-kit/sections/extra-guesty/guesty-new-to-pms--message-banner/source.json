@@ -1,0 +1,14 @@
+{
+ "url": "https://www.guesty.com/new-to-pms/",
+ "selector": "section[class*='FeatureMessageBannerBlock']",
+ "ancestors": [
+  "main.main_content",
+  "div.",
+  "section.wp-block-wrapper wp-block-guesty-feature-message-banner"
+ ],
+ "size": [
+  1440,
+  569
+ ],
+ "capturedAt": "2026-11-30T17:12:14.142Z"
+}

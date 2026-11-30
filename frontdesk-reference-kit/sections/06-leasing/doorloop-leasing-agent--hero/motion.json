@@ -1,0 +1,222 @@
+[
+ {
+  "tag": "header",
+  "cls": "section_light-blue-gradient bg-shape",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "padding-global",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "padding-section-hero-light-gradient",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "container-large",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "features_template-hero-header",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "feature_template-hero-left",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "margin-bottom margin-16",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "breadcrumbs is-tablet-center",
+  "transition": "all"
+ },
+ {
+  "tag": "nav",
+  "cls": "breadcrumb-wrapper",
+  "transition": "all"
+ },
+ {
+  "tag": "ul",
+  "cls": "breadcrumb-list-wrap feature-list-wrap",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "breadcrumb-item feature-item",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "breadcrumb-text-link text-nav-blue",
+  "transition": "color 0.35s"
+ },
+ {
+  "tag": "div",
+  "cls": "breadcrum-right-border border-nav-600",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "breadcrumb-item feature-item",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "breadcrumb-text-link text-nav-blue",
+  "transition": "color 0.35s"
+ },
+ {
+  "tag": "div",
+  "cls": "breadcrum-right-border border-nav-600",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "breadcrumb-item feature-item",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "breadcrumb-text-link text-nav-blue",
+  "transition": "color 0.35s"
+ },
+ {
+  "tag": "li",
+  "cls": "breadcrumb-item feature-item",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "embed-a w-embed w-script",
+  "transition": "all"
+ },
+ {
+  "tag": "h1",
+  "cls": "dl_hero-title-2 text-color-brand-navy",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "max-width-530 no-auto-margin",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "dl_hero-subtext text-color-navy-600",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "demo-form-api-wrapper w-variant-3336b075-1ade-cd3e-b354-8947b8a7e8c1",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "header-content-3 w-form",
+  "transition": "all"
+ },
+ {
+  "tag": "form",
+  "cls": "demo-form-cta-2",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "api-hubspot-form-input w-variant-3336b075-1ade-cd3e-b354-8947b8a7e8c1",
+  "transition": "0.2s"
+ },
+ {
+  "tag": "div",
+  "cls": "demo-field cta-input-new w-variant-3336b075-1ade-cd3e-b354-8947b8a7e8c1",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "email-icon-3 grey w-variant-3336b075-1ade-cd3e-b354-8947b8a7e8c1 w-embed",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "g",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "input",
+  "cls": "demo-input-5 grey w-variant-3336b075-1ade-cd3e-b354-8947b8a7e8c1 w-input",
+  "transition": "all"
+ },
+ {
+  "tag": "input",
+  "cls": "api-form-submitt-button w-variant-3336b075-1ade-cd3e-b354-8947b8a7e8c1 w-button",
+  "transition": "0.2s"
+ },
+ {
+  "tag": "div",
+  "cls": "dl_hero-rating-block",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "text-size-20 text-color-navy-600",
+  "transition": "all"
+ },
+ {
+  "tag": "img",
+  "cls": "dl_hero-rating-icon",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "dl_hero-review-text-wrap",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "text-size-20 text-color-navy-600",
+  "transition": "all"
+ },
+ {
+  "tag": "img",
+  "cls": "dl_hero-review-site-icon",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "feature_image mar-left-right-auto",
+  "transition": "all"
+ },
+ {
+  "tag": "img",
+  "cls": "image-card mar-left-right-auto",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "video-wrapper",
+  "transition": "all"
+ }
+]

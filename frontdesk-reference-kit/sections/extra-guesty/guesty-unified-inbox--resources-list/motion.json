@@ -1,0 +1,262 @@
+[
+ {
+  "tag": "section",
+  "cls": "ResourcesListBlock_resources_list_block__2Mxi9",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "content_wrapper",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "ResourcesListBlock_top_row__z_naF",
+  "transition": "all"
+ },
+ {
+  "tag": "h2",
+  "cls": "ResourcesListBlock_headline__6pv2_",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "em",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "ResourcesListBlock_resources_list__xg1l4",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "ResourcesListBlock_item__1DUR_",
+  "transition": "background-color 0.26s ease-out, color 0.26s ease-out"
+ },
+ {
+  "tag": "h3",
+  "cls": "ResourcesListBlock_title__O2nTY",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "ResourcesListBlock_text__8gnNX",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "ResourcesListBlock_icon_wrapper___ZkVD",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "ResourcesListBlock_item__1DUR_",
+  "transition": "background-color 0.26s ease-out, color 0.26s ease-out"
+ },
+ {
+  "tag": "h3",
+  "cls": "ResourcesListBlock_title__O2nTY",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "ResourcesListBlock_text__8gnNX",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "ResourcesListBlock_icon_wrapper___ZkVD",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "ResourcesListBlock_item__1DUR_",
+  "transition": "background-color 0.26s ease-out, color 0.26s ease-out"
+ },
+ {
+  "tag": "h3",
+  "cls": "ResourcesListBlock_title__O2nTY",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "ResourcesListBlock_text__8gnNX",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "ResourcesListBlock_icon_wrapper___ZkVD",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "ResourcesListBlock_item__1DUR_",
+  "transition": "background-color 0.26s ease-out, color 0.26s ease-out"
+ },
+ {
+  "tag": "h3",
+  "cls": "ResourcesListBlock_title__O2nTY",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "ResourcesListBlock_text__8gnNX",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "ResourcesListBlock_icon_wrapper___ZkVD",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "ResourcesListBlock_item__1DUR_",
+  "transition": "background-color 0.26s ease-out, color 0.26s ease-out"
+ },
+ {
+  "tag": "h3",
+  "cls": "ResourcesListBlock_title__O2nTY",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "ResourcesListBlock_text__8gnNX",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "ResourcesListBlock_icon_wrapper___ZkVD",
+  "transition": "all"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ }
+]

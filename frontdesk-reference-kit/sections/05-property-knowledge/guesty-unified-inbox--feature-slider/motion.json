@@ -1,0 +1,211 @@
+[
+ {
+  "tag": "section",
+  "cls": "FeatureSliderBlock_feature_slider_block__C1GFt",
+  "transition": "all",
+  "inlineStyle": "background-color:#ffb4ad;color:#5f1632"
+ },
+ {
+  "tag": "div",
+  "cls": "content_wrapper",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderBlock_top_row__ugJn8",
+  "transition": "all"
+ },
+ {
+  "tag": "h2",
+  "cls": "FeatureSliderBlock_headline__KrGiv",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderBlock_buttons_wrapper___sNHQ",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderBlock_arrows__NuLYI",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderBlock_arrow_wrapper__56K5s FeatureSliderBlock_prev__llhNx FeatureSliderBlock_",
+  "transition": "opacity 0.3s",
+  "inlineStyle": "color:#fdd7d7"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "circle",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderBlock_arrow_wrapper__56K5s ",
+  "transition": "opacity 0.3s",
+  "inlineStyle": "color:#fdd7d7"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "circle",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderBlock_items_wrapper__SwwBt",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderBlock_items_container__NfgKB",
+  "transition": "margin-left 0.3s ease-in-out",
+  "inlineStyle": "margin-left:-0px;transition:margin-left 0.3s ease-in-out"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderBlock_item__Gdt2Y",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderBlock_icon_wrapper__wev4W",
+  "transition": "all"
+ },
+ {
+  "tag": "span",
+  "cls": "FeatureSliderBlock_number__o3nGw",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "FeatureSliderBlock_headline__KrGiv",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "FeatureSliderBlock_description__Q4PAa",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderBlock_item__Gdt2Y",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderBlock_icon_wrapper__wev4W",
+  "transition": "all"
+ },
+ {
+  "tag": "span",
+  "cls": "FeatureSliderBlock_number__o3nGw",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "FeatureSliderBlock_headline__KrGiv",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "FeatureSliderBlock_description__Q4PAa",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderBlock_item__Gdt2Y",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderBlock_icon_wrapper__wev4W",
+  "transition": "all"
+ },
+ {
+  "tag": "span",
+  "cls": "FeatureSliderBlock_number__o3nGw",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "FeatureSliderBlock_headline__KrGiv",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "FeatureSliderBlock_description__Q4PAa",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderBlock_item__Gdt2Y",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderBlock_icon_wrapper__wev4W",
+  "transition": "all"
+ },
+ {
+  "tag": "span",
+  "cls": "FeatureSliderBlock_number__o3nGw",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "FeatureSliderBlock_headline__KrGiv",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "FeatureSliderBlock_description__Q4PAa",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderBlock_item__Gdt2Y",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "FeatureSliderBlock_icon_wrapper__wev4W",
+  "transition": "all"
+ },
+ {
+  "tag": "span",
+  "cls": "FeatureSliderBlock_number__o3nGw",
+  "transition": "all"
+ },
+ {
+  "tag": "h3",
+  "cls": "FeatureSliderBlock_headline__KrGiv",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "FeatureSliderBlock_description__Q4PAa",
+  "transition": "all"
+ }
+]

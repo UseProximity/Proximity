@@ -1,0 +1,10 @@
+{
+ "url": "https://www.guesty.com/features/unified-inbox/",
+ "selector": "footer[class*='Footer_footer']",
+ "ancestors": [],
+ "size": [
+  1440,
+  1616
+ ],
+ "capturedAt": "2026-11-30T17:12:35.669Z"
+}

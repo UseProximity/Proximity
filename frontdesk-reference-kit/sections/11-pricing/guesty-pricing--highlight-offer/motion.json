@@ -1,0 +1,434 @@
+[
+ {
+  "tag": "section",
+  "cls": "HighlightOfferBlock_highlight_offer_block__OTMAe",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "content_wrapper",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "HighlightOfferBlock_inner_wrapper__1Qdlt",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "HighlightOfferBlock_text_on_left__QiIaL",
+  "transition": "all"
+ },
+ {
+  "tag": "h2",
+  "cls": "HighlightOfferBlock_headline__nvo1l",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "em",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "br",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "HighlightOfferBlock_text_wrapper__19jMU",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "HighlightOfferBlock_subtitle__9xCz9",
+  "transition": "all"
+ },
+ {
+  "tag": "p",
+  "cls": "HighlightOfferBlock_text__MOJQW",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "HighlightOfferBlock_button_wrapper__P5AJX",
+  "transition": "all"
+ },
+ {
+  "tag": "a",
+  "cls": "Button_button__5Fngg Button_primary__swzAa Button_with_arrow__2goz1 cta-hero-en",
+  "transition": "background-color 0.26s, color 0.26s, border-color 0.26s"
+ },
+ {
+  "tag": "span",
+  "cls": "Button_text__BqBkN",
+  "transition": "transform 0.26s"
+ },
+ {
+  "tag": "span",
+  "cls": "Button_arrow__Pi_KL",
+  "transition": "visibility 0.26s, opacity 0.26s, transform 0.26s"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "HighlightOfferBlock_bundle_wrapper__0Y9_O ",
+  "transition": "all",
+  "inlineStyle": "border-top-color:#5f1632"
+ },
+ {
+  "tag": "div",
+  "cls": "HighlightOfferBlock_bundle_header__KA265",
+  "transition": "all",
+  "inlineStyle": "color:#5f1632"
+ },
+ {
+  "tag": "p",
+  "cls": "HighlightOfferBlock_bundle_title__NSKWR",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "HighlightOfferBlock_bundle_content__Gl0Qj",
+  "transition": "all"
+ },
+ {
+  "tag": "ul",
+  "cls": "HighlightOfferBlock_bundle_bullets__36zF7",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "HighlightOfferBlock_bundle_bullet__LH8mM ",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "HighlightOfferBlock_icon_wrapper__42RuA",
+  "transition": "all",
+  "inlineStyle": "color:#5f1632"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "circle",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "span",
+  "cls": "HighlightOfferBlock_text__MOJQW",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "HighlightOfferBlock_bundle_bullet__LH8mM ",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "HighlightOfferBlock_icon_wrapper__42RuA",
+  "transition": "all",
+  "inlineStyle": "color:#5f1632"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "circle",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "span",
+  "cls": "HighlightOfferBlock_text__MOJQW",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "HighlightOfferBlock_bundle_bullet__LH8mM ",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "HighlightOfferBlock_icon_wrapper__42RuA",
+  "transition": "all",
+  "inlineStyle": "color:#5f1632"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "circle",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "span",
+  "cls": "HighlightOfferBlock_text__MOJQW",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "HighlightOfferBlock_bundle_bullet__LH8mM HighlightOfferBlock_hom__CgSu3",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "HighlightOfferBlock_icon_wrapper__42RuA",
+  "transition": "all",
+  "inlineStyle": "color:#5f1632"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "circle",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "span",
+  "cls": "HighlightOfferBlock_text__MOJQW",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "HighlightOfferBlock_bundle_bullet__LH8mM HighlightOfferBlock_hom__CgSu3",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "HighlightOfferBlock_icon_wrapper__42RuA",
+  "transition": "all",
+  "inlineStyle": "color:#5f1632"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "circle",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "span",
+  "cls": "HighlightOfferBlock_text__MOJQW",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "HighlightOfferBlock_bundle_bullet__LH8mM HighlightOfferBlock_hom__CgSu3",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "HighlightOfferBlock_icon_wrapper__42RuA",
+  "transition": "all",
+  "inlineStyle": "color:#5f1632"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "circle",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "span",
+  "cls": "HighlightOfferBlock_text__MOJQW",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "HighlightOfferBlock_bundle_bullet__LH8mM HighlightOfferBlock_hom__CgSu3",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "HighlightOfferBlock_icon_wrapper__42RuA",
+  "transition": "all",
+  "inlineStyle": "color:#5f1632"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "circle",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "span",
+  "cls": "HighlightOfferBlock_text__MOJQW",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "HighlightOfferBlock_bundle_bullet__LH8mM HighlightOfferBlock_hom__CgSu3",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "HighlightOfferBlock_icon_wrapper__42RuA",
+  "transition": "all",
+  "inlineStyle": "color:#5f1632"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "circle",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "span",
+  "cls": "HighlightOfferBlock_text__MOJQW",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "HighlightOfferBlock_divider__UE3lj",
+  "transition": "all"
+ },
+ {
+  "tag": "ul",
+  "cls": "HighlightOfferBlock_bundle_bullets__36zF7",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "HighlightOfferBlock_bundle_bullet__LH8mM HighlightOfferBlock_hom__CgSu3",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "HighlightOfferBlock_icon_wrapper__42RuA",
+  "transition": "all",
+  "inlineStyle": "color:#5f1632"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "circle",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "span",
+  "cls": "HighlightOfferBlock_text__MOJQW",
+  "transition": "all"
+ },
+ {
+  "tag": "li",
+  "cls": "HighlightOfferBlock_bundle_bullet__LH8mM HighlightOfferBlock_hom__CgSu3",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "HighlightOfferBlock_icon_wrapper__42RuA",
+  "transition": "all",
+  "inlineStyle": "color:#5f1632"
+ },
+ {
+  "tag": "svg",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "circle",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "path",
+  "cls": "",
+  "transition": "all"
+ },
+ {
+  "tag": "span",
+  "cls": "HighlightOfferBlock_text__MOJQW",
+  "transition": "all"
+ }
+]

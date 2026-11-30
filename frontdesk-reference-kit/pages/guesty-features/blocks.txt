@@ -1,0 +1,6 @@
+SECTION.wp-block-wrapper wp-block-guesty-platform-categories-menu
+SECTION.wp-block-wrapper wp-block-guesty-platform-cover
+SECTION.PlatformCoverBlock_platform_cover__G_lrc
+SECTION.wp-block-wrapper wp-block-guesty-platform-body
+SECTION.PlatformBodyBlock_platform_outer_wrapper__kEhYy
+SCRIPT.

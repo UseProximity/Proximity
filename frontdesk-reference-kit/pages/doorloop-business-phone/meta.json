@@ -1,0 +1,433 @@
+{
+ "slug": "doorloop-business-phone",
+ "url": "https://www.doorloop.com/features/business-phone",
+ "capturedAt": "2026-11-30T17:07:17.295Z",
+ "title": "Business Phone for Property Management | DoorLoop",
+ "outline": [
+  {
+   "tag": "H1",
+   "text": "A business line that knows who's calling",
+   "y": 219,
+   "root": {
+    "tag": "HEADER",
+    "cls": "section_light-blue-gradient bg-shape",
+    "id": "",
+    "path": [
+     1,
+     2,
+     0
+    ],
+    "top": 0,
+    "h": 761
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "The line that answers itself",
+   "y": 1045,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_ai-agents",
+    "id": "",
+    "path": [
+     1,
+     2,
+     1
+    ],
+    "top": 761,
+    "h": 820
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "The whole conversation, in one place",
+   "y": 1581,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section-feature",
+    "id": "",
+    "path": [
+     1,
+     2,
+     2
+    ],
+    "top": 1581,
+    "h": 1634
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Know who's calling before you answer",
+   "y": 2279,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section-feature",
+    "id": "",
+    "path": [
+     1,
+     2,
+     2
+    ],
+    "top": 1581,
+    "h": 1634
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Routed to the right person",
+   "y": 2279,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section-feature",
+    "id": "",
+    "path": [
+     1,
+     2,
+     2
+    ],
+    "top": 1581,
+    "h": 1634
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Calls and texts on one record",
+   "y": 2954,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section-feature",
+    "id": "",
+    "path": [
+     1,
+     2,
+     2
+    ],
+    "top": 1581,
+    "h": 1634
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Your number, your team's number",
+   "y": 2954,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section-feature",
+    "id": "",
+    "path": [
+     1,
+     2,
+     2
+    ],
+    "top": 1581,
+    "h": 1634
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Why DoorLoop?",
+   "y": 3215,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_why-doorloop",
+    "id": "",
+    "path": [
+     1,
+     2,
+     3
+    ],
+    "top": 3215,
+    "h": 485
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Surprisingly simple",
+   "y": 3442,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_why-doorloop",
+    "id": "",
+    "path": [
+     1,
+     2,
+     3
+    ],
+    "top": 3215,
+    "h": 485
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Secure & trusted",
+   "y": 3442,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_why-doorloop",
+    "id": "",
+    "path": [
+     1,
+     2,
+     3
+    ],
+    "top": 3215,
+    "h": 485
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Built for growth",
+   "y": 3442,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_why-doorloop",
+    "id": "",
+    "path": [
+     1,
+     2,
+     3
+    ],
+    "top": 3215,
+    "h": 485
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "The DoorLoop Effect",
+   "y": 3939,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_doorloop-effect background-color-brand-light-blue",
+    "id": "",
+    "path": [
+     1,
+     2,
+     4
+    ],
+    "top": 3701,
+    "h": 717
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "On-Time Payments",
+   "y": 3997,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_doorloop-effect background-color-brand-light-blue",
+    "id": "",
+    "path": [
+     1,
+     2,
+     4
+    ],
+    "top": 3701,
+    "h": 717
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Up to",
+   "y": 3846,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_doorloop-effect background-color-brand-light-blue",
+    "id": "",
+    "path": [
+     1,
+     2,
+     4
+    ],
+    "top": 3701,
+    "h": 717
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Tenant Questions Resolved by DoorLoop AI",
+   "y": 3940,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_doorloop-effect background-color-brand-light-blue",
+    "id": "",
+    "path": [
+     1,
+     2,
+     4
+    ],
+    "top": 3701,
+    "h": 717
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Tenant Satisfaction",
+   "y": 4213,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_doorloop-effect background-color-brand-light-blue",
+    "id": "",
+    "path": [
+     1,
+     2,
+     4
+    ],
+    "top": 3701,
+    "h": 717
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Higher Occupancy",
+   "y": 4213,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_doorloop-effect background-color-brand-light-blue",
+    "id": "",
+    "path": [
+     1,
+     2,
+     4
+    ],
+    "top": 3701,
+    "h": 717
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Hear from our customers",
+   "y": 4529,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_testimonials",
+    "id": "",
+    "path": [
+     1,
+     2,
+     7
+    ],
+    "top": 4417,
+    "h": 727
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Your questions answered",
+   "y": 5144,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_feature-gradient background_is-gray",
+    "id": "",
+    "path": [
+     1,
+     2,
+     8
+    ],
+    "top": 5144,
+    "h": 428
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "What is a business phone for property management?",
+   "y": 5285,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_feature-gradient background_is-gray",
+    "id": "",
+    "path": [
+     1,
+     2,
+     8
+    ],
+    "top": 5144,
+    "h": 428
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "What happens to calls after hours?",
+   "y": 5413,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_feature-gradient background_is-gray",
+    "id": "",
+    "path": [
+     1,
+     2,
+     8
+    ],
+    "top": 5144,
+    "h": 428
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Do I still need to give out my personal number?",
+   "y": 5285,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_feature-gradient background_is-gray",
+    "id": "",
+    "path": [
+     1,
+     2,
+     8
+    ],
+    "top": 5144,
+    "h": 428
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Are calls and texts logged?",
+   "y": 5413,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_feature-gradient background_is-gray",
+    "id": "",
+    "path": [
+     1,
+     2,
+     8
+    ],
+    "top": 5144,
+    "h": 428
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Serious about property management?",
+   "y": 5700,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_cta-component",
+    "id": "",
+    "path": [
+     1,
+     2,
+     10
+    ],
+    "top": 5572,
+    "h": 455
+   }
+  }
+ ],
+ "fonts": [],
+ "generator": null,
+ "tech": {
+  "webflow": true,
+  "wfSite": "5f073e32d304276cc8b4ff30",
+  "next": false,
+  "nuxt": false,
+  "astro": false,
+  "gsap": false,
+  "scrollTrigger": false,
+  "lottie": false,
+  "swiper": false,
+  "jquery": true,
+  "splide": false,
+  "rive": false
+ },
+ "height": 7114
+}

@@ -1,0 +1,562 @@
+{
+ "slug": "hospitable-inboxai",
+ "url": "https://hospitable.com/features/inboxai",
+ "capturedAt": "2026-11-30T17:07:03.598Z",
+ "title": "Inbox AI | Hospitable",
+ "outline": [
+  {
+   "tag": "H3",
+   "text": "How Ready Set Stay scales 140 homes across Victoria with Hospitable",
+   "y": 123,
+   "root": {
+    "tag": "DIV",
+    "cls": "framer-krp4e6-container",
+    "id": "JOyPlpU7Z-krp4e6",
+    "path": [
+     1,
+     1,
+     1
+    ],
+    "top": 0,
+    "h": 900
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "We are hiring! Come shape the future of hosting with us",
+   "y": 124,
+   "root": {
+    "tag": "DIV",
+    "cls": "framer-krp4e6-container",
+    "id": "JOyPlpU7Z-krp4e6",
+    "path": [
+     1,
+     1,
+     1
+    ],
+    "top": 0,
+    "h": 900
+   }
+  },
+  {
+   "tag": "H1",
+   "text": "Inbox AI that sounds like you",
+   "y": 377,
+   "root": {
+    "tag": "DIV",
+    "cls": "framer-rgnpvb",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     0,
+     0
+    ],
+    "top": 96,
+    "h": 535
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Watch Inbox AI in action",
+   "y": 751,
+   "root": {
+    "tag": "DIV",
+    "cls": "framer-1knun90",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     1
+    ],
+    "top": 631,
+    "h": 1168
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Suggest with AI",
+   "y": 2018,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-1y2cvvl",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     2
+    ],
+    "top": 1799,
+    "h": 2332
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Improve with AI",
+   "y": 2783,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-1y2cvvl",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     2
+    ],
+    "top": 1799,
+    "h": 2332
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Voice to text with smart formatting",
+   "y": 3472,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-1y2cvvl",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     2
+    ],
+    "top": 1799,
+    "h": 2332
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Auto Reply (on your terms)",
+   "y": 4355,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-PXQlw framer-q0wbkw framer-v-q0wbkw",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     4,
+     0,
+     0
+    ],
+    "top": 4235,
+    "h": 577
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Enable instant replies, delay mode, or after-hours only",
+   "y": 4604,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-PXQlw framer-q0wbkw framer-v-q0wbkw",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     4,
+     0,
+     0
+    ],
+    "top": 4235,
+    "h": 577
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Stay in control, auto replies won’t send in old threads",
+   "y": 4604,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-PXQlw framer-q0wbkw framer-v-q0wbkw",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     4,
+     0,
+     0
+    ],
+    "top": 4235,
+    "h": 577
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Works in the Hospitable web app and on mobile",
+   "y": 4604,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-PXQlw framer-q0wbkw framer-v-q0wbkw",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     4,
+     0,
+     0
+    ],
+    "top": 4235,
+    "h": 577
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Inquiry drafts, ready to go",
+   "y": 5167,
+   "root": {
+    "tag": "DIV",
+    "cls": "framer-13tt7cg",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     5,
+     0,
+     0
+    ],
+    "top": 4932,
+    "h": 720
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Knowledge Hub integration",
+   "y": 5856,
+   "root": {
+    "tag": "DIV",
+    "cls": "framer-xtj8ke",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     5,
+     0,
+     1
+    ],
+    "top": 5652,
+    "h": 720
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "AI Guest Summary",
+   "y": 6644,
+   "root": {
+    "tag": "DIV",
+    "cls": "framer-y8xvio",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     5,
+     0,
+     2
+    ],
+    "top": 6372,
+    "h": 720
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Language support",
+   "y": 7349,
+   "root": {
+    "tag": "DIV",
+    "cls": "framer-1kv3kgi",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     5,
+     0,
+     3
+    ],
+    "top": 7092,
+    "h": 720
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Common questions",
+   "y": 7992,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-bui6c framer-PaIzt framer-1n0i69q framer-v-1n0i69q",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     6,
+     0,
+     0,
+     0
+    ],
+    "top": 7992,
+    "h": 557
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "What is Inbox AI in Hospitable?",
+   "y": 8117,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-bui6c framer-PaIzt framer-1n0i69q framer-v-1n0i69q",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     6,
+     0,
+     0,
+     0
+    ],
+    "top": 7992,
+    "h": 557
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Does Inbox AI send messages automatically?",
+   "y": 8193,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-bui6c framer-PaIzt framer-1n0i69q framer-v-1n0i69q",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     6,
+     0,
+     0,
+     0
+    ],
+    "top": 7992,
+    "h": 557
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "How does Inbox AI know what to say to guests?",
+   "y": 8269,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-bui6c framer-PaIzt framer-1n0i69q framer-v-1n0i69q",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     6,
+     0,
+     0,
+     0
+    ],
+    "top": 7992,
+    "h": 557
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Can Inbox AI handle messages in different languages?",
+   "y": 8345,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-bui6c framer-PaIzt framer-1n0i69q framer-v-1n0i69q",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     6,
+     0,
+     0,
+     0
+    ],
+    "top": 7992,
+    "h": 557
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "What information does Inbox AI show about guests?",
+   "y": 8421,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-bui6c framer-PaIzt framer-1n0i69q framer-v-1n0i69q",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     6,
+     0,
+     0,
+     0
+    ],
+    "top": 7992,
+    "h": 557
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Is Inbox AI available on mobile?",
+   "y": 8497,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-bui6c framer-PaIzt framer-1n0i69q framer-v-1n0i69q",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     6,
+     0,
+     0,
+     0
+    ],
+    "top": 7992,
+    "h": 557
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Inbox help that actually helps",
+   "y": 8769,
+   "root": {
+    "tag": "SECTION",
+    "cls": "framer-JS50u framer-PaIzt framer-SghGx framer-97KKv framer-2s9h2n framer-v-2s9h2n",
+    "id": "",
+    "path": [
+     1,
+     1,
+     3,
+     0,
+     7,
+     0,
+     0
+    ],
+    "top": 8669,
+    "h": 461
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Product",
+   "y": 9278,
+   "root": {
+    "tag": "DIV",
+    "cls": "ssr-variant hidden-tx36j5 hidden-zvycms",
+    "id": "",
+    "path": [
+     1,
+     1,
+     6
+    ],
+    "top": 0,
+    "h": 0
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Resources",
+   "y": 9278,
+   "root": {
+    "tag": "DIV",
+    "cls": "ssr-variant hidden-tx36j5 hidden-zvycms",
+    "id": "",
+    "path": [
+     1,
+     1,
+     6
+    ],
+    "top": 0,
+    "h": 0
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Company",
+   "y": 9278,
+   "root": {
+    "tag": "DIV",
+    "cls": "ssr-variant hidden-tx36j5 hidden-zvycms",
+    "id": "",
+    "path": [
+     1,
+     1,
+     6
+    ],
+    "top": 0,
+    "h": 0
+   }
+  }
+ ],
+ "fonts": [
+  "TT Norms Pro Medium 500 normal",
+  "TTNormsPro-Rg-latin-no-hinting Regular 400 normal",
+  "TTNormsPro-DmBd-latin Regular 600 normal",
+  "TTNormsPro_normal_normal_400 Regular 400 normal",
+  "TTNormsPro-Md-latin-no-hinting Regular 500 normal",
+  "TT Norms Pro DemiBold 600 normal",
+  "TT Norms Pro Medium Placeholder normal normal",
+  "TTNormsPro-Rg-latin-no-hinting Regular Placeholder normal normal",
+  "TTNormsPro-DmBd-latin Regular Placeholder normal normal",
+  "TTNormsPro_normal_normal_400 Regular Placeholder normal normal",
+  "TTNormsPro-Md-latin-no-hinting Regular Placeholder normal normal",
+  "TT Norms Pro DemiBold Placeholder normal normal"
+ ],
+ "generator": "Framer b01dfd3",
+ "tech": {
+  "webflow": false,
+  "wfSite": null,
+  "next": false,
+  "nuxt": false,
+  "astro": false,
+  "gsap": false,
+  "scrollTrigger": false,
+  "lottie": false,
+  "swiper": false,
+  "jquery": false,
+  "splide": false,
+  "rive": false
+ },
+ "height": 10573
+}

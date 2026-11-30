@@ -1,0 +1,18 @@
+{
+ "url": "https://hospitable.com/personas/hosts",
+ "selector": "text:Syncs with closest [data-framer-name='Desktop'],[data-framer-name='Content']",
+ "ancestors": [
+  "div.",
+  "div.framer-x7Zx6 framer-1h83vpr",
+  "div.framer-yXWy4 framer-OourX framer-aDFUy framer-97KKv framer-P",
+  "main.framer-wplhwv",
+  "div.ssr-variant hidden-lekn4e hidden-1xy9b",
+  "div.framer-r2g5ti-container",
+  "section.framer-PqaQi framer-OourX framer-9udji9 framer-v-9udji9"
+ ],
+ "size": [
+  1284,
+  687
+ ],
+ "capturedAt": "2026-11-30T17:11:43.279Z"
+}

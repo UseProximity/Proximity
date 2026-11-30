@@ -1,0 +1,280 @@
+[
+ {
+  "tag": "section",
+  "cls": "framer-PXQlw framer-q0wbkw framer-v-q0wbkw",
+  "transition": "all",
+  "inlineStyle": "width: 100%; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1ldai8d",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-oe5hv1-container",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-gHr3F framer-SghGx framer-PaIzt framer-qLIZb framer-OourX framer-aDFUy framer-1osvv",
+  "transition": "all",
+  "inlineStyle": "max-width: 100%; width: 100%; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-xzxbqa",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-19bzs7i",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-15hiv7w",
+  "transition": "all",
+  "inlineStyle": "--extracted-1of0zx5: var(--variable-reference-jK3s_JHRP-BgywQKYTE); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; --variable-reference-jK3s_JHRP-BgywQKYTE: rgb("
+ },
+ {
+  "tag": "h2",
+  "cls": "framer-text framer-styles-preset-nzyozk",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment: center; --framer-text-color: var(--extracted-1of0zx5, var(--variable-reference-jK3s_JHRP-BgywQKYTE));"
+ },
+ {
+  "tag": "strong",
+  "cls": "framer-text",
+  "transition": "all"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-trlini",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-noqum0",
+  "transition": "all",
+  "inlineStyle": "--extracted-r6o4lv: var(--variable-reference-IKnZkyicG-BgywQKYTE); --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; --framer-paragraph-spacing: 0px; --variable-ref"
+ },
+ {
+  "tag": "p",
+  "cls": "framer-text framer-styles-preset-1l5bp5r",
+  "transition": "all",
+  "inlineStyle": "--framer-text-alignment: center; --framer-text-color: var(--extracted-r6o4lv, var(--variable-reference-IKnZkyicG-BgywQKYTE));"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-ls3t0q",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1hesgv0-container",
+  "transition": "all",
+  "willChange": "transform",
+  "inlineStyle": "will-change: transform; opacity: 1; transform: none;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-dkdfR framer-1qxcatj framer-v-1qxcatj",
+  "transition": "all",
+  "inlineStyle": "--border-bottom-width: 1px; --border-color: var(--token-cf8bae7a-4d18-4f29-9437-d6aab6771885, rgba(34, 34, 34, 0.1)); --border-left-width: 1px; --border-right-width: 1px; --border-style: solid; --bord"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-yznvml",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-xzbynl",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-ZRyD3 framer-1u5b22a",
+  "transition": "all",
+  "inlineStyle": "--m2ki45: var(--token-daf97c2e-3615-4fc6-819b-d0d9f369a716, rgb(225, 41, 90)); opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1ug22pu-container",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1qGPF framer-1VrPP framer-pKJb5 framer-Gro8Q framer-DfqpO framer-aDFUy framer-SghGx",
+  "transition": "all",
+  "inlineStyle": "width: 100%; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-ely66v",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-qnezcn",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-zrzk9t",
+  "transition": "all",
+  "inlineStyle": "justify-content: center; --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; --variable-reference-PkTEFCbh3-xXAWhgrbF: rgb(0, 0, 0); --extracted-1of0zx5: var(--variab"
+ },
+ {
+  "tag": "h2",
+  "cls": "framer-text framer-styles-preset-126dnby",
+  "transition": "all",
+  "inlineStyle": "--framer-text-color: var(--extracted-1of0zx5, var(--variable-reference-PkTEFCbh3-xXAWhgrbF));"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1xyim46-container",
+  "transition": "all",
+  "willChange": "transform",
+  "inlineStyle": "will-change: transform; opacity: 1; transform: none;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-dkdfR framer-1qxcatj framer-v-1qxcatj",
+  "transition": "all",
+  "inlineStyle": "--border-bottom-width: 1px; --border-color: var(--token-cf8bae7a-4d18-4f29-9437-d6aab6771885, rgba(34, 34, 34, 0.1)); --border-left-width: 1px; --border-right-width: 1px; --border-style: solid; --bord"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-yznvml",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-xzbynl",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-4Zs7Q framer-1u5b22a",
+  "transition": "all",
+  "inlineStyle": "--m2ki45: var(--token-daf97c2e-3615-4fc6-819b-d0d9f369a716, rgb(225, 41, 90)); opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1ug22pu-container",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1qGPF framer-1VrPP framer-pKJb5 framer-Gro8Q framer-DfqpO framer-aDFUy framer-SghGx",
+  "transition": "all",
+  "inlineStyle": "width: 100%; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-ely66v",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-qnezcn",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-zrzk9t",
+  "transition": "all",
+  "inlineStyle": "justify-content: center; --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; --variable-reference-PkTEFCbh3-xXAWhgrbF: rgb(0, 0, 0); --extracted-1of0zx5: var(--variab"
+ },
+ {
+  "tag": "h2",
+  "cls": "framer-text framer-styles-preset-126dnby",
+  "transition": "all",
+  "inlineStyle": "--framer-text-color: var(--extracted-1of0zx5, var(--variable-reference-PkTEFCbh3-xXAWhgrbF));"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-uqypno-container",
+  "transition": "all",
+  "willChange": "transform",
+  "inlineStyle": "will-change: transform; opacity: 1; transform: none;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-dkdfR framer-1qxcatj framer-v-1qxcatj",
+  "transition": "all",
+  "inlineStyle": "--border-bottom-width: 1px; --border-color: var(--token-cf8bae7a-4d18-4f29-9437-d6aab6771885, rgba(34, 34, 34, 0.1)); --border-left-width: 1px; --border-right-width: 1px; --border-style: solid; --bord"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-yznvml",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-xzbynl",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-Yaree framer-1u5b22a",
+  "transition": "all",
+  "inlineStyle": "--m2ki45: var(--token-daf97c2e-3615-4fc6-819b-d0d9f369a716, rgb(225, 41, 90)); opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1ug22pu-container",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-1qGPF framer-1VrPP framer-pKJb5 framer-Gro8Q framer-DfqpO framer-aDFUy framer-SghGx",
+  "transition": "all",
+  "inlineStyle": "width: 100%; opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-ely66v",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-qnezcn",
+  "transition": "all",
+  "inlineStyle": "opacity: 1;"
+ },
+ {
+  "tag": "div",
+  "cls": "framer-zrzk9t",
+  "transition": "all",
+  "inlineStyle": "justify-content: center; --framer-link-text-color: rgb(0, 153, 255); --framer-link-text-decoration: underline; --variable-reference-PkTEFCbh3-xXAWhgrbF: rgb(0, 0, 0); --extracted-1of0zx5: var(--variab"
+ },
+ {
+  "tag": "h2",
+  "cls": "framer-text framer-styles-preset-126dnby",
+  "transition": "all",
+  "inlineStyle": "--framer-text-color: var(--extracted-1of0zx5, var(--variable-reference-PkTEFCbh3-xXAWhgrbF));"
+ }
+]

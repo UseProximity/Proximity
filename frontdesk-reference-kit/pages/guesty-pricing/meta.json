@@ -1,0 +1,605 @@
+{
+ "slug": "guesty-pricing",
+ "url": "https://www.guesty.com/pricing/",
+ "capturedAt": "2026-11-30T17:07:01.352Z",
+ "title": "Guesty pricing: vacation rental software from $9 per listing",
+ "outline": [
+  {
+   "tag": "H1",
+   "text": "Pricing",
+   "y": 109,
+   "root": {
+    "tag": "SECTION",
+    "cls": "PricingPlansBlock_plans_wrapper__a1_JB PricingPlansBlock_extended__qiVB2",
+    "id": "",
+    "path": [
+     6,
+     0,
+     0,
+     0
+    ],
+    "top": 0,
+    "h": 937
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "For hosts managing a few rentals",
+   "y": 490,
+   "root": {
+    "tag": "SECTION",
+    "cls": "PricingPlansBlock_plans_wrapper__a1_JB PricingPlansBlock_extended__qiVB2",
+    "id": "",
+    "path": [
+     6,
+     0,
+     0,
+     0
+    ],
+    "top": 0,
+    "h": 937
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "For growing hosts and property managers",
+   "y": 490,
+   "root": {
+    "tag": "SECTION",
+    "cls": "PricingPlansBlock_plans_wrapper__a1_JB PricingPlansBlock_extended__qiVB2",
+    "id": "",
+    "path": [
+     6,
+     0,
+     0,
+     0
+    ],
+    "top": 0,
+    "h": 937
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "For large property management companies",
+   "y": 490,
+   "root": {
+    "tag": "SECTION",
+    "cls": "PricingPlansBlock_plans_wrapper__a1_JB PricingPlansBlock_extended__qiVB2",
+    "id": "",
+    "path": [
+     6,
+     0,
+     0,
+     0
+    ],
+    "top": 0,
+    "h": 937
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Core features included in every plan",
+   "y": 1057,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureDrawerBlock_features_drawer_block__MQ7Kt",
+    "id": "",
+    "path": [
+     6,
+     0,
+     1,
+     0
+    ],
+    "top": 937,
+    "h": 854
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Channel Manager",
+   "y": 1271,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureDrawerBlock_features_drawer_block__MQ7Kt",
+    "id": "",
+    "path": [
+     6,
+     0,
+     1,
+     0
+    ],
+    "top": 937,
+    "h": 854
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Guest communciation",
+   "y": 1520,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureDrawerBlock_features_drawer_block__MQ7Kt",
+    "id": "",
+    "path": [
+     6,
+     0,
+     1,
+     0
+    ],
+    "top": 937,
+    "h": 854
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Multi-Calendar",
+   "y": 1575,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureDrawerBlock_features_drawer_block__MQ7Kt",
+    "id": "",
+    "path": [
+     6,
+     0,
+     1,
+     0
+    ],
+    "top": 937,
+    "h": 854
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Automation Tools",
+   "y": 1631,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureDrawerBlock_features_drawer_block__MQ7Kt",
+    "id": "",
+    "path": [
+     6,
+     0,
+     1,
+     0
+    ],
+    "top": 937,
+    "h": 854
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Direct Bookings",
+   "y": 1686,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FeatureDrawerBlock_features_drawer_block__MQ7Kt",
+    "id": "",
+    "path": [
+     6,
+     0,
+     1,
+     0
+    ],
+    "top": 937,
+    "h": 854
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Guesty Ultimate™: Your unfair advantage in the rental market",
+   "y": 1870,
+   "root": {
+    "tag": "SECTION",
+    "cls": "HighlightOfferBlock_highlight_offer_block__OTMAe",
+    "id": "",
+    "path": [
+     6,
+     0,
+     3,
+     0
+    ],
+    "top": 1790,
+    "h": 761
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Customize your Guesty experience with add-ons",
+   "y": 2647,
+   "root": {
+    "tag": "SECTION",
+    "cls": "AddonsSliderBlock_addons_slider_block__wqvpV",
+    "id": "",
+    "path": [
+     6,
+     0,
+     4,
+     0
+    ],
+    "top": 2552,
+    "h": 1021
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Guesty PriceOptimizer™",
+   "y": 2985,
+   "root": {
+    "tag": "SECTION",
+    "cls": "AddonsSliderBlock_addons_slider_block__wqvpV",
+    "id": "",
+    "path": [
+     6,
+     0,
+     4,
+     0
+    ],
+    "top": 2552,
+    "h": 1021
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Guesty Damage Protection™",
+   "y": 2985,
+   "root": {
+    "tag": "SECTION",
+    "cls": "AddonsSliderBlock_addons_slider_block__wqvpV",
+    "id": "",
+    "path": [
+     6,
+     0,
+     4,
+     0
+    ],
+    "top": 2552,
+    "h": 1021
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Guesty Pay™",
+   "y": 2985,
+   "root": {
+    "tag": "SECTION",
+    "cls": "AddonsSliderBlock_addons_slider_block__wqvpV",
+    "id": "",
+    "path": [
+     6,
+     0,
+     4,
+     0
+    ],
+    "top": 2552,
+    "h": 1021
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Guesty Advanced Websites™",
+   "y": 2985,
+   "root": {
+    "tag": "SECTION",
+    "cls": "AddonsSliderBlock_addons_slider_block__wqvpV",
+    "id": "",
+    "path": [
+     6,
+     0,
+     4,
+     0
+    ],
+    "top": 2552,
+    "h": 1021
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Guesty LocksManager™",
+   "y": 2985,
+   "root": {
+    "tag": "SECTION",
+    "cls": "AddonsSliderBlock_addons_slider_block__wqvpV",
+    "id": "",
+    "path": [
+     6,
+     0,
+     4,
+     0
+    ],
+    "top": 2552,
+    "h": 1021
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Guest Communication Services™",
+   "y": 2985,
+   "root": {
+    "tag": "SECTION",
+    "cls": "AddonsSliderBlock_addons_slider_block__wqvpV",
+    "id": "",
+    "path": [
+     6,
+     0,
+     4,
+     0
+    ],
+    "top": 2552,
+    "h": 1021
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Guesty Capital™",
+   "y": 2985,
+   "root": {
+    "tag": "SECTION",
+    "cls": "AddonsSliderBlock_addons_slider_block__wqvpV",
+    "id": "",
+    "path": [
+     6,
+     0,
+     4,
+     0
+    ],
+    "top": 2552,
+    "h": 1021
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "INDUSTRY RECOGNIZED EXCELLENCE",
+   "y": 3646,
+   "root": {
+    "tag": "SECTION",
+    "cls": "ReviewsCarouselBlock_reviews_carousel_block__F_i7y",
+    "id": "",
+    "path": [
+     6,
+     0,
+     5,
+     0
+    ],
+    "top": 3572,
+    "h": 916
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "See why property managers around the globe rely on Guesty",
+   "y": 3682,
+   "root": {
+    "tag": "SECTION",
+    "cls": "ReviewsCarouselBlock_reviews_carousel_block__F_i7y",
+    "id": "",
+    "path": [
+     6,
+     0,
+     5,
+     0
+    ],
+    "top": 3572,
+    "h": 916
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "FREQUENTLY ASKED QUESTIONS",
+   "y": 4552,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FaqsBlock_faqs_block__6IQ4h",
+    "id": "",
+    "path": [
+     6,
+     0,
+     6,
+     0
+    ],
+    "top": 4488,
+    "h": 1498
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Here's what some of our customers needed to know before signing up",
+   "y": 4588,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FaqsBlock_faqs_block__6IQ4h",
+    "id": "",
+    "path": [
+     6,
+     0,
+     6,
+     0
+    ],
+    "top": 4488,
+    "h": 1498
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "What is Guesty and who is it for?",
+   "y": 4879,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FaqsBlock_faqs_block__6IQ4h",
+    "id": "",
+    "path": [
+     6,
+     0,
+     6,
+     0
+    ],
+    "top": 4488,
+    "h": 1498
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "What features does Guesty include?",
+   "y": 4993,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FaqsBlock_faqs_block__6IQ4h",
+    "id": "",
+    "path": [
+     6,
+     0,
+     6,
+     0
+    ],
+    "top": 4488,
+    "h": 1498
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "How much does Guesty cost?",
+   "y": 5107,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FaqsBlock_faqs_block__6IQ4h",
+    "id": "",
+    "path": [
+     6,
+     0,
+     6,
+     0
+    ],
+    "top": 4488,
+    "h": 1498
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Is Guesty only for large property managers?",
+   "y": 5221,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FaqsBlock_faqs_block__6IQ4h",
+    "id": "",
+    "path": [
+     6,
+     0,
+     6,
+     0
+    ],
+    "top": 4488,
+    "h": 1498
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Which Guesty plan is right for me?",
+   "y": 5335,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FaqsBlock_faqs_block__6IQ4h",
+    "id": "",
+    "path": [
+     6,
+     0,
+     6,
+     0
+    ],
+    "top": 4488,
+    "h": 1498
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Do I need add-ons to use Guesty?",
+   "y": 5448,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FaqsBlock_faqs_block__6IQ4h",
+    "id": "",
+    "path": [
+     6,
+     0,
+     6,
+     0
+    ],
+    "top": 4488,
+    "h": 1498
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Does Guesty charge booking fees?",
+   "y": 5562,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FaqsBlock_faqs_block__6IQ4h",
+    "id": "",
+    "path": [
+     6,
+     0,
+     6,
+     0
+    ],
+    "top": 4488,
+    "h": 1498
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Does Guesty offer a monthly plan?",
+   "y": 5676,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FaqsBlock_faqs_block__6IQ4h",
+    "id": "",
+    "path": [
+     6,
+     0,
+     6,
+     0
+    ],
+    "top": 4488,
+    "h": 1498
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Are there any hidden fees I need to know about?",
+   "y": 5790,
+   "root": {
+    "tag": "SECTION",
+    "cls": "FaqsBlock_faqs_block__6IQ4h",
+    "id": "",
+    "path": [
+     6,
+     0,
+     6,
+     0
+    ],
+    "top": 4488,
+    "h": 1498
+   }
+  }
+ ],
+ "fonts": [
+  "Figtree 300 900 normal",
+  "Copernicus 400 italic",
+  "PP Right Grotesk 500 normal"
+ ],
+ "generator": null,
+ "tech": {
+  "webflow": false,
+  "wfSite": null,
+  "next": false,
+  "nuxt": false,
+  "astro": false,
+  "gsap": false,
+  "scrollTrigger": false,
+  "lottie": false,
+  "swiper": false,
+  "jquery": false,
+  "splide": false,
+  "rive": false
+ },
+ "height": 7626
+}

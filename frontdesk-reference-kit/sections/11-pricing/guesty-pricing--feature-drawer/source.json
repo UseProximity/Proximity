@@ -1,0 +1,14 @@
+{
+ "url": "https://www.guesty.com/pricing/",
+ "selector": "section[class*='FeatureDrawerBlock']",
+ "ancestors": [
+  "main.main_content",
+  "div.",
+  "section.wp-block-wrapper wp-block-guesty-feature-drawer"
+ ],
+ "size": [
+  1440,
+  854
+ ],
+ "capturedAt": "2026-11-30T17:22:56.924Z"
+}

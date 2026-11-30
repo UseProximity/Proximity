@@ -1,0 +1,14 @@
+{
+ "url": "https://www.guesty.com/new-to-pms/",
+ "selector": "section[class*='DescriptiveCardsBlock']",
+ "ancestors": [
+  "main.main_content",
+  "div.",
+  "section.wp-block-wrapper wp-block-guesty-descriptive-cards"
+ ],
+ "size": [
+  1440,
+  1007
+ ],
+ "capturedAt": "2026-11-30T17:12:17.572Z"
+}

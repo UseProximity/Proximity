@@ -1,0 +1,450 @@
+{
+ "slug": "doorloop-leasing-agent",
+ "url": "https://www.doorloop.com/features/leasing-agent",
+ "capturedAt": "2026-11-30T17:07:17.541Z",
+ "title": "Leasing Agent: Qualified Leads, Showings Booked | DoorLoop",
+ "outline": [
+  {
+   "tag": "H1",
+   "text": "Leasing that runs itself",
+   "y": 219,
+   "root": {
+    "tag": "HEADER",
+    "cls": "section_light-blue-gradient bg-shape",
+    "id": "",
+    "path": [
+     1,
+     2,
+     0
+    ],
+    "top": 0,
+    "h": 704
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Why DoorLoop AI agents?",
+   "y": 914,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_ai-agents",
+    "id": "",
+    "path": [
+     1,
+     2,
+     1
+    ],
+    "top": 704,
+    "h": 915
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Qualified leads. Showings booked. All inside DoorLoop.",
+   "y": 1619,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section-feature",
+    "id": "",
+    "path": [
+     1,
+     2,
+     2
+    ],
+    "top": 1619,
+    "h": 1682
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Never miss a potential tenant",
+   "y": 2374,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section-feature",
+    "id": "",
+    "path": [
+     1,
+     2,
+     2
+    ],
+    "top": 1619,
+    "h": 1682
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Spend time on qualified leads",
+   "y": 2374,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section-feature",
+    "id": "",
+    "path": [
+     1,
+     2,
+     2
+    ],
+    "top": 1619,
+    "h": 1682
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Fill your showing calendar",
+   "y": 3011,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section-feature",
+    "id": "",
+    "path": [
+     1,
+     2,
+     2
+    ],
+    "top": 1619,
+    "h": 1682
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Pick up on the same record",
+   "y": 3011,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section-feature",
+    "id": "",
+    "path": [
+     1,
+     2,
+     2
+    ],
+    "top": 1619,
+    "h": 1682
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Why DoorLoop?",
+   "y": 3301,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_why-doorloop",
+    "id": "",
+    "path": [
+     1,
+     2,
+     3
+    ],
+    "top": 3301,
+    "h": 485
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Surprisingly simple",
+   "y": 3527,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_why-doorloop",
+    "id": "",
+    "path": [
+     1,
+     2,
+     3
+    ],
+    "top": 3301,
+    "h": 485
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Secure & trusted",
+   "y": 3527,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_why-doorloop",
+    "id": "",
+    "path": [
+     1,
+     2,
+     3
+    ],
+    "top": 3301,
+    "h": 485
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Built for growth",
+   "y": 3527,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_why-doorloop",
+    "id": "",
+    "path": [
+     1,
+     2,
+     3
+    ],
+    "top": 3301,
+    "h": 485
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "The DoorLoop Effect",
+   "y": 4024,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_doorloop-effect background-color-brand-light-blue",
+    "id": "",
+    "path": [
+     1,
+     2,
+     4
+    ],
+    "top": 3786,
+    "h": 717
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "On-Time Payments",
+   "y": 4083,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_doorloop-effect background-color-brand-light-blue",
+    "id": "",
+    "path": [
+     1,
+     2,
+     4
+    ],
+    "top": 3786,
+    "h": 717
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Up to",
+   "y": 3931,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_doorloop-effect background-color-brand-light-blue",
+    "id": "",
+    "path": [
+     1,
+     2,
+     4
+    ],
+    "top": 3786,
+    "h": 717
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Tenant Questions Resolved by DoorLoop AI",
+   "y": 4026,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_doorloop-effect background-color-brand-light-blue",
+    "id": "",
+    "path": [
+     1,
+     2,
+     4
+    ],
+    "top": 3786,
+    "h": 717
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Tenant Satisfaction",
+   "y": 4299,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_doorloop-effect background-color-brand-light-blue",
+    "id": "",
+    "path": [
+     1,
+     2,
+     4
+    ],
+    "top": 3786,
+    "h": 717
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Higher Occupancy",
+   "y": 4299,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_doorloop-effect background-color-brand-light-blue",
+    "id": "",
+    "path": [
+     1,
+     2,
+     4
+    ],
+    "top": 3786,
+    "h": 717
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Hear from our customers",
+   "y": 4615,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_testimonials",
+    "id": "",
+    "path": [
+     1,
+     2,
+     7
+    ],
+    "top": 4503,
+    "h": 727
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Your questions answered",
+   "y": 5230,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_feature-gradient background_is-gray",
+    "id": "",
+    "path": [
+     1,
+     2,
+     8
+    ],
+    "top": 5230,
+    "h": 556
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "What is agentic property management software?",
+   "y": 5371,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_feature-gradient background_is-gray",
+    "id": "",
+    "path": [
+     1,
+     2,
+     8
+    ],
+    "top": 5230,
+    "h": 556
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "How is an agent different from the AI Assistant?",
+   "y": 5499,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_feature-gradient background_is-gray",
+    "id": "",
+    "path": [
+     1,
+     2,
+     8
+    ],
+    "top": 5230,
+    "h": 556
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "What happens when an agent gets something wrong?",
+   "y": 5627,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_feature-gradient background_is-gray",
+    "id": "",
+    "path": [
+     1,
+     2,
+     8
+    ],
+    "top": 5230,
+    "h": 556
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "Does this replace me or my team?",
+   "y": 5371,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_feature-gradient background_is-gray",
+    "id": "",
+    "path": [
+     1,
+     2,
+     8
+    ],
+    "top": 5230,
+    "h": 556
+   }
+  },
+  {
+   "tag": "H3",
+   "text": "How is this different from AI tools that connect to my software?",
+   "y": 5496,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_feature-gradient background_is-gray",
+    "id": "",
+    "path": [
+     1,
+     2,
+     8
+    ],
+    "top": 5230,
+    "h": 556
+   }
+  },
+  {
+   "tag": "H2",
+   "text": "Serious about property management?",
+   "y": 5913,
+   "root": {
+    "tag": "SECTION",
+    "cls": "section_cta-component",
+    "id": "",
+    "path": [
+     1,
+     2,
+     10
+    ],
+    "top": 5785,
+    "h": 455
+   }
+  }
+ ],
+ "fonts": [],
+ "generator": null,
+ "tech": {
+  "webflow": true,
+  "wfSite": "5f073e32d304276cc8b4ff30",
+  "next": false,
+  "nuxt": false,
+  "astro": false,
+  "gsap": false,
+  "scrollTrigger": false,
+  "lottie": false,
+  "swiper": false,
+  "jquery": true,
+  "splide": false,
+  "rive": false
+ },
+ "height": 7328
+}
