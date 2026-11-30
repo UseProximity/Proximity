@@ -5,9 +5,10 @@ import { getRequestUser } from "@/lib/getRequestUser";
 
 /**
  * @auth user
- * Whether the signed-in account has a password to change. Google or Apple only
- * accounts have none, and the web settings card says so instead of showing a
- * form that can only fail.
+ * Whether the signed-in account has a password to change, and whether it is a
+ * Google or Apple account. With no password, the web settings card offers to set
+ * one (POST /api/auth/set-password) and only names Google or Apple when one of
+ * those flags is set: importer-created and invited accounts have neither.
  */
 export async function GET(req) {
   try {
@@ -18,7 +19,7 @@ export async function GET(req) {
 
     const { data, error } = await supabase
       .from("users")
-      .select("password_hash")
+      .select("password_hash, google_account, apple_account")
       .eq("id", user.id)
       .single();
 
@@ -26,7 +27,10 @@ export async function GET(req) {
       return NextResponse.json({ error: "User not found" }, { status: 404 });
     }
 
-    return NextResponse.json({ hasPassword: !!data.password_hash });
+    return NextResponse.json({
+      hasPassword: !!data.password_hash,
+      oauth: !!(data.google_account || data.apple_account),
+    });
   } catch (err) {
     console.error("Change password status error:", err);
     return NextResponse.json({ error: "Failed to load password status" }, { status: 500 });
