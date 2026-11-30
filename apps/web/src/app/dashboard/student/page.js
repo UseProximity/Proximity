@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { useSession } from "next-auth/react";
 import { usePathname, useSearchParams, useRouter } from "next/navigation";
 import DeleteAccountButton from "@/components/account/DeleteAccountButton";
+import ChangePasswordCard from "@/components/account/ChangePasswordCard";
 import Link from "next/link";
 import { Plus, LayoutGrid } from "lucide-react";
 import { getRentRangeLabel, calcAge } from "@/utils/listingFormatters";
@@ -891,6 +892,7 @@ export default function StudentDashboardPage({ initialViewAsId } = {}) {
 
             {/* Danger zone: not shown while an admin is viewing as another user, since
                 the button deletes the signed-in account, not the one being viewed. */}
+            {!isViewingAs && <ChangePasswordCard email={user.email} />}
             {!isViewingAs && <DeleteAccountButton variant="card" />}
           </div>
 

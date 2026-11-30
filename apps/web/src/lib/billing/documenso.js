@@ -545,6 +545,9 @@ export function createDocumensoClient({
           label: b.label,
           readOnly: b.readOnly,
           required: !b.readOnly,
+          // Documenso refuses a read-only box with no text (since 2026-11-20). A space
+          // shows nothing and is replaced when each landlord's copy is filled.
+          ...(b.readOnly && { text: " " }),
           fontSize: b.fontSize,
           ...(b.exhibit ? { overflow: "vertical", verticalAlign: "top", textAlign: "left" } : { overflow: "horizontal" }),
         };
