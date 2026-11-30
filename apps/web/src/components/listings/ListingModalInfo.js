@@ -1312,7 +1312,7 @@ function GalleryImage({ src, index, onImageLoad, onClick, tags = [], highlighted
   const [loaded, setLoaded] = useState(false);
   return (
     <div
-      className={`relative mb-4 break-inside-avoid rounded-lg overflow-hidden bg-gray-800/20${
+      className={`relative aspect-[4/3] rounded-lg overflow-hidden bg-gray-800/20${
         onClick ? " cursor-zoom-in" : ""
       }${highlighted ? " ring-2 ring-red-500" : ""}`}
       onClick={onClick}
@@ -1344,10 +1344,9 @@ function GalleryImage({ src, index, onImageLoad, onClick, tags = [], highlighted
       <Image
         src={src}
         alt={`Listing photo ${index + 1}`}
-        width={1200}
-        height={900}
+        fill
         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-        className={`w-full h-auto block rounded-lg shadow transition-opacity duration-300 ${
+        className={`object-cover rounded-lg shadow transition-opacity duration-300 ${
           loaded ? "opacity-100" : "opacity-0"
         }`}
         loading="lazy"
@@ -2785,7 +2784,9 @@ export default function ListingModalInfo({
                 ×
               </button>
             </div>
-            <div className="columns-1 sm:columns-2 lg:columns-3 gap-4">
+            {/* A row-first grid, so photos read left to right in the order the
+                landlord set them in the dashboard. */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {orderedGallery.map((item, i) => (
                 <GalleryImage
                   key={item.src}
