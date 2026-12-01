@@ -1,6 +1,8 @@
 // Find Your Place, page 1: the five answers that decide which places are
-// eligible at all. Same questions, options and rules as the website
-// (apps/web/src/components/findYourPlace/StepBasics.js).
+// eligible at all, asked one at a time (`question` is 1 to 5; the commute
+// follow-up shares the fifth). Same questions, options and rules as the website
+// (apps/web/src/components/findYourPlace/StepBasics.js). The page stays mounted
+// while the student moves between questions, so the typed boxes keep their state.
 import { useEffect, useState } from "react";
 import { FlatList, Modal, Pressable, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -71,7 +73,7 @@ function MonthPicker({ visible, value, onPick, onClose }) {
   );
 }
 
-export function StepBasics({ answers, onChange, onFollowUpShown }) {
+export function StepBasics({ question, answers, onChange, onFollowUpShown }) {
   const set = (patch) => onChange({ ...answers, ...patch });
 
   // ── People ──────────────────────────────────────────────────────────────
@@ -122,8 +124,8 @@ export function StepBasics({ answers, onChange, onFollowUpShown }) {
     set({ modes, commuteMax: next && next.id === mode?.id ? answers.commuteMax : null });
   };
 
-  return (
-    <View>
+  if (question === 1) {
+    return (
       <Question title="How many people are you planning to live with, including yourself?">
         {GROUP_OPTIONS.map((g) =>
           g === "5+" ? (
@@ -184,7 +186,11 @@ export function StepBasics({ answers, onChange, onFollowUpShown }) {
           </View>
         )}
       </Question>
+    );
+  }
 
+  if (question === 2) {
+    return (
       <Question title="What's your max monthly rent per person?">
         {/* "$" and the number share one row and one text style with no line
             height, so they sit on the same line on iOS and Android. */}
@@ -225,7 +231,11 @@ export function StepBasics({ answers, onChange, onFollowUpShown }) {
           </Text>
         )}
       </Question>
+    );
+  }
 
+  if (question === 3) {
+    return (
       <Question title="What lease length are you looking for?">
         {LEASE_OPTIONS.map((o) => (
           <Chip
@@ -285,7 +295,11 @@ export function StepBasics({ answers, onChange, onFollowUpShown }) {
           }}
         />
       </Question>
+    );
+  }
 
+  if (question === 4) {
+    return (
       <Question title="What's your ideal move-in date?">
         {MOVE_IN_CHIPS.map((c, i) => (
           <Chip
@@ -313,7 +327,11 @@ export function StepBasics({ answers, onChange, onFollowUpShown }) {
           }}
         />
       </Question>
+    );
+  }
 
+  return (
+    <View>
       <Question title="How do you plan to get to campus? Select all that apply.">
         {COMMUTE_MODES.map((m) => (
           <Chip key={m.id} on={answers.modes.includes(m.id)} onPress={() => toggleMode(m.id)}>
@@ -324,7 +342,7 @@ export function StepBasics({ answers, onChange, onFollowUpShown }) {
 
       {mode && (
         // The follow-up can open below the fold: the screen scrolls to it.
-        <Question title={mode.question} onLayout={onFollowUpShown}>
+        <Question follow title={mode.question} onLayout={onFollowUpShown}>
           {mode.times.map((t) => (
             <Chip key={t} on={answers.commuteMax === t} onPress={() => set({ commuteMax: answers.commuteMax === t ? null : t })}>
               {timeLabel(mode, t)}

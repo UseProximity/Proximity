@@ -90,7 +90,19 @@ const blank = {
   error: null,
   // Bumped by Start over so page 1 remounts with its "Other" fields closed.
   round: 0,
+  // The page 1 question on screen (1 to 5). Not saved: a restored run reopens on
+  // its first unanswered question.
+  question: 1,
 };
+
+// The answer each page 1 question gives, in order (question 1 is "group").
+export const QUESTION_KEYS = ["group", "budget", "lease", "moveIn", "commuteMax"];
+
+// The first question (1 to 5) still without a valid answer, or 1 when all are answered.
+export function openQuestion(answers) {
+  const clean = sanitizeAnswers(answers);
+  return QUESTION_KEYS.findIndex((k) => clean[k] == null) + 1 || 1;
+}
 
 export const useFindYourPlaceStore = create((set, get) => ({
   ...blank,
@@ -126,6 +138,7 @@ export const useFindYourPlaceStore = create((set, get) => ({
       const step = [1, 2, 3].includes(stored.step) ? stored.step : 1;
       set({
         answers: { ...answers, moveIn },
+        question: openQuestion({ ...answers, moveIn }),
         text: typeof stored.text === "string" ? stored.text : "",
         chips: stored.chips && typeof stored.chips === "object" ? stored.chips : {},
         results,
@@ -139,13 +152,17 @@ export const useFindYourPlaceStore = create((set, get) => ({
       const fromProfile = answersFromProfile(saved);
       if (get().owner !== userId || !Object.keys(fromProfile).length) return;
       // Only while the form is still untouched.
-      if (answeredCount(get().answers) === 0) set({ answers: { ...get().answers, ...fromProfile } });
+      if (answeredCount(get().answers) === 0) {
+        const answers = { ...get().answers, ...fromProfile };
+        set({ answers, question: openQuestion(answers) });
+      }
     } catch {
       // Prefill is a convenience: without it the form starts empty.
     }
   },
 
   setStep: (step) => set({ step }),
+  setQuestion: (question) => set({ question }),
   setAnswers: (answers) => set({ answers }),
   setPreferences: (patch) => set(patch),
   clearError: () => set({ error: null }),
