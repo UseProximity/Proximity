@@ -1,7 +1,7 @@
 # Proximity Privacy Policy
 
 **Effective date:** September 18, 2026
-**Last updated:** November 8, 2026
+**Last updated:** December 2, 2026
 
 Proximity LLC ("Proximity," "we," "us," or "our"), a limited liability company organized
 under the laws of the State of Missouri, United States, operates the Proximity website at
@@ -117,7 +117,23 @@ Android app offer email and password or Google.
   review flow we ask for the landlord's name, email address, and phone number, and the
   unit number you lived in. This is used internally to identify and contact the property
   owner; it is not displayed on the Services.
-- **Matchmaking conversations**: the full transcript of your conversation with our
+- **Find Your Place searches**: Find Your Place is our matchmaking feature. You answer five
+  questions (how many people, your budget, lease length, move-in month, and how you get to
+  campus and the longest trip you would accept), and you can type anything else you want
+  in a place or tap suggestion chips, which add sentences to that text. When you search, we
+  store your answers, what you typed, the chips you picked, the preferences we read from
+  them, and the matches we showed you with the reasons given. Running the search again
+  updates that record rather than adding a new one. If you search on the website without
+  signing in, the search is stored against a device cookie (Section 5.1); it is added to
+  your account only if you sign in and choose to add it, and otherwise it is emptied 30
+  days after you started it. We also record how you moved through Find Your Place (for
+  example which page you left on and whether a search worked), never what you typed; these
+  records are unlinked from your account when it is erased. We keep searches as a record
+  of what you asked for and why we showed you the properties we did, including for three
+  years after you delete your account (Section 8).
+- **Matchmaking conversations** (earlier versions of the mobile apps): earlier versions of
+  the mobile apps offer a chat-style matchmaking assistant instead. If you use one, we
+  store the full transcript of your conversation with the
   matchmaking assistant, the housing preferences derived from it (first name, budget,
   move-in and move-out dates, lease term, group size, neighborhood, furnishing,
   openness to roommates, priorities, and free-text notes), and the recommendations
@@ -352,8 +368,8 @@ another, replying to say so is enough.
 | Purpose | Examples |
 |---|---|
 | **Provide the Services** | Create and authenticate your account; display listings; save favorites; publish your listings; display reviews and replies. |
-| **Match you to housing** | Operate the matchmaking assistant; store your preferences so you can resume where you left off; rank and explain listings against those preferences. |
-| **Suggest listings** | When you are signed in, show a short "Suggested for you" selection on the homepage and the browse page, chosen automatically from your most recent matchmaking preferences, the listings you have saved and contacted, and your saved browse filters (Section 2.2). |
+| **Match you to housing** | Operate Find Your Place (and the matchmaking assistant in earlier versions of the mobile apps); store your preferences so you can resume where you left off; rank and explain listings against those preferences. |
+| **Suggest listings** | When you are signed in, show a short "Suggested for you" selection on the homepage and the browse page, chosen automatically from your most recent Find Your Place or matchmaking preferences, the listings you have saved and contacted, and your saved browse filters (Section 2.2). |
 | **Answer questions about a listing** | Operate Proxy; pass questions it cannot answer to the landlord without your name; send you the answer; build and keep each listing's knowledge from what its landlord tells us. |
 | **Arrange tours** | Pass your times to the landlord; book the time agreed; send both of you calendar invites, reminders, and changes. |
 | **Connect students and landlords** | Deliver your messages and notify the other person by email or push notification; send inquiry emails on your behalf when you ask the matchmaking assistant to; send you a copy of those emails. |
@@ -371,16 +387,17 @@ to train artificial-intelligence models (see Section 4).
 
 ### 2.1 How we use gender
 
-If you have recorded a gender on your profile, the matchmaking assistant uses it in one
-narrow way. Some listings, typically subleases, explicitly ask for tenants of a certain
-gender in their description (for example, "looking for a female roommate"). The
-matchmaking assistant will sometimes not suggest those listings to students of another
-gender.
+If you have recorded a gender on your profile, Find Your Place and the matchmaking
+assistant use it in one narrow way. Some listings, typically subleases, explicitly ask for
+tenants of a certain gender in their description (for example, "looking for a female
+roommate"). Find Your Place and the matchmaking assistant will sometimes not suggest those
+listings to students of another gender. This is decided by rules on our own servers; your
+gender is not sent to our AI provider.
 
 Suggested listings (Section 2.2) follow the same rule, so a listing like that will not be
 suggested to you either.
 
-This affects only which listings the matchmaking assistant and suggested listings surface.
+This affects only which listings Find Your Place, the matchmaking assistant, and suggested listings surface.
 It never restricts what you can search, browse, view, or contact directly, and it is not
 used for any other purpose.
 
@@ -388,7 +405,8 @@ used for any other purpose.
 
 Suggestions are chosen by a fixed set of rules that run on our own servers. No AI model is
 involved and nothing is sent to a third party. We compare each listing with, in order of
-importance: the preferences from your most recent matchmaking conversation, the listings
+importance: the preferences from your most recent Find Your Place search or matchmaking
+conversation, the listings
 you have saved and contacted (looking at things like price per person, location, bedrooms,
 and walk time), and your saved browse filters. Recent activity counts more than older
 activity, and activity from several months ago has little or no effect.
@@ -415,13 +433,20 @@ If you believe a minor has created an account, contact us at info@useproximity.o
 These Proximity features send information to **Anthropic PBC** (the Claude API), a service
 provider located in the United States:
 
-- **Matchmaking.** Each conversation sends its transcript, the
-  housing preferences derived from it, and a catalog of listings that fit your filters.
-  The listings are public marketplace data. **Your first name is included in this payload**
-  so the assistant can address you naturally, and your recorded gender is included where
-  you have one, because it determines which listings the assistant may recommend to you
-  (Section 2.1). Nothing else identifying is sent: not your email address, phone number,
-  date of birth, or account ID.
+- **Find Your Place.** Each search sends what you typed (including the sentences your
+  chips added) to Anthropic to read your preferences from it, and then sends your five
+  answers, what you typed, the preferences read from it, and details of the listings that
+  fit, so Anthropic can pick your matches and explain each one. The listing details are
+  marketplace data: the listing's information and description, what its landlord has told
+  us, and excerpts of published reviews without the reviewer's name. **Your name is not
+  sent**, and neither is your gender, email address, phone number, date of birth, or
+  account ID. Your recorded gender is used only on our own servers (Section 2.1).
+- **Matchmaking assistant** (earlier versions of the mobile apps). Each conversation sends
+  its transcript, the housing preferences derived from it, and a catalog of listings that
+  fit your filters. The listings are public marketplace data. **Your first name is included
+  in this payload** so the assistant can address you naturally. Your recorded gender is not
+  sent, but it decides which listings are in the catalog (Section 2.1). Nothing else
+  identifying is sent: not your email address, phone number, date of birth, or account ID.
 - **Lease Check** (website only). The lease document you upload is sent to Anthropic for
   analysis, as described in Section 1.7.
 - **Listing drafts** (landlords). A property website URL you supply and the public content
@@ -456,8 +481,8 @@ Anthropic processes this data solely to return a response to us. We do not use y
 personal information to train our own models, and we do not sell or license your
 conversations or lease documents.
 
-The matchmaking assistant ranks and explains listings, and Proxy answers questions about
-them. Neither makes any decision that produces a legal or similarly significant effect about
+Find Your Place and the matchmaking assistant rank and explain listings, and Proxy answers
+questions about them. None of them makes any decision that produces a legal or similarly significant effect about
 you. It does not approve or deny
 you housing, and every recommendation is a suggestion you are free to ignore. A human is
 always the one who decides whether to rent to you.
@@ -479,9 +504,9 @@ If you use an external waitlist button on a listing, we set a cookie that recogn
 repeat clicks from the same browser. Page scripts cannot read it, and it expires after
 one year.
 
-If you talk to Proxy or the matchmaking assistant without signing in, we set a cookie that
-identifies your browser, so your conversation is still there when you come back and can be
-added to your account if you sign in. Page scripts cannot read it, it contains nothing
+If you talk to Proxy or use Find Your Place without signing in, we set a cookie that
+identifies your browser, so your conversation or search is still there when you come back
+and can be added to your account if you sign in. Page scripts cannot read it, it contains nothing
 about you, and it expires after one year.
 
 **Functional: stored in your browser**
@@ -490,7 +515,7 @@ We also use your browser's local storage to make the site more convenient to use
 
 | What it remembers | Why |
 |---|---|
-| Your in-progress matchmaking conversation | So a page refresh does not lose it. |
+| Your latest Find Your Place search (your answers, what you typed, the chips you picked, and your matches) and the filters it passes to the browse page | So a page refresh or a later visit does not lose it. |
 | An in-progress listing you are drafting | So you do not lose your work if you leave the page. |
 | The page you navigated from | So an action on a listing can be attributed to its source. That source label is included in the analytics events described below. This is cleared when you close the tab. |
 | A lease you selected before signing in | So you do not have to choose it again after signing in or up. It stays in your browser, not on our servers, for up to 24 hours. |
@@ -512,7 +537,8 @@ strictly necessary cookie will sign you out.
 ### 5.2 Mobile apps
 
 The mobile apps do not use cookies. They store the following **on your device only**. The
-first two items are kept in your device's secure, encrypted storage:
+first two items, and your answer to the Find Your Place notice, are kept in your device's
+secure, encrypted storage:
 
 | What | Why |
 |---|---|
@@ -520,9 +546,11 @@ first two items are kept in your device's secure, encrypted storage:
 | A copy of your basic profile (account identifier, name, email address, role, photo URL, and whether your profile is complete) | Shows your profile immediately at launch. |
 | Photos you select for a listing, held temporarily | Compressed and uploaded when you publish the listing. Temporary files created during photo selection and compression may remain on your device until cleared. |
 | Photos and PDFs from your conversations, after you view or open them | So they can be shown again without downloading them each time. They are kept in the app's temporary storage until the system clears it or you delete the app, including after you sign out. |
+| Your latest Find Your Place search: your answers, what you typed, the chips you picked, and the matches shown, in a file for your account | So it is still there when you reopen the app. It is deleted when you sign out or another account signs in on the device. A copy of each search is also stored on our servers (Section 1.4). |
+| Whether you agreed to the Find Your Place notice that your answers and what you type are sent to an AI provider, for each account that agreed on the device | So you are not asked again each time. It stays after you sign out. |
 
-Signing out deletes your credentials and cached profile from the device. The mobile apps do
-not store your matchmaking conversation on the device. They contain no analytics,
+Signing out deletes your credentials, cached profile, and saved Find Your Place search from
+the device. The mobile apps contain no analytics,
 advertising, attribution, or crash-reporting code, and do not use over-the-air updates.
 The apps turn off the optional usage telemetry that the Mapbox map library would otherwise
 send to Mapbox. Map requests themselves still reach Mapbox (Section 6.3).
@@ -582,7 +610,7 @@ and only for the purposes we specify:
 | **Cloudflare** | Profile photos, listing photos, floor plans; photos and PDFs attached to messages; lease documents transiently; signed agreements and files landlords attach to agreement requests, in private storage | Object storage and delivery |
 | **Stripe** | Landlords' name, email, billing address, payment details entered on Stripe's page, invoices and payments | Billing landlords and taking payment |
 | **Documenso** | Signers' name, title, company, email and address, the agreement and its Exhibit A, and the signature | Signing the marketing agreement and its addenda |
-| **Anthropic PBC** | Matchmaking transcripts and preferences (including your first name); uploaded lease documents; listing-draft page content; photos and documents attached to messages; Proxy conversations, questions, and landlord answers; what landlords tell their agent and the documents they give us; existing student-landlord conversations, read once; messages in tour conversations | AI features (Section 4) |
+| **Anthropic PBC** | Find Your Place answers, typed text, and preferences (not your name); matchmaking transcripts and preferences from earlier versions of the mobile apps (including your first name); uploaded lease documents; listing-draft page content; photos and documents attached to messages; Proxy conversations, questions, and landlord answers; what landlords tell their agent and the documents they give us; existing student-landlord conversations, read once; messages in tour conversations | AI features (Section 4) |
 | **Google** | Sign-in identity; property street addresses (Street View imagery for listing photos and for pages of reviewed properties that are not listed); website usage (analytics) | Authentication, listing imagery, analytics |
 | **Expo, Apple, and Google (Firebase Cloud Messaging)** | Your device's push token, your device platform, and the content of any notification we send you. Expo's push service forwards notifications to Apple's push notification service (iOS) or Google's Firebase Cloud Messaging (Android). | Delivering push notifications to the mobile apps |
 | **Mapbox** | Map and geocoding requests from your browser or app, which include the map area you are viewing and your IP address | Maps, geocoding, and walking/driving times |
@@ -672,7 +700,7 @@ the end of that period instead:
 | Blocks you set, and reports you filed | Permanently deleted. |
 | Proxy conversations, questions, and tours | **Kept for three years**, like other messages. Your Proxy conversations, the tours you requested, and what you said about a question (your replies, and that you were waiting for the answer) are retained for three years after deletion, and then erased. A question's text and the landlord's answer carry no details about you and stay part of the listing's knowledge. |
 | Your weekly tour availability, and saved lease preferences | Permanently deleted. |
-| Matchmaking conversations, and the housing preferences derived from them | **Kept for three years.** The transcript, the preferences you gave, and the recommendations we made are retained for three years after deletion as a record of which properties we showed you and why, and then erased. They are never published and are visible only to Proximity staff who need them. See Terms §17A. |
+| Find Your Place searches, matchmaking conversations, and the housing preferences derived from them | **Kept for three years.** Your answers, what you typed, the transcript, the preferences you gave, and the recommendations we made are retained for three years after deletion as a record of which properties we showed you and why, and then erased. They are never published and are visible only to Proximity staff who need them. See Terms §17A. |
 | Lease Check results | Permanently deleted. |
 | Waitlist entries and review invitations | Permanently deleted. |
 | Listings you owned alone | Already withdrawn from the marketplace at deletion. **Kept for three years, with your name and email address.** The withdrawn record keeps your name and email address for three years after deletion as marketplace history, and then they are erased. Your phone number is removed from them. See Terms §17A. |
@@ -714,7 +742,7 @@ the end of that period instead:
 | Reviews | Indefinitely; anonymized on account deletion (Section 8). |
 | Messages sent through Proximity | While your account is active, then for three years after deletion with the sender's name and email address, then erased (Section 8). |
 | Inquiry records and recorded leases | While your account is active, then for three years after deletion with your name and email address, then erased (Section 8). |
-| Matchmaking conversations, and the housing preferences derived from them | While your account is active, then for three years after deletion, then erased (Section 8). |
+| Find Your Place searches, matchmaking conversations, and the housing preferences derived from them | While your account is active, then for three years after deletion, then erased (Section 8). |
 | Proxy conversations, questions, and tours | While your account is active, then for three years after deletion, then erased (Section 8). |
 | Proxy conversations started while signed out | Emptied, including any confirmed email address, 90 days after their last message, unless added to an account first. |
 | Listing knowledge | While the listing is on Proximity. It describes the property, not the people who asked about it. |
@@ -757,7 +785,8 @@ the end of that period instead:
   If you would rather not see them, applying any filter on the browse page turns them off
   for that view, and you can email info@useproximity.org to have your saved browse filters
   deleted.
-- **Decline the AI features.** Matchmaking, Proxy, and Lease Check are optional, and you
+- **Decline the AI features.** Find Your Place, the matchmaking assistant, Proxy, and Lease
+  Check are optional, and you
   can always message a landlord directly from Messages instead of asking Proxy. Messages in
   a conversation opened by a tour are read for suggested times (Section 4), and existing
   conversations are read once into listing knowledge; email info@useproximity.org if you
@@ -795,7 +824,7 @@ the statutory categories:
 | Audio, electronic, visual information | Yes | Profile photos, listing photos, uploaded lease documents |
 | Professional or employment information | No | N/A |
 | Education information | Yes | School, expected graduation month and year |
-| Inferences | Yes | Housing preferences derived from your matchmaking conversation |
+| Inferences | Yes | Housing preferences derived from your Find Your Place search or matchmaking conversation |
 | Sensitive personal information | Yes | Account log-in credentials; the contents of a lease you upload |
 
 **Sources:** you; Google or Apple, if you sign in with one of them; your use of the

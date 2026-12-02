@@ -1,7 +1,7 @@
 # Proximity Terms of Service
 
 **Effective date:** September 18, 2026
-**Last updated:** November 20, 2026
+**Last updated:** December 2, 2026
 
 These Terms of Service ("Terms") are an agreement between you and **Proximity LLC**
 ("Proximity," "we," "us," or "our"), a limited liability company organized under the laws of
@@ -81,7 +81,7 @@ This matters more here than on most platforms, so we want to be direct about it.
   identity verification, or license checks on anyone.
 - **We do not inspect properties.** We have never visited most of the properties listed.
 - **We do not screen or endorse.** A listing appearing on Proximity (including one the
-  matchmaking assistant recommends, one shown as "Suggested for you", or one Proxy answers
+  matchmaking assistant or Find Your Place recommends, one shown as "Suggested for you", or one Proxy answers
   questions about) is not a recommendation, endorsement, or judgment that
   the property or the person renting it is safe, legitimate, lawful, or suitable for you.
 - **Proxy's answers are not promises.** An answer from Proxy, our listing assistant
@@ -99,8 +99,8 @@ money before you have seen the place.
 ## 5. Using Proximity as a student
 
 You may browse and search listings, save the ones you like, contact the people renting them,
-ask Proxy about a listing and request a tour (Sections 9B and 9C), use the matchmaking
-assistant and Lease Check, and leave reviews if you are eligible.
+ask Proxy about a listing and request a tour (Sections 9B and 9C), use Find Your Place
+and Lease Check, and leave reviews if you are eligible.
 
 **Sublease listings.** If you are subletting your own place, you may post it as a listing.
 Everything in Section 6 about listing accuracy, your right to list, and non-discrimination
@@ -299,10 +299,13 @@ rules above. That decision is ours.
 anonymized form: your name and the link to your account are removed, and the text remains
 because it describes a property, not you. See Section 17 and Privacy Policy §8.
 
-## 9. The matchmaking assistant
+## 9. Find Your Place (matchmaking)
 
-The matchmaking assistant asks about your budget, timing, group, and priorities,
-and then suggests listings. It is available on the website and in the mobile apps.
+Find Your Place asks how many of you there are, your budget, lease length, move-in month,
+and how you get to campus, lets you add anything else you want in your own words or with
+suggestion chips, and then suggests listings. It is available on the website and in the
+mobile apps. Earlier versions of the mobile apps offer a chat-style matchmaking assistant
+instead; this section applies to it too.
 
 - **It is AI-generated and it can be wrong.** Suggestions, rankings, summaries, and the
   reasons it gives may be inaccurate, incomplete, or out of date. Check anything that
@@ -310,12 +313,14 @@ and then suggests listings. It is available on the website and in the mobile app
 - **It is a suggestion, not advice.** It is not housing, financial, or legal advice, and a
   recommendation is not an endorsement (see Section 4).
 - **Some listings are filtered.** Where a listing, typically a sublease, explicitly asks for
-  tenants of a certain gender in its description, the assistant will sometimes not suggest
-  it to students of another gender. This affects only what the assistant suggests. It never
+  tenants of a certain gender in its description, Find Your Place will sometimes not suggest
+  it to students of another gender. This affects only what it suggests. It never
   limits what you can search, browse, view, or contact directly.
-- **Your first name is sent to our AI provider** so the assistant can address you naturally,
-  along with your conversation and preferences. Privacy Policy §4 explains this in full.
-- **We keep your conversation and preferences.** They are a record of what you asked for
+- **What you enter is sent to our AI provider.** Your answers, what you type, and the chips
+  you pick are sent to Anthropic to read your preferences and pick your matches. Your name
+  is not sent. The matchmaking assistant in earlier versions of the mobile apps also sends
+  your first name, so it can address you naturally. Privacy Policy §4 explains this in full.
+- **We keep your searches, conversations, and preferences.** They are a record of what you asked for
   and why we showed you the listings we did. We keep them while your account is open and
   for three years after you delete it (Privacy Policy §8).
 
@@ -549,7 +554,7 @@ you stop using is kept until you delete it. If we introduce a dormancy period, w
 you notice by email before it takes effect and a chance to keep the account open.
 
 **What survives.** Sections 8 (reviews staying published in anonymized form), 11 (messages
-and inquiry records kept for three years, with the sender named), 9 (matchmaking conversations and preferences kept for three years), 9B and 9C (Proxy conversations, questions, and tours kept for three years), 13 (the licence, to the extent content
+and inquiry records kept for three years, with the sender named), 9 (Find Your Place searches, matchmaking conversations and preferences kept for three years), 9B and 9C (Proxy conversations, questions, and tours kept for three years), 13 (the licence, to the extent content
 remains published), 6A (amounts owed, billing records, and signed agreements), 15, 17A, 18,
 19, 20, and 22 survive the end of your account.
 
@@ -638,7 +643,7 @@ even if we have been advised of the possibility.
 sublease, or rental arrangement you enter into; the conduct, acts, or omissions of any
 landlord, student, or other user, whether online or in person; the condition, safety,
 legality, or availability of any property; any payment you make to another user; or any
-decision you make in reliance on the matchmaking assistant, suggested listings, Proxy, or
+decision you make in reliance on Find Your Place, the matchmaking assistant, suggested listings, Proxy, or
 Lease Check; or any tour, including whether it happens and what happens at it.
 
 **Our total liability** to you for all claims relating to the Services will not exceed
