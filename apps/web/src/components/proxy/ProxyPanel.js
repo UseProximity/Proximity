@@ -63,6 +63,7 @@ import ApplyButton from "@/components/listings/ApplyButton";
 import { pickApplication } from "@/lib/listings/applicationLink";
 import ChatSkeleton from "@/components/chat/ChatSkeleton";
 import { announceInboxChange } from "@/components/landlord/landlordSync";
+import { answeringAboutLandlord } from "@/lib/listings/leaseSummary";
 
 const money = (n) => (n == null ? null : `$${Number(n).toLocaleString("en-US")}`);
 
@@ -273,7 +274,17 @@ function MessageBubble({ msg, onReport, animate = false, first = true, last = tr
   );
 }
 
-export default function ProxyPanel({ listing, session, selectedLease = null, preview = false, active = true, tourIntentSignal = 0, fill = false, inputSlot = null, glideOnOpen = true, onThreadLease = null }) {
+/*
+ * Under the latest message, always (Wyatt, 2026-12-02): whose leases Proxy is
+ * answering about and what they offer. Small, centered, and it wraps rather
+ * than being cut off.
+ */
+function AboutLine({ text }) {
+  if (!text) return null;
+  return <p className="mx-auto mt-3 max-w-md px-4 text-center text-[11px] leading-snug text-gray-400">{text}</p>;
+}
+
+export default function ProxyPanel({ listing, session, selectedLease = null, preview = false, active = true, tourIntentSignal = 0, fill = false, inputSlot = null, glideOnOpen = true, onThreadLease = null, aboutName = null, aboutOfferings = null }) {
   const listingId = listing?._id;
   const choices = leaseChoices(listing);
   const leaseId = selectedLease?.id ?? null;
@@ -752,6 +763,15 @@ export default function ProxyPanel({ listing, session, selectedLease = null, pre
         </div>
       );
 
+  /*
+   * The line under the latest message. A switch line left as the very last
+   * message says the same thing, so it gives way to this one; earlier ones
+   * stay to show where the student switched.
+   */
+  const aboutLine = answeringAboutLandlord(aboutName, aboutOfferings ?? []);
+  const shownMessages =
+    aboutLine && messages.length && messages[messages.length - 1].leaseSwitch ? messages.slice(0, -1) : messages;
+
   return (
     <div ref={rootRef} className={`flex flex-col gap-3 ${fill ? "h-full min-h-0" : ""}`}>
       {testMode && (
@@ -767,11 +787,12 @@ export default function ProxyPanel({ listing, session, selectedLease = null, pre
       {greet && (
         <div className={`flex flex-col ${fill ? "min-h-0 flex-1" : "min-h-32"}`}>
           <Bubble msg={GREETING_MSG} animate />
+          <AboutLine text={aboutLine} />
         </div>
       )}
       {started && (
         <div ref={listRef} className={`flex flex-col overflow-y-auto ${fill ? "min-h-0 flex-1" : "max-h-[480px]"}`}>
-          {[GREETING_MSG, ...messages].map((m, i, all) => {
+          {[GREETING_MSG, ...shownMessages].map((m, i, all) => {
             const first = i === 0 || sideOf(all[i - 1]) !== sideOf(m);
             const last = i === all.length - 1 || sideOf(all[i + 1]) !== sideOf(m);
             return (
@@ -786,6 +807,7 @@ export default function ProxyPanel({ listing, session, selectedLease = null, pre
             </div>
           )}
           {sending && !draft && !answered && <div className="mt-3"><TypingBubble /></div>}
+          <AboutLine text={aboutLine} />
         </div>
       )}
 

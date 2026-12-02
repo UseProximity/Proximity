@@ -14,7 +14,7 @@ import ChatAvatar from "@/components/chat/ChatAvatar";
 import ChatSkeleton from "@/components/chat/ChatSkeleton";
 import ProxyPanel, { ProxyReadOnlyTranscript } from "@/components/proxy/ProxyPanel";
 import { useMessages } from "@/context/MessagesContext";
-import { answeringAboutLandlord } from "@/lib/listings/leaseSummary";
+import { aboutLandlord } from "@/lib/listings/leaseSummary";
 
 function leaseOf(listing, leaseId) {
   for (const u of listing?.unitTypes ?? []) {
@@ -66,7 +66,8 @@ export default function ProxyThread({ thread, onBack }) {
         (u.leases ?? []).filter((l) => (l.landlordKey ?? l.id) === key).map((l) => ({ lease: l, beds: u.bedrooms ?? null }))
       )
     : [];
-  const answering = answeringAboutLandlord(lease?.landlordName ?? listing?.owner?.name ?? null, offerings);
+  const landlordName = lease?.landlordName ?? listing?.owner?.name ?? null;
+  const answering = aboutLandlord(landlordName, offerings);
 
   return (
     <div className="flex h-full min-h-0 flex-col">
@@ -81,11 +82,11 @@ export default function ProxyThread({ thread, onBack }) {
           <Link href={`/listings/${listingId}?listingTab=contact`} className="block truncate text-sm font-semibold text-gray-900 hover:text-red-600 hover:underline" title={`View ${title}`}>{title}</Link>
           {address && <p className="truncate text-xs text-gray-400">{address}</p>}
           {answering && (
-            <p className="flex min-w-0 items-baseline gap-2 text-xs text-gray-500">
-              <span className="truncate" title={answering}>{answering}</span>
+            <p className="text-[11px] leading-snug text-gray-500">
+              {answering}{" "}
               <Link
                 href={`/listings/${listingId}?listingTab=pricing`}
-                className="shrink-0 text-gray-400 underline underline-offset-2 hover:text-gray-700"
+                className="whitespace-nowrap text-gray-400 underline underline-offset-2 hover:text-gray-700"
               >
                 Change
               </Link>
@@ -101,7 +102,7 @@ export default function ProxyThread({ thread, onBack }) {
         ) : !listing ? (
           <ChatSkeleton />
         ) : (
-          <ProxyPanel listing={listing} session={session} selectedLease={lease} onThreadLease={onThreadLease} active fill />
+          <ProxyPanel listing={listing} session={session} selectedLease={lease} onThreadLease={onThreadLease} aboutName={landlordName} aboutOfferings={offerings} active fill />
         )}
       </div>
     </div>

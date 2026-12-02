@@ -1,6 +1,6 @@
 "use client";
 
-import { answeringAboutLandlord, landlordSummary } from "@/lib/listings/leaseSummary";
+import { aboutLandlord, landlordSummary } from "@/lib/listings/leaseSummary";
 
 /*
  * Above a listing's lease list when it was opened from a search (Wyatt,
@@ -33,24 +33,28 @@ export function NarrowNote({ narrowing, onShowAll }) {
 /*
  * Beside the Contact heading, as its subtitle: what the landlord being
  * messaged offers here (Wyatt, 2026-12-02), "2 leases · 2, 3 bed · 12
- * months". On a listing with Proxy (proxyName given, even as null), "Now
- * answering about Isabella's 2 leases · ...". "Change" goes back up to the
- * lease list, offered when more than one landlord has leases here.
+ * months". On a listing with Proxy (proxyName given, even as null), "About
+ * Isabella's 2 leases · ...". Small, and it wraps rather than being cut off.
+ * "Change" goes back up to the lease list, offered when more than one
+ * landlord has leases here.
  */
 export function LeaseAbout({ offerings, proxyName = undefined, canChange = false, onChange }) {
-  const text = proxyName !== undefined ? answeringAboutLandlord(proxyName, offerings) : landlordSummary(offerings);
+  const text = proxyName !== undefined ? aboutLandlord(proxyName, offerings) : landlordSummary(offerings);
   if (!text) return null;
   return (
-    <p className="flex min-w-0 items-baseline gap-2 text-sm text-gray-500">
-      <span className="truncate" title={text}>{text}</span>
+    <p className="min-w-0 text-xs leading-snug text-gray-500">
+      {text}
       {canChange && (
-        <button
-          type="button"
-          onClick={onChange}
-          className="shrink-0 text-gray-400 underline underline-offset-2 hover:text-gray-700"
-        >
-          Change
-        </button>
+        <>
+          {" "}
+          <button
+            type="button"
+            onClick={onChange}
+            className="whitespace-nowrap text-gray-400 underline underline-offset-2 hover:text-gray-700"
+          >
+            Change
+          </button>
+        </>
       )}
     </p>
   );

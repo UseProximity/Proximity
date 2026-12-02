@@ -449,7 +449,7 @@ function Section({ id, label = null, subtitle = null, aside = null, sectionRefs,
       className="py-8 first:pt-0 border-t border-gray-100 first:border-t-0"
     >
       {label && (
-        <div className="mb-4 flex h-7 items-center justify-between gap-3">
+        <div className="mb-4 flex min-h-7 items-center justify-between gap-3">
           <div className="flex min-w-0 items-baseline gap-3">
             <h2 className={`${subtitle ? "shrink-0" : "min-w-0"} text-xl font-bold text-gray-900`}>{label}</h2>
             {subtitle}
@@ -1938,6 +1938,7 @@ export default function ListingModalInfo({
     const shown = mine(leaseView.groups);
     return shown.length ? shown : mine(sortedUnits.map((u) => ({ unit: u, leases: u.leases ?? [] })));
   }, [selectedLease, leaseView.groups, sortedUnits]);
+  const landlordName = selectedLease?.landlordName ?? listing.owner?.name ?? null;
   const landlordCount = useMemo(
     () => new Set(allLeases.map((l) => l.landlordKey ?? l.id)).size,
     [allLeases]
@@ -2720,7 +2721,7 @@ export default function ListingModalInfo({
                     preview ? null : (
                       <LeaseAbout
                         offerings={landlordOfferings}
-                        proxyName={listing.agent?.live ? selectedLease?.landlordName ?? listing.owner?.name ?? null : undefined}
+                        proxyName={listing.agent?.live ? landlordName : undefined}
                         canChange={landlordCount > 1}
                         onChange={() => jumpTo("pricing")}
                       />
@@ -2738,6 +2739,8 @@ export default function ListingModalInfo({
                       listing={listing}
                       session={session}
                       selectedLease={selectedLease}
+                      aboutName={landlordName}
+                      aboutOfferings={landlordOfferings}
                       onThreadLease={selectThreadLease}
                       preview={preview}
                       active={activeTab === "contact"}

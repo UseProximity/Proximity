@@ -154,11 +154,14 @@ export function greetingName(name) {
 const possessive = (name) => (/s$/i.test(name) ? `${name}'` : `${name}'s`);
 
 /**
- * Proxy's subtitle: "Now answering about Expo's 14 leases · studio, 1, 2 bed
- * · ...", "Now answering about Chloe's sublease · 2 bed · ...". Without a
+ * Whose leases Proxy is answering about, with what they offer: the line under
+ * the latest message, "Now answering about Expo's 14 leases · studio, 1, 2
+ * bed · ...", "Now answering about Chloe's sublease · 2 bed · ...". Without a
  * name: "Now answering about 2 leases · ...". Null with nothing to say.
+ * `lead` replaces "Now answering about": the subtitle beside Contact uses
+ * "About" (aboutLandlord).
  */
-export function answeringAboutLandlord(name, offerings, today = todayText()) {
+export function answeringAboutLandlord(name, offerings, today = todayText(), lead = "Now answering about") {
   const list = offeringsOf(offerings);
   if (!list.length) return null;
   const leases = list.map((o) => o.lease);
@@ -168,8 +171,11 @@ export function answeringAboutLandlord(name, offerings, today = todayText()) {
   const who = displayName(name);
   const subject = who ? `${possessive(who)} ${head}` : list.length > 1 ? head : `the ${head}`;
   const rest = [list.length > 1 && kind ? kind : null, ...detailParts(list, today)].filter(Boolean);
-  return [`Now answering about ${subject}`, ...rest].join(" · ");
+  return [`${lead} ${subject}`, ...rest].join(" · ");
 }
+
+/** Proxy's subtitle beside Contact: "About Taylor's 2 leases · 1, 2 bed · ...". */
+export const aboutLandlord = (name, offerings, today = todayText()) => answeringAboutLandlord(name, offerings, today, "About");
 
 /**
  * The line a switch to another landlord leaves in a Proxy conversation:

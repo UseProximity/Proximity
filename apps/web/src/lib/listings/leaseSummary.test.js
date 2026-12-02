@@ -9,6 +9,7 @@ import assert from "node:assert/strict";
 import {
   landlordSummary,
   answeringAboutLandlord,
+  aboutLandlord,
   landlordSwitchLine,
   landlordInquiry,
   leaseTermsPhrase,
@@ -68,6 +69,7 @@ test("Proxy's subtitle names whose leases", () => {
   assert.equal(answeringAboutLandlord("Expo at Forest Park", expo, TODAY), "Now answering about Expo at Forest Park's 3 leases · studio, 1, 2 bed · 6, 10, 12 months · $1,350 to $2,950/month · available now");
   assert.equal(answeringAboutLandlord(null, isabella, TODAY), "Now answering about 2 leases · 2, 3 bed · 12 months");
   assert.equal(answeringAboutLandlord("The Medve Group", [], TODAY), null);
+  assert.equal(aboutLandlord("Isabella Rossato", isabella, TODAY), "About Isabella's 2 leases · 2, 3 bed · 12 months");
 });
 
 test("the line a landlord switch leaves in the chat", () => {
