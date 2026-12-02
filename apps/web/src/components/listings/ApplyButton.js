@@ -20,6 +20,7 @@
  */
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { motion } from "framer-motion";
 import { signIn } from "next-auth/react";
 import { HelpCircle, Pen, X } from "lucide-react";
 import { pickApplication } from "@/lib/listings/applicationLink";
@@ -63,11 +64,12 @@ function WhyButton({ open, setOpen, iconRef }) {
 }
 
 /*
- * The tooltip floats above the popup, as wide as the popup's text, so it never
- * runs off a phone screen wherever the question mark wraps to, and never covers
- * the buttons. It used to sit in the popup's flow, and growing the popup
- * re-centred it, moving the icon out from under the cursor and closing the
- * briefing again (a blink). The arrow is placed under the icon after layout.
+ * The why, in a white tooltip that fades in just under the question mark. It
+ * is as wide as the sentence above it, so it never runs off a phone screen
+ * wherever the icon wraps to. It floats (an earlier version sat in the popup's
+ * flow, and growing the popup re-centred it, moving the icon out from under
+ * the cursor and closing it again), and lets taps through to the buttons it
+ * passes over. The arrow is placed under the icon after layout.
  */
 function WhyTooltip({ iconRef }) {
   const boxRef = useRef(null);
@@ -75,23 +77,29 @@ function WhyTooltip({ iconRef }) {
   useLayoutEffect(() => {
     const icon = iconRef.current?.getBoundingClientRect();
     const box = boxRef.current?.getBoundingClientRect();
-    if (icon && box) setArrowLeft(icon.left + icon.width / 2 - box.left - 5);
+    if (icon && box) setArrowLeft(icon.left + icon.width / 2 - box.left - 6);
   }, [iconRef]);
   return (
-    <div
+    <motion.div
       ref={boxRef}
       id="referral-source-why"
       role="tooltip"
-      className="pointer-events-none absolute inset-x-5 bottom-full z-10 mb-2.5 rounded-lg bg-gray-900 px-4 py-3 text-xs leading-relaxed text-white shadow-lg"
+      initial={{ opacity: 0, y: -4 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.12, ease: "easeOut" }}
+      className="pointer-events-none absolute inset-x-0 top-full z-10 mt-2.5 rounded-xl border border-gray-200 bg-white px-5 py-4 text-center text-xs leading-relaxed text-gray-600 shadow-lg [text-wrap:balance]"
     >
       This helps us see which leads turn into signed leases, and saves you, the landlord and us
       extra follow-up work.
       {arrowLeft != null && (
         // A measured position: the one inline style here, since where the icon
         // lands depends on how the sentence wraps.
-        <span className="absolute -bottom-1 h-2.5 w-2.5 rotate-45 bg-gray-900" style={{ left: arrowLeft }} />
+        <span
+          className="absolute -top-1.5 h-3 w-3 rotate-45 border-l border-t border-gray-200 bg-white"
+          style={{ left: arrowLeft }}
+        />
       )}
-    </div>
+    </motion.div>
   );
 }
 
@@ -115,13 +123,12 @@ function ReferralSourceDialog({ onContinue, onCancel }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="referral-source-ask"
-        className="relative w-full max-w-sm rounded-xl bg-white p-5 shadow-xl"
+        className="relative w-full max-w-sm rounded-xl bg-white px-8 pb-6 pt-9 shadow-xl"
         onClick={(e) => {
           e.stopPropagation();
           setWhy(false);
         }}
       >
-        {why && <WhyTooltip iconRef={iconRef} />}
         <button
           type="button"
           onClick={onCancel}
@@ -130,12 +137,17 @@ function ReferralSourceDialog({ onContinue, onCancel }) {
         >
           <X className="h-4 w-4" />
         </button>
-        <p id="referral-source-ask" className="pr-6 text-sm leading-relaxed text-gray-700">
-          On the application, list{" "}
-          <span className="font-semibold text-gray-900">Proximity</span> as your referral
-          source. <WhyButton open={why} setOpen={setWhy} iconRef={iconRef} />
-        </p>
-        <div className="mt-5 flex justify-end gap-2">
+        {/* Two even lines, centred. The tooltip hangs off the bottom of this
+            block, so it opens just under the question mark at its end. */}
+        <div className="relative">
+          <p id="referral-source-ask" className="text-center text-sm leading-relaxed text-gray-700 [text-wrap:balance]">
+            On the application, list{" "}
+            <span className="font-semibold text-gray-900">Proximity</span> as your referral
+            source. <WhyButton open={why} setOpen={setWhy} iconRef={iconRef} />
+          </p>
+          {why && <WhyTooltip iconRef={iconRef} />}
+        </div>
+        <div className="mt-6 flex justify-center gap-2">
           <button
             type="button"
             onClick={onCancel}
