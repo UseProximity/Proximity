@@ -16,7 +16,7 @@
  * Server-only: uses the service-role client.
  */
 import supabase from "@/lib/supabase";
-import { landlordSwitchLine } from "@/lib/listings/leaseSummary";
+import { answeringAboutLandlord, landlordSwitchLine } from "@/lib/listings/leaseSummary";
 import { landlordIdentity } from "@/lib/listings/getListing";
 
 export const PROXY_USER_ID = "00000000-0000-0000-0000-000000000010";
@@ -132,12 +132,13 @@ export async function postProxyMessage({ threadId, listingId, body, type = "prox
  * Contact is per landlord, so what counts is whose lease it is. The thread
  * moves onto the new lease at once either way, so everything that reads the
  * thread's lease (Proxy, a landlord's emailed reply, tours) follows. When it
- * is another landlord's and the conversation has started, a line goes into
- * it, "Now answering about Chloe's sublease", so it is always clear whose
- * leases the answers below it are about.
+ * is another landlord's and the student has already sent a message, a line
+ * goes into the conversation, "Now answering about Chloe's sublease · 2 bed ·
+ * ...", so it is always clear whose leases the answers below it are about.
+ * It stays where the switch happened, so scrolling back shows it.
  *
  * Returns the line's message row, or null (same landlord, nothing changed, or
- * the conversation had not started). Throws when the lease is not on the
+ * the student had not sent anything yet). Throws when the lease is not on the
  * thread's listing.
  */
 const SWITCH_LEASE_COLS = "id, owner_id, contact_email, contact_name, sublease, is_active, published_at, unit:listing_units!unit_id(listing_id), owner:users!owner_id(name)";
@@ -164,22 +165,34 @@ export async function switchProxyLease({ thread, leaseId }) {
 
   const who = landlordIdentity(lease, listing);
   if (previous && landlordIdentity(previous, listing) === who) return null;
-  const { count } = await supabase.from("chat_messages").select("id", { count: "exact", head: true }).eq("thread_id", thread.id);
+  // Only once the student has said something: before that there is nothing
+  // above the line to set apart (Wyatt, 2026-12-02). A signed-out visitor's
+  // messages have no sender.
+  const { count } = await supabase
+    .from("chat_messages")
+    .select("id", { count: "exact", head: true })
+    .eq("thread_id", thread.id)
+    .or(`sender_id.is.null,sender_id.neq.${PROXY_USER_ID}`);
   if (!count) return null;
 
-  // Their leases on this listing, for "lease" or "leases".
+  // Everything they offer here, for the line: "Now answering about Chloe's
+  // sublease · 2 bed · 4, 6 months · ...".
   const { data: rows } = await supabase
     .from("unit_leases")
-    .select("id, owner_id, contact_email, sublease, unit:listing_units!inner(listing_id)")
+    .select("id, owner_id, contact_email, sublease, rent, rent_is_per_person, lease_term_months, available_from, unit:listing_units!inner(listing_id, bedrooms)")
     .eq("unit.listing_id", thread.listing_id)
     .eq("is_active", true)
     .is("deleted_at", null)
     .not("published_at", "is", null);
   const theirs = (rows ?? []).filter((r) => landlordIdentity(r, listing) === who);
+  const name = lease.owner?.name ?? lease.contact_name ?? null;
+  const line =
+    answeringAboutLandlord(name, theirs.map((r) => ({ lease: r, beds: r.unit?.bedrooms ?? null }))) ??
+    landlordSwitchLine(name, theirs.length ? theirs : [lease]);
   return postProxyMessage({
     threadId: thread.id,
     listingId: thread.listing_id,
-    body: landlordSwitchLine(lease.owner?.name ?? lease.contact_name ?? null, theirs.length ? theirs : [lease]),
+    body: line.slice(0, 500),
     type: "proxy_note",
     metadata: { leaseSwitch: true, leaseId },
   });

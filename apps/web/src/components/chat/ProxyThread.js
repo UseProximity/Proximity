@@ -102,7 +102,7 @@ export default function ProxyThread({ thread, onBack }) {
         ) : !listing ? (
           <ChatSkeleton />
         ) : (
-          <ProxyPanel listing={listing} session={session} selectedLease={lease} onThreadLease={onThreadLease} aboutName={landlordName} aboutOfferings={offerings} active fill />
+          <ProxyPanel listing={listing} session={session} selectedLease={lease} onThreadLease={onThreadLease} active fill />
         )}
       </div>
     </div>

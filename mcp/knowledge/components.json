@@ -1,7 +1,7 @@
 {
   "_description": "All React components in the Proximity app. Update COMPONENT_DESCRIPTIONS in generate-knowledge.mjs when adding new components.",
-  "_generated": "2026-12-02T21:11:43.141Z",
-  "count": 240,
+  "_generated": "2026-12-02T22:28:44.532Z",
+  "count": 241,
   "components": [
     {
       "name": "ErrorReporter",
@@ -1146,6 +1146,11 @@
     {
       "name": "ConfirmDialog",
       "file": "src/components/ui/ConfirmDialog.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
+      "name": "FitLine",
+      "file": "src/components/ui/FitLine.js",
       "description": "No description. Run generate after adding a description above."
     },
     {

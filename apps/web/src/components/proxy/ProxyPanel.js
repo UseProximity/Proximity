@@ -63,7 +63,7 @@ import ApplyButton from "@/components/listings/ApplyButton";
 import { pickApplication } from "@/lib/listings/applicationLink";
 import ChatSkeleton from "@/components/chat/ChatSkeleton";
 import { announceInboxChange } from "@/components/landlord/landlordSync";
-import { answeringAboutLandlord } from "@/lib/listings/leaseSummary";
+import FitLine from "@/components/ui/FitLine";
 
 const money = (n) => (n == null ? null : `$${Number(n).toLocaleString("en-US")}`);
 
@@ -208,21 +208,17 @@ const announce = (threadId, source) => {
 };
 
 /*
- * One message. `first` and `last` place it in a run of messages from the
- * same side: the Proxy icon shows once, on the first, and the corners
- * between stacked bubbles are tighter so the run reads as one block.
- */
-/*
- * "Now answering about ..." (Wyatt, 2026-12-02): the student picked another
- * lease, so the answers below it are about that one. A divider in no one's
- * voice, the way a tour note is, never a bubble.
+ * "Now answering about ..." (Wyatt, 2026-12-02): the student moved to another
+ * landlord's leases after saying something, so the answers below it are about
+ * those. It stays where the switch happened. A divider in no one's voice, the
+ * way a tour note is, never a bubble; one line, the text shrinking to fit.
  */
 function LeaseSwitchLine({ msg }) {
   return (
-    <div className="my-2 flex items-center gap-3" role="note">
-      <div className="h-px flex-1 bg-gray-200" />
-      <p className="max-w-[80%] text-center text-xs text-gray-500">{msg.body}</p>
-      <div className="h-px flex-1 bg-gray-200" />
+    <div className="my-3 flex items-center gap-2" role="note">
+      <div className="h-px w-4 shrink-0 bg-gray-200" />
+      <FitLine text={msg.body} className="min-w-0 flex-1 text-center text-gray-500" />
+      <div className="h-px w-4 shrink-0 bg-gray-200" />
     </div>
   );
 }
@@ -231,6 +227,11 @@ function Bubble(props) {
   return props.msg.leaseSwitch ? <LeaseSwitchLine msg={props.msg} /> : <MessageBubble {...props} />;
 }
 
+/*
+ * One message. `first` and `last` place it in a run of messages from the
+ * same side: the Proxy icon shows once, on the first, and the corners
+ * between stacked bubbles are tighter so the run reads as one block.
+ */
 function MessageBubble({ msg, onReport, animate = false, first = true, last = true }) {
   const shown = useTypeOut(msg.body ?? "", animate && !msg.isMine);
   if (msg.isMine) {
@@ -274,17 +275,7 @@ function MessageBubble({ msg, onReport, animate = false, first = true, last = tr
   );
 }
 
-/*
- * Under the latest message, always (Wyatt, 2026-12-02): whose leases Proxy is
- * answering about and what they offer. Small, centered, and it wraps rather
- * than being cut off.
- */
-function AboutLine({ text }) {
-  if (!text) return null;
-  return <p className="mx-auto mt-3 max-w-md px-4 text-center text-[11px] leading-snug text-gray-400">{text}</p>;
-}
-
-export default function ProxyPanel({ listing, session, selectedLease = null, preview = false, active = true, tourIntentSignal = 0, fill = false, inputSlot = null, glideOnOpen = true, onThreadLease = null, aboutName = null, aboutOfferings = null }) {
+export default function ProxyPanel({ listing, session, selectedLease = null, preview = false, active = true, tourIntentSignal = 0, fill = false, inputSlot = null, glideOnOpen = true, onThreadLease = null }) {
   const listingId = listing?._id;
   const choices = leaseChoices(listing);
   const leaseId = selectedLease?.id ?? null;
@@ -763,15 +754,6 @@ export default function ProxyPanel({ listing, session, selectedLease = null, pre
         </div>
       );
 
-  /*
-   * The line under the latest message. A switch line left as the very last
-   * message says the same thing, so it gives way to this one; earlier ones
-   * stay to show where the student switched.
-   */
-  const aboutLine = answeringAboutLandlord(aboutName, aboutOfferings ?? []);
-  const shownMessages =
-    aboutLine && messages.length && messages[messages.length - 1].leaseSwitch ? messages.slice(0, -1) : messages;
-
   return (
     <div ref={rootRef} className={`flex flex-col gap-3 ${fill ? "h-full min-h-0" : ""}`}>
       {testMode && (
@@ -787,12 +769,11 @@ export default function ProxyPanel({ listing, session, selectedLease = null, pre
       {greet && (
         <div className={`flex flex-col ${fill ? "min-h-0 flex-1" : "min-h-32"}`}>
           <Bubble msg={GREETING_MSG} animate />
-          <AboutLine text={aboutLine} />
         </div>
       )}
       {started && (
         <div ref={listRef} className={`flex flex-col overflow-y-auto ${fill ? "min-h-0 flex-1" : "max-h-[480px]"}`}>
-          {[GREETING_MSG, ...shownMessages].map((m, i, all) => {
+          {[GREETING_MSG, ...messages].map((m, i, all) => {
             const first = i === 0 || sideOf(all[i - 1]) !== sideOf(m);
             const last = i === all.length - 1 || sideOf(all[i + 1]) !== sideOf(m);
             return (
@@ -807,7 +788,6 @@ export default function ProxyPanel({ listing, session, selectedLease = null, pre
             </div>
           )}
           {sending && !draft && !answered && <div className="mt-3"><TypingBubble /></div>}
-          <AboutLine text={aboutLine} />
         </div>
       )}
 

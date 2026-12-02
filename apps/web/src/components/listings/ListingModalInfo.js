@@ -2739,8 +2739,6 @@ export default function ListingModalInfo({
                       listing={listing}
                       session={session}
                       selectedLease={selectedLease}
-                      aboutName={landlordName}
-                      aboutOfferings={landlordOfferings}
                       onThreadLease={selectThreadLease}
                       preview={preview}
                       active={activeTab === "contact"}
