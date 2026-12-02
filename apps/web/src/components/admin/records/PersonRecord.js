@@ -7,7 +7,7 @@
  * on to its own page. Data comes from /api/admin/records/user/[id].
  */
 import { useEffect, useState } from "react";
-import { adminFetch, Badge, fmtMoney, GearButton, prodConfirm, Stars } from "@/components/admin/adminShared";
+import { adminFetch, Badge, fmtMoney, GearButton, patchRow, prodConfirm, Stars } from "@/components/admin/adminShared";
 import { AdminLink, ListingLink } from "@/components/admin/RecordLink";
 import NotesPanel from "@/components/admin/records/NotesPanel";
 import { ActivityList, Card, day, dayTime, Empty, Fact, ListingStateBadge, personName, ThreadList, TourList } from "@/components/admin/records/shared";
@@ -39,6 +39,44 @@ const PAYMENT = {
   attention: ["red", "Payment method needs attention"],
   none: ["gray", "No payment method"],
 };
+
+/*
+ * The referral-source popup on this landlord's Apply button
+ * (users.ask_referral_source, on by default). Saves straight away.
+ */
+function ReferralPromptCard({ user, dbTarget, isProd }) {
+  const [on, setOn] = useState(user.ask_referral_source !== false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState(null);
+  const toggle = async () => {
+    const next = !on;
+    if (!prodConfirm(isProd, `${next ? "Turn on" : "Turn off"} the referral-source popup for this landlord`)) return;
+    setSaving(true);
+    setError(null);
+    try {
+      await patchRow("users", user.id, { ask_referral_source: next }, dbTarget);
+      setOn(next);
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setSaving(false);
+    }
+  };
+  return (
+    <Card title="Apply popup">
+      <label className={`flex items-start gap-2 text-sm ${saving ? "opacity-60" : "cursor-pointer"}`}>
+        <input type="checkbox" checked={on} disabled={saving} onChange={toggle} className="mt-0.5 h-4 w-4 accent-red-600" />
+        <span>
+          <span className="font-medium text-gray-900">Ask students to list Proximity as their referral source</span>
+          <span className="block text-xs text-gray-500">
+            When on, Apply on this landlord&apos;s listings shows a popup first, and an application only counts once the student clicks &quot;I understand, continue&quot;.
+          </span>
+        </span>
+      </label>
+      {error && <p className="mt-2 text-xs text-red-700">{error}</p>}
+    </Card>
+  );
+}
 
 function BillingCard({ id, dbTarget }) {
   const [state, setState] = useState({ loading: true });
@@ -264,6 +302,8 @@ export default function PersonRecord({ id, dbTarget, isProd, isSuper, refreshKey
       {isLandlord && <OwnedListings listings={listings} />}
 
       {isLandlord && isSuper && <BillingCard id={user.id} dbTarget={dbTarget} />}
+
+      {isLandlord && isSuper && <ReferralPromptCard key={user.id} user={user} dbTarget={dbTarget} isProd={isProd} />}
 
       <div className="grid gap-4 lg:grid-cols-2">
         <Card title="Conversations" count={threads.length}>
