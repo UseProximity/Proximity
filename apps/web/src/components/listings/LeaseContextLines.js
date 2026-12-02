@@ -1,6 +1,6 @@
 "use client";
 
-import { leaseSummary } from "@/lib/listings/leaseSummary";
+import { answeringAbout, leaseSummary } from "@/lib/listings/leaseSummary";
 
 /*
  * Above a listing's lease list when it was opened from a search (Wyatt,
@@ -32,15 +32,17 @@ export function NarrowNote({ narrowing, onShowAll }) {
 
 /*
  * Beside the Contact heading, as its subtitle: the lease this message is about
- * (Wyatt, 2026-12-02). "Change" goes back up to the lease list, offered only
- * when there is more than one lease to pick from.
+ * (Wyatt, 2026-12-02), or on a listing with Proxy, "Now answering about ...".
+ * "Change" goes back up to the lease list, offered only when there is more
+ * than one lease to pick from.
  */
-export function LeaseAbout({ lease, canChange = false, onChange }) {
-  const summary = leaseSummary(lease);
-  if (!summary) return null;
+export function LeaseAbout({ lease, proxy = false, canChange = false, onChange }) {
+  // With Proxy: "Now answering about the sublease · 4 or 6 months · ...".
+  const text = proxy ? answeringAbout(lease) : leaseSummary(lease);
+  if (!text) return null;
   return (
     <p className="flex min-w-0 items-baseline gap-2 text-sm text-gray-500">
-      <span className="truncate" title={summary}>{summary}</span>
+      <span className="truncate" title={text}>{text}</span>
       {canChange && (
         <button
           type="button"

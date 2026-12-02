@@ -86,3 +86,13 @@ export function defaultListingInquiry(ownerName, lease = null, today = todayText
   const phrase = leaseTermsPhrase(lease, today);
   return phrase ? `${hi} I'm interested in the ${phrase}.` : `${hi} I'm interested in this listing.`;
 }
+
+/**
+ * "Now answering about the sublease · 4 or 6 months · ...": the Proxy subtitle
+ * and the line a lease switch leaves in the conversation (Wyatt, 2026-12-02).
+ * Null when the lease has nothing to say.
+ */
+export function answeringAbout(lease, today = todayText()) {
+  const summary = leaseSummary(lease, today);
+  return summary ? `Now answering about the ${summary.charAt(0).toLowerCase()}${summary.slice(1)}` : null;
+}

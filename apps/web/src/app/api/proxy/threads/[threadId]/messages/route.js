@@ -24,7 +24,7 @@ export const maxDuration = 300;
 
 import { NextResponse, after } from "next/server";
 import { proxyActor, proxyAvailable } from "@/lib/agents/access";
-import { getThread, canAccessThread, shapeMessage } from "@/lib/agents/threads";
+import { getThread, canAccessThread, shapeMessage, switchProxyLease } from "@/lib/agents/threads";
 import { handleStudentMessage } from "@/lib/agents/proxy";
 import { clientIp } from "@/lib/auth/loginThrottle";
 import { recordOutcome } from "@/lib/marketing/record";
@@ -54,10 +54,22 @@ export async function POST(req, { params }) {
     let body;
     try { body = await req.json(); } catch { body = {}; }
     const leaseId = UUID.test(body?.leaseId ?? "") ? body.leaseId : null;
+    /*
+     * A message about a different lease than the thread's: the page normally
+     * switched it already (POST .../lease). If not, switch now, so the line
+     * saying so lands above this message. A lease from another listing is
+     * ignored, as before.
+     */
+    const switched = leaseId && leaseId !== thread.lease_id
+      ? await switchProxyLease({ thread, leaseId }).catch((err) => {
+          if (err?.status !== 400) console.error("[proxy] lease switch on message failed:", err?.message ?? err);
+          return null;
+        })
+      : null;
 
     const args = { thread, body: body?.body, userId: actor.userId, visitorId: actor.visitorId, ip: clientIp(req.headers), leaseId, testMode: avail.testMode, testAs: avail.testAs };
     const shape = (result) => ({
-      messages: result.messages.map((m) => shapeMessage(m, { userId: actor.userId })),
+      messages: [...(switched ? [switched] : []), ...result.messages].map((m) => shapeMessage(m, { userId: actor.userId })),
       outcome: result.outcome,
       intent: result.intent,
       questionIds: result.questionIds,

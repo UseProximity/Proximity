@@ -3,7 +3,7 @@
  */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { leaseSummary, leaseTermsPhrase, defaultListingInquiry } from "./leaseSummary.js";
+import { leaseSummary, leaseTermsPhrase, defaultListingInquiry, answeringAbout } from "./leaseSummary.js";
 
 const TODAY = "2026-12-02";
 const sublease = { sublease: true, rent: 1000, rentIsPerPerson: true, leaseTermMonths: [6, 4], availableFrom: "2026-12-19" };
@@ -35,4 +35,10 @@ test("the message starts by naming the lease", () => {
   assert.equal(defaultListingInquiry("Isabella", company, TODAY), "Hi Isabella, I'm interested in the 12 month lease.");
   assert.equal(defaultListingInquiry("Isabella", {}, TODAY), "Hi Isabella, I'm interested in this listing.");
   assert.equal(defaultListingInquiry(null, null, TODAY), "Hi, I'm interested in this listing.");
+});
+
+test("what Proxy is answering about", () => {
+  assert.equal(answeringAbout(sublease, TODAY), "Now answering about the sublease · 4 or 6 months · $1,000/month per person · from Dec 19");
+  assert.equal(answeringAbout(company, TODAY), "Now answering about the standard lease · 12 months");
+  assert.equal(answeringAbout({}, TODAY), null);
 });

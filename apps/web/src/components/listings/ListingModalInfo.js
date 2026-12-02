@@ -1890,16 +1890,44 @@ export default function ListingModalInfo({
    * reached from the tab strip instead.
    */
   const [selectedLeaseId, setSelectedLeaseId] = useState(null);
+  /*
+   * The lease a Proxy conversation was last about, when the student reopens
+   * it (Wyatt, 2026-12-02): it stays selected even where the student's picks
+   * or the search would not list it, until they pick another.
+   */
+  const [pinnedLeaseId, setPinnedLeaseId] = useState(null);
+  const allLeases = useMemo(
+    () => sortedUnits.flatMap((u) => u.leases ?? []),
+    [sortedUnits]
+  );
   useEffect(() => {
     setSelectedLeaseId((current) =>
-      current && matchingLeases.some((l) => l.id === current)
+      current &&
+      (matchingLeases.some((l) => l.id === current) ||
+        (current === pinnedLeaseId && allLeases.some((l) => l.id === current)))
         ? current
         : matchingLeases[0]?.id ?? null
     );
-  }, [matchingLeases]);
+  }, [matchingLeases, pinnedLeaseId, allLeases]);
 
   const selectedLease =
-    matchingLeases.find((l) => l.id === selectedLeaseId) ?? null;
+    matchingLeases.find((l) => l.id === selectedLeaseId) ??
+    (selectedLeaseId && selectedLeaseId === pinnedLeaseId
+      ? allLeases.find((l) => l.id === selectedLeaseId)
+      : null) ??
+    null;
+
+  // ProxyPanel hands over the lease its conversation was last about. True
+  // when it is still on offer here and is now selected.
+  const selectThreadLease = useCallback(
+    (leaseId) => {
+      if (!allLeases.some((l) => l.id === leaseId)) return false;
+      setPinnedLeaseId(leaseId);
+      setSelectedLeaseId(leaseId);
+      return true;
+    },
+    [allLeases]
+  );
 
   /*
    * Whether to offer furniture rental. Reads unit_leases.furnished — the
@@ -2666,7 +2694,8 @@ export default function ListingModalInfo({
                     preview ? null : (
                       <LeaseAbout
                         lease={selectedLease}
-                        canChange={matchingLeases.length > 1 || !!leaseView.narrowing?.narrowed}
+                        proxy={!!listing.agent?.live}
+                        canChange={allLeases.length > 1}
                         onChange={() => jumpTo("pricing")}
                       />
                     )
@@ -2683,6 +2712,7 @@ export default function ListingModalInfo({
                       listing={listing}
                       session={session}
                       selectedLease={selectedLease}
+                      onThreadLease={selectThreadLease}
                       preview={preview}
                       active={activeTab === "contact"}
                       glideOnOpen={false}

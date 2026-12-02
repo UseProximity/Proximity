@@ -74,7 +74,9 @@ const threadOpens = new Map();
 const threadSeen = new Map();
 
 function openThread(listingId, leaseId) {
-  const key = `${listingId}:${leaseId ?? ""}`;
+  // One thread per listing: the lease it opens with only names a thread that
+  // has none yet, so it is no part of the key.
+  const key = listingId;
   if (!threadOpens.has(key)) {
     const p = fetch("/api/proxy/threads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ listingId, leaseId }) })
       .then(async (r) => ({ ok: r.ok, data: await r.json().catch(() => ({})) }))
@@ -209,7 +211,26 @@ const announce = (threadId, source) => {
  * same side: the Proxy icon shows once, on the first, and the corners
  * between stacked bubbles are tighter so the run reads as one block.
  */
-function Bubble({ msg, onReport, animate = false, first = true, last = true }) {
+/*
+ * "Now answering about ..." (Wyatt, 2026-12-02): the student picked another
+ * lease, so the answers below it are about that one. A divider in no one's
+ * voice, the way a tour note is, never a bubble.
+ */
+function LeaseSwitchLine({ msg }) {
+  return (
+    <div className="my-2 flex items-center gap-3" role="note">
+      <div className="h-px flex-1 bg-gray-200" />
+      <p className="max-w-[80%] text-center text-xs text-gray-500">{msg.body}</p>
+      <div className="h-px flex-1 bg-gray-200" />
+    </div>
+  );
+}
+
+function Bubble(props) {
+  return props.msg.leaseSwitch ? <LeaseSwitchLine msg={props.msg} /> : <MessageBubble {...props} />;
+}
+
+function MessageBubble({ msg, onReport, animate = false, first = true, last = true }) {
   const shown = useTypeOut(msg.body ?? "", animate && !msg.isMine);
   if (msg.isMine) {
     const corners = `rounded-2xl ${first ? "" : "rounded-tr-md"} ${last ? "rounded-br-md" : "rounded-br-md"}`;
@@ -252,7 +273,7 @@ function Bubble({ msg, onReport, animate = false, first = true, last = true }) {
   );
 }
 
-export default function ProxyPanel({ listing, session, selectedLease = null, preview = false, active = true, tourIntentSignal = 0, fill = false, inputSlot = null, glideOnOpen = true }) {
+export default function ProxyPanel({ listing, session, selectedLease = null, preview = false, active = true, tourIntentSignal = 0, fill = false, inputSlot = null, glideOnOpen = true, onThreadLease = null }) {
   const listingId = listing?._id;
   const choices = leaseChoices(listing);
   const leaseId = selectedLease?.id ?? null;
@@ -291,10 +312,51 @@ export default function ProxyPanel({ listing, session, selectedLease = null, pre
   const tourRef = useRef(tour);
   tourRef.current = tour;
 
+  /*
+   * The lease this conversation is about (Wyatt, 2026-12-02). Reopening it
+   * keeps the one the student last picked: the page is told (onThreadLease)
+   * and selects it, rather than the page's default changing the thread. A
+   * pick the student makes after that is a switch: the thread moves onto it
+   * at once and, once the conversation has started, says so in a line.
+   */
+  const threadLeaseRef = useRef(null);
+  const adoptingRef = useRef(false);
+  // Which thread's saved lease has been handed to the page. Waits for the
+  // listing's leases: before they load, the page has nothing to select.
+  const [adoptedFor, setAdoptedFor] = useState(null);
+  const leasesLoaded = choices.length > 0;
+  useEffect(() => {
+    if (!thread?.id || !leasesLoaded || adoptedFor === thread.id) return;
+    const saved = thread.leaseId ?? null;
+    threadLeaseRef.current = saved;
+    // The page says whether it could select it (a lease no longer on offer
+    // cannot be); if not, whatever it has selected is a switch.
+    adoptingRef.current = !!saved && saved !== leaseId && onThreadLease?.(saved) === true;
+    setAdoptedFor(thread.id);
+  }, [thread?.id, leasesLoaded]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!thread?.id || adoptedFor !== thread.id || !leaseId || preview) return;
+    if (adoptingRef.current) {
+      // Waiting for the page to select the saved lease.
+      if (leaseId === threadLeaseRef.current) adoptingRef.current = false;
+      return;
+    }
+    if (leaseId === threadLeaseRef.current) return;
+    threadLeaseRef.current = leaseId;
+    fetch(`/api/proxy/threads/${thread.id}/lease`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ leaseId }) })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        const cached = threadSeen.get(listingId);
+        if (cached) threadSeen.set(listingId, { ...cached, thread: { ...cached.thread, leaseId } });
+        if (data?.message) setMessages((prev) => (prev.some((m) => m.id === data.message.id) ? prev : [...prev, data.message]));
+      })
+      .catch(() => {});
+  }, [leaseId, thread?.id, adoptedFor]); // eslint-disable-line react-hooks/exhaustive-deps
+
   useEffect(() => {
     if (!listingId) return;
     let cancelled = false;
-    const seen = threadSeen.get(`${listingId}:${leaseId ?? ""}`);
+    const seen = threadSeen.get(listingId);
     if (seen) {
       setThread(seen.thread);
       setMessages(seen.messages ?? []);
@@ -588,7 +650,7 @@ export default function ProxyPanel({ listing, session, selectedLease = null, pre
   const tourAllowed = !testMode && choices.length > 0;
   const activeTour = tour && ["requested", "proposed", "messaging", "confirmed"].includes(tour.status) ? tour : null;
   const applyShown = !!pickApplication(listing, selectedLease);
-  const sideOf = (m) => (m.isMine ? "me" : "proxy");
+  const sideOf = (m) => (m.leaseSwitch ? "note" : m.isMine ? "me" : "proxy");
 
   const inputBar = signInNeeded ? (
         <div className="text-sm text-red-700">
@@ -754,7 +816,7 @@ export function ProxyReadOnlyTranscript({ threadId, viewAsId, fill = false }) {
   }, [threadId, viewAsId]);
   if (failed) return <p className="text-sm text-gray-500">Could not load this conversation.</p>;
   if (!messages) return <ChatSkeleton rows={3} />;
-  const sideOf = (m) => (m.isMine ? "me" : "proxy");
+  const sideOf = (m) => (m.leaseSwitch ? "note" : m.isMine ? "me" : "proxy");
   const all = [GREETING_MSG, ...messages];
   return (
     <div className={`flex flex-col gap-3 ${fill ? "min-h-0 flex-1" : ""}`}>
