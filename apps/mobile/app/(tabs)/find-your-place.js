@@ -10,7 +10,7 @@
 // reaches Anthropic, so until the user agrees (lib/aiConsent.js) page 2 shows a
 // notice above the footer and no search starts.
 import { useEffect, useRef, useState } from "react";
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from "react-native";
+import { ActivityIndicator, Keyboard, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { QUESTION_COUNT, answeredCount, sanitizeAnswers } from "@proximity/shared";
 import { useAuthStore } from "../../src/store/authStore";
@@ -179,6 +179,9 @@ export default function FindYourPlaceScreen() {
           ) : (
             <FooterButton
               onPress={() => {
+                // Closing the keyboard blurs the focused box while it is still on
+                // screen, so its blur handling runs before the screen moves on.
+                Keyboard.dismiss();
                 if (step === 1) return store.setQuestion(question - 1);
                 if (step === 2) store.setQuestion(QUESTION_COUNT);
                 store.setStep(step - 1);
@@ -192,6 +195,7 @@ export default function FindYourPlaceScreen() {
               primary
               disabled={sanitizeAnswers(answers)[QUESTION_KEYS[question - 1]] == null}
               onPress={() => {
+                Keyboard.dismiss();
                 if (question < QUESTION_COUNT) store.setQuestion(question + 1);
                 // Page 2 once all five are answered, else the question still missing.
                 else if (answered === QUESTION_COUNT) store.setStep(2);
