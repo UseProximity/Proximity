@@ -31,26 +31,25 @@ export function NarrowNote({ narrowing, onShowAll }) {
 }
 
 /*
- * Over the contact box: the lease this message is about (Wyatt, 2026-12-02).
- * "Change" goes back up to the lease list, offered only when there is more
- * than one lease to pick from.
+ * Beside the Contact heading, as its subtitle: the lease this message is about
+ * (Wyatt, 2026-12-02). "Change" goes back up to the lease list, offered only
+ * when there is more than one lease to pick from.
  */
 export function LeaseAbout({ lease, canChange = false, onChange }) {
   const summary = leaseSummary(lease);
   if (!summary) return null;
   return (
-    <div className="mb-4 flex items-baseline gap-2 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-xs text-gray-700">
-      <span className="shrink-0 font-semibold uppercase tracking-wide text-gray-400">About</span>
-      <span className="min-w-0 flex-1">{summary}</span>
+    <p className="flex min-w-0 items-baseline gap-2 text-sm text-gray-500">
+      <span className="truncate" title={summary}>{summary}</span>
       {canChange && (
         <button
           type="button"
           onClick={onChange}
-          className="shrink-0 font-medium text-red-600 underline-offset-2 hover:underline"
+          className="shrink-0 text-gray-400 underline underline-offset-2 hover:text-gray-700"
         >
           Change
         </button>
       )}
-    </div>
+    </p>
   );
 }

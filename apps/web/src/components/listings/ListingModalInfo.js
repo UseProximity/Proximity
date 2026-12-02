@@ -438,7 +438,8 @@ function PlacesTab({ walkTimes, walkLoading, shuttleWalkMinutes, driveTimes }) {
  */
 // `aside` sits at the far right of the heading row. It must not make the row
 // taller or wider than the heading itself.
-function Section({ id, label = null, aside = null, sectionRefs, children }) {
+// `subtitle`: a quiet line beside the heading, e.g. the lease a message is about.
+function Section({ id, label = null, subtitle = null, aside = null, sectionRefs, children }) {
   return (
     <section
       id={`listing-${id}`}
@@ -449,7 +450,10 @@ function Section({ id, label = null, aside = null, sectionRefs, children }) {
     >
       {label && (
         <div className="mb-4 flex h-7 items-center justify-between gap-3">
-          <h2 className="min-w-0 text-xl font-bold text-gray-900">{label}</h2>
+          <div className="flex min-w-0 items-baseline gap-3">
+            <h2 className={`${subtitle ? "shrink-0" : "min-w-0"} text-xl font-bold text-gray-900`}>{label}</h2>
+            {subtitle}
+          </div>
           {aside}
         </div>
       )}
@@ -2653,15 +2657,21 @@ export default function ListingModalInfo({
                 </Section>
               )}
               {show("contact") && (
-                <Section id="contact" label="Contact" sectionRefs={sectionRefs}>
-                  {/* Which lease this message is about (Wyatt, 2026-12-02). */}
-                  {!preview && (
-                    <LeaseAbout
-                      lease={selectedLease}
-                      canChange={matchingLeases.length > 1 || !!leaseView.narrowing?.narrowed}
-                      onChange={() => jumpTo("pricing")}
-                    />
-                  )}
+                <Section
+                  id="contact"
+                  label="Contact"
+                  sectionRefs={sectionRefs}
+                  subtitle={
+                    // Which lease this message is about (Wyatt, 2026-12-02).
+                    preview ? null : (
+                      <LeaseAbout
+                        lease={selectedLease}
+                        canChange={matchingLeases.length > 1 || !!leaseView.narrowing?.narrowed}
+                        onChange={() => jumpTo("pricing")}
+                      />
+                    )
+                  }
+                >
                   {/*
                    * Proxy first (per-listing agents, PRD v3): on a listing whose
                    * agent is live, Contact is the Proxy conversation, signed in
