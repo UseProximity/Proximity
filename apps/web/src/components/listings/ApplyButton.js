@@ -87,10 +87,10 @@ function WhyTooltip({ iconRef }) {
       initial={{ opacity: 0, y: -4 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.12, ease: "easeOut" }}
-      className="pointer-events-none absolute inset-x-0 top-full z-10 mt-2.5 rounded-xl border border-gray-200 bg-white px-5 py-4 text-center text-xs leading-relaxed text-gray-600 shadow-lg [text-wrap:balance]"
+      className="pointer-events-none absolute inset-x-0 top-full z-10 mt-2.5 rounded-xl border border-gray-200 bg-white px-5 py-4 text-center text-sm leading-relaxed text-gray-600 shadow-lg [text-wrap:balance]"
     >
-      This helps us see which leads turn into signed leases, and saves you, the landlord and us
-      extra follow-up work.
+      This helps us and the landlord track which leads come through Proximity, saving everyone
+      extra work.
       {arrowLeft != null && (
         // A measured position: the one inline style here, since where the icon
         // lands depends on how the sentence wraps.
@@ -140,10 +140,10 @@ function ReferralSourceDialog({ onContinue, onCancel }) {
         {/* Two even lines, centred. The tooltip hangs off the bottom of this
             block, so it opens just under the question mark at its end. */}
         <div className="relative">
-          <p id="referral-source-ask" className="text-center text-sm leading-relaxed text-gray-700 [text-wrap:balance]">
-            On the application, list{" "}
-            <span className="font-semibold text-gray-900">Proximity</span> as your referral
-            source. <WhyButton open={why} setOpen={setWhy} iconRef={iconRef} />
+          <p id="referral-source-ask" className="text-center text-base leading-relaxed text-gray-700 [text-wrap:balance]">
+            If the application asks for a referral source, enter{" "}
+            <span className="font-semibold text-gray-900">Proximity</span>.{" "}
+            <WhyButton open={why} setOpen={setWhy} iconRef={iconRef} />
           </p>
           {why && <WhyTooltip iconRef={iconRef} />}
         </div>
