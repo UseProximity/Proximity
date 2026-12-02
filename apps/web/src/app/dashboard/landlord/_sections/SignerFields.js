@@ -91,17 +91,57 @@ function words(text, map = {}) {
     .map((w) => map[w] ?? w);
 }
 
-/*
- * A street the landlord typed in full ("222 N. Lombard Ave, Oak Park, IL 60302")
- * without picking it from the list, matched to one suggestion. What was typed has
- * to start with the suggestion's house number and street (abbreviations aside),
- * and every word after that (city, state, ZIP) has to be in the suggestion's
- * city, state or ZIP (or the ZIP alone matches). Only a single match counts: "222 N Lombard Ave" alone is in
- * both Oak Park and Lombard, so it stays for the landlord to pick. The address
- * goes into a legal notice, so anything less certain returns null.
- */
+const STATES = {
+  al: "alabama", ak: "alaska", az: "arizona", ar: "arkansas", ca: "california", co: "colorado",
+  ct: "connecticut", de: "delaware", dc: "district of columbia", fl: "florida", ga: "georgia",
+  hi: "hawaii", id: "idaho", il: "illinois", in: "indiana", ia: "iowa", ks: "kansas", ky: "kentucky",
+  la: "louisiana", me: "maine", md: "maryland", ma: "massachusetts", mi: "michigan", mn: "minnesota",
+  ms: "mississippi", mo: "missouri", mt: "montana", ne: "nebraska", nv: "nevada", nh: "new hampshire",
+  nj: "new jersey", nm: "new mexico", ny: "new york", nc: "north carolina", nd: "north dakota",
+  oh: "ohio", ok: "oklahoma", or: "oregon", pa: "pennsylvania", ri: "rhode island", sc: "south carolina",
+  sd: "south dakota", tn: "tennessee", tx: "texas", ut: "utah", vt: "vermont", va: "virginia",
+  wa: "washington", wv: "west virginia", wi: "wisconsin", wy: "wyoming",
+};
 const COUNTRY_WORDS = ["usa", "us", "united", "states", "america"];
 
+// The state the words end with, as its two letters, and how many words it took.
+function trailingState(ws) {
+  const last = ws[ws.length - 1];
+  if (last && last.length === 2 && STATES[last]) return { code: last, size: 1 };
+  for (const [code, name] of Object.entries(STATES)) {
+    const n = name.split(" ");
+    if (n.length <= ws.length && n.every((w, i) => ws[ws.length - n.length + i] === w)) return { code, size: n.length };
+  }
+  return null;
+}
+
+/*
+ * The apartment, unit or suite typed into the street box ("Apt 2", "#2", "Suite
+ * 301"), taken out so the street can be matched and the unit can go in its own box.
+ * More than one is not guessed at.
+ */
+const UNIT_RE = /(?:\b(?:apt|apartment|unit|suite|ste|rm|room|bldg|building)\b\.?\s*#?|#)\s*[a-z0-9][a-z0-9-]*/gi;
+export function splitUnit(typed) {
+  const found = String(typed ?? "").match(UNIT_RE) ?? [];
+  if (found.length > 1) return null;
+  const rest = String(typed ?? "").replace(UNIT_RE, " ").replace(/\s+,/g, ",").replace(/\s+/g, " ").trim();
+  return { rest, unit: found[0]?.replace(/\s+/g, " ").trim() ?? "" };
+}
+
+/*
+ * A street the landlord typed in full ("222 N. Lombard Ave, Oak Park, IL 60302")
+ * without picking it from the list, matched to one suggestion. It goes into a
+ * legal notice, so anything short of certain returns null:
+ * - what was typed starts with the suggestion's house number and street
+ *   (abbreviations aside), with no unit left in it (see splitUnit);
+ * - after the street comes a city, then a state and/or ZIP, and nothing else;
+ * - a typed state is the suggestion's state;
+ * - with a ZIP, it is the suggestion's ZIP, and the city may differ (mail for
+ *   University City is addressed "St. Louis", Mapbox gives the municipality);
+ * - without a ZIP, both the full city and the state are typed. A street alone, or
+ *   with only a state, could be in any town;
+ * - exactly one suggestion matches.
+ */
 export function matchTypedAddress(typed, features) {
   const typedWords = words(typed, STREET_WORDS);
   if (!/^\d/.test(typedWords[0] ?? "")) return null;
@@ -110,18 +150,27 @@ export function matchTypedAddress(typed, features) {
     const street = words(fromMapbox(f).address1, STREET_WORDS);
     if (street.some((w, i) => typedWords[i] !== w)) return false;
     const ctx = (id) => (f.context ?? []).find((c) => String(c.id ?? "").startsWith(`${id}.`));
-    const known = new Set(
-      words(
-        [ctx("place")?.text, ctx("locality")?.text, ctx("region")?.text, String(ctx("region")?.short_code ?? "").replace(/^US-/i, ""), ctx("postcode")?.text].join(" "),
-        STREET_WORDS
-      )
-    );
-    const after = typedWords.slice(street.length);
-    // A matching ZIP settles it even when the city differs: mail for University
-    // City is addressed "St. Louis", and Mapbox gives the municipality.
-    const zip = ctx("postcode")?.text;
-    if (zip && after.includes(zip.toLowerCase())) return true;
-    return after.every((w) => known.has(w) || COUNTRY_WORDS.includes(w));
+    const zip = String(ctx("postcode")?.text ?? "").toLowerCase();
+    const stateCode = String(ctx("region")?.short_code ?? "").replace(/^US-/i, "").toLowerCase();
+
+    let tail = typedWords.slice(street.length);
+    while (tail.length && COUNTRY_WORDS.includes(tail[tail.length - 1])) tail = tail.slice(0, -1);
+    const hasZip = /^\d{5}$/.test(tail[tail.length - 1] ?? "");
+    if (hasZip) {
+      if (tail[tail.length - 1] !== zip) return false;
+      tail = tail.slice(0, -1);
+    }
+    const state = trailingState(tail);
+    if (state) {
+      if (state.code !== stateCode) return false;
+      tail = tail.slice(0, tail.length - state.size);
+    }
+    // What is left is the city: words only, no stray numbers.
+    if (tail.some((w) => /\d/.test(w))) return false;
+    if (hasZip) return true;
+    if (!state || !tail.length) return false;
+    const city = tail.join(" ");
+    return [ctx("place")?.text, ctx("locality")?.text].some((c) => c && words(c, STREET_WORDS).join(" ") === city);
   });
   const found = new Map(matches.map((f) => fromMapbox(f)).map((p) => [`${p.address1}|${p.city}`, p]));
   return found.size === 1 ? [...found.values()][0] : null;
@@ -145,16 +194,26 @@ export default function SignerFields({ state }) {
   // A street typed in full but not picked: confirm it when it matches exactly one
   // suggestion (see matchTypedAddress). Applied only if the box still holds what
   // was searched and nothing has been picked since.
+  // A unit typed into the street moves to the Suite or unit box, unless that box
+  // already holds a different one.
   const autoMatch = async (typed) => {
-    if (!typed.trim()) return;
+    const split = splitUnit(typed);
+    if (!split?.rest) return;
     let features;
     try {
-      features = await searchAddresses(typed, schoolCenter());
+      features = await searchAddresses(split.rest, schoolCenter());
     } catch {
       return;
     }
-    const parts = matchTypedAddress(typed, features);
-    if (parts) set((cur) => (cur.address1 === typed && !cur.city ? parts : {}));
+    const parts = matchTypedAddress(split.rest, features);
+    if (!parts) return;
+    set((cur) => {
+      if (cur.address1 !== typed || cur.city) return {};
+      const unit = split.unit;
+      const suite = cur.address2.trim();
+      if (unit && suite && suite.toLowerCase() !== unit.toLowerCase()) return {};
+      return unit ? { ...parts, address2: unit } : parts;
+    });
   };
 
   // Browser autofill can fill the box without it ever being focused or left, so

@@ -92,6 +92,8 @@ const AddressSearchInput = forwardRef(function AddressSearchInput(
   // The value a picked suggestion put in the box: no new search for it, so the
   // list does not open again over the choice just made.
   const pickedRef = useRef(null);
+  // Focus moved from the box to another field (see onBlur).
+  const leftRef = useRef(false);
 
   const center =
     near && near.latitude != null && near.longitude != null
@@ -115,8 +117,9 @@ const AddressSearchInput = forwardRef(function AddressSearchInput(
           await searchAddresses(value, { latitude: centerLat, longitude: centerLng })
         ).slice(0, SHOWN_LIMIT);
         setSuggestions(feats);
-        // A search that lands after the box was left does not reopen the list.
-        setOpen(feats.length > 0 && !!wrapperRef.current?.contains(document.activeElement));
+        // A search that lands after the landlord moved to another field does not
+        // reopen the list.
+        setOpen(feats.length > 0 && !leftRef.current);
       } catch {
         setSuggestions([]);
       }
@@ -154,10 +157,19 @@ const AddressSearchInput = forwardRef(function AddressSearchInput(
         value={value}
         onChange={onChange}
         onKeyDown={handleKeyDown}
-        // Leaving the box (Tab, say) closes the list. Picking a suggestion does not
-        // blur it: the suggestion's mousedown is prevented.
+        // Moving to another field (Tab, or tapping the next box) closes the list.
+        // A blur with nowhere to go keeps it: iOS blurs the box when the keyboard is
+        // hidden, and the list is what the student wants to tap. A click elsewhere
+        // on the page still closes it (the mousedown listener above). Picking a
+        // suggestion does not blur the box: its mousedown is prevented.
+        onFocus={() => {
+          leftRef.current = false;
+        }}
         onBlur={(e) => {
-          setOpen(false);
+          if (e.relatedTarget && !wrapperRef.current?.contains(e.relatedTarget)) {
+            leftRef.current = true;
+            setOpen(false);
+          }
           onBlur?.(e);
         }}
         placeholder={placeholder}
@@ -170,6 +182,8 @@ const AddressSearchInput = forwardRef(function AddressSearchInput(
             <button
               key={f.id}
               type="button"
+              // Out of the Tab order, so Tab leaves the box for the next field.
+              tabIndex={-1}
               onMouseDown={(e) => { e.preventDefault(); handleSelect(f); }}
               className="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors border-b border-gray-50 last:border-0"
             >
