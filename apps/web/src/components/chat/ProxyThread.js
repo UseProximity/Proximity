@@ -14,7 +14,7 @@ import ChatAvatar from "@/components/chat/ChatAvatar";
 import ChatSkeleton from "@/components/chat/ChatSkeleton";
 import ProxyPanel, { ProxyReadOnlyTranscript } from "@/components/proxy/ProxyPanel";
 import { useMessages } from "@/context/MessagesContext";
-import { answeringAbout } from "@/lib/listings/leaseSummary";
+import { answeringAboutLandlord } from "@/lib/listings/leaseSummary";
 
 function leaseOf(listing, leaseId) {
   for (const u of listing?.unitTypes ?? []) {
@@ -59,7 +59,14 @@ export default function ProxyThread({ thread, onBack }) {
     setLeaseId(id);
     return true;
   };
-  const answering = answeringAbout(lease);
+  // Everything that lease's landlord offers here (Contact is per landlord).
+  const key = lease ? lease.landlordKey ?? lease.id : null;
+  const offerings = key
+    ? (listing?.unitTypes ?? []).flatMap((u) =>
+        (u.leases ?? []).filter((l) => (l.landlordKey ?? l.id) === key).map((l) => ({ lease: l, beds: u.bedrooms ?? null }))
+      )
+    : [];
+  const answering = answeringAboutLandlord(lease?.landlordName ?? listing?.owner?.name ?? null, offerings);
 
   return (
     <div className="flex h-full min-h-0 flex-col">

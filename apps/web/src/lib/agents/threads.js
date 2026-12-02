@@ -16,7 +16,8 @@
  * Server-only: uses the service-role client.
  */
 import supabase from "@/lib/supabase";
-import { answeringAbout } from "@/lib/listings/leaseSummary";
+import { landlordSwitchLine } from "@/lib/listings/leaseSummary";
+import { landlordIdentity } from "@/lib/listings/getListing";
 
 export const PROXY_USER_ID = "00000000-0000-0000-0000-000000000010";
 
@@ -128,39 +129,57 @@ export async function postProxyMessage({ threadId, listingId, body, type = "prox
 
 /*
  * The student picked a different lease mid-conversation (Wyatt, 2026-12-02).
- * The thread is moved onto it at once, so everything that reads the thread's
- * lease (Proxy, a landlord's emailed reply, tours) follows. Once the
- * conversation has started, a line goes into it, "Now answering about ...",
- * so it is always clear which lease the answers below it are about.
+ * Contact is per landlord, so what counts is whose lease it is. The thread
+ * moves onto the new lease at once either way, so everything that reads the
+ * thread's lease (Proxy, a landlord's emailed reply, tours) follows. When it
+ * is another landlord's and the conversation has started, a line goes into
+ * it, "Now answering about Chloe's sublease", so it is always clear whose
+ * leases the answers below it are about.
  *
- * Returns the line's message row, or null when nothing changed or the
- * conversation had not started. Throws when the lease is not on the thread's
- * listing.
+ * Returns the line's message row, or null (same landlord, nothing changed, or
+ * the conversation had not started). Throws when the lease is not on the
+ * thread's listing.
  */
+const SWITCH_LEASE_COLS = "id, owner_id, contact_email, contact_name, sublease, is_active, published_at, unit:listing_units!unit_id(listing_id), owner:users!owner_id(name)";
+
 export async function switchProxyLease({ thread, leaseId }) {
   if (!leaseId || thread.lease_id === leaseId) return null;
-  const { data: lease, error } = await supabase
-    .from("unit_leases")
-    .select("id, rent, rent_is_per_person, sublease, lease_term_months, available_from, unit:listing_units!unit_id(listing_id)")
-    .eq("id", leaseId)
-    .is("deleted_at", null)
-    .maybeSingle();
+  const [{ data: lease, error }, { data: listing }] = await Promise.all([
+    supabase.from("unit_leases").select(SWITCH_LEASE_COLS).eq("id", leaseId).is("deleted_at", null).maybeSingle(),
+    supabase.from("listings").select("contact_email").eq("id", thread.listing_id).maybeSingle(),
+  ]);
   if (error) throw fail("lease lookup", error);
   if (!lease || lease.unit?.listing_id !== thread.listing_id) {
     const err = new Error("lease is not on this listing");
     err.status = 400;
     throw err;
   }
+  const previous = thread.lease_id
+    ? (await supabase.from("unit_leases").select(SWITCH_LEASE_COLS).eq("id", thread.lease_id).maybeSingle()).data
+    : null;
+
   const { error: updateError } = await supabase.from("chat_threads").update({ lease_id: leaseId }).eq("id", thread.id);
   if (updateError) throw fail("lease switch", updateError);
   thread.lease_id = leaseId;
 
+  const who = landlordIdentity(lease, listing);
+  if (previous && landlordIdentity(previous, listing) === who) return null;
   const { count } = await supabase.from("chat_messages").select("id", { count: "exact", head: true }).eq("thread_id", thread.id);
   if (!count) return null;
+
+  // Their leases on this listing, for "lease" or "leases".
+  const { data: rows } = await supabase
+    .from("unit_leases")
+    .select("id, owner_id, contact_email, sublease, unit:listing_units!inner(listing_id)")
+    .eq("unit.listing_id", thread.listing_id)
+    .eq("is_active", true)
+    .is("deleted_at", null)
+    .not("published_at", "is", null);
+  const theirs = (rows ?? []).filter((r) => landlordIdentity(r, listing) === who);
   return postProxyMessage({
     threadId: thread.id,
     listingId: thread.listing_id,
-    body: answeringAbout(lease) ?? "Now answering about a different lease",
+    body: landlordSwitchLine(lease.owner?.name ?? lease.contact_name ?? null, theirs.length ? theirs : [lease]),
     type: "proxy_note",
     metadata: { leaseSwitch: true, leaseId },
   });

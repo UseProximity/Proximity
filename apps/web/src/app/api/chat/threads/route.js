@@ -27,7 +27,8 @@ import { landlordProxyOverview } from "@/lib/agents/landlordChat";
 import { agentsEnabled } from "@/lib/agents/flags";
 import { fmtTourTime } from "@/lib/agents/tourTime";
 import { inboxViewAsId } from "@/lib/users/viewAs";
-import { leaseSummary } from "@/lib/listings/leaseSummary";
+import { landlordSummary } from "@/lib/listings/leaseSummary";
+import { landlordOfferingsFor } from "@/lib/chat/inquiryDetails";
 
 const SAFE_START_CHAT_ERRORS = new Set([
   "listing not found",
@@ -57,21 +58,19 @@ async function withTours(rows) {
 }
 
 /*
- * A chat about one lease says which, under the listing in its header (Wyatt,
- * 2026-12-02): a building can carry leases from several owners. Best effort:
- * a failed lookup leaves the header as it was.
+ * A chat says what the landlord in it offers on the listing, under the
+ * listing in its header (Wyatt, 2026-12-02): "2 leases · 2, 3 bed · 12
+ * months", as the student saw it beside Contact. Best effort: a failed lookup
+ * leaves the header as it was.
  */
 async function withLeaseSummaries(rows) {
   const ids = rows.map((t) => t.threadId).filter(Boolean);
   if (!ids.length) return rows;
   try {
-    const { data, error } = await supabase
-      .from("chat_threads")
-      .select("id, lease:unit_leases!lease_id(rent, rent_is_per_person, sublease, lease_term_months, available_from)")
-      .in("id", ids)
-      .not("lease_id", "is", null);
+    const { data, error } = await supabase.from("chat_threads").select("id, lease_id").in("id", ids).not("lease_id", "is", null);
     if (error) throw error;
-    const byThread = new Map((data ?? []).map((t) => [t.id, leaseSummary(t.lease)]));
+    const offerings = await landlordOfferingsFor((data ?? []).map((t) => t.lease_id));
+    const byThread = new Map((data ?? []).map((t) => [t.id, landlordSummary(offerings.get(t.lease_id) ?? [])]));
     return rows.map((row) => (byThread.get(row.threadId) ? { ...row, leaseSummary: byThread.get(row.threadId) } : row));
   } catch (err) {
     console.error("GET /api/chat/threads lease summaries:", err?.message ?? err);

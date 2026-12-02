@@ -8,20 +8,70 @@
  */
 import supabase from "@/lib/supabase";
 import { studentLine, unitLabel } from "@/lib/inquiryEmail";
-import { leaseTermsPhrase } from "@/lib/listings/leaseSummary";
+import { landlordSummary, leaseTermsPhrase } from "@/lib/listings/leaseSummary";
+import { landlordIdentity } from "@/lib/listings/getListing";
 
 const LEASE_FIELDS = "rent, rent_is_per_person, description, sublease, lease_term_months, available_from, unit:listing_units!unit_id(name, unit_number, bedrooms, area)";
 
+const OFFERING_FIELDS = "id, owner_id, contact_email, rent, rent_is_per_person, sublease, lease_term_months, available_from, unit:listing_units!inner(listing_id, bedrooms)";
+
 /**
- * The "Interested in" line for a unit_leases id, or null. Names the lease too
- * ("4 or 6 month sublease starting Dec 19"), so an owner with several leases
- * on a unit knows which one the student means (Wyatt, 2026-12-02).
+ * For each lease id, everything its landlord offers on the same listing, as
+ * { lease, beds } (Wyatt, 2026-12-02: Contact is per landlord, so a
+ * conversation is about all of them). Live, published leases only, plus the
+ * lease itself. Best effort: a failed lookup gives an empty map.
+ */
+export async function landlordOfferingsFor(leaseIds) {
+  const ids = [...new Set((leaseIds ?? []).filter(Boolean))];
+  const out = new Map();
+  if (!ids.length) return out;
+  try {
+    const { data: picked, error } = await supabase.from("unit_leases").select(OFFERING_FIELDS).in("id", ids);
+    if (error) throw error;
+    const listingIds = [...new Set((picked ?? []).map((l) => l.unit?.listing_id).filter(Boolean))];
+    if (!listingIds.length) return out;
+    const [{ data: listings }, { data: live }] = await Promise.all([
+      supabase.from("listings").select("id, contact_email").in("id", listingIds),
+      supabase
+        .from("unit_leases")
+        .select(OFFERING_FIELDS)
+        .in("unit.listing_id", listingIds)
+        .eq("is_active", true)
+        .is("deleted_at", null)
+        .not("published_at", "is", null),
+    ]);
+    const listingById = new Map((listings ?? []).map((l) => [l.id, l]));
+    for (const lease of picked ?? []) {
+      const listingId = lease.unit?.listing_id;
+      const listing = listingById.get(listingId);
+      const who = landlordIdentity(lease, listing);
+      const theirs = (live ?? []).filter((l) => l.unit?.listing_id === listingId && landlordIdentity(l, listing) === who);
+      const list = theirs.some((l) => l.id === lease.id) ? theirs : [lease, ...theirs];
+      out.set(lease.id, list.map((l) => ({ lease: l, beds: l.unit?.bedrooms ?? null })));
+    }
+  } catch (err) {
+    console.error("inquiryDetails: landlord offerings lookup failed:", err?.message ?? err);
+  }
+  return out;
+}
+
+/**
+ * The "Interested in" line for a unit_leases id, or null. A landlord with one
+ * lease here gets it in full ("2 bed, Apt 304, $1,850/month, 12 month lease");
+ * one with several gets what they offer, as the student saw it beside Contact
+ * ("2 leases · 2, 3 bed · 12 months"), Wyatt 2026-12-02.
  */
 export async function unitLine(leaseId) {
   if (!leaseId) return null;
-  const { data, error } = await supabase.from("unit_leases").select(LEASE_FIELDS).eq("id", leaseId).maybeSingle();
+  const [{ data, error }, offerings] = await Promise.all([
+    supabase.from("unit_leases").select(LEASE_FIELDS).eq("id", leaseId).maybeSingle(),
+    landlordOfferingsFor([leaseId]),
+  ]);
   if (error) console.error("inquiryDetails: lease lookup failed:", error);
-  const label = [unitLabel(data), leaseTermsPhrase(data)].filter(Boolean).join(", ");
+  const theirs = offerings.get(leaseId) ?? [];
+  const label = theirs.length > 1
+    ? landlordSummary(theirs)
+    : [unitLabel(data), leaseTermsPhrase(data)].filter(Boolean).join(", ");
   return label ? `Interested in: ${label}` : null;
 }
 

@@ -227,7 +227,18 @@ export async function handleStudentMessage({ thread, body, userId = null, visito
   const allowNudge = nudgeAllowed(thread.proxy_state, studentTurns);
   const state = [
     `Today is ${shortDate(new Date())}.`,
-    chosenLease ? `The student chose lease ${chosenLease.index} (${chosenLease.label}, ${chosenLease.ownerLabel}).` : `The student has not chosen a lease.${ctx.ownerCount > 1 ? " This listing has leases from several owners." : ""}`,
+    /*
+     * Contact is per landlord (Wyatt, 2026-12-02): the student is asking
+     * about every lease the chosen lease's owner has here, not that one.
+     */
+    chosenLease
+      ? (() => {
+          const theirs = ctx.leases.filter((l) => l.ownerKey === chosenLease.ownerKey);
+          return theirs.length > 1
+            ? `The student is asking about ${chosenLease.ownerLabel}'s leases here: leases ${theirs.map((l) => l.index).join(", ")}. Answer about those unless they ask about another.`
+            : `The student is asking about ${chosenLease.ownerLabel}'s lease here: lease ${chosenLease.index} (${chosenLease.label}).`;
+        })()
+      : `The student has not chosen a landlord.${ctx.ownerCount > 1 ? " This listing has leases from several owners." : ""}`,
     ctx.hasLiveLease ? "Availability: leases are on offer." : "Availability: nothing is on offer right now; do not send questions to the landlord.",
     canAsk ? "Questions you cannot answer will be sent to the landlord."
       : `Questions you cannot answer cannot be sent to the landlord right now; say you do not have that information. Never say you have asked, will ask or are passing anything on to the landlord.${pending ? " The one exception: the student's reply to the landlord's pending clarifying question is passed on, so for that reply follow the clarifying question rule." : ""}`,

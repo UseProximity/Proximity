@@ -1,6 +1,6 @@
 "use client";
 
-import { answeringAbout, leaseSummary } from "@/lib/listings/leaseSummary";
+import { answeringAboutLandlord, landlordSummary } from "@/lib/listings/leaseSummary";
 
 /*
  * Above a listing's lease list when it was opened from a search (Wyatt,
@@ -31,14 +31,14 @@ export function NarrowNote({ narrowing, onShowAll }) {
 }
 
 /*
- * Beside the Contact heading, as its subtitle: the lease this message is about
- * (Wyatt, 2026-12-02), or on a listing with Proxy, "Now answering about ...".
- * "Change" goes back up to the lease list, offered only when there is more
- * than one lease to pick from.
+ * Beside the Contact heading, as its subtitle: what the landlord being
+ * messaged offers here (Wyatt, 2026-12-02), "2 leases · 2, 3 bed · 12
+ * months". On a listing with Proxy (proxyName given, even as null), "Now
+ * answering about Isabella's 2 leases · ...". "Change" goes back up to the
+ * lease list, offered when more than one landlord has leases here.
  */
-export function LeaseAbout({ lease, proxy = false, canChange = false, onChange }) {
-  // With Proxy: "Now answering about the sublease · 4 or 6 months · ...".
-  const text = proxy ? answeringAbout(lease) : leaseSummary(lease);
+export function LeaseAbout({ offerings, proxyName = undefined, canChange = false, onChange }) {
+  const text = proxyName !== undefined ? answeringAboutLandlord(proxyName, offerings) : landlordSummary(offerings);
   if (!text) return null;
   return (
     <p className="flex min-w-0 items-baseline gap-2 text-sm text-gray-500">

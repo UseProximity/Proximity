@@ -53,14 +53,14 @@ import { compareUnits } from "@/utils/unitOrder";
 import ListedBy from "@/components/listings/ListedBy";
 import { NarrowNote, LeaseAbout } from "@/components/listings/LeaseContextLines";
 import { narrowFromParams } from "@/lib/listings/browseNarrow";
-import { defaultListingInquiry } from "@/lib/listings/leaseSummary";
+import { landlordInquiry } from "@/lib/listings/leaseSummary";
 
 const CHAT_MAX_BODY = 5000;
 
 // The opening line the chat composer starts with (lib/listings/leaseSummary.js).
 // The usual reason a student doesn't message is not knowing what to say, so the
-// send button is one click away and the text stays editable. It names the lease
-// picked, so the owner knows which one is meant.
+// send button is one click away and the text stays editable. It names what the
+// landlord being messaged offers, so they know what the student means.
 
 // How far below the top of the window the title and tabs stick: the "Did you
 // submit?" bar's height (0 without it), plus the site header's height on the
@@ -1080,6 +1080,8 @@ function ContactTab({
   listing,
   session,
   selectedLease = null,
+  // Everything the landlord being messaged offers here, as { lease, beds }.
+  landlordOfferings = [],
   onOpenThread,
   // The owner's preview: show who students would reach, never open a thread.
   preview = false,
@@ -1111,10 +1113,11 @@ function ContactTab({
     ? selectedLease.landlordName ?? listing?.owner?.name
     : listing?.owner?.name;
 
+  const inquiry = landlordInquiry(recipientName, landlordOfferings);
   useEffect(() => {
     if (chatBodyEdited) return;
-    setChatBody(defaultListingInquiry(recipientName, selectedLease));
-  }, [recipientName, selectedLease, chatBodyEdited]);
+    setChatBody(inquiry);
+  }, [inquiry, chatBodyEdited]);
 
   useEffect(() => {
     if (!listing.twentyOnePlus) return;
@@ -1257,7 +1260,7 @@ function ContactTab({
               }}
               rows={3}
               disabled={chatSending}
-              placeholder={defaultListingInquiry(recipientName, selectedLease)}
+              placeholder={inquiry}
               aria-label="Message on Proximity"
               className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500 transition resize-none bg-white disabled:opacity-60"
             />
@@ -1916,6 +1919,29 @@ export default function ListingModalInfo({
       ? allLeases.find((l) => l.id === selectedLeaseId)
       : null) ??
     null;
+
+  /*
+   * Contact is one button per landlord (Wyatt, 2026-12-02), so a message is
+   * about everything the selected lease's landlord offers here, not that one
+   * lease: their leases as the list shows them (the student's picks and the
+   * search), or every one of theirs when the list shows none.
+   */
+  const landlordOfferings = useMemo(() => {
+    const key = selectedLease?.landlordKey ?? selectedLease?.id;
+    if (!key) return [];
+    const mine = (groups) =>
+      groups.flatMap((g) =>
+        (g.leases ?? [])
+          .filter((l) => (l.landlordKey ?? l.id) === key)
+          .map((lease) => ({ lease, beds: g.unit?.bedrooms ?? null }))
+      );
+    const shown = mine(leaseView.groups);
+    return shown.length ? shown : mine(sortedUnits.map((u) => ({ unit: u, leases: u.leases ?? [] })));
+  }, [selectedLease, leaseView.groups, sortedUnits]);
+  const landlordCount = useMemo(
+    () => new Set(allLeases.map((l) => l.landlordKey ?? l.id)).size,
+    [allLeases]
+  );
 
   // ProxyPanel hands over the lease its conversation was last about. True
   // when it is still on offer here and is now selected.
@@ -2693,9 +2719,9 @@ export default function ListingModalInfo({
                     // Which lease this message is about (Wyatt, 2026-12-02).
                     preview ? null : (
                       <LeaseAbout
-                        lease={selectedLease}
-                        proxy={!!listing.agent?.live}
-                        canChange={allLeases.length > 1}
+                        offerings={landlordOfferings}
+                        proxyName={listing.agent?.live ? selectedLease?.landlordName ?? listing.owner?.name ?? null : undefined}
+                        canChange={landlordCount > 1}
                         onChange={() => jumpTo("pricing")}
                       />
                     )
@@ -2730,6 +2756,7 @@ export default function ListingModalInfo({
                       listing={listing}
                       session={session}
                       selectedLease={selectedLease}
+                      landlordOfferings={landlordOfferings}
                       onOpenThread={openThread}
                       preview={preview}
                     />
