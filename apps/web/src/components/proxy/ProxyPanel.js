@@ -216,9 +216,9 @@ const announce = (threadId, source) => {
 function LeaseSwitchLine({ msg }) {
   return (
     <div className="my-3 flex items-center gap-2" role="note">
-      <div className="h-px w-4 shrink-0 bg-gray-200" />
-      <FitLine text={msg.body} className="min-w-0 flex-1 text-center text-gray-500" />
-      <div className="h-px w-4 shrink-0 bg-gray-200" />
+      <div className="h-px min-w-4 flex-1 bg-gray-200" />
+      <FitLine text={msg.body} className="min-w-0 shrink text-center text-gray-500" />
+      <div className="h-px min-w-4 flex-1 bg-gray-200" />
     </div>
   );
 }
