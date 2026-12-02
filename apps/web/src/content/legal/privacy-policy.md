@@ -131,9 +131,9 @@ Android app offer email and password or Google.
   records are unlinked from your account when it is erased. We keep searches as a record
   of what you asked for and why we showed you the properties we did, including for three
   years after you delete your account (Section 8).
-- **Matchmaking conversations** (earlier versions of the mobile apps): earlier versions of
-  the mobile apps offer a chat-style matchmaking assistant instead. If you use one, we
-  store the full transcript of your conversation with the
+- **Matchmaking conversations**: before Find Your Place replaced it on November 10, 2026,
+  the website offered a chat-style matchmaking assistant. If you used it, we store the
+  full transcript of your conversation with the
   matchmaking assistant, the housing preferences derived from it (first name, budget,
   move-in and move-out dates, lease term, group size, neighborhood, furnishing,
   openness to roommates, priorities, and free-text notes), and the recommendations
@@ -368,7 +368,7 @@ another, replying to say so is enough.
 | Purpose | Examples |
 |---|---|
 | **Provide the Services** | Create and authenticate your account; display listings; save favorites; publish your listings; display reviews and replies. |
-| **Match you to housing** | Operate Find Your Place (and the matchmaking assistant in earlier versions of the mobile apps); store your preferences so you can resume where you left off; rank and explain listings against those preferences. |
+| **Match you to housing** | Operate Find Your Place (and, before it, the chat-style matchmaking assistant); store your preferences so you can resume where you left off; rank and explain listings against those preferences. |
 | **Suggest listings** | When you are signed in, show a short "Suggested for you" selection on the homepage and the browse page, chosen automatically from your most recent Find Your Place or matchmaking preferences, the listings you have saved and contacted, and your saved browse filters (Section 2.2). |
 | **Answer questions about a listing** | Operate Proxy; pass questions it cannot answer to the landlord without your name; send you the answer; build and keep each listing's knowledge from what its landlord tells us. |
 | **Arrange tours** | Pass your times to the landlord; book the time agreed; send both of you calendar invites, reminders, and changes. |
@@ -441,12 +441,13 @@ provider located in the United States:
   us, and excerpts of published reviews without the reviewer's name. **Your name is not
   sent**, and neither is your gender, email address, phone number, date of birth, or
   account ID. Your recorded gender is used only on our own servers (Section 2.1).
-- **Matchmaking assistant** (earlier versions of the mobile apps). Each conversation sends
-  its transcript, the housing preferences derived from it, and a catalog of listings that
-  fit your filters. The listings are public marketplace data. **Your first name is included
-  in this payload** so the assistant can address you naturally. Your recorded gender is not
-  sent, but it decides which listings are in the catalog (Section 2.1). Nothing else
-  identifying is sent: not your email address, phone number, date of birth, or account ID.
+- **Matchmaking assistant** (the earlier chat-style assistant that Find Your Place
+  replaced). Each conversation sent its transcript, the housing preferences derived from
+  it, and a catalog of listings that fit your filters. The listings are public marketplace
+  data. **Your first name was included in this payload** so the assistant could address you
+  naturally. Your recorded gender was not sent, but it decided which listings were in the
+  catalog (Section 2.1). Nothing else identifying was sent: not your email address, phone
+  number, date of birth, or account ID.
 - **Lease Check** (website only). The lease document you upload is sent to Anthropic for
   analysis, as described in Section 1.7.
 - **Listing drafts** (landlords). A property website URL you supply and the public content
@@ -610,7 +611,7 @@ and only for the purposes we specify:
 | **Cloudflare** | Profile photos, listing photos, floor plans; photos and PDFs attached to messages; lease documents transiently; signed agreements and files landlords attach to agreement requests, in private storage | Object storage and delivery |
 | **Stripe** | Landlords' name, email, billing address, payment details entered on Stripe's page, invoices and payments | Billing landlords and taking payment |
 | **Documenso** | Signers' name, title, company, email and address, the agreement and its Exhibit A, and the signature | Signing the marketing agreement and its addenda |
-| **Anthropic PBC** | Find Your Place answers, typed text, and preferences (not your name); matchmaking transcripts and preferences from earlier versions of the mobile apps (including your first name); uploaded lease documents; listing-draft page content; photos and documents attached to messages; Proxy conversations, questions, and landlord answers; what landlords tell their agent and the documents they give us; existing student-landlord conversations, read once; messages in tour conversations | AI features (Section 4) |
+| **Anthropic PBC** | Find Your Place answers, typed text, and preferences (not your name); matchmaking transcripts and preferences from the earlier chat-style matchmaking assistant (including your first name); uploaded lease documents; listing-draft page content; photos and documents attached to messages; Proxy conversations, questions, and landlord answers; what landlords tell their agent and the documents they give us; existing student-landlord conversations, read once; messages in tour conversations | AI features (Section 4) |
 | **Google** | Sign-in identity; property street addresses (Street View imagery for listing photos and for pages of reviewed properties that are not listed); website usage (analytics) | Authentication, listing imagery, analytics |
 | **Expo, Apple, and Google (Firebase Cloud Messaging)** | Your device's push token, your device platform, and the content of any notification we send you. Expo's push service forwards notifications to Apple's push notification service (iOS) or Google's Firebase Cloud Messaging (Android). | Delivering push notifications to the mobile apps |
 | **Mapbox** | Map and geocoding requests from your browser or app, which include the map area you are viewing and your IP address | Maps, geocoding, and walking/driving times |

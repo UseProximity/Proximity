@@ -304,8 +304,8 @@ because it describes a property, not you. See Section 17 and Privacy Policy §8.
 Find Your Place asks how many of you there are, your budget, lease length, move-in month,
 and how you get to campus, lets you add anything else you want in your own words or with
 suggestion chips, and then suggests listings. It is available on the website and in the
-mobile apps. Earlier versions of the mobile apps offer a chat-style matchmaking assistant
-instead; this section applies to it too.
+mobile apps. It replaced the chat-style matchmaking assistant on the website on November
+10, 2026; this section applies to that assistant and its conversations too.
 
 - **It is AI-generated and it can be wrong.** Suggestions, rankings, summaries, and the
   reasons it gives may be inaccurate, incomplete, or out of date. Check anything that
@@ -318,8 +318,8 @@ instead; this section applies to it too.
   limits what you can search, browse, view, or contact directly.
 - **What you enter is sent to our AI provider.** Your answers, what you type, and the chips
   you pick are sent to Anthropic to read your preferences and pick your matches. Your name
-  is not sent. The matchmaking assistant in earlier versions of the mobile apps also sends
-  your first name, so it can address you naturally. Privacy Policy §4 explains this in full.
+  is not sent. The earlier chat-style matchmaking assistant also sent your first name, so it
+  could address you naturally. Privacy Policy §4 explains this in full.
 - **We keep your searches, conversations, and preferences.** They are a record of what you asked for
   and why we showed you the listings we did. We keep them while your account is open and
   for three years after you delete it (Privacy Policy §8).
