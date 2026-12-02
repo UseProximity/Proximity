@@ -68,8 +68,11 @@ function WhyButton({ open, setOpen, iconRef }) {
  * is as wide as the sentence above it, so it never runs off a phone screen
  * wherever the icon wraps to. It floats (an earlier version sat in the popup's
  * flow, and growing the popup re-centred it, moving the icon out from under
- * the cursor and closing it again), and lets taps through to the buttons it
- * passes over. The arrow is placed under the icon after layout.
+ * the cursor and closing it again). It takes taps itself: a tap on it closes
+ * it (the popup's click handler) and never reaches the buttons it covers, so
+ * closing it can't press "I understand, continue". With a mouse it is gone as
+ * soon as the pointer leaves the icon. The arrow is placed under the icon after
+ * layout.
  */
 function WhyTooltip({ iconRef }) {
   const boxRef = useRef(null);
@@ -87,7 +90,7 @@ function WhyTooltip({ iconRef }) {
       initial={{ opacity: 0, y: -4 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.12, ease: "easeOut" }}
-      className="pointer-events-none absolute inset-x-0 top-full z-10 mt-2.5 rounded-xl border border-gray-200 bg-white px-5 py-4 text-center text-sm leading-relaxed text-gray-600 shadow-lg [text-wrap:balance]"
+      className="absolute inset-x-0 top-full z-10 mt-2.5 cursor-default rounded-xl border border-gray-200 bg-white px-5 py-4 text-center text-sm leading-relaxed text-gray-600 shadow-lg [text-wrap:balance]"
     >
       This helps us and the landlord track which leads come through Proximity, saving everyone
       extra work.

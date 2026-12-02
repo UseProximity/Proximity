@@ -4,7 +4,7 @@ import { auth } from "@/auth";
 import supabase from "@/lib/supabase";
 import { r2, getBucket, getPublicBaseUrl } from "@/lib/r2";
 import { isPropertyOwner } from "@/lib/listings/ownership";
-import { addressToFolderSlug, isIssuedUploadUrl } from "@/lib/listings/imageRefs";
+import { addressToFolderSlug, imageUrlInUse, imageUrlsInUse, isIssuedVideoUrl } from "@/lib/listings/imageRefs";
 import { parseVideoLink, describeVideo, VIDEO_MAX_BYTES } from "@/lib/listings/listingVideo";
 
 /*
@@ -12,7 +12,8 @@ import { parseVideoLink, describeVideo, VIDEO_MAX_BYTES } from "@/lib/listings/l
  *
  * PUT    { url }  set or replace it: a YouTube, Vimeo or Matterport link, or the
  *                 public URL of a file just sent to R2 through /api/upload's
- *                 presigned POST.
+ *                 presigned POST with kind "video" (the property's video/
+ *                 subfolder, the only place a video file is taken from).
  * DELETE          remove it.
  *
  * The property owner decides, like the cover photo: the video takes the tile
@@ -63,18 +64,19 @@ function keyFromUrl(url) {
 }
 
 /*
- * Take an uploaded file out of the bucket once the listing stops using it.
+ * Take an uploaded video out of the bucket once nothing uses it.
+ *
+ * Only files in a video/ subfolder, and only when no photo, floor plan or
+ * listing video points at the URL (imageUrlInUse, which keeps the file when it
+ * can't tell). Without both, a URL naming someone's photo could be submitted
+ * here, refused as "not a video", and the photo deleted with it.
  * Non-fatal: an orphaned object costs a little storage, nothing a student sees.
  */
 async function removeStoredFile(url) {
   if (describeVideo(url)?.kind !== "file") return;
   const key = keyFromUrl(url);
-  if (!key) return;
-  const { count } = await supabase
-    .from("listings")
-    .select("id", { count: "exact", head: true })
-    .eq("video_url", url);
-  if ((count ?? 1) > 0) return;
+  if (!key || !key.includes("/video/")) return;
+  if (await imageUrlInUse(url)) return;
   try {
     await r2.send(new DeleteObjectCommand({ Bucket: getBucket(null), Key: key }));
   } catch (err) {
@@ -96,8 +98,12 @@ export async function PUT(req, { params }) {
   const raw = typeof body?.url === "string" ? body.url.trim() : "";
   if (!raw) return NextResponse.json({ error: "Add a link or a video file." }, { status: 400 });
 
-  let url;
   const link = parseVideoLink(raw);
+  // Saving the video it already has is a no-op, before any file checks: an
+  // older upload from before the video/ subfolder keeps working.
+  if ((link?.url ?? raw) === listing.video_url) return NextResponse.json({ videoUrl: listing.video_url });
+
+  let url;
   if (link) {
     url = link.url;
   } else {
@@ -107,11 +113,16 @@ export async function PUT(req, { params }) {
      * share) would send students off the page, which a listing video must not.
      */
     const issued = { publicBase: getPublicBaseUrl(null), folder: addressToFolderSlug(listing.address) };
-    if (!isIssuedUploadUrl(raw, issued)) {
+    if (!isIssuedVideoUrl(raw, issued)) {
       return NextResponse.json(
         { error: "Paste a YouTube, Vimeo or Matterport link, or upload the video file." },
         { status: 400 }
       );
+    }
+    // A file another listing (or a photo, or a floor plan) already uses is not
+    // a fresh upload, so it is not this listing's to take.
+    if (await imageUrlsInUse([raw])) {
+      return NextResponse.json({ error: "That isn't an upload for this listing." }, { status: 400 });
     }
     // The browser said how big the file was when it asked to upload it. Check
     // what actually landed: a presigned URL does not limit the size.
@@ -133,7 +144,6 @@ export async function PUT(req, { params }) {
     url = raw;
   }
 
-  if (url === listing.video_url) return NextResponse.json({ videoUrl: url });
   const error = await save(listingId, url);
   if (error) {
     console.error("[listing video] save failed:", error.message);

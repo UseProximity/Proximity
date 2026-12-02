@@ -119,7 +119,7 @@ export default function EditorVideo({ listing, isPropertyOwner, onChanged }) {
       const presignRes = await fetch("/api/upload", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ listingId, files: [{ name: file.name, type }] }),
+        body: JSON.stringify({ listingId, kind: "video", files: [{ name: file.name, type }] }),
       });
       const presignData = await presignRes.json().catch(() => ({}));
       if (!presignRes.ok) throw new Error(presignData.error || "Couldn't start the upload.");

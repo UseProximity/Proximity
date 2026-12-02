@@ -1757,11 +1757,16 @@ export default function ListingModalInfo({
     return () => window.removeEventListener("keydown", handler);
   }, [isGalleryOpen, lightboxIndex]);
 
-  // Esc closes lightbox; arrows step through the photos
+  // Esc closes lightbox; arrows step through the photos. Not while the video
+  // is showing: there the arrow keys belong to the player (skip back and
+  // forward), and stepping away would stop it mid-play. The on-screen arrows
+  // still move on.
   useEffect(() => {
     if (lightboxIndex === null) return;
+    const onVideo = !!orderedGallery[lightboxIndex]?.video;
     const handler = (e) => {
       if (e.key === "Escape") setLightboxIndex(null);
+      if (onVideo) return;
       if (e.key === "ArrowLeft") showPrevPhoto();
       if (e.key === "ArrowRight") showNextPhoto();
     };
