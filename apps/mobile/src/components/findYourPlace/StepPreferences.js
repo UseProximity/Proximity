@@ -8,6 +8,7 @@
 import { Pressable, Text, TextInput, View } from "react-native";
 import { PROMPTS, PROMPTS_AT_ONCE, NO_PICK, TEXT_MAX, applyChipToText, standingChips } from "@proximity/shared";
 import { Chip } from "../ui/Chip";
+import { Eyebrow } from "./ui";
 import { colors } from "../../theme/tokens";
 
 export function StepPreferences({ text, chips, onChange, onSkip }) {
@@ -46,7 +47,12 @@ export function StepPreferences({ text, chips, onChange, onSkip }) {
   return (
     <View>
       <View className="flex-row items-start justify-between gap-4">
-        <Text className="flex-1 text-[15px] font-semibold text-gray-900">What else would you like to see in your place?</Text>
+        <View className="flex-1">
+          <Eyebrow>Last step, optional</Eyebrow>
+          <Text accessibilityRole="header" className="text-xl font-bold leading-7 text-gray-900">
+            What else would you like to see in your place?
+          </Text>
+        </View>
         <Pressable
           onPress={onSkip}
           accessibilityRole="button"
@@ -65,7 +71,7 @@ export function StepPreferences({ text, chips, onChange, onSkip }) {
         placeholderTextColor={colors.textMuted}
         accessibilityLabel="What else would you like to see in your place?"
         textAlignVertical="top"
-        className="mt-3 min-h-[120px] max-h-[240px] rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3.5 text-sm leading-5 text-gray-800"
+        className="mt-5 min-h-[120px] max-h-[240px] rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3.5 text-sm leading-5 text-gray-800"
       />
 
       <View className="mt-3">

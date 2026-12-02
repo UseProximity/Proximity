@@ -1,11 +1,22 @@
 // Small pieces shared by the Find Your Place pages.
 import { Text, View } from "react-native";
 
-// One question: its title, then its answers as wrapping chips.
-export function Question({ title, children, onLayout }) {
+// The small red label above a page's headline ("Question 2 of 5").
+export function Eyebrow({ children }) {
+  return <Text className="text-xs font-semibold tracking-[1.5px] uppercase text-red-600 mb-2">{children}</Text>;
+}
+
+// One question: its headline, then its answers as wrapping chips. `follow` is
+// the smaller style of a follow-up shown under the main question.
+export function Question({ title, children, onLayout, follow = false }) {
   return (
-    <View className="mb-5" onLayout={onLayout}>
-      <Text className="text-[15px] font-medium text-gray-900 mb-2.5">{title}</Text>
+    <View className={follow ? "mt-6" : ""} onLayout={onLayout}>
+      <Text
+        accessibilityRole="header"
+        className={follow ? "text-[15px] font-semibold text-gray-900 mb-3" : "text-xl font-bold leading-7 text-gray-900 mb-5"}
+      >
+        {title}
+      </Text>
       <View className="flex-row flex-wrap items-center">{children}</View>
     </View>
   );
