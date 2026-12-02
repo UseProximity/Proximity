@@ -1,7 +1,7 @@
 {
   "_description": "All React components in the Proximity app. Update COMPONENT_DESCRIPTIONS in generate-knowledge.mjs when adding new components.",
-  "_generated": "2026-12-02T00:42:36.562Z",
-  "count": 239,
+  "_generated": "2026-12-02T21:11:43.141Z",
+  "count": 240,
   "components": [
     {
       "name": "ErrorReporter",
@@ -751,6 +751,11 @@
     {
       "name": "GlobalListingModal",
       "file": "src/components/listings/GlobalListingModal.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
+      "name": "LeaseContextLines",
+      "file": "src/components/listings/LeaseContextLines.js",
       "description": "No description. Run generate after adding a description above."
     },
     {

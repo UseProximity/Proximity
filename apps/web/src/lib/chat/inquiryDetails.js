@@ -8,15 +8,20 @@
  */
 import supabase from "@/lib/supabase";
 import { studentLine, unitLabel } from "@/lib/inquiryEmail";
+import { leaseTermsPhrase } from "@/lib/listings/leaseSummary";
 
-const LEASE_FIELDS = "rent, rent_is_per_person, description, unit:listing_units!unit_id(name, unit_number, bedrooms, area)";
+const LEASE_FIELDS = "rent, rent_is_per_person, description, sublease, lease_term_months, available_from, unit:listing_units!unit_id(name, unit_number, bedrooms, area)";
 
-/** The "Interested in" line for a unit_leases id, or null. */
+/**
+ * The "Interested in" line for a unit_leases id, or null. Names the lease too
+ * ("4 or 6 month sublease starting Dec 19"), so an owner with several leases
+ * on a unit knows which one the student means (Wyatt, 2026-12-02).
+ */
 export async function unitLine(leaseId) {
   if (!leaseId) return null;
   const { data, error } = await supabase.from("unit_leases").select(LEASE_FIELDS).eq("id", leaseId).maybeSingle();
   if (error) console.error("inquiryDetails: lease lookup failed:", error);
-  const label = unitLabel(data);
+  const label = [unitLabel(data), leaseTermsPhrase(data)].filter(Boolean).join(", ");
   return label ? `Interested in: ${label}` : null;
 }
 

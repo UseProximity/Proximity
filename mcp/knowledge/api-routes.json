@@ -1,6 +1,6 @@
 {
   "_description": "All Next.js API routes. auth (route-level = strongest across methods; methodAuth = per HTTP method): public=no auth, optional=personalizes for a session but serves anonymous a safe response, any=any signed-in user, landlord+=landlord or super, super=super admin only.",
-  "_generated": "2026-12-02T00:42:36.552Z",
+  "_generated": "2026-12-02T21:11:43.134Z",
   "count": 292,
   "routes": [
     {
@@ -1980,7 +1980,8 @@
         "POST": "landlord+"
       },
       "tables": [
-        "tour_requests"
+        "tour_requests",
+        "chat_threads"
       ],
       "file": "src/app/api/chat/threads/route.js"
     },

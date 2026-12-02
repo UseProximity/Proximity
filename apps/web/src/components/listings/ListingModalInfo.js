@@ -51,18 +51,16 @@ import { useMessages, CHAT_CONFIRM_SEND_CODE } from "@/context/MessagesContext";
 import { withMessages } from "@/lib/chat/messagesUrl";
 import { compareUnits } from "@/utils/unitOrder";
 import ListedBy from "@/components/listings/ListedBy";
+import { NarrowNote, LeaseAbout } from "@/components/listings/LeaseContextLines";
+import { narrowFromParams } from "@/lib/listings/browseNarrow";
+import { defaultListingInquiry } from "@/lib/listings/leaseSummary";
 
 const CHAT_MAX_BODY = 5000;
 
-// Opening line the chat composer starts with. The usual reason a student doesn't
-// message is not knowing what to say, so the send button is one click away and the
-// text stays editable.
-function defaultListingInquiry(ownerName) {
-  const firstName = ownerName?.trim().split(/\s+/)[0];
-  return firstName
-    ? `Hi ${firstName}, I'm interested in this listing.`
-    : "Hi, I'm interested in this listing.";
-}
+// The opening line the chat composer starts with (lib/listings/leaseSummary.js).
+// The usual reason a student doesn't message is not knowing what to say, so the
+// send button is one click away and the text stays editable. It names the lease
+// picked, so the owner knows which one is meant.
 
 // How far below the top of the window the title and tabs stick: the "Did you
 // submit?" bar's height (0 without it), plus the site header's height on the
@@ -1111,8 +1109,8 @@ function ContactTab({
 
   useEffect(() => {
     if (chatBodyEdited) return;
-    setChatBody(defaultListingInquiry(recipientName));
-  }, [recipientName, chatBodyEdited]);
+    setChatBody(defaultListingInquiry(recipientName, selectedLease));
+  }, [recipientName, selectedLease, chatBodyEdited]);
 
   useEffect(() => {
     if (!listing.twentyOnePlus) return;
@@ -1255,7 +1253,7 @@ function ContactTab({
               }}
               rows={3}
               disabled={chatSending}
-              placeholder={defaultListingInquiry(recipientName)}
+              placeholder={defaultListingInquiry(recipientName, selectedLease)}
               aria-label="Message on Proximity"
               className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500 transition resize-none bg-white disabled:opacity-60"
             />
@@ -1835,7 +1833,18 @@ export default function ListingModalInfo({
    * student's saved picks as they apply here, what each dropdown offers, and
    * the matching leases grouped by floor plan. Replaced the unit tabs.
    */
-  const leaseView = useListingLeasePrefs(sortedUnits, preview, visitBeds);
+  /*
+   * The search this listing was opened from (?lf=, set by browse and by Find
+   * Your Place cards). Only its leases are listed, for this visit
+   * (lib/listings/browseNarrow.js, Wyatt 2026-12-02).
+   */
+  const narrowParams = useSearchParams();
+  const narrowText = narrowParams.get("lf") ?? "";
+  const narrow = useMemo(
+    () => (preview ? null : narrowFromParams(narrowParams)),
+    [narrowText, preview] // eslint-disable-line react-hooks/exhaustive-deps
+  );
+  const leaseView = useListingLeasePrefs(sortedUnits, preview, visitBeds, narrow);
 
   /*
    * The browse panel paints itself from the listing feed before the detail fetch
@@ -2571,6 +2580,9 @@ export default function ListingModalInfo({
                       />
                     </div>
                   )}
+                  {!leasesLoading && hasLeases && leaseView.narrowing && (
+                    <NarrowNote narrowing={leaseView.narrowing} onShowAll={leaseView.showAll} />
+                  )}
                   <div className="-mx-4">
                     <LeaseOptions
                       groups={leaseView.groups}
@@ -2642,6 +2654,14 @@ export default function ListingModalInfo({
               )}
               {show("contact") && (
                 <Section id="contact" label="Contact" sectionRefs={sectionRefs}>
+                  {/* Which lease this message is about (Wyatt, 2026-12-02). */}
+                  {!preview && (
+                    <LeaseAbout
+                      lease={selectedLease}
+                      canChange={matchingLeases.length > 1 || !!leaseView.narrowing?.narrowed}
+                      onChange={() => jumpTo("pricing")}
+                    />
+                  )}
                   {/*
                    * Proxy first (per-listing agents, PRD v3): on a listing whose
                    * agent is live, Contact is the Proxy conversation, signed in
