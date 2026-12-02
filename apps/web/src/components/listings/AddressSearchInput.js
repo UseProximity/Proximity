@@ -53,12 +53,29 @@ function campusFirst(features, center) {
   return [...near, ...far];
 }
 
+/**
+ * Mapbox suggestions for `query`, campus-first, untrimmed (up to FETCH_LIMIT).
+ * Also used by forms that check a typed address against the list without
+ * showing it (the signer's mailing address).
+ */
+export async function searchAddresses(query, center) {
+  const token = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
+  const res = await fetch(
+    `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(query)}.json?access_token=${token}&autocomplete=true&country=us&proximity=${center.longitude},${center.latitude}&types=address,poi&limit=${FETCH_LIMIT}`
+  );
+  const data = await res.json();
+  return campusFirst(data.features || [], center);
+}
+
 const AddressSearchInput = forwardRef(function AddressSearchInput(
   {
     value,
     onChange,
     onSelectSuggestion,
     onKeyDown,
+    onBlur,
+    // True when the value is already settled (a caller confirmed it): no search for it.
+    confirmed = false,
     placeholder,
     className,
     type = "text",
@@ -87,30 +104,25 @@ const AddressSearchInput = forwardRef(function AddressSearchInput(
     clearTimeout(timerRef.current);
     if (pickedRef.current !== null && value === pickedRef.current) return;
     pickedRef.current = null;
-    if (!value || value.length < 2) {
+    if (!value || value.length < 2 || confirmed) {
       setSuggestions([]);
       setOpen(false);
       return;
     }
     timerRef.current = setTimeout(async () => {
       try {
-        const token = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
-        const res = await fetch(
-          `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(value)}.json?access_token=${token}&autocomplete=true&country=us&proximity=${centerLng},${centerLat}&types=address,poi&limit=${FETCH_LIMIT}`
-        );
-        const data = await res.json();
-        const feats = campusFirst(data.features || [], {
-          latitude: centerLat,
-          longitude: centerLng,
-        }).slice(0, SHOWN_LIMIT);
+        const feats = (
+          await searchAddresses(value, { latitude: centerLat, longitude: centerLng })
+        ).slice(0, SHOWN_LIMIT);
         setSuggestions(feats);
-        setOpen(feats.length > 0);
+        // A search that lands after the box was left does not reopen the list.
+        setOpen(feats.length > 0 && !!wrapperRef.current?.contains(document.activeElement));
       } catch {
         setSuggestions([]);
       }
     }, 300);
     return () => clearTimeout(timerRef.current);
-  }, [value, centerLat, centerLng]);
+  }, [value, centerLat, centerLng, confirmed]);
 
   // Close on outside click
   useEffect(() => {
@@ -142,6 +154,12 @@ const AddressSearchInput = forwardRef(function AddressSearchInput(
         value={value}
         onChange={onChange}
         onKeyDown={handleKeyDown}
+        // Leaving the box (Tab, say) closes the list. Picking a suggestion does not
+        // blur it: the suggestion's mousedown is prevented.
+        onBlur={(e) => {
+          setOpen(false);
+          onBlur?.(e);
+        }}
         placeholder={placeholder}
         className={className}
         autoComplete="off"
