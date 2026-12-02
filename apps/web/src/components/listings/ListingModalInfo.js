@@ -44,7 +44,9 @@ import CardMenu from "@/components/ui/CardMenu";
 import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import { isReviewEligibleEmail } from "@/lib/schools";
 import { checkReviewText } from "@/lib/contentRules";
-import { ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
+import { ChevronLeft, ChevronRight, Play, Sparkles } from "lucide-react";
+import { VideoTile, VideoPlayer, useDesktopTiles } from "@/components/listings/ListingVideo";
+import { describeVideo } from "@/lib/listings/listingVideo";
 import { useMessages, CHAT_CONFIRM_SEND_CODE } from "@/context/MessagesContext";
 import { withMessages } from "@/lib/chat/messagesUrl";
 import { compareUnits } from "@/utils/unitOrder";
@@ -1308,13 +1310,13 @@ function ContactTab({
   );
 }
 
-function GalleryImage({ src, index, onImageLoad, onClick, tags = [], highlighted = false }) {
+function GalleryImage({ src, index, onImageLoad, onClick, tags = [] }) {
   const [loaded, setLoaded] = useState(false);
   return (
     <div
       className={`relative aspect-[4/3] rounded-lg overflow-hidden bg-gray-800/20${
         onClick ? " cursor-zoom-in" : ""
-      }${highlighted ? " ring-2 ring-red-500" : ""}`}
+      }`}
       onClick={onClick}
     >
       {!loaded && (
@@ -1355,16 +1357,13 @@ function GalleryImage({ src, index, onImageLoad, onClick, tags = [], highlighted
           onImageLoad?.(src);
         }}
       />
-      {/* Which units this photo shows. The open unit's tag is red, so its
-          photos stand out from the rest of the building's. */}
+      {/* Which units this photo shows. */}
       {tags.length > 0 && (
         <div className="pointer-events-none absolute bottom-2 left-2 right-2 flex flex-wrap gap-1">
           {tags.map((tag) => (
             <span
               key={tag.id}
-              className={`rounded-full px-2 py-0.5 text-[11px] font-medium text-white ${
-                tag.active ? "bg-red-600" : "bg-black/60"
-              }`}
+              className="rounded-full bg-black/60 px-2 py-0.5 text-[11px] font-medium text-white"
             >
               {tag.label}
             </span>
@@ -1573,6 +1572,7 @@ export default function ListingModalInfo({
 }) {
   const [isGalleryOpen, setIsGalleryOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(null);
+  const desktopTiles = useDesktopTiles();
   const [activeTab, setActiveTab] = useState("pricing");
   // The Proxy chat's input bar (Wyatt, 2026-10-28): ProxyPanel renders into
   // it, and it pins to the bottom while the reader is in the Contact section.
@@ -1849,13 +1849,6 @@ export default function ListingModalInfo({
   );
 
   /*
-   * The unit whose photos lead: only when the picks narrow the listing to a
-   * single floor plan. Otherwise the property's own photos show.
-   */
-  const selectedUnit = leaseView.groups.length === 1 ? leaseView.groups[0].unit : null;
-  const selectedUnitName = selectedUnit?.name ?? null;
-
-  /*
    * Sending an enquiry opens the conversation, it does not leave a receipt on
    * the listing. The thread id goes into the URL (?messages=1&thread=<id>) so
    * the move from enquiry to conversation is a real navigation: it is
@@ -1944,30 +1937,12 @@ export default function ListingModalInfo({
     ? listing.images.filter(Boolean).map(sanitizeUrl)
     : [];
 
-  /*
-   * The two tiles beside the cover follow the UNIT whose tab is open, whenever
-   * that unit has pictures of its own. The big shot stays the property's — it
-   * is what the building looks like, and it should not jump around as someone
-   * flicks between units — while the pair beside it becomes the evidence that
-   * these are genuinely different apartments rather than one listing wearing
-   * different labels.
-   *
-   * The unit takes as many of the two tiles as it has pictures for: one photo
-   * replaces the top tile, two replace both. A unit with a single picture used
-   * to be shown none of it — the pair only switched together — which meant a
-   * landlord who uploaded one photo of their apartment saw no sign of it beside
-   * the cover.
-   */
-  const unitImages = Array.isArray(selectedUnit?.images)
-    ? selectedUnit.images.filter(Boolean).map(sanitizeUrl)
-    : [];
-  const showingUnitPhotos = unitImages.length > 0;
+  // The listing's one video, if it has one (lib/listings/listingVideo.js).
+  const video = describeVideo(listing?.videoUrl);
 
   /*
-   * What the gallery shows: every photo at the property, each labelled with the
-   * units it is tagged with. The open unit's photos come first and are
-   * highlighted, so a renter looking at Apt 1W sees that apartment before the
-   * rest of the building, without losing the rest.
+   * What the gallery shows: the video first, then every photo at the property
+   * in the landlord's order, each labelled with the units it is tagged with.
    *
    * `gallery` arrives with the detail fetch. Before it lands, the browse-feed
    * shape only has plain URLs, which show untagged.
@@ -1989,51 +1964,35 @@ export default function ListingModalInfo({
     src: sanitizeUrl(g.url),
     unitIds: (g.unitIds ?? []).filter((id) => unitLabelById.has(id)),
   }));
-  const isSelectedUnitPhoto = (item) =>
-    !!selectedUnit?.id && item.unitIds.includes(selectedUnit.id);
   const orderedGallery = [
-    ...galleryItems.filter(isSelectedUnitPhoto),
-    ...galleryItems.filter((item) => !isSelectedUnitPhoto(item)),
+    ...(video ? [{ src: video.url, unitIds: [], video }] : []),
+    ...galleryItems,
   ];
   const galleryCount = orderedGallery.length;
-  const allGalleryPhotos = orderedGallery.map((item) => item.src);
-  const lightboxSrc = lightboxIndex !== null ? allGalleryPhotos[lightboxIndex] : null;
+  const lightboxItem = lightboxIndex !== null ? orderedGallery[lightboxIndex] ?? null : null;
   const showPrevPhoto = () =>
-      setLightboxIndex((i) => (i - 1 + allGalleryPhotos.length) % allGalleryPhotos.length);
+      setLightboxIndex((i) => (i - 1 + orderedGallery.length) % orderedGallery.length);
   const showNextPhoto = () =>
-      setLightboxIndex((i) => (i + 1) % allGalleryPhotos.length);
-  const coverImage = images[0] || unitImages[0];
+      setLightboxIndex((i) => (i + 1) % orderedGallery.length);
+  // A click on the video opens it in the viewer over the gallery, so closing
+  // the viewer lands on the gallery (Wyatt, 2026-12-01).
+  const openVideo = () => {
+    setIsGalleryOpen(true);
+    setLightboxIndex(0);
+  };
+  const coverImage = images[0];
+  const hasSideTiles = !!video || images.length > 1;
   /*
-   * Whether anything renders beside the cover. Keyed on the tiles themselves
-   * rather than on the property's photo count: a building with one picture and
-   * a unit with two does have a pair to show, and testing images.length alone
-   * would collapse the hero to full width and hide them.
+   * The two tiles beside the cover. The video, when there is one, takes the
+   * top one and the next photo the bottom; with no other photo the video fills
+   * the column alone rather than repeating the cover. Without a video the two
+   * are the next photos, as before.
    */
-  const hasSideTiles = showingUnitPhotos || images.length > 1;
-  /*
-   * The two tiles, each tagged with where it came from so the caption only
-   * appears on a photo that really is of this unit.
-   *
-   * The offset differs by source: the cover already consumed images[0] from the
-   * property set, but nothing has consumed the unit's, so its photos start at 0.
-   * Unit photos claim tiles from the top down; the property's fill the rest.
-   */
-  const propertyTile = [
-    images[1] || images[0] || null,
-    images[2] || images[1] || images[0] || null,
-  ];
-  // A unit photo can also be the property's cover now that there is one
-  // gallery, and showing it twice side by side reads as a glitch.
-  const unitTiles = unitImages.filter((src) => src !== images[0]);
-  const sideTiles = [0, 1]
-    .map((i) =>
-      unitTiles[i]
-        ? { src: unitTiles[i], isUnit: true }
-        : propertyTile[i]
-          ? { src: propertyTile[i], isUnit: false }
-          : null
-    )
-    .filter(Boolean);
+  const sideTiles = video
+    ? [{ video }, ...images.slice(1, 2).map((src) => ({ src }))]
+    : [images[1] || images[0] || null, images[2] || images[1] || images[0] || null]
+        .filter(Boolean)
+        .map((src) => ({ src }));
 
   // Address
   const { street, cityStateZip: parsedCityStateZip } = parseAddress(
@@ -2263,34 +2222,43 @@ export default function ListingModalInfo({
               animate={{ opacity: 1 }}
               transition={{ delay: 0.28, duration: 0.38, ease: "easeOut" }}
             >
-              {sideTiles.map((tile, i) => (
-                <div
-                  key={`${tile.src}-${i}`}
-                  className="relative flex-1 cursor-pointer overflow-hidden bg-gray-100"
-                  onClick={() => setIsGalleryOpen(true)}
-                >
-                  <Image
-                    src={tile.src}
-                    alt={
-                      tile.isUnit
-                        ? `${selectedUnitName ?? "Unit"} photo`
-                        : `Listing photo ${i + 2}`
-                    }
-                    fill
-                    sizes="(max-width: 768px) 0vw, 35vw"
-                    className="object-cover"
-                  />
-                  {/* Says whose photo this is, so switching tabs reads as a
-                      different apartment rather than the gallery reshuffling.
-                      Only on the first unit tile — twice is clutter. */}
-                  {tile.isUnit && selectedUnitName && i === 0 && (
-                    <span className="pointer-events-none absolute left-2 top-2 rounded-full bg-black/55 px-2 py-0.5 text-[11px] font-medium text-white">
-                      {selectedUnitName}
-                    </span>
-                  )}
-                </div>
-              ))}
+              {sideTiles.map((tile, i) =>
+                tile.video ? (
+                  // Mounted on desktop only: the column is hidden on a phone,
+                  // and a hidden loop would still play and use the data.
+                  desktopTiles && (
+                    <VideoTile key="video" video={tile.video} onClick={openVideo} className="flex-1" />
+                  )
+                ) : (
+                  <div
+                    key={`${tile.src}-${i}`}
+                    className="relative flex-1 cursor-pointer overflow-hidden bg-gray-100"
+                    onClick={() => setIsGalleryOpen(true)}
+                  >
+                    <Image
+                      src={tile.src}
+                      alt={`Listing photo ${i + 2}`}
+                      fill
+                      sizes="(max-width: 768px) 0vw, 35vw"
+                      className="object-cover"
+                    />
+                  </div>
+                )
+              )}
             </motion.div>
+            )}
+
+            {/* Phones have no tile beside the cover, so the video gets a
+                button on the cover instead. */}
+            {video && (
+              <button
+                type="button"
+                onClick={openVideo}
+                className="md:hidden absolute bottom-4 left-4 z-20 flex items-center gap-1.5 text-white font-semibold text-sm bg-black/50 px-3 py-1.5 rounded-full hover:bg-black/60 transition"
+              >
+                <Play className="h-3.5 w-3.5 fill-white" />
+                {video.kind === "matterport" ? "3D tour" : "Play video"}
+              </button>
             )}
 
             {/* "See all photos": every photo at the property, which is what the
@@ -2773,7 +2741,7 @@ export default function ListingModalInfo({
           >
             <div className="flex items-center justify-between mb-6 text-white">
               <div className="text-lg font-semibold">
-                Photos ({galleryCount})
+                {video ? "Photos and video" : "Photos"} ({galleryCount})
               </div>
               <button
                 type="button"
@@ -2787,23 +2755,36 @@ export default function ListingModalInfo({
             {/* A row-first grid, so photos read left to right in the order the
                 landlord set them in the dashboard. */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {orderedGallery.map((item, i) => (
-                <GalleryImage
-                  key={item.src}
-                  src={item.src}
-                  index={i}
-                  highlighted={isSelectedUnitPhoto(item)}
-                  tags={item.unitIds.map((id) => ({
-                    id,
-                    label: unitLabelById.get(id),
-                    active: id === selectedUnit?.id,
-                  }))}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setLightboxIndex(i);
-                  }}
-                />
-              ))}
+              {orderedGallery.map((item, i) =>
+                item.video ? (
+                  // The video leads the grid, looping like the tile beside the
+                  // cover. Its loop stops while the viewer is playing it.
+                  lightboxItem?.video ? (
+                    <div key="video" className="aspect-[4/3] rounded-lg bg-black" />
+                  ) : (
+                    <VideoTile
+                      key="video"
+                      video={item.video}
+                      onClick={() => setLightboxIndex(i)}
+                      className="aspect-[4/3] rounded-lg shadow"
+                    />
+                  )
+                ) : (
+                  <GalleryImage
+                    key={item.src}
+                    src={item.src}
+                    index={i}
+                    tags={item.unitIds.map((id) => ({
+                      id,
+                      label: unitLabelById.get(id),
+                    }))}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setLightboxIndex(i);
+                    }}
+                  />
+                )
+              )}
             </div>
           </div>
         </div>
@@ -2823,7 +2804,7 @@ export default function ListingModalInfo({
           >
             ×
           </button>
-          {allGalleryPhotos.length > 1 && (
+          {orderedGallery.length > 1 && (
             <>
               <button
                 type="button"
@@ -2853,14 +2834,18 @@ export default function ListingModalInfo({
             className="relative max-w-[90vw] max-h-[90vh]"
             onClick={(e) => e.stopPropagation()}
           >
-            <Image
-              src={lightboxSrc}
-              alt="Fullscreen photo"
-              width={1600}
-              height={1200}
-              className="object-contain max-w-[90vw] max-h-[90vh] rounded-lg shadow-2xl"
-              priority
-            />
+            {lightboxItem?.video ? (
+              <VideoPlayer key={lightboxItem.src} video={lightboxItem.video} />
+            ) : lightboxItem ? (
+              <Image
+                src={lightboxItem.src}
+                alt="Fullscreen photo"
+                width={1600}
+                height={1200}
+                className="object-contain max-w-[90vw] max-h-[90vh] rounded-lg shadow-2xl"
+                priority
+              />
+            ) : null}
           </div>
         </div>
       )}

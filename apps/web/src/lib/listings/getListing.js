@@ -338,6 +338,7 @@ function buildListing(row, owner = null, reviews = []) {
     allImages: allImages.map((img) => img.url),
     // True when the cover photo was auto-fetched from Google Street View.
     imageFromStreetView: coverPool[0]?.source === "street_view",
+    videoUrl: row.video_url ?? null,
     numReviews: legitReviews.length,
     rating: legitReviews.length
       ? Math.round(
@@ -432,7 +433,7 @@ async function fetchListing(listingId, currentUserId, { includeDrafts, preview =
       lease_structure, furnished, move_in_date, lease_availability,
       sublease_friendly, twenty_one_plus, unavailable,
       city, state, zipcode, created_at, property_key, published_at, review_sandbox,
-      pms_connection_id, last_verified_at,
+      pms_connection_id, last_verified_at, video_url,
       min_rent, max_rent, min_bedrooms, max_bedrooms,
       min_bathrooms, max_bathrooms, min_area, max_area,
       home_types(label),

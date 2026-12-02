@@ -314,6 +314,8 @@ function serializeListing(l, currentUserId = null, coOwnerMap = {}, metricsMap =
         unitIds: (i.listing_image_units ?? []).map((t) => t.unit_id),
         mine: !!currentUserId && i.owner_id === currentUserId,
       })),
+    // The listing's one video (lib/listings/listingVideo.js), managed beside the photos.
+    videoUrl: l.video_url ?? null,
     rating,
     numReviews,
     numClicks: metricsMap[l.id] ?? 0,

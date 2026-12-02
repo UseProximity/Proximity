@@ -10,6 +10,21 @@
 import supabase from "@/lib/supabase";
 
 const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
+
+/**
+ * The bucket folder /api/upload files a property's uploads under:
+ * "1173 Moorlands Dr, St. Louis, MO 63117" → "1173-moorlands". The first two
+ * words of the street, lowercased, letters and digits only.
+ */
+export function addressToFolderSlug(address) {
+  const street = (address || "").split(",")[0].trim();
+  const tokens = street.toLowerCase().split(/\s+/).filter(Boolean);
+  return tokens
+    .slice(0, 2)
+    .map((t) => t.replace(/[^a-z0-9]/g, ""))
+    .filter(Boolean)
+    .join("-");
+}
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /**

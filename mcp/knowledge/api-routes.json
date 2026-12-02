@@ -1,7 +1,7 @@
 {
   "_description": "All Next.js API routes. auth (route-level = strongest across methods; methodAuth = per HTTP method): public=no auth, optional=personalizes for a session but serves anonymous a safe response, any=any signed-in user, landlord+=landlord or super, super=super admin only.",
-  "_generated": "2026-11-30T18:47:36.300Z",
-  "count": 291,
+  "_generated": "2026-12-02T00:42:36.552Z",
+  "count": 292,
   "routes": [
     {
       "path": "/api/account",
@@ -3140,6 +3140,22 @@
         "listing_units"
       ],
       "file": "src/app/api/landlord/listings/[listingId]/units/order/route.js"
+    },
+    {
+      "path": "/api/landlord/listings/[listingId]/video",
+      "methods": [
+        "PUT",
+        "DELETE"
+      ],
+      "auth": "public",
+      "methodAuth": {
+        "PUT": "public",
+        "DELETE": "public"
+      },
+      "tables": [
+        "listings"
+      ],
+      "file": "src/app/api/landlord/listings/[listingId]/video/route.js"
     },
     {
       "path": "/api/landlord/metrics",

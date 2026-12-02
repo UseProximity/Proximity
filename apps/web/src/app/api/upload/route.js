@@ -10,7 +10,7 @@ import {
 } from "@/lib/listings/ownership";
 import { insertBatchAsUser } from "@/lib/supabaseWithUser";
 import { isProdData } from "@/lib/appEnv";
-import { imageUrlsInUse, isIssuedUploadUrl } from "@/lib/listings/imageRefs";
+import { addressToFolderSlug, imageUrlsInUse, isIssuedUploadUrl } from "@/lib/listings/imageRefs";
 import { hasDbRole } from "@/lib/userRole";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -46,9 +46,6 @@ function getPublicBase(db) {
     : process.env.R2_PUBLIC_BASE_URL;
 }
 
-// "1173 Moorlands Dr, St. Louis, MO 63117" → "1173-moorlands"
-// Takes the first two whitespace-tokens from the street part (before first comma),
-// lowercases them, strips non-alphanumeric chars, joins with a dash.
 /*
  * Resolve whether the caller may add photos here, and which unit (if any) to tag
  * the new photos with.
@@ -126,16 +123,6 @@ async function fileIntoGallery({ listingId, scope, urls, userId }) {
     // The photos are saved; a missing tag is fixable from the dashboard.
     if (tagErr) console.error("[upload] tagging failed (non-fatal):", tagErr.message);
   }
-}
-
-function addressToFolderSlug(address) {
-  const street = (address || "").split(",")[0].trim();
-  const tokens = street.toLowerCase().split(/\s+/).filter(Boolean);
-  return tokens
-    .slice(0, 2)
-    .map((t) => t.replace(/[^a-z0-9]/g, ""))
-    .filter(Boolean)
-    .join("-");
 }
 
 export async function PATCH(req) {
