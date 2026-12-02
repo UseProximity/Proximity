@@ -18,7 +18,7 @@
  * opens, and is recorded, only when they click "I understand, continue";
  * closing the popup records nothing.
  */
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { signIn } from "next-auth/react";
 import { HelpCircle, Pen, X } from "lucide-react";
@@ -34,31 +34,70 @@ const STYLES = {
 };
 
 /*
- * The question mark beside the title. Hover (with a mouse) or a tap drops the
- * briefing down inside the popup, below the title, so it pushes the text down
- * rather than floating over the buttons on a small screen.
+ * The question mark after the instruction. A mouse opens its tooltip on hover,
+ * and a click keeps it open. A tap toggles it (a tap also fires a pointer
+ * enter, which must not count as hover). A tap anywhere else in the popup
+ * closes it.
  */
-function WhyButton({ open, setOpen }) {
+function WhyButton({ open, setOpen, iconRef }) {
+  const pointer = useRef("mouse");
   return (
     <button
+      ref={iconRef}
       type="button"
-      onClick={() => setOpen((o) => !o)}
-      // Hover is for a mouse only: a tap fires a pointer enter too, which would
-      // open it and the click straight after would shut it again.
+      onPointerDown={(e) => { pointer.current = e.pointerType; }}
       onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(true)}
       onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(false)}
-      aria-expanded={open}
-      aria-controls="referral-source-why"
+      onClick={(e) => {
+        e.stopPropagation();
+        if (pointer.current === "mouse") setOpen(true);
+        else setOpen((o) => !o);
+      }}
+      aria-describedby={open ? "referral-source-why" : undefined}
       aria-label="Why we ask"
-      className={`rounded-full transition ${open ? "text-gray-700" : "text-gray-400 hover:text-gray-600"}`}
+      className={`inline-flex rounded-full align-[-3px] transition ${open ? "text-gray-700" : "text-gray-400 hover:text-gray-600"}`}
     >
       <HelpCircle className="h-4 w-4" />
     </button>
   );
 }
 
+/*
+ * The tooltip floats above the popup, as wide as the popup's text, so it never
+ * runs off a phone screen wherever the question mark wraps to, and never covers
+ * the buttons. It used to sit in the popup's flow, and growing the popup
+ * re-centred it, moving the icon out from under the cursor and closing the
+ * briefing again (a blink). The arrow is placed under the icon after layout.
+ */
+function WhyTooltip({ iconRef }) {
+  const boxRef = useRef(null);
+  const [arrowLeft, setArrowLeft] = useState(null);
+  useLayoutEffect(() => {
+    const icon = iconRef.current?.getBoundingClientRect();
+    const box = boxRef.current?.getBoundingClientRect();
+    if (icon && box) setArrowLeft(icon.left + icon.width / 2 - box.left - 5);
+  }, [iconRef]);
+  return (
+    <div
+      ref={boxRef}
+      id="referral-source-why"
+      role="tooltip"
+      className="pointer-events-none absolute inset-x-5 bottom-full z-10 mb-2.5 rounded-lg bg-gray-900 px-4 py-3 text-xs leading-relaxed text-white shadow-lg"
+    >
+      This helps us see which leads turn into signed leases, and saves you, the landlord and us
+      extra follow-up work.
+      {arrowLeft != null && (
+        // A measured position: the one inline style here, since where the icon
+        // lands depends on how the sentence wraps.
+        <span className="absolute -bottom-1 h-2.5 w-2.5 rotate-45 bg-gray-900" style={{ left: arrowLeft }} />
+      )}
+    </div>
+  );
+}
+
 function ReferralSourceDialog({ onContinue, onCancel }) {
   const [why, setWhy] = useState(false);
+  const iconRef = useRef(null);
   useEffect(() => {
     const esc = (e) => e.key === "Escape" && onCancel();
     window.addEventListener("keydown", esc);
@@ -75,10 +114,14 @@ function ReferralSourceDialog({ onContinue, onCancel }) {
       <div
         role="dialog"
         aria-modal="true"
-        aria-labelledby="referral-source-title"
+        aria-labelledby="referral-source-ask"
         className="relative w-full max-w-sm rounded-xl bg-white p-5 shadow-xl"
-        onClick={(e) => e.stopPropagation()}
+        onClick={(e) => {
+          e.stopPropagation();
+          setWhy(false);
+        }}
       >
+        {why && <WhyTooltip iconRef={iconRef} />}
         <button
           type="button"
           onClick={onCancel}
@@ -87,21 +130,10 @@ function ReferralSourceDialog({ onContinue, onCancel }) {
         >
           <X className="h-4 w-4" />
         </button>
-        <h2 id="referral-source-title" className="flex items-center gap-1.5 pr-6 text-base font-semibold text-gray-900">
-          One quick thing before you apply <WhyButton open={why} setOpen={setWhy} />
-        </h2>
-        {why && (
-          <p
-            id="referral-source-why"
-            className="mt-2 rounded-lg bg-gray-50 p-3 text-xs leading-relaxed text-gray-600"
-          >
-            Listing Proximity as your referral source helps us track which leads turn into signed
-            leases, and saves you, the landlord and us extra follow-up work.
-          </p>
-        )}
-        <p className="mt-2 text-sm text-gray-600">
-          When the application asks how you heard about the property, enter{" "}
-          <span className="font-semibold text-gray-900">Proximity</span> as your referral source.
+        <p id="referral-source-ask" className="pr-6 text-sm leading-relaxed text-gray-700">
+          On the application, list{" "}
+          <span className="font-semibold text-gray-900">Proximity</span> as your referral
+          source. <WhyButton open={why} setOpen={setWhy} iconRef={iconRef} />
         </p>
         <div className="mt-5 flex justify-end gap-2">
           <button
