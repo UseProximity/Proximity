@@ -631,6 +631,39 @@ export async function sendMassEmail({ to, subject, html, text = null, headers = 
   return outcome("gmail", info);
 }
 
+/*
+ * One student check-in email (lib/studentCheckin/run.js). From and Reply-To are
+ * info@useproximity.org so replies land in the team inbox. Amazon SES first, for
+ * its bounce and complaint reports (the health check reads them); Gmail if SES is
+ * not set up or refuses it. Throws when both fail.
+ *
+ * `headers` carries the List-Unsubscribe pair, so Gmail and Yahoo show their own
+ * Unsubscribe button. Logged to sent_emails as kind "student_checkin". That kind
+ * is not in STUDENT_EMAIL_KINDS on purpose: the matchmaking link is already a
+ * registered campaign link and must not get a second set of tags.
+ */
+export async function sendStudentCheckinEmail({ to, subject, html, text, headers = null, userId = null }) {
+  const message = {
+    logAs: { kind: "student_checkin", userId },
+    to,
+    replyTo: MASS_EMAIL_ADDRESS,
+    subject,
+    html,
+    text,
+    ...(headers && { headers }),
+  };
+  if (sesTransporter) {
+    try {
+      const info = await sendMailSafe(sesTransporter, { ...message, from: `"Proximity" <${MASS_EMAIL_ADDRESS}>`, ses: SES_SEND_OPTIONS });
+      return { provider: "ses", suppressed: !!info?.suppressed };
+    } catch (err) {
+      console.error("sendStudentCheckinEmail: SES send failed, falling back to Gmail:", err?.message ?? err);
+    }
+  }
+  const info = await sendMailSafe(transporter, { ...message, from: `"Proximity" <${process.env.EMAIL_USER || MASS_EMAIL_ADDRESS}>` });
+  return { provider: "gmail", suppressed: !!info?.suppressed };
+}
+
 // Why an emailed reply did not reach the conversation, in words the sender can
 // act on. Keyed by chat_inbound_emails.status.
 const NOT_DELIVERED_REASONS = {

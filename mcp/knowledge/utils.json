@@ -1,7 +1,7 @@
 {
   "_description": "All files in src/lib and src/utils: path + first line of their file header comment.",
-  "_generated": "2026-12-02T22:00:59.759Z",
-  "count": 389,
+  "_generated": "2026-12-03T20:55:35.619Z",
+  "count": 392,
   "utils": [
     {
       "file": "src/lib/admin/adminDb.js",
@@ -1430,6 +1430,18 @@
     {
       "file": "src/lib/streetview.js",
       "description": "Google Street View Static API helper."
+    },
+    {
+      "file": "src/lib/studentCheckin/content.js",
+      "description": "Student check-in email: who qualifies and what they get (Ben, 2026-12-03)."
+    },
+    {
+      "file": "src/lib/studentCheckin/health.js",
+      "description": "Daily health check for the student check-in email"
+    },
+    {
+      "file": "src/lib/studentCheckin/run.js",
+      "description": "The daily student check-in send (/api/cron/student-checkin). Who qualifies"
     },
     {
       "file": "src/lib/supabase.js",

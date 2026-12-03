@@ -1,7 +1,7 @@
 {
   "_description": "All Next.js API routes. auth (route-level = strongest across methods; methodAuth = per HTTP method): public=no auth, optional=personalizes for a session but serves anonymous a safe response, any=any signed-in user, landlord+=landlord or super, super=super admin only.",
-  "_generated": "2026-12-02T21:41:51.362Z",
-  "count": 293,
+  "_generated": "2026-12-03T20:55:35.557Z",
+  "count": 295,
   "routes": [
     {
       "path": "/api/account",
@@ -2403,6 +2403,30 @@
       },
       "tables": [],
       "file": "src/app/api/cron/source-sync/route.js"
+    },
+    {
+      "path": "/api/cron/student-checkin",
+      "methods": [
+        "GET"
+      ],
+      "auth": "public",
+      "methodAuth": {
+        "GET": "public"
+      },
+      "tables": [],
+      "file": "src/app/api/cron/student-checkin/route.js"
+    },
+    {
+      "path": "/api/cron/student-checkin-health",
+      "methods": [
+        "GET"
+      ],
+      "auth": "public",
+      "methodAuth": {
+        "GET": "public"
+      },
+      "tables": [],
+      "file": "src/app/api/cron/student-checkin-health/route.js"
     },
     {
       "path": "/api/cron/waitlist-nudge",
