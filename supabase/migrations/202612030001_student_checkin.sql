@@ -18,11 +18,16 @@
 --
 -- student_checkin_candidates(): the people who match the rules today, with
 -- their last activity and the listings they messaged about. The cron applies
--- the remaining rules (unsubscribed, recent email, already sent) in code.
+-- the remaining rules (unsubscribed, bounced or complained, recent email,
+-- already sent) in code. student_checkin_emailed_since() is the recent-email
+-- lookup.
 --
 -- Backfill: the first batch was sent by hand on 2026-12-03 and logged to
 -- sent_emails with kind 'student_checkin'. Those people are copied in as sent,
--- so the cron never emails them again. On dev this copies nothing.
+-- so the cron never emails them again. Every row that left the building
+-- counts, including ones SES later marked delayed, bounced or complained;
+-- only sends that never went out ('failed', 'rejected', 'suppressed') are left
+-- out. On dev this copies nothing.
 --
 -- Idempotent. Not destructive. Apply to dev, verify, then prod.
 
@@ -73,7 +78,10 @@ ALTER TABLE public.student_checkin_runs  ENABLE ROW LEVEL SECURITY;
 -- matchmaking), a saved or clicked listing, joining a conversation, a tour
 -- request, a matchmaking answer, or signing up. Excludes deleted, system,
 -- review-sandbox and billing-only accounts. inquired_listings holds one entry
--- per listing the student messaged about: {title, address}.
+-- per listing the student messaged a landlord about: {title, address}. Only
+-- landlord ('direct') threads count, not Proxy threads, which open before the
+-- student types anything. The student must have sent a message in the last 90
+-- days, and the listing must still exist, so "a few weeks ago" stays true.
 CREATE OR REPLACE FUNCTION public.student_checkin_candidates(min_days int DEFAULT 14, max_days int DEFAULT 60)
 RETURNS TABLE (
   user_id            uuid,
@@ -116,9 +124,14 @@ AS $$
     COALESCE((
       SELECT jsonb_agg(jsonb_build_object('title', x.title, 'address', x.address) ORDER BY x.first_at)
       FROM (
-        SELECT l.id, l.title, l.address, min(ct.created_at) AS first_at
+        SELECT l.id, l.title, l.address, min(cm.created_at) AS first_at
         FROM chat_threads ct
-        JOIN listings l ON l.id = ct.listing_id
+        JOIN thread_types tt ON tt.id = ct.thread_type_id AND tt.name = 'direct'
+        JOIN listings l ON l.id = ct.listing_id AND l.deleted_at IS NULL
+        JOIN chat_messages cm ON cm.thread_id = ct.id
+          AND cm.sender_id = a.id
+          AND cm.deleted_at IS NULL
+          AND cm.created_at > now() - interval '90 days'
         WHERE ct.interested_user_id = a.id AND ct.deleted_at IS NULL
         GROUP BY l.id, l.title, l.address
       ) x
@@ -131,13 +144,34 @@ $$;
 REVOKE ALL ON FUNCTION public.student_checkin_candidates(int, int) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.student_checkin_candidates(int, int) TO service_role;
 
+-- Of the given addresses, the ones Proximity emailed since a given time.
+-- Matches case-insensitively: sent_emails.to_email keeps the case it was sent
+-- with, and the cron compares lower-cased addresses. Takes the list as an
+-- array so the call is a POST body, not a long URL.
+CREATE OR REPLACE FUNCTION public.student_checkin_emailed_since(emails text[], since timestamptz)
+RETURNS TABLE (email text)
+LANGUAGE sql
+STABLE
+SECURITY INVOKER
+SET search_path = public, pg_temp
+AS $$
+  SELECT DISTINCT lower(se.to_email)
+  FROM sent_emails se
+  WHERE se.created_at >= since
+    AND se.status IN ('sent', 'delivered', 'delayed')
+    AND lower(se.to_email) = ANY (emails);
+$$;
+
+REVOKE ALL ON FUNCTION public.student_checkin_emailed_since(text[], timestamptz) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.student_checkin_emailed_since(text[], timestamptz) TO service_role;
+
 -- The hand-sent batch of 2026-12-03 (see the header).
 INSERT INTO public.student_checkin_sends (user_id, email, subject, status, detail, created_at, sent_at)
 SELECT DISTINCT ON (lower(se.to_email))
   se.user_id, lower(se.to_email), se.subject, 'sent', 'first batch, sent by hand', se.created_at, se.created_at
 FROM public.sent_emails se
 WHERE se.kind = 'student_checkin'
-  AND se.status IN ('sent', 'delivered')
+  AND se.status NOT IN ('failed', 'rejected', 'suppressed')
   AND se.to_email IS NOT NULL
 ORDER BY lower(se.to_email), se.created_at
 ON CONFLICT DO NOTHING;

@@ -51,21 +51,35 @@ async function alreadySentSet() {
   return set;
 }
 
-// Addresses Proximity emailed in the last RECENT_EMAIL_DAYS days.
+// Addresses Proximity emailed in the last RECENT_EMAIL_DAYS days. The RPC
+// matches case-insensitively, since sent_emails keeps the case it sent with.
 async function emailedRecentlySet(emails, now) {
   const since = new Date(now.getTime() - RECENT_EMAIL_DAYS * DAY).toISOString();
   const set = new Set();
-  for (let i = 0; i < emails.length; i += 200) {
-    const { data, error } = await supabase
-      .from("sent_emails")
-      .select("to_email")
-      .in("to_email", emails.slice(i, i + 200))
-      .in("status", ["sent", "delivered", "delayed"])
-      .gte("created_at", since);
+  for (let i = 0; i < emails.length; i += 500) {
+    const { data, error } = await supabase.rpc("student_checkin_emailed_since", { emails: emails.slice(i, i + 500), since });
     if (error) throw error;
-    for (const r of data ?? []) set.add(String(r.to_email).toLowerCase());
+    for (const r of data ?? []) set.add(String(r.email).toLowerCase());
   }
   return set;
+}
+
+// Addresses that hard-bounced or marked a Proximity email as spam: the same
+// list mass email skips. Stored lower-cased.
+async function suppressedAmong(db, emails) {
+  const { data, error } = await db.from("email_suppressions").select("email").in("email", emails);
+  if (error) throw error;
+  return (data ?? []).map((r) => String(r.email).toLowerCase());
+}
+
+// Runs a lookup over the addresses in chunks, so a long list never turns into
+// one URL too long for the API gateway.
+async function inChunks(emails, lookup, size = 200) {
+  const out = new Set();
+  for (let i = 0; i < emails.length; i += size) {
+    for (const e of await lookup(supabase, emails.slice(i, i + size))) out.add(e);
+  }
+  return out;
 }
 
 // Pick today's recipients. Shared by the send and the dry run.
@@ -76,12 +90,13 @@ export async function planCheckins({ now = new Date(), cap = DAILY_CAP } = {}) {
   });
   if (error) throw error;
   const emails = [...new Set((candidates ?? []).map((c) => String(c.email ?? "").trim().toLowerCase()).filter(Boolean))];
-  const [alreadySent, unsubscribed, emailedRecently] = await Promise.all([
+  const [alreadySent, unsubscribed, suppressed, emailedRecently] = await Promise.all([
     alreadySentSet(),
-    unsubscribedAmong(supabase, emails),
+    inChunks(emails, unsubscribedAmong),
+    inChunks(emails, suppressedAmong),
     emailedRecentlySet(emails, now),
   ]);
-  const { picked, skipped } = selectRecipients(candidates ?? [], { alreadySent, unsubscribed, emailedRecently, now, cap });
+  const { picked, skipped } = selectRecipients(candidates ?? [], { alreadySent, unsubscribed, suppressed, emailedRecently, now, cap });
   const baseUrl = getBaseUrl();
   return {
     candidates: (candidates ?? []).length,

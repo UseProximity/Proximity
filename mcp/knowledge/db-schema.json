@@ -4290,7 +4290,11 @@
       },
       {
         "name": "student_checkin_candidates",
-        "description": "Students (not deleted, system, review-sandbox or billing-only) whose last activity falls between max_days and min_days ago, with graduation, email_notifications and the listings they messaged about (jsonb [{title,address}]). SECURITY INVOKER, execute granted to service_role only. Migration 202612030001_student_checkin.sql."
+        "description": "Students (not deleted, system, review-sandbox or billing-only) whose last activity falls between max_days and min_days ago, with graduation, email_notifications and the listings they messaged a landlord about (jsonb [{title,address}]: 'direct' threads only, a message the student sent in the last 90 days, listing not deleted). SECURITY INVOKER, execute granted to service_role only. Migration 202612030001_student_checkin.sql."
+      },
+      {
+        "name": "student_checkin_emailed_since",
+        "description": "Of the given lower-cased addresses, the ones with a sent_emails row (sent, delivered or delayed) since a given time, matched case-insensitively. The check-in cron's 14 day cool-off lookup. SECURITY INVOKER, execute granted to service_role only. Migration 202612030001_student_checkin.sql."
       }
     ],
     "triggers": {

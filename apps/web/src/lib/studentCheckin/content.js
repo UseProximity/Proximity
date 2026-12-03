@@ -124,7 +124,7 @@ export function joinNames(names) {
  * `candidate` rows come from student_checkin_candidates(); the sets hold
  * lower-cased addresses (and user ids for `alreadySent`).
  */
-export function selectRecipients(candidates, { alreadySent, unsubscribed, emailedRecently, now = new Date(), cap = DAILY_CAP }) {
+export function selectRecipients(candidates, { alreadySent, unsubscribed, suppressed = new Set(), emailedRecently, now = new Date(), cap = DAILY_CAP }) {
   const skipped = {};
   const skip = (why) => { skipped[why] = (skipped[why] ?? 0) + 1; };
   const picked = [];
@@ -137,6 +137,7 @@ export function selectRecipients(candidates, { alreadySent, unsubscribed, emaile
     if (alreadySent.has(email) || alreadySent.has(c.user_id)) { skip("already_sent"); continue; }
     if (seen.has(email)) { skip("duplicate"); continue; }
     if (unsubscribed.has(email)) { skip("unsubscribed"); continue; }
+    if (suppressed.has(email)) { skip("bounced_or_complained"); continue; }
     if (c.email_notifications === false) { skip("notifications_off"); continue; }
     if (hasGraduated(c, now)) { skip("graduated"); continue; }
     if (emailedRecently.has(email)) { skip("emailed_recently"); continue; }

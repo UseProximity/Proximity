@@ -91,10 +91,11 @@ describe("who gets it", () => {
     assert.equal(skipped.already_sent, 2);
   });
 
-  it("skips unsubscribed, recently emailed, graduated, team and broken addresses", () => {
+  it("skips unsubscribed, bounced, recently emailed, graduated, team and broken addresses", () => {
     const { picked, skipped } = selectRecipients(
       [
         c({ email: "unsub@wustl.edu" }),
+        c({ email: "bounced@wustl.edu" }),
         c({ email: "recent@wustl.edu" }),
         c({ email: "grad@wustl.edu", graduation_year: 2026, graduation_month: 5 }),
         c({ email: "me@useproximity.org" }),
@@ -102,10 +103,10 @@ describe("who gets it", () => {
         c({ email: "off@wustl.edu", email_notifications: false }),
         c({ email: "ok@wustl.edu", graduation_year: 2028 }),
       ],
-      { ...base, unsubscribed: new Set(["unsub@wustl.edu"]), emailedRecently: new Set(["recent@wustl.edu"]) }
+      { ...base, unsubscribed: new Set(["unsub@wustl.edu"]), suppressed: new Set(["bounced@wustl.edu"]), emailedRecently: new Set(["recent@wustl.edu"]) }
     );
     assert.deepEqual(picked.map((p) => p.email), ["ok@wustl.edu"]);
-    assert.deepEqual(skipped, { unsubscribed: 1, emailed_recently: 1, graduated: 1, team: 1, bad_address: 1, notifications_off: 1 });
+    assert.deepEqual(skipped, { unsubscribed: 1, bounced_or_complained: 1, emailed_recently: 1, graduated: 1, team: 1, bad_address: 1, notifications_off: 1 });
   });
 
   it("caps a run and picks the most recently active first", () => {
