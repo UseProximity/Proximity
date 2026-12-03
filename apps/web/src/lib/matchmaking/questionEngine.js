@@ -1,6 +1,6 @@
 // Pure, deterministic question-flow engine. NO supabase / Anthropic imports —
-// this module is imported on both the server (chatOrchestrator, route) and the
-// client (ChatClient) so the next question can render instantly with no round-trip.
+// a plain module the dev tools import. It served the chat-style matchmaking flow, removed
+// after Find Your Place replaced it (2026-11-17).
 import {
   QUESTION_PLAN,
   WEIGHT_MAP,

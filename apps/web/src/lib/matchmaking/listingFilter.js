@@ -1679,8 +1679,7 @@ export function selectTopThree({ pool, dims, fitById, perPersonById, budgetMax, 
 // rule without scrolling through 5,000 characters.
 //
 // EDITING: a rule changed here must also change in listing-filter.skill.md, or the
-// two halves of the prompt will disagree. Re-verify ranking behavior afterwards
-// with `node scripts/matchmaking-probe.mjs` (asserts the matcher still personalizes).
+// two halves of the prompt will disagree. Re-verify ranking behavior afterwards.
 const RANKING_INSTRUCTION = [
   // ── SELECTION ───────────────────────────────────────────────────────────────
   "YOU choose and order the picks for THIS specific student from the eligible candidates (already " +

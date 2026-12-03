@@ -165,7 +165,7 @@ export async function sendMrecFormEmail({ email, name, userId, pdf, req }) {
 export async function sendOwnerInquiryEmail({ to, landlordName, student, listingAddress, message, req, sandbox = false }) {
   // The contact flow always supplies the student's note (the editable draft can't be
   // sent empty), so use it directly. The short guard only avoids a blank quote if a
-  // future caller omits it — the real default lives in contactNote.js.
+  // future caller omits it.
   const note = (message && message.trim()) || "I'm a WashU student interested in this listing and would love to learn more.";
   // Every one of these is typed by a user (the student, or the landlord for their own
   // name and address), so all of them are escaped before they reach the template.
@@ -629,6 +629,39 @@ export async function sendMassEmail({ to, subject, html, text = null, headers = 
     req
   );
   return outcome("gmail", info);
+}
+
+/*
+ * One student check-in email (lib/studentCheckin/run.js). From and Reply-To are
+ * info@useproximity.org so replies land in the team inbox. Amazon SES first, for
+ * its bounce and complaint reports (the health check reads them); Gmail if SES is
+ * not set up or refuses it. Throws when both fail.
+ *
+ * `headers` carries the List-Unsubscribe pair, so Gmail and Yahoo show their own
+ * Unsubscribe button. Logged to sent_emails as kind "student_checkin". That kind
+ * is not in STUDENT_EMAIL_KINDS on purpose: the matchmaking link is already a
+ * registered campaign link and must not get a second set of tags.
+ */
+export async function sendStudentCheckinEmail({ to, subject, html, text, headers = null, userId = null }) {
+  const message = {
+    logAs: { kind: "student_checkin", userId },
+    to,
+    replyTo: MASS_EMAIL_ADDRESS,
+    subject,
+    html,
+    text,
+    ...(headers && { headers }),
+  };
+  if (sesTransporter) {
+    try {
+      const info = await sendMailSafe(sesTransporter, { ...message, from: `"Proximity" <${MASS_EMAIL_ADDRESS}>`, ses: SES_SEND_OPTIONS });
+      return { provider: "ses", suppressed: !!info?.suppressed };
+    } catch (err) {
+      console.error("sendStudentCheckinEmail: SES send failed, falling back to Gmail:", err?.message ?? err);
+    }
+  }
+  const info = await sendMailSafe(transporter, { ...message, from: `"Proximity" <${process.env.EMAIL_USER || MASS_EMAIL_ADDRESS}>` });
+  return { provider: "gmail", suppressed: !!info?.suppressed };
 }
 
 // Why an emailed reply did not reach the conversation, in words the sender can
