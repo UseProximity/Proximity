@@ -148,15 +148,27 @@ export async function PUT(req, { params }) {
   if (link) {
     url = link.url;
   } else {
+    const issued = { publicBase: getPublicBaseUrl(null), folder: addressToFolderSlug(listing.address) };
+    // The loop copy is only ever taken out of the bucket when it is one this
+    // property was issued (removeStoredFile also keeps anything in use).
+    const dropLoop = async () => {
+      if (rawLoop && rawLoop !== raw && isIssuedVideoUrl(rawLoop, issued)) await removeStoredFile(rawLoop);
+    };
     const problem = await checkUpload(raw, listing);
-    if (problem) return NextResponse.json({ error: problem }, { status: 400 });
+    if (problem) {
+      await dropLoop();
+      return NextResponse.json({ error: problem }, { status: 400 });
+    }
+    // The loop copy is optional: when it fails its checks, keep the video
+    // without it (the tile then plays the full copy) rather than lose both.
     if (rawLoop && rawLoop !== raw) {
       const loopProblem = await checkUpload(rawLoop, listing);
       if (loopProblem) {
-        await removeStoredFile(raw);
-        return NextResponse.json({ error: loopProblem }, { status: 400 });
+        console.warn("[listing video] loop copy refused, saving without it:", loopProblem);
+        await dropLoop();
+      } else {
+        loopUrl = rawLoop;
       }
-      loopUrl = rawLoop;
     }
     url = raw;
   }
