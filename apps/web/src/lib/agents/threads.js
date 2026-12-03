@@ -16,6 +16,9 @@
  * Server-only: uses the service-role client.
  */
 import supabase from "@/lib/supabase";
+import { answeringAboutLandlord, landlordSwitchLine } from "@/lib/listings/leaseSummary";
+import { landlordIdentity } from "@/lib/listings/getListing";
+import { isLiveLease, isPublished } from "@/lib/listings/unitAvailability";
 
 export const PROXY_USER_ID = "00000000-0000-0000-0000-000000000010";
 
@@ -35,11 +38,18 @@ const THREAD_COLS = "id, listing_id, interested_user_id, visitor_id, lease_id, s
 
 export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
+/*
+ * A Proxy thread by id, or null. Only Proxy threads: every caller is a Proxy
+ * route or Proxy's email reply, and a student's direct chat with a landlord
+ * must never be read, written or switched onto another lease through them
+ * (PR #493 review; Wyatt, 2026-12-02).
+ */
 export async function getThread(threadId) {
   // Not an id at all: no such thread (the database would refuse the query).
   if (!UUID_RE.test(String(threadId ?? ""))) return null;
+  const typeId = await proxyThreadTypeId();
   const { data, error } = await supabase
-    .from("chat_threads").select(THREAD_COLS).eq("id", threadId).is("deleted_at", null).maybeSingle();
+    .from("chat_threads").select(THREAD_COLS).eq("id", threadId).eq("thread_type_id", typeId).is("deleted_at", null).maybeSingle();
   if (error) throw fail("thread", error);
   return data ?? null;
 }
@@ -59,7 +69,13 @@ export async function findProxyThread({ listingId, userId = null, visitorId = nu
 export async function getOrCreateProxyThread({ listingId, userId = null, visitorId = null, leaseId = null }) {
   const existing = await findProxyThread({ listingId, userId, visitorId });
   if (existing) {
-    if (leaseId && existing.lease_id !== leaseId) {
+    /*
+     * Reopening keeps the lease the student last picked (Wyatt, 2026-12-02):
+     * the page's default pick never overwrites it. Only a thread with no
+     * lease yet takes the one it was opened with. A real switch goes
+     * through switchProxyLease, which says so in the chat.
+     */
+    if (leaseId && !existing.lease_id) {
       await supabase.from("chat_threads").update({ lease_id: leaseId }).eq("id", existing.id);
       existing.lease_id = leaseId;
     }
@@ -119,6 +135,101 @@ export async function postProxyMessage({ threadId, listingId, body, type = "prox
   return postMessage({ threadId, listingId, senderId: PROXY_USER_ID, body, type, metadata });
 }
 
+/*
+ * The student picked a different lease mid-conversation (Wyatt, 2026-12-02).
+ * Contact is per landlord, so what counts is whose lease it is. The thread
+ * moves onto the new lease either way, so everything that reads the thread's
+ * lease (Proxy, a landlord's emailed reply, tours) follows. When it is another
+ * landlord's and the student has already sent a message, a line goes into the
+ * conversation, "Now answering about Chloe's sublease · 2 bed · ...", so it is
+ * always clear whose leases the answers below it are about. It stays where
+ * the switch happened, so scrolling back shows it.
+ *
+ * PR #493 review (Wyatt, 2026-12-02):
+ *   - only a lease a student could pick: live (isLiveLease) on a published
+ *     unit of this listing. Anything else throws with status 400.
+ *   - a thread with no lease before takes this one quietly: nobody was
+ *     switched away from.
+ *   - the move only happens if the thread is still on the lease it was on
+ *     when this started, so two switches at once (a pick and a message sent
+ *     straight after) post one line, not two.
+ *
+ * Returns the line's message row, or null (same landlord, nothing changed,
+ * no lease before, the student had not sent anything yet, or another request
+ * made the same switch first).
+ */
+const SWITCH_LEASE_COLS = "id, owner_id, contact_email, contact_name, sublease, is_active, unavailable, published_at, unit:listing_units!unit_id(listing_id, published_at, deleted_at), owner:users!owner_id(name)";
+
+const notOnListing = () => {
+  const err = new Error("lease is not on this listing");
+  err.status = 400;
+  return err;
+};
+
+export async function switchProxyLease({ thread, leaseId }) {
+  if (!leaseId || thread.lease_id === leaseId) return null;
+  const [{ data: lease, error }, { data: listing }] = await Promise.all([
+    supabase.from("unit_leases").select(SWITCH_LEASE_COLS).eq("id", leaseId).is("deleted_at", null).maybeSingle(),
+    supabase.from("listings").select("contact_email").eq("id", thread.listing_id).maybeSingle(),
+  ]);
+  if (error) throw fail("lease lookup", error);
+  if (!lease || lease.unit?.listing_id !== thread.listing_id || lease.unit.deleted_at || !isPublished(lease.unit) || !isLiveLease(lease)) {
+    throw notOnListing();
+  }
+  const before = thread.lease_id ?? null;
+  const previous = before
+    ? (await supabase.from("unit_leases").select(SWITCH_LEASE_COLS).eq("id", before).maybeSingle()).data
+    : null;
+
+  let move = supabase.from("chat_threads").update({ lease_id: leaseId }).eq("id", thread.id);
+  move = before ? move.eq("lease_id", before) : move.is("lease_id", null);
+  const { data: moved, error: updateError } = await move.select("id");
+  if (updateError) throw fail("lease switch", updateError);
+  if (!moved?.length) {
+    // Another request moved it first and said so if there was anything to say.
+    const { data: now } = await supabase.from("chat_threads").select("lease_id").eq("id", thread.id).maybeSingle();
+    thread.lease_id = now?.lease_id ?? thread.lease_id;
+    return null;
+  }
+  thread.lease_id = leaseId;
+
+  if (!before) return null;
+  const who = landlordIdentity(lease, listing);
+  if (previous && landlordIdentity(previous, listing) === who) return null;
+  // Only once the student has said something: before that there is nothing
+  // above the line to set apart (Wyatt, 2026-12-02). A signed-out visitor's
+  // messages have no sender.
+  const { count } = await supabase
+    .from("chat_messages")
+    .select("id", { count: "exact", head: true })
+    .eq("thread_id", thread.id)
+    .is("deleted_at", null)
+    .or(`sender_id.is.null,sender_id.neq.${PROXY_USER_ID}`);
+  if (!count) return null;
+
+  // Everything they offer here, for the line: "Now answering about Chloe's
+  // sublease · 2 bed · 4, 6 months · ...".
+  const { data: rows } = await supabase
+    .from("unit_leases")
+    .select("id, owner_id, contact_email, sublease, rent, rent_is_per_person, lease_term_months, available_from, is_active, unavailable, published_at, unit:listing_units!inner(listing_id, bedrooms, published_at, deleted_at)")
+    .eq("unit.listing_id", thread.listing_id)
+    .is("deleted_at", null);
+  const theirs = (rows ?? []).filter(
+    (r) => isLiveLease(r) && !r.unit?.deleted_at && isPublished(r.unit) && landlordIdentity(r, listing) === who
+  );
+  const name = lease.owner?.name ?? lease.contact_name ?? null;
+  const line =
+    answeringAboutLandlord(name, theirs.map((r) => ({ lease: r, beds: r.unit?.bedrooms ?? null }))) ??
+    landlordSwitchLine(name, theirs.length ? theirs : [lease]);
+  return postProxyMessage({
+    threadId: thread.id,
+    listingId: thread.listing_id,
+    body: line.slice(0, 500),
+    type: "proxy_note",
+    metadata: { leaseSwitch: true, leaseId },
+  });
+}
+
 export async function updateProxyState(threadId, patch) {
   const { data } = await supabase.from("chat_threads").select("proxy_state").eq("id", threadId).maybeSingle();
   const next = { ...(data?.proxy_state ?? {}), ...patch };
@@ -150,6 +261,8 @@ export function shapeMessage(m, { userId = null } = {}) {
     questionIds: m.metadata?.questionIds ?? [],
     questionId: m.metadata?.questionId ?? null,
     clarifier: !!m.metadata?.clarifier,
+    // A "Now answering about ..." line, drawn as a divider, not a bubble.
+    leaseSwitch: !!m.metadata?.leaseSwitch,
     // A button under the message (a Proxy note pointing to the direct chat).
     link: m.metadata?.link?.href && String(m.metadata.link.href).startsWith("/") ? { href: m.metadata.link.href, label: String(m.metadata.link.label ?? "Open").slice(0, 60) } : null,
   };
@@ -160,6 +273,8 @@ export function shapeMessage(m, { userId = null } = {}) {
  * overlay can list them on their own tab (Wyatt, 2026-10-27). One row per
  * listing; the other party is always Proxy.
  */
+const isLeaseSwitch = (m) => !!m?.metadata?.leaseSwitch;
+
 export async function listProxyInbox(userId) {
   if (!userId) return [];
   const typeId = await proxyThreadTypeId();
@@ -170,17 +285,23 @@ export async function listProxyInbox(userId) {
   if (error) throw fail("proxy inbox", error);
   const out = [];
   for (const t of threads ?? []) {
-    const [{ data: last }, { data: part }, { data: tour }] = await Promise.all([
-      supabase.from("chat_messages").select("body, message_type, created_at, sender_id").eq("thread_id", t.id).is("deleted_at", null).order("created_at", { ascending: false }).limit(1).maybeSingle(),
+    const [{ data: recent }, { data: part }, { data: tour }] = await Promise.all([
+      supabase.from("chat_messages").select("body, message_type, metadata, created_at, sender_id").eq("thread_id", t.id).is("deleted_at", null).order("created_at", { ascending: false }).limit(20),
       supabase.from("chat_participants").select("last_read_at").eq("thread_id", t.id).eq("user_id", userId).maybeSingle(),
       supabase.from("tour_requests").select("status, confirmed_slot").eq("listing_id", t.listing_id).eq("student_id", userId).in("status", ["requested", "proposed", "confirmed"]).order("created_at", { ascending: false }).limit(1).maybeSingle(),
     ]);
+    /*
+     * A "Now answering about ..." line is the student's own doing: it is
+     * never the preview and never unread (PR #493 review, Wyatt 2026-12-02).
+     */
+    const last = (recent ?? []).find((m) => !isLeaseSwitch(m));
     if (!last) continue;
     let unread = 0;
     if (!part?.last_read_at || new Date(last.created_at) > new Date(part.last_read_at)) {
-      let q = supabase.from("chat_messages").select("id", { count: "exact", head: true }).eq("thread_id", t.id).is("deleted_at", null).neq("sender_id", userId);
+      let q = supabase.from("chat_messages").select("metadata").eq("thread_id", t.id).is("deleted_at", null).neq("sender_id", userId);
       if (part?.last_read_at) q = q.gt("created_at", part.last_read_at);
-      unread = (await q).count ?? 0;
+      const { data: fresh } = await q.limit(500);
+      unread = (fresh ?? []).filter((m) => !isLeaseSwitch(m)).length;
     }
     const images = (t.listings?.listing_images ?? []).slice().sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
     out.push({

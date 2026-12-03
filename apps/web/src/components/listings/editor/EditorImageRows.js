@@ -22,6 +22,7 @@ import { createPortal } from "react-dom";
 import { Lock, Plus, Trash2, LayoutGrid, Tag, Check } from "lucide-react";
 import toast from "react-hot-toast";
 import DraggableImageGrid from "@/components/ui/DraggableImageGrid";
+import EditorVideo from "@/components/listings/editor/EditorVideo";
 import { compressImage } from "@/utils/compressImage";
 import { uploadImagesToR2 } from "@/utils/uploadImagesToR2";
 
@@ -475,6 +476,7 @@ export function PropertyPhotoRow({ listing, isPropertyOwner, onChanged }) {
           );
         }}
       />
+      <EditorVideo listing={listing} isPropertyOwner={isPropertyOwner} onChanged={onChanged} />
     </div>
   );
 }

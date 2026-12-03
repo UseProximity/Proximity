@@ -40,8 +40,9 @@ export function normalizeApplicationUrl(value) {
 }
 
 /*
- * Which application the Apply button opens on a listing, as { url, leaseId },
- * or null for no button.
+ * Which application the Apply button opens on a listing, as
+ * { url, leaseId, askReferralSource }, or null for no button. askReferralSource
+ * is that landlord's switch for the referral-source popup.
  *
  * Once the student has picked a lease, only that lease's landlord counts: their
  * link (off that lease, or another of theirs here), or no button when they
@@ -64,5 +65,7 @@ export function pickApplication(listing, selectedLease = null) {
     const primaryId = listing?.owner?._id ?? null;
     pick = (primaryId ? withLink.find((l) => l.ownerId === primaryId) : null) ?? withLink[0];
   }
-  return pick ? { url: pick.applicationUrl, leaseId: pick.id } : null;
+  return pick
+    ? { url: pick.applicationUrl, leaseId: pick.id, askReferralSource: pick.askReferralSource !== false }
+    : null;
 }

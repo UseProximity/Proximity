@@ -202,6 +202,8 @@ export function buildListing(row, owner = null) {
     })(),
     images: coverPool.map((img) => img.url),
     imageFromStreetView: coverPool[0]?.source === "street_view",
+    // On the feed too, so the panel's video tile is there before the detail fetch lands.
+    videoUrl: row.video_url ?? null,
     numReviews: legitReviews.length,
     rating:
       legitReviews.length
@@ -288,7 +290,7 @@ export async function fetchListings(listingIds = null, { includeSandbox = false 
       lease_structure, furnished, move_in_date, lease_availability,
       sublease_friendly, twenty_one_plus, unavailable,
       city, state, zipcode, created_at, published_at,
-      pms_connection_id, last_verified_at,
+      pms_connection_id, last_verified_at, video_url,
       min_rent, max_rent, min_bedrooms, max_bedrooms,
       min_bathrooms, max_bathrooms, min_area, max_area,
       home_types(label),

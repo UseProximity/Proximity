@@ -1,7 +1,7 @@
 {
   "_description": "All Next.js API routes. auth (route-level = strongest across methods; methodAuth = per HTTP method): public=no auth, optional=personalizes for a session but serves anonymous a safe response, any=any signed-in user, landlord+=landlord or super, super=super admin only.",
-  "_generated": "2026-11-23T23:28:20.071Z",
-  "count": 285,
+  "_generated": "2026-12-02T21:41:51.362Z",
+  "count": 293,
   "routes": [
     {
       "path": "/api/account",
@@ -91,6 +91,34 @@
         "listing_agents"
       ],
       "file": "src/app/api/admin/agents/route.js"
+    },
+    {
+      "path": "/api/admin/agents/compare",
+      "methods": [
+        "POST"
+      ],
+      "auth": "admin",
+      "methodAuth": {
+        "POST": "admin"
+      },
+      "tables": [],
+      "file": "src/app/api/admin/agents/compare/route.js"
+    },
+    {
+      "path": "/api/admin/agents/decisions",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "auth": "admin",
+      "methodAuth": {
+        "GET": "admin",
+        "POST": "admin"
+      },
+      "tables": [
+        "sync_fix_items"
+      ],
+      "file": "src/app/api/admin/agents/decisions/route.js"
     },
     {
       "path": "/api/admin/agents/knowledge",
@@ -328,7 +356,9 @@
       "methodAuth": {
         "POST": "admin"
       },
-      "tables": [],
+      "tables": [
+        "users"
+      ],
       "file": "src/app/api/admin/billing/charges/[id]/resolve/route.js"
     },
     {
@@ -564,6 +594,18 @@
       "file": "src/app/api/admin/billing/payers/route.js"
     },
     {
+      "path": "/api/admin/billing/payers/listings",
+      "methods": [
+        "GET"
+      ],
+      "auth": "super",
+      "methodAuth": {
+        "GET": "super"
+      },
+      "tables": [],
+      "file": "src/app/api/admin/billing/payers/listings/route.js"
+    },
+    {
       "path": "/api/admin/billing/payers/lookup",
       "methods": [
         "GET"
@@ -691,6 +733,7 @@
         "chat_messages",
         "chat_attachments",
         "chat_moderation_events",
+        "chat_listing_reads",
         "tour_requests",
         "chat_inbound_emails",
         "landlord_reply_senders",
@@ -1287,10 +1330,12 @@
     {
       "path": "/api/auth/change-password",
       "methods": [
+        "GET",
         "POST"
       ],
       "auth": "any",
       "methodAuth": {
+        "GET": "any",
         "POST": "any"
       },
       "tables": [
@@ -1621,6 +1666,36 @@
       "file": "src/app/api/billing/agreement/units/route.js"
     },
     {
+      "path": "/api/billing/assignments",
+      "methods": [
+        "GET"
+      ],
+      "auth": "public",
+      "methodAuth": {
+        "GET": "public"
+      },
+      "tables": [],
+      "file": "src/app/api/billing/assignments/route.js"
+    },
+    {
+      "path": "/api/billing/authorized-payers",
+      "methods": [
+        "GET",
+        "POST",
+        "PATCH"
+      ],
+      "auth": "super",
+      "methodAuth": {
+        "GET": "public",
+        "POST": "super",
+        "PATCH": "super"
+      },
+      "tables": [
+        "users"
+      ],
+      "file": "src/app/api/billing/authorized-payers/route.js"
+    },
+    {
       "path": "/api/billing/autopay",
       "methods": [
         "GET",
@@ -1645,7 +1720,9 @@
       "methodAuth": {
         "GET": "public"
       },
-      "tables": [],
+      "tables": [
+        "users"
+      ],
       "file": "src/app/api/billing/charges/route.js"
     },
     {
@@ -1669,7 +1746,9 @@
       "methodAuth": {
         "POST": "super"
       },
-      "tables": [],
+      "tables": [
+        "users"
+      ],
       "file": "src/app/api/billing/charges/[id]/contest/route.js"
     },
     {
@@ -1754,6 +1833,20 @@
         "listings"
       ],
       "file": "src/app/api/billing/payer/requests/route.js"
+    },
+    {
+      "path": "/api/billing/paying-for",
+      "methods": [
+        "GET",
+        "PATCH"
+      ],
+      "auth": "super",
+      "methodAuth": {
+        "GET": "public",
+        "PATCH": "super"
+      },
+      "tables": [],
+      "file": "src/app/api/billing/paying-for/route.js"
     },
     {
       "path": "/api/billing/payment-methods",
@@ -1887,7 +1980,8 @@
         "POST": "landlord+"
       },
       "tables": [
-        "tour_requests"
+        "tour_requests",
+        "chat_threads"
       ],
       "file": "src/app/api/chat/threads/route.js"
     },
@@ -2806,13 +2900,17 @@
     {
       "path": "/api/landlord/listings/[listingId]/agent/changes",
       "methods": [
+        "GET",
         "POST"
       ],
       "auth": "public",
       "methodAuth": {
+        "GET": "public",
         "POST": "public"
       },
-      "tables": [],
+      "tables": [
+        "chat_messages"
+      ],
       "file": "src/app/api/landlord/listings/[listingId]/agent/changes/route.js"
     },
     {
@@ -2926,6 +3024,7 @@
       },
       "tables": [
         "listing_units",
+        "listing_landlords",
         "unit_leases"
       ],
       "file": "src/app/api/landlord/listings/[listingId]/contact/route.js"
@@ -3042,6 +3141,22 @@
         "listing_units"
       ],
       "file": "src/app/api/landlord/listings/[listingId]/units/order/route.js"
+    },
+    {
+      "path": "/api/landlord/listings/[listingId]/video",
+      "methods": [
+        "PUT",
+        "DELETE"
+      ],
+      "auth": "public",
+      "methodAuth": {
+        "PUT": "public",
+        "DELETE": "public"
+      },
+      "tables": [
+        "listings"
+      ],
+      "file": "src/app/api/landlord/listings/[listingId]/video/route.js"
     },
     {
       "path": "/api/landlord/metrics",
@@ -3440,9 +3555,9 @@
       "methods": [
         "POST"
       ],
-      "auth": "any",
+      "auth": "public",
       "methodAuth": {
-        "POST": "any"
+        "POST": "public"
       },
       "tables": [],
       "file": "src/app/api/marketing/session/route.js"
@@ -3616,6 +3731,18 @@
       },
       "tables": [],
       "file": "src/app/api/proxy/threads/[threadId]/route.js"
+    },
+    {
+      "path": "/api/proxy/threads/[threadId]/lease",
+      "methods": [
+        "POST"
+      ],
+      "auth": "public",
+      "methodAuth": {
+        "POST": "public"
+      },
+      "tables": [],
+      "file": "src/app/api/proxy/threads/[threadId]/lease/route.js"
     },
     {
       "path": "/api/proxy/threads/[threadId]/messages",

@@ -127,13 +127,15 @@ function GlobalListingModalInner() {
   useEffect(() => {
     if (!toPage) return;
     const params = new URLSearchParams(searchParams.toString());
-    const unit = params.get("unit");
+    // The unit and the search's lease filters (lib/listings/browseNarrow.js) go
+    // with the listing to its page.
+    const carried = ["unit", "lf"].map((k) => [k, params.get(k)]);
     params.delete("listing");
-    params.delete("unit");
+    for (const [k] of carried) params.delete(k);
     const qs = params.toString();
     const next = new URLSearchParams();
     if (openedOn.current === listingId) next.set("back", pathname + (qs ? "?" + qs : ""));
-    if (unit) next.set("unit", unit);
+    for (const [k, v] of carried) if (v) next.set(k, v);
     const query = next.toString();
     router.replace(`/listings/${encodeURIComponent(listingId)}${query ? "?" + query : ""}`);
   }, [toPage, listingId]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -171,6 +173,7 @@ function GlobalListingModalInner() {
     params.delete("listing");
     params.delete("preview");
     params.delete("unit");
+    params.delete("lf");
     const qs = params.toString();
     router.replace(pathname + (qs ? "?" + qs : ""));
   };

@@ -8,15 +8,75 @@
  */
 import supabase from "@/lib/supabase";
 import { studentLine, unitLabel } from "@/lib/inquiryEmail";
+import { landlordSummary, leaseTermsPhrase } from "@/lib/listings/leaseSummary";
+import { landlordIdentity } from "@/lib/listings/getListing";
+import { isLiveLease, isPublished } from "@/lib/listings/unitAvailability";
 
-const LEASE_FIELDS = "rent, rent_is_per_person, description, unit:listing_units!unit_id(name, unit_number, bedrooms, area)";
+const LEASE_FIELDS = "rent, rent_is_per_person, description, sublease, lease_term_months, available_from, unit:listing_units!unit_id(name, unit_number, bedrooms, area)";
 
-/** The "Interested in" line for a unit_leases id, or null. */
-export async function unitLine(leaseId) {
+const OFFERING_FIELDS = "id, owner_id, contact_email, rent, rent_is_per_person, sublease, lease_term_months, available_from, is_active, unavailable, published_at, unit:listing_units!inner(listing_id, bedrooms, published_at, deleted_at)";
+
+/**
+ * For each lease id, everything its landlord offers on the same listing, as
+ * { lease, beds } (Wyatt, 2026-12-02: Contact is per landlord, so a
+ * conversation is about all of them). Live, published leases only, plus the
+ * lease itself. Best effort: a failed lookup gives an empty map.
+ */
+export async function landlordOfferingsFor(leaseIds) {
+  const ids = [...new Set((leaseIds ?? []).filter(Boolean))];
+  const out = new Map();
+  if (!ids.length) return out;
+  try {
+    const { data: picked, error } = await supabase.from("unit_leases").select(OFFERING_FIELDS).in("id", ids);
+    if (error) throw error;
+    const listingIds = [...new Set((picked ?? []).map((l) => l.unit?.listing_id).filter(Boolean))];
+    if (!listingIds.length) return out;
+    const [{ data: listings }, { data: live }] = await Promise.all([
+      supabase.from("listings").select("id, contact_email").in("id", listingIds),
+      supabase
+        .from("unit_leases")
+        .select(OFFERING_FIELDS)
+        .in("unit.listing_id", listingIds)
+        .is("deleted_at", null),
+    ]);
+    const listingById = new Map((listings ?? []).map((l) => [l.id, l]));
+    for (const lease of picked ?? []) {
+      const listingId = lease.unit?.listing_id;
+      const listing = listingById.get(listingId);
+      const who = landlordIdentity(lease, listing);
+      // What the listing page lists: live leases on published units.
+      const theirs = (live ?? []).filter(
+        (l) => l.unit?.listing_id === listingId && isLiveLease(l) && !l.unit?.deleted_at && isPublished(l.unit) && landlordIdentity(l, listing) === who
+      );
+      const list = theirs.some((l) => l.id === lease.id) ? theirs : [lease, ...theirs];
+      out.set(lease.id, list.map((l) => ({ lease: l, beds: l.unit?.bedrooms ?? null })));
+    }
+  } catch (err) {
+    console.error("inquiryDetails: landlord offerings lookup failed:", err?.message ?? err);
+  }
+  return out;
+}
+
+/**
+ * The "Interested in" line for a unit_leases id, or null. A landlord with one
+ * lease here gets it in full ("2 bed, Apt 304, $1,850/month, 12 month lease");
+ * one with several gets what they offer, as the student saw it beside Contact
+ * ("2 leases · 2, 3 bed · 12 months"), Wyatt 2026-12-02.
+ *
+ * `wholeLandlord: false` always names the one lease: a tour is of that unit,
+ * not everything its landlord has (PR #493 review).
+ */
+export async function unitLine(leaseId, { wholeLandlord = true } = {}) {
   if (!leaseId) return null;
-  const { data, error } = await supabase.from("unit_leases").select(LEASE_FIELDS).eq("id", leaseId).maybeSingle();
+  const [{ data, error }, offerings] = await Promise.all([
+    supabase.from("unit_leases").select(LEASE_FIELDS).eq("id", leaseId).maybeSingle(),
+    wholeLandlord ? landlordOfferingsFor([leaseId]) : new Map(),
+  ]);
   if (error) console.error("inquiryDetails: lease lookup failed:", error);
-  const label = unitLabel(data);
+  const theirs = offerings.get(leaseId) ?? [];
+  const label = theirs.length > 1
+    ? landlordSummary(theirs)
+    : [unitLabel(data), leaseTermsPhrase(data)].filter(Boolean).join(", ");
   return label ? `Interested in: ${label}` : null;
 }
 

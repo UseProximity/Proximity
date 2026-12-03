@@ -7,8 +7,9 @@
  * The increment_listing_metric click RPC intentionally stays in the API route:
  * server page renders (including crawler hits) must not inflate click metrics.
  *
- * currentUserId only affects reviews[].userVote. Server page callers omit it;
- * the API route passes the session user so vote state matches v4 behavior.
+ * currentUserId only affects viewer-only fields (reviews[].userVote, isMine,
+ * viewerIsLandlord). Server page callers omit it; the API route passes the
+ * session user so vote state matches v4 behavior.
  */
 
 import { cache } from "react";
@@ -110,11 +111,16 @@ function driveTimesToMap(driveTimes) {
  * needs equality, not the value. One keyer per listing, so the same landlord
  * on two units of the building gets the same key.
  */
+/** Who a lease's landlord is, as above: their account, else the contact email, else the lease. */
+export function landlordIdentity(lease, listingRow) {
+  const email = (lease?.contact_email ?? listingRow?.contact_email ?? "").trim().toLowerCase();
+  return lease?.owner_id ? `o:${lease.owner_id}` : email ? `e:${email}` : `l:${lease?.id}`;
+}
+
 export function landlordKeyer() {
   const keys = new Map();
   return (lease, listingRow) => {
-    const email = (lease.contact_email ?? listingRow?.contact_email ?? "").trim().toLowerCase();
-    const identity = lease.owner_id ? `o:${lease.owner_id}` : email ? `e:${email}` : `l:${lease.id}`;
+    const identity = landlordIdentity(lease, listingRow);
     if (!keys.has(identity)) keys.set(identity, `landlord-${keys.size + 1}`);
     return keys.get(identity);
   };
@@ -166,6 +172,9 @@ export function shapeLeases(unitLeases, listingRow, keyFor = landlordKeyer(), be
       // The landlord's own application (their portal or form), or null: the
       // Apply button shows only when there is one (lib/listings/applicationLink.js).
       applicationUrl: l.application_url ?? null,
+      // Whether Apply first asks the student to list Proximity as their
+      // referral source (users.ask_referral_source, on unless an admin turns it off).
+      askReferralSource: l.users?.ask_referral_source !== false,
       // The person a renter would actually be emailing about THIS offering.
       landlordName:
         l.users?.name ?? l.contact_name ?? listingRow.contact_name ?? null,
@@ -337,6 +346,7 @@ function buildListing(row, owner = null, reviews = []) {
     allImages: allImages.map((img) => img.url),
     // True when the cover photo was auto-fetched from Google Street View.
     imageFromStreetView: coverPool[0]?.source === "street_view",
+    videoUrl: row.video_url ?? null,
     numReviews: legitReviews.length,
     rating: legitReviews.length
       ? Math.round(
@@ -431,7 +441,7 @@ async function fetchListing(listingId, currentUserId, { includeDrafts, preview =
       lease_structure, furnished, move_in_date, lease_availability,
       sublease_friendly, twenty_one_plus, unavailable,
       city, state, zipcode, created_at, property_key, published_at, review_sandbox,
-      pms_connection_id, last_verified_at,
+      pms_connection_id, last_verified_at, video_url,
       min_rent, max_rent, min_bedrooms, max_bedrooms,
       min_bathrooms, max_bathrooms, min_area, max_area,
       home_types(label),
@@ -441,7 +451,7 @@ async function fetchListing(listingId, currentUserId, { includeDrafts, preview =
           id, rent, rent_is_per_person, is_active, available_from, sublease, lease_term_months,
           unavailable, description, furnished, owner_id, published_at,
           contact_name, contact_email, contact_phone, application_url,
-          users!owner_id(id, name, image)
+          users!owner_id(id, name, image, ask_referral_source)
         )
       ),
       listing_custom_amenities(label),
@@ -681,6 +691,10 @@ async function fetchListing(listingId, currentUserId, { includeDrafts, preview =
 
   const built = buildListing(row, ownerUser, reviews);
   await attachListedBy(built);
+  // Viewer-only: true when the signed-in viewer is any landlord linked to this
+  // listing (primary or co-landlord), so the review replies they can manage show
+  // Edit and Delete. A yes or no, never the list of landlords.
+  built.viewerIsLandlord = Boolean(currentUserId && ll.some((x) => x.user_id === currentUserId));
   /*
    * Whether Proxy answers on this listing (per-listing agents, PRD v3). Both
    * switches must be on: the global one and the listing's own status. The

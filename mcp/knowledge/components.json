@@ -1,11 +1,16 @@
 {
   "_description": "All React components in the Proximity app. Update COMPONENT_DESCRIPTIONS in generate-knowledge.mjs when adding new components.",
-  "_generated": "2026-11-23T20:10:21.951Z",
-  "count": 228,
+  "_generated": "2026-12-02T22:28:44.532Z",
+  "count": 241,
   "components": [
     {
       "name": "ErrorReporter",
       "file": "src/components/ErrorReporter.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
+      "name": "ChangePasswordCard",
+      "file": "src/components/account/ChangePasswordCard.js",
       "description": "No description. Run generate after adding a description above."
     },
     {
@@ -134,6 +139,11 @@
       "description": "No description. Run generate after adding a description above."
     },
     {
+      "name": "SyncDecisions",
+      "file": "src/components/admin/SyncDecisions.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
       "name": "SystemToolsView",
       "file": "src/components/admin/SystemToolsView.js",
       "description": "No description. Run generate after adding a description above."
@@ -251,6 +261,11 @@
     {
       "name": "PaperAgreement",
       "file": "src/components/admin/billing/agreements/PaperAgreement.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
+      "name": "SignersAndPayersPanel",
+      "file": "src/components/admin/billing/agreements/SignersAndPayersPanel.js",
       "description": "No description. Run generate after adding a description above."
     },
     {
@@ -494,6 +509,11 @@
       "description": "No description. Run generate after adding a description above."
     },
     {
+      "name": "BudgetRange",
+      "file": "src/components/findYourPlace/BudgetRange.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
       "name": "FindYourPlaceClient",
       "file": "src/components/findYourPlace/FindYourPlaceClient.js",
       "description": "No description. Run generate after adding a description above."
@@ -556,6 +576,31 @@
     {
       "name": "ScrollToTop",
       "file": "src/components/guides/ScrollToTop.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
+      "name": "HeroSection",
+      "file": "src/components/home/HeroSection.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
+      "name": "HomeFaq",
+      "file": "src/components/home/HomeFaq.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
+      "name": "HowItWorks",
+      "file": "src/components/home/HowItWorks.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
+      "name": "ListingDeck",
+      "file": "src/components/home/ListingDeck.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
+      "name": "MatchBar",
+      "file": "src/components/home/MatchBar.js",
       "description": "No description. Run generate after adding a description above."
     },
     {
@@ -709,6 +754,11 @@
       "description": "No description. Run generate after adding a description above."
     },
     {
+      "name": "LeaseContextLines",
+      "file": "src/components/listings/LeaseContextLines.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
       "name": "LeaseOptions",
       "file": "src/components/listings/LeaseOptions.js",
       "description": "No description. Run generate after adding a description above."
@@ -747,6 +797,11 @@
       "name": "ListingModalInfo",
       "file": "src/components/listings/ListingModalInfo.js",
       "description": "Listing detail pane: amenities/map/reviews/contact; Message CTA when owner.canChat"
+    },
+    {
+      "name": "ListingVideo",
+      "file": "src/components/listings/ListingVideo.js",
+      "description": "No description. Run generate after adding a description above."
     },
     {
       "name": "MapErrorBoundary",
@@ -896,6 +951,11 @@
     {
       "name": "EditorUnits",
       "file": "src/components/listings/editor/EditorUnits.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
+      "name": "EditorVideo",
+      "file": "src/components/listings/editor/EditorVideo.js",
       "description": "No description. Run generate after adding a description above."
     },
     {
@@ -1086,6 +1146,11 @@
     {
       "name": "ConfirmDialog",
       "file": "src/components/ui/ConfirmDialog.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
+      "name": "FitLine",
+      "file": "src/components/ui/FitLine.js",
       "description": "No description. Run generate after adding a description above."
     },
     {
