@@ -165,7 +165,7 @@ export async function sendMrecFormEmail({ email, name, userId, pdf, req }) {
 export async function sendOwnerInquiryEmail({ to, landlordName, student, listingAddress, message, req, sandbox = false }) {
   // The contact flow always supplies the student's note (the editable draft can't be
   // sent empty), so use it directly. The short guard only avoids a blank quote if a
-  // future caller omits it — the real default lives in contactNote.js.
+  // future caller omits it.
   const note = (message && message.trim()) || "I'm a WashU student interested in this listing and would love to learn more.";
   // Every one of these is typed by a user (the student, or the landlord for their own
   // name and address), so all of them are escaped before they reach the template.

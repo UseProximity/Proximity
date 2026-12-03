@@ -1,7 +1,7 @@
 {
   "_description": "All files in src/lib and src/utils: path + first line of their file header comment.",
-  "_generated": "2026-12-03T20:55:35.619Z",
-  "count": 392,
+  "_generated": "2026-12-03T22:02:55.193Z",
+  "count": 388,
   "utils": [
     {
       "file": "src/lib/admin/adminDb.js",
@@ -1080,24 +1080,12 @@
       "description": "Matchmaking before login. Everything the chat route needs to run the Proxy"
     },
     {
-      "file": "src/lib/matchmaking/chatOrchestrator.js",
-      "description": "No description. Add a top-of-file comment."
-    },
-    {
-      "file": "src/lib/matchmaking/contactNote.js",
-      "description": "No description. Add a top-of-file comment."
-    },
-    {
       "file": "src/lib/matchmaking/listingConstraints.js",
       "description": "No description. Add a top-of-file comment."
     },
     {
       "file": "src/lib/matchmaking/listingFilter.js",
       "description": "——— Coherent unit offers ————————————————————————————————————————————————"
-    },
-    {
-      "file": "src/lib/matchmaking/narrowing.js",
-      "description": "No description. Add a top-of-file comment."
     },
     {
       "file": "src/lib/matchmaking/questionEngine.js",
@@ -1110,10 +1098,6 @@
     {
       "file": "src/lib/matchmaking/saturation.js",
       "description": "Demand signal shared by matchmaking ranking and suggested listings. Split out"
-    },
-    {
-      "file": "src/lib/matchmaking/tradeoffTriage.js",
-      "description": "No description. Add a top-of-file comment."
     },
     {
       "file": "src/lib/outreach.js",
