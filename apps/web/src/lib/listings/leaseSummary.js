@@ -27,9 +27,11 @@
  * Pure on purpose: leaseSummary.test.js covers it.
  */
 // Relative, not "@/": the node test runner loads this file directly.
-import { dayText } from "../../utils/calendarDate.js";
+import { dayText, stLouisDay } from "../../utils/calendarDate.js";
 
-const todayText = () => new Date().toISOString().slice(0, 10);
+// Today in St. Louis, so "available now" turns over at local midnight and the
+// server and the browser agree (PR #493 review).
+const todayText = () => stLouisDay();
 const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 const money = (n) => `$${Math.round(n).toLocaleString("en-US")}`;
 

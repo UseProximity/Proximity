@@ -10,10 +10,11 @@ import supabase from "@/lib/supabase";
 import { studentLine, unitLabel } from "@/lib/inquiryEmail";
 import { landlordSummary, leaseTermsPhrase } from "@/lib/listings/leaseSummary";
 import { landlordIdentity } from "@/lib/listings/getListing";
+import { isLiveLease, isPublished } from "@/lib/listings/unitAvailability";
 
 const LEASE_FIELDS = "rent, rent_is_per_person, description, sublease, lease_term_months, available_from, unit:listing_units!unit_id(name, unit_number, bedrooms, area)";
 
-const OFFERING_FIELDS = "id, owner_id, contact_email, rent, rent_is_per_person, sublease, lease_term_months, available_from, unit:listing_units!inner(listing_id, bedrooms)";
+const OFFERING_FIELDS = "id, owner_id, contact_email, rent, rent_is_per_person, sublease, lease_term_months, available_from, is_active, unavailable, published_at, unit:listing_units!inner(listing_id, bedrooms, published_at, deleted_at)";
 
 /**
  * For each lease id, everything its landlord offers on the same listing, as
@@ -36,16 +37,17 @@ export async function landlordOfferingsFor(leaseIds) {
         .from("unit_leases")
         .select(OFFERING_FIELDS)
         .in("unit.listing_id", listingIds)
-        .eq("is_active", true)
-        .is("deleted_at", null)
-        .not("published_at", "is", null),
+        .is("deleted_at", null),
     ]);
     const listingById = new Map((listings ?? []).map((l) => [l.id, l]));
     for (const lease of picked ?? []) {
       const listingId = lease.unit?.listing_id;
       const listing = listingById.get(listingId);
       const who = landlordIdentity(lease, listing);
-      const theirs = (live ?? []).filter((l) => l.unit?.listing_id === listingId && landlordIdentity(l, listing) === who);
+      // What the listing page lists: live leases on published units.
+      const theirs = (live ?? []).filter(
+        (l) => l.unit?.listing_id === listingId && isLiveLease(l) && !l.unit?.deleted_at && isPublished(l.unit) && landlordIdentity(l, listing) === who
+      );
       const list = theirs.some((l) => l.id === lease.id) ? theirs : [lease, ...theirs];
       out.set(lease.id, list.map((l) => ({ lease: l, beds: l.unit?.bedrooms ?? null })));
     }
@@ -60,12 +62,15 @@ export async function landlordOfferingsFor(leaseIds) {
  * lease here gets it in full ("2 bed, Apt 304, $1,850/month, 12 month lease");
  * one with several gets what they offer, as the student saw it beside Contact
  * ("2 leases · 2, 3 bed · 12 months"), Wyatt 2026-12-02.
+ *
+ * `wholeLandlord: false` always names the one lease: a tour is of that unit,
+ * not everything its landlord has (PR #493 review).
  */
-export async function unitLine(leaseId) {
+export async function unitLine(leaseId, { wholeLandlord = true } = {}) {
   if (!leaseId) return null;
   const [{ data, error }, offerings] = await Promise.all([
     supabase.from("unit_leases").select(LEASE_FIELDS).eq("id", leaseId).maybeSingle(),
-    landlordOfferingsFor([leaseId]),
+    wholeLandlord ? landlordOfferingsFor([leaseId]) : new Map(),
   ]);
   if (error) console.error("inquiryDetails: lease lookup failed:", error);
   const theirs = offerings.get(leaseId) ?? [];

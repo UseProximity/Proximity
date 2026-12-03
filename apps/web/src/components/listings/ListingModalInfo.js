@@ -1995,6 +1995,12 @@ export default function ListingModalInfo({
   const handleContactLease = (lease) => {
     setSelectedLeaseId(lease.id);
     /*
+     * With Proxy, a pick holds until the student picks again (PR #493
+     * review, Wyatt 2026-12-02): a filter that hides it must not quietly
+     * move the conversation to another landlord.
+     */
+    if (listing.agent?.live) setPinnedLeaseId(lease.id);
+    /*
      * Clicking Contact on a specific lease names that lease's landlord as the
      * recipient, which is who the message is routed to. On a unit with
      * competing offerings this is the difference between reaching the person

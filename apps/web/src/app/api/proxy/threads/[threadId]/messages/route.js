@@ -57,19 +57,21 @@ export async function POST(req, { params }) {
     /*
      * A message about a different lease than the thread's: the page normally
      * switched it already (POST .../lease). If not, switch now, so the line
-     * saying so lands above this message. A lease from another listing is
-     * ignored, as before.
+     * saying so lands above this message. Only once the message is accepted
+     * (handleStudentMessage runs this after its checks), so a refused message
+     * never moves the thread (PR #493 review, Wyatt 2026-12-02). A lease that
+     * cannot be picked here is ignored, as before.
      */
-    const switched = leaseId && leaseId !== thread.lease_id
-      ? await switchProxyLease({ thread, leaseId }).catch((err) => {
+    const beforePost = leaseId && leaseId !== thread.lease_id
+      ? () => switchProxyLease({ thread, leaseId }).catch((err) => {
           if (err?.status !== 400) console.error("[proxy] lease switch on message failed:", err?.message ?? err);
           return null;
         })
       : null;
 
-    const args = { thread, body: body?.body, userId: actor.userId, visitorId: actor.visitorId, ip: clientIp(req.headers), leaseId, testMode: avail.testMode, testAs: avail.testAs };
+    const args = { thread, body: body?.body, userId: actor.userId, visitorId: actor.visitorId, ip: clientIp(req.headers), leaseId, testMode: avail.testMode, testAs: avail.testAs, beforePost };
     const shape = (result) => ({
-      messages: [...(switched ? [switched] : []), ...result.messages].map((m) => shapeMessage(m, { userId: actor.userId })),
+      messages: result.messages.map((m) => shapeMessage(m, { userId: actor.userId })),
       outcome: result.outcome,
       intent: result.intent,
       questionIds: result.questionIds,

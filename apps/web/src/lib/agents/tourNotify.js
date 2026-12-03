@@ -80,7 +80,7 @@ function ics({ uid, start, summary, location, description }) {
 
 // The unit and student lines under a landlord tour email (lib/inquiryEmail.js).
 async function landlordDetails(r) {
-  const [unit, student] = await Promise.all([unitLine(r.t.lease_id), studentDetailLine(r.t.student_id)]);
+  const [unit, student] = await Promise.all([unitLine(r.t.lease_id, { wholeLandlord: false }), studentDetailLine(r.t.student_id)]);
   return [unit, student].filter(Boolean);
 }
 

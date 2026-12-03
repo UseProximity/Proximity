@@ -52,6 +52,14 @@ test("nothing fits any more: every lease is shown, flagged", () => {
   assert.equal(r.narrowed, false);
 });
 
+test("nothing fits: every lease, not just the saved picks' cut", () => {
+  const picked = [{ unit, leases: [company] }];
+  const r = narrowLeaseGroups(picked, groups, { filters: { leaseAvailability: ["academic-year"] } });
+  assert.deepEqual(ids(r), ["co", "sub"]);
+  assert.equal(r.noFit, true);
+  assert.equal(r.shown, 2);
+});
+
 test("saved picks that hide the search's lease give way to it", () => {
   const picked = [{ unit, leases: [company] }];
   const r = narrowLeaseGroups(picked, groups, { filters: { leaseAvailability: ["semester-term"] } });

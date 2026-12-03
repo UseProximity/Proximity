@@ -144,7 +144,11 @@ export function narrowLeaseGroups(groups, allGroups, narrow) {
 
   let kept = keepFitting(groups, narrow);
   if (!kept.length && allGroups) kept = keepFitting(allGroups, narrow);
-  if (!kept.length) return { ...none, noFit: true };
+  // Every lease, as the note says, not the saved picks' cut (PR #493 review).
+  if (!kept.length) {
+    const every = allGroups ?? groups;
+    return { ...none, groups: every, shown: leaseCount(every), noFit: true };
+  }
 
   const shown = leaseCount(kept);
   if (shown >= total) return { ...none, groups: kept, shown };

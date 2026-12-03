@@ -168,7 +168,7 @@ function emptyReplyFor(intent, ctx, answered = []) {
  * it seconds sooner (Wyatt, 2026-11-01). A route passes next/server's after;
  * without it the work runs before returning, as it always did.
  */
-export async function handleStudentMessage({ thread, body, userId = null, visitorId = null, ip = null, leaseId = null, testMode = false, testAs = null, defer = null, onReplyDelta = null }) {
+export async function handleStudentMessage({ thread, body, userId = null, visitorId = null, ip = null, leaseId = null, testMode = false, testAs = null, defer = null, onReplyDelta = null, beforePost = null }) {
   const started = Date.now();
   const timings = {};
   const mark = (step) => { timings[step] = Date.now() - started; };
@@ -188,14 +188,23 @@ export async function handleStudentMessage({ thread, body, userId = null, visito
   if (!ctx) return { error: "This listing is no longer available.", status: 404 };
   // The context already holds the student-safe facts (the same filter as the public view).
   const view = ctx.facts;
-  const chosenLeaseId = leaseId ?? thread.lease_id ?? null;
-  const chosenLease = ctx.leases.find((l) => l.id === chosenLeaseId) ?? null;
   const studentTurns = history.filter((m) => m.sender_id !== PROXY_USER_ID).length + 1;
   const firstMessage = !history.some((m) => m.sender_id !== PROXY_USER_ID);
   const later = [];
 
+  /*
+   * Work that must only happen once the message is accepted, saved just
+   * above it: the messages route switches the lease here, so a refused
+   * message never leaves a "Now answering about ..." line behind (PR #493
+   * review, Wyatt 2026-12-02). Returns a message row to show, or null.
+   */
+  const lead = beforePost ? await beforePost() : null;
   const studentMsg = await postMessage({ threadId: thread.id, listingId, senderId: userId, body: text, type: "text", metadata: visitorId && !userId ? { visitor: true } : {} });
-  const out = [studentMsg];
+  const out = lead ? [lead, studentMsg] : [studentMsg];
+  // The thread's lease, once any switch above has run: a lease the switch
+  // refused (another listing, a draft) is not the one being asked about.
+  const chosenLeaseId = thread.lease_id ?? leaseId ?? null;
+  const chosenLease = ctx.leases.find((l) => l.id === chosenLeaseId) ?? null;
 
   // A signed-out visitor giving their email for the alert: handled without
   // the model, never sent to the landlord.
@@ -233,10 +242,11 @@ export async function handleStudentMessage({ thread, body, userId = null, visito
      */
     chosenLease
       ? (() => {
-          const theirs = ctx.leases.filter((l) => l.ownerKey === chosenLease.ownerKey);
+          const theirs = ctx.leases.filter((l) => l.landlordKey === chosenLease.landlordKey);
+          const whose = chosenLease.landlordName ? `${chosenLease.landlordName}'s` : "one landlord's";
           return theirs.length > 1
-            ? `The student is asking about ${chosenLease.ownerLabel}'s leases here: leases ${theirs.map((l) => l.index).join(", ")}. Answer about those unless they ask about another.`
-            : `The student is asking about ${chosenLease.ownerLabel}'s lease here: lease ${chosenLease.index} (${chosenLease.label}).`;
+            ? `The student is asking about ${whose} leases here: leases ${theirs.map((l) => l.index).join(", ")}. Answer about those unless they ask about another.`
+            : `The student is asking about ${whose} lease here: lease ${chosenLease.index} (${chosenLease.label}).`;
         })()
       : `The student has not chosen a landlord.${ctx.ownerCount > 1 ? " This listing has leases from several owners." : ""}`,
     ctx.hasLiveLease ? "Availability: leases are on offer." : "Availability: nothing is on offer right now; do not send questions to the landlord.",

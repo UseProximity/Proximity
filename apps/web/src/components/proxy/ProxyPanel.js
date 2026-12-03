@@ -318,6 +318,8 @@ export default function ProxyPanel({ listing, session, selectedLease = null, pre
    * and selects it, rather than the page's default changing the thread. A
    * pick the student makes after that is a switch: the thread moves onto it
    * at once and, once the conversation has started, says so in a line.
+   * Every lease the thread moves onto is handed back to the page to hold, so
+   * a filter that hides it never counts as a pick (PR #493 review).
    */
   const threadLeaseRef = useRef(null);
   const adoptingRef = useRef(false);
@@ -348,6 +350,9 @@ export default function ProxyPanel({ listing, session, selectedLease = null, pre
       .then((data) => {
         const cached = threadSeen.get(listingId);
         if (cached) threadSeen.set(listingId, { ...cached, thread: { ...cached.thread, leaseId } });
+        // The page holds this lease from now on, so only the student's next
+        // pick moves the conversation, never a filter (PR #493 review).
+        if (data) onThreadLease?.(leaseId);
         if (data?.message) setMessages((prev) => (prev.some((m) => m.id === data.message.id) ? prev : [...prev, data.message]));
       })
       .catch(() => {});
@@ -539,7 +544,7 @@ export default function ProxyPanel({ listing, session, selectedLease = null, pre
     requestAnimationFrame(() => scrollToEnd(true));
     try {
         let streamed = "";
-        const { ok, data } = await postStreamed(thread.id, { body: text, leaseId }, (piece) => {
+        const { ok, data } = await postStreamed(thread.id, { body: text, leaseId: threadLeaseRef.current ?? leaseId }, (piece) => {
           streamed += piece;
           setDraft(streamed);
         });

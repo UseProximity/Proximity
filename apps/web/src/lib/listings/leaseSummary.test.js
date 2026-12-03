@@ -72,6 +72,22 @@ test("Proxy's subtitle names whose leases", () => {
   assert.equal(aboutLandlord("Isabella Rossato", isabella, TODAY), "About Isabella's 2 leases · 2, 3 bed · 12 months");
 });
 
+test("today is St. Louis's date, not UTC's", () => {
+  // 8pm in St. Louis on Dec 18 is already Dec 19 in UTC.
+  const RealDate = Date;
+  const at = new RealDate("2026-12-19T02:00:00Z").getTime();
+  globalThis.Date = class extends RealDate {
+    constructor(...a) { super(...(a.length ? a : [at])); }
+    static now() { return at; }
+  };
+  try {
+    const tomorrow = [o(2, { availableFrom: "2026-12-19" })];
+    assert.equal(landlordSummary(tomorrow), "2 bed · from Dec 19");
+  } finally {
+    globalThis.Date = RealDate;
+  }
+});
+
 test("the line a landlord switch leaves in the chat", () => {
   assert.equal(landlordSwitchLine("Chloe Yang", [{ sublease: true }]), "Now answering about Chloe's sublease");
   assert.equal(landlordSwitchLine("Lisa McKeever", [{}, {}]), "Now answering about Lisa's leases");
