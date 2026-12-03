@@ -2178,7 +2178,7 @@
       {
         "table": "matchmaking_chat_sessions",
         "status": "active",
-        "description": "Proxy matchmaking chat (/api/matchmaking/chat): transcript, extracted preferences, weights, candidate set and recommendations as jsonb, status in_progress|swiping|recommendations_ready|abandoned. Since 2026-10-20 a chat can start signed OUT: user_id is then NULL and visitor_id holds the prx_vid device cookie; no listing id (picks or narrowing state) reaches the visitor's browser until an account claims the row (sets user_id; visitor_id is kept, so claimed rows are the sign-up wall's conversions). Claims happen only on request: the chat route's POST action \"claim\", sent on return from the sign-up wall (?claim=1) or from the \"add this chat to your account?\" prompt. visitor_id is NEVER set on chats that started signed in. Cap: 3 chats per visitor_id. Unclaimed rows older than 30 days are BLANKED (not deleted) by the purge-accounts cron: contents emptied, visitor_id cleared, expired_at set; id/created_at/status stay so the signed-out analytics hold. Owner-only RLS policy. 100 rows in prod, written daily.",
+        "description": "Find Your Place searches (/api/find-your-place, preferences._fyp set) and, until 2026-11-17, the chat-style matchmaking conversations (the chat route /api/matchmaking/chat was removed; its rows are kept and still read by admin views): transcript, extracted preferences, weights, candidate set and recommendations as jsonb, status in_progress|swiping|recommendations_ready|abandoned. A row can be signed OUT: user_id is then NULL and visitor_id holds the prx_vid device cookie. A signed-out Find Your Place search joins an account only through PATCH /api/find-your-place (the \"add this search to your account?\" prompt). visitor_id is NEVER set on rows that started signed in. Unclaimed rows older than 30 days are BLANKED (not deleted) by the purge-accounts cron: contents emptied, visitor_id cleared, expired_at set; id/created_at/status stay so the signed-out analytics hold. Owner-only RLS policy.",
         "columns": [
           "id:uuid",
           "user_id:uuid",
@@ -3770,6 +3770,41 @@
           "occurred_at:timestamptz"
         ],
         "notes": "pk id; index (occurred_at desc); rls: on, no policies; revoked from anon and authenticated (service role only). Migration 202611180001_marketing_attribution.sql (dev applied; prod pending, with the PR)."
+      },
+      {
+        "table": "student_checkin_sends",
+        "status": "active",
+        "description": "Student check-in email (/api/cron/student-checkin, lib/studentCheckin/): one row per student ever picked, so each student gets the email at most once, ever. Claimed before sending, then marked sent or failed; a failed row does not block a later try. status skipped is a manual never-email entry (team, test, duplicate or broken accounts). Backfilled with the hand-sent batch of 2026-12-03. RLS on, no policies: service role only.",
+        "columns": [
+          "id:uuid",
+          "user_id:uuid",
+          "email:text",
+          "version:text",
+          "subject:text",
+          "listings:text[]",
+          "status:text",
+          "detail:text",
+          "run_id:uuid",
+          "created_at:timestamptz",
+          "sent_at:timestamptz"
+        ],
+        "notes": "status=active; pk id; fk user_id->users.id (set null); check version in (A,B); check status in (claimed,sent,failed,skipped); unique (user_id) where status<>failed; unique (lower(email)) where status<>failed; rls: service role only (no policies); migration 202612030001_student_checkin.sql"
+      },
+      {
+        "table": "student_checkin_runs",
+        "status": "active",
+        "description": "Job log for the student check-in email: one row per run of /api/cron/student-checkin (kind send) and /api/cron/student-checkin-health (kind health), with counts in stats. The health check reads it to notice a job that stopped running. RLS on, no policies: service role only.",
+        "columns": [
+          "id:uuid",
+          "kind:text",
+          "started_at:timestamptz",
+          "finished_at:timestamptz",
+          "ok:boolean",
+          "dry_run:boolean",
+          "stats:jsonb",
+          "error:text"
+        ],
+        "notes": "status=active; pk id; check kind in (send,health); rls: service role only (no policies); migration 202612030001_student_checkin.sql"
       }
     ],
     "functions": [
@@ -4253,6 +4288,14 @@
         "called_from": "apps/web/src/lib/billing/agreementVersions.js (setVersionLandlords, publishVersion for a custom version)",
         "defined_in": "supabase/migrations/202611220001_agreement_version_landlords.sql",
         "description": "Adds and takes off landlords on a custom agreement version and, when it is live (or p_publish makes it live from ready), moves each landlord on it off their other live custom version of the same kind, retiring a version left with nobody. One transaction. Returns { changed, left }. Raises not_found, not_custom, retired or not_ready; a concurrent change surfaces as a unique violation. SECURITY INVOKER; execute is service_role only."
+      },
+      {
+        "name": "student_checkin_candidates",
+        "description": "Students (not deleted, system, review-sandbox or billing-only) whose last activity falls between max_days and min_days ago, with graduation, email_notifications and the listings they messaged a landlord about (jsonb [{title,address}]: 'direct' threads only, a message the student sent in the last 90 days, listing not deleted). SECURITY INVOKER, execute granted to service_role only. Migration 202612030001_student_checkin.sql."
+      },
+      {
+        "name": "student_checkin_emailed_since",
+        "description": "Of the given lower-cased addresses, the ones with a sent_emails row (sent, delivered or delayed) since a given time, matched case-insensitively. The check-in cron's 14 day cool-off lookup. SECURITY INVOKER, execute granted to service_role only. Migration 202612030001_student_checkin.sql."
       }
     ],
     "triggers": {
