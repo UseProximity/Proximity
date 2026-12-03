@@ -1,7 +1,7 @@
 # Proximity Privacy Policy
 
 **Effective date:** September 18, 2026
-**Last updated:** November 8, 2026
+**Last updated:** December 3, 2026
 
 Proximity LLC ("Proximity," "we," "us," or "our"), a limited liability company organized
 under the laws of the State of Missouri, United States, operates the Proximity website at
@@ -19,7 +19,7 @@ age or older**. Some members of our team work from outside the United States (se
 Section 7).
 
 **Privacy contact:** info@useproximity.org
-**Postal address:** Proximity LLC, 117 South Lexington Street, Ste 100, Harrisonville, MO 64701
+**Postal address:** Proximity LLC, 8151 Clayton Rd, Suite 301, St. Louis, MO 63117
 
 ---
 
@@ -845,5 +845,5 @@ an update takes effect means you accept the revised policy.
 ## 13. Contact us
 
 **Proximity LLC**
-117 South Lexington Street, Ste 100, Harrisonville, MO 64701
+8151 Clayton Rd, Suite 301, St. Louis, MO 63117
 Privacy and general enquiries: **info@useproximity.org**
