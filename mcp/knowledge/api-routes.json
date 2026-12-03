@@ -1,7 +1,7 @@
 {
   "_description": "All Next.js API routes. auth (route-level = strongest across methods; methodAuth = per HTTP method): public=no auth, optional=personalizes for a session but serves anonymous a safe response, any=any signed-in user, landlord+=landlord or super, super=super admin only.",
   "_generated": "2026-12-02T00:42:36.552Z",
-  "count": 292,
+  "count": 289,
   "routes": [
     {
       "path": "/api/account",
@@ -2456,32 +2456,6 @@
       "file": "src/app/api/dev/matchmaking-edgecases/route.js"
     },
     {
-      "path": "/api/dev/matchmaking-personas",
-      "methods": [
-        "POST"
-      ],
-      "auth": "public",
-      "methodAuth": {
-        "POST": "public"
-      },
-      "tables": [],
-      "file": "src/app/api/dev/matchmaking-personas/route.js"
-    },
-    {
-      "path": "/api/dev/matchmaking-probe",
-      "methods": [
-        "GET"
-      ],
-      "auth": "public",
-      "methodAuth": {
-        "GET": "public"
-      },
-      "tables": [
-        "listings"
-      ],
-      "file": "src/app/api/dev/matchmaking-probe/route.js"
-    },
-    {
       "path": "/api/dev/matchmaking-saturation-sim",
       "methods": [
         "GET"
@@ -3560,26 +3534,6 @@
       },
       "tables": [],
       "file": "src/app/api/marketing/session/route.js"
-    },
-    {
-      "path": "/api/matchmaking/chat",
-      "methods": [
-        "GET",
-        "POST",
-        "PATCH"
-      ],
-      "auth": "optional",
-      "methodAuth": {
-        "GET": "optional",
-        "POST": "optional",
-        "PATCH": "optional"
-      },
-      "tables": [
-        "listings",
-        "users",
-        "matchmaking_chat_sessions"
-      ],
-      "file": "src/app/api/matchmaking/chat/route.js"
     },
     {
       "path": "/api/parent-signup",

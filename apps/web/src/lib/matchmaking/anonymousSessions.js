@@ -10,15 +10,15 @@
  *     ranking bill, sized for a campus network where many students share an IP;
  *   - the lock: a visitor gets to the end of the flow, but no response ever
  *     carries a listing id (picks, or the narrowing state that names the pool)
- *     until the session is claimed by an account;
- *   - the claim: only on the account's say-so. Coming back from the sign-up wall
- *     claims straight away; any other sign-in on that browser is asked first, so
- *     a shared computer never hands one person's chat to the next.
+ *     until the session is claimed by an account.
  *
- * Server-only: imports supabase and the ranker.
+ * The chat route and its claim step were removed after Find Your Place replaced
+ * the chat (2026-11-17). Find Your Place still uses the device cookie, the per-IP
+ * limit and the 30-day cleanup below.
+ *
+ * Server-only: imports supabase.
  */
 import supabase from "@/lib/supabase";
-import { computeRecommendations } from "@/lib/matchmaking/chatOrchestrator";
 
 export { VISITOR_COOKIE, readVisitorId, newVisitorId, setVisitorCookie } from "@/lib/visitorCookie";
 
@@ -155,85 +155,6 @@ export async function expireAnonymousSessions() {
   if (searches.error) throw searches.error;
   if (chats.error) throw chats.error;
   return (searches.data?.length ?? 0) + (chats.data?.length ?? 0);
-}
-
-// The chats this browser started signed out that no account owns yet, for the
-// "add this chat to your account?" prompt: how many, and when the newest began
-// (the client remembers a "Not mine" against that, so a later chat asks again).
-// Abandoned ones ("start over") are not worth asking about.
-export async function countClaimableSessions(visitorId) {
-  if (!visitorId) return { count: 0, latestAt: null };
-  const { data, count } = await chatsOnly(supabase.from(T).select("created_at", { count: "exact" }))
-    .eq("visitor_id", visitorId)
-    .is("user_id", null)
-    .not("status", "eq", "abandoned")
-    .order("created_at", { ascending: false })
-    .limit(1);
-  return { count: count ?? 0, latestAt: data?.[0]?.created_at ?? null };
-}
-
-/*
- * Claim: stamp the signed-in account onto every session this device started
- * while signed out. Called only when the account asked for it (the chat route's
- * "claim" action), never as a side effect of an ordinary request.
- *
- * On claim the session also learns what the account knows: the first name (the
- * chat no longer asks for it) and the recorded gender. A finished chat was
- * ranked without a gender, which keeps gender-restricted listings OUT of the
- * picks (an unknown viewer never qualifies, see listingConstraints). When the
- * account has one recorded, the three picks are recomputed once so listings
- * this student does qualify for can come back in. Nothing was shown yet, so
- * there is no "my matches changed" surprise.
- */
-//
-// Returns how many were claimed and the newest live one, which the client opens.
-export async function claimVisitorSessions(actor, visitorId) {
-  const none = { claimed: 0, sessionId: null };
-  if (!visitorId || !actor?.id) return none;
-  const { data: rows } = await chatsOnly(supabase.from(T).select("id, status, created_at, preferences, weights, transcript"))
-    .eq("visitor_id", visitorId)
-    .is("user_id", null)
-    .order("created_at", { ascending: false });
-  if (!rows?.length) return none;
-
-  const firstName = (actor.name ?? "").trim().split(/\s+/)[0] ?? "";
-  const gender = normalizeAccountGender(actor.gender);
-
-  // Each row re-ranks and claims on its own, side by side: one failing leaves
-  // the others claimed, and the claim call can simply be retried.
-  const results = await Promise.all(
-    rows.map(async (row) => {
-      const preferences = { ...(row.preferences ?? {}), _viewerGender: gender };
-      if (firstName && !preferences.name) preferences.name = firstName;
-
-      const patch = { user_id: actor.id, preferences };
-      if (row.status === "recommendations_ready" && gender) {
-        try {
-          const fresh = await computeRecommendations(preferences, row.weights ?? {});
-          if (fresh.length) {
-            patch.recommendations = fresh;
-            patch.transcript = withLatestRecommendations(row.transcript, fresh);
-          }
-        } catch (err) {
-          console.error("[matchmaking claim] re-rank failed, keeping anonymous picks:", err);
-        }
-      }
-
-      // `.is("user_id", null)` again so two concurrent claims (two tabs) cannot
-      // both claim, and a row some other account claimed meanwhile is skipped.
-      const { data: updated } = await supabase.from(T).update(patch).eq("id", row.id).is("user_id", null).select("id");
-      return updated?.length ? row : null;
-    })
-  );
-  const claimed = results.filter(Boolean);
-  // Rows came newest first, and Promise.all keeps that order.
-  const open = claimed.find((r) => r.status !== "abandoned");
-  return { claimed: claimed.length, sessionId: open?.id ?? null };
-}
-
-function normalizeAccountGender(g) {
-  const v = String(g ?? "").trim().toLowerCase();
-  return !v || v === "unspecified" ? null : v;
 }
 
 // The "here are your matches" message embeds its own copy of the picks, and a

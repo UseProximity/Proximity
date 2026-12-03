@@ -1,7 +1,7 @@
 # Proximity Terms of Service
 
 **Effective date:** September 18, 2026
-**Last updated:** December 2, 2026
+**Last updated:** December 3, 2026
 
 These Terms of Service ("Terms") are an agreement between you and **Proximity LLC**
 ("Proximity," "we," "us," or "our"), a limited liability company organized under the laws of
@@ -304,8 +304,9 @@ because it describes a property, not you. See Section 17 and Privacy Policy §8.
 Find Your Place asks how many of you there are, your budget, lease length, move-in month,
 and how you get to campus, lets you add anything else you want in your own words or with
 suggestion chips, and then suggests listings. It is available on the website and in the
-mobile apps. It replaced the chat-style matchmaking assistant on the website on November
-10, 2026; this section applies to that assistant and its conversations too.
+mobile apps. It replaced the website's chat-style matchmaking assistant on November 17,
+2026 (that assistant was never in the mobile apps); this section applies to that assistant
+and its conversations too.
 
 - **It is AI-generated and it can be wrong.** Suggestions, rankings, summaries, and the
   reasons it gives may be inaccurate, incomplete, or out of date. Check anything that
@@ -316,10 +317,10 @@ mobile apps. It replaced the chat-style matchmaking assistant on the website on 
   tenants of a certain gender in its description, Find Your Place will sometimes not suggest
   it to students of another gender. This affects only what it suggests. It never
   limits what you can search, browse, view, or contact directly.
-- **What you enter is sent to our AI provider.** Your answers, what you type, and the chips
-  you pick are sent to Anthropic to read your preferences and pick your matches. Your name
-  is not sent. The earlier chat-style matchmaking assistant also sent your first name, so it
-  could address you naturally. Privacy Policy §4 explains this in full.
+- **What you enter is sent to our AI provider.** Your answers and what you type, including
+  the sentences your chips add, are sent to Anthropic to read your preferences and pick your
+  matches. Your name and gender are not sent. The earlier chat-style matchmaking assistant
+  also sent your first name, so it could address you naturally, and your recorded gender. Privacy Policy §4 explains this in full.
 - **We keep your searches, conversations, and preferences.** They are a record of what you asked for
   and why we showed you the listings we did. We keep them while your account is open and
   for three years after you delete it (Privacy Policy §8).
