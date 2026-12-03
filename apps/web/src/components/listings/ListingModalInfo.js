@@ -51,18 +51,16 @@ import { useMessages, CHAT_CONFIRM_SEND_CODE } from "@/context/MessagesContext";
 import { withMessages } from "@/lib/chat/messagesUrl";
 import { compareUnits } from "@/utils/unitOrder";
 import ListedBy from "@/components/listings/ListedBy";
+import { NarrowNote, LeaseAbout } from "@/components/listings/LeaseContextLines";
+import { narrowFromParams } from "@/lib/listings/browseNarrow";
+import { landlordInquiry } from "@/lib/listings/leaseSummary";
 
 const CHAT_MAX_BODY = 5000;
 
-// Opening line the chat composer starts with. The usual reason a student doesn't
-// message is not knowing what to say, so the send button is one click away and the
-// text stays editable.
-function defaultListingInquiry(ownerName) {
-  const firstName = ownerName?.trim().split(/\s+/)[0];
-  return firstName
-    ? `Hi ${firstName}, I'm interested in this listing.`
-    : "Hi, I'm interested in this listing.";
-}
+// The opening line the chat composer starts with (lib/listings/leaseSummary.js).
+// The usual reason a student doesn't message is not knowing what to say, so the
+// send button is one click away and the text stays editable. It names what the
+// landlord being messaged offers, so they know what the student means.
 
 // How far below the top of the window the title and tabs stick: the "Did you
 // submit?" bar's height (0 without it), plus the site header's height on the
@@ -440,7 +438,8 @@ function PlacesTab({ walkTimes, walkLoading, shuttleWalkMinutes, driveTimes }) {
  */
 // `aside` sits at the far right of the heading row. It must not make the row
 // taller or wider than the heading itself.
-function Section({ id, label = null, aside = null, sectionRefs, children }) {
+// `subtitle`: a quiet line beside the heading, e.g. the lease a message is about.
+function Section({ id, label = null, subtitle = null, aside = null, sectionRefs, children }) {
   return (
     <section
       id={`listing-${id}`}
@@ -450,8 +449,11 @@ function Section({ id, label = null, aside = null, sectionRefs, children }) {
       className="py-8 first:pt-0 border-t border-gray-100 first:border-t-0"
     >
       {label && (
-        <div className="mb-4 flex h-7 items-center justify-between gap-3">
-          <h2 className="min-w-0 text-xl font-bold text-gray-900">{label}</h2>
+        <div className="mb-4 flex min-h-7 items-center justify-between gap-3">
+          <div className="flex min-w-0 items-baseline gap-3">
+            <h2 className={`${subtitle ? "shrink-0" : "min-w-0"} text-xl font-bold text-gray-900`}>{label}</h2>
+            {subtitle}
+          </div>
           {aside}
         </div>
       )}
@@ -1078,6 +1080,8 @@ function ContactTab({
   listing,
   session,
   selectedLease = null,
+  // Everything the landlord being messaged offers here, as { lease, beds }.
+  landlordOfferings = [],
   onOpenThread,
   // The owner's preview: show who students would reach, never open a thread.
   preview = false,
@@ -1109,10 +1113,11 @@ function ContactTab({
     ? selectedLease.landlordName ?? listing?.owner?.name
     : listing?.owner?.name;
 
+  const inquiry = landlordInquiry(recipientName, landlordOfferings);
   useEffect(() => {
     if (chatBodyEdited) return;
-    setChatBody(defaultListingInquiry(recipientName));
-  }, [recipientName, chatBodyEdited]);
+    setChatBody(inquiry);
+  }, [inquiry, chatBodyEdited]);
 
   useEffect(() => {
     if (!listing.twentyOnePlus) return;
@@ -1255,7 +1260,7 @@ function ContactTab({
               }}
               rows={3}
               disabled={chatSending}
-              placeholder={defaultListingInquiry(recipientName)}
+              placeholder={inquiry}
               aria-label="Message on Proximity"
               className="w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500 transition resize-none bg-white disabled:opacity-60"
             />
@@ -1835,7 +1840,18 @@ export default function ListingModalInfo({
    * student's saved picks as they apply here, what each dropdown offers, and
    * the matching leases grouped by floor plan. Replaced the unit tabs.
    */
-  const leaseView = useListingLeasePrefs(sortedUnits, preview, visitBeds);
+  /*
+   * The search this listing was opened from (?lf=, set by browse and by Find
+   * Your Place cards). Only its leases are listed, for this visit
+   * (lib/listings/browseNarrow.js, Wyatt 2026-12-02).
+   */
+  const narrowParams = useSearchParams();
+  const narrowText = narrowParams.get("lf") ?? "";
+  const narrow = useMemo(
+    () => (preview ? null : narrowFromParams(narrowParams)),
+    [narrowText, preview] // eslint-disable-line react-hooks/exhaustive-deps
+  );
+  const leaseView = useListingLeasePrefs(sortedUnits, preview, visitBeds, narrow);
 
   /*
    * The browse panel paints itself from the listing feed before the detail fetch
@@ -1877,16 +1893,68 @@ export default function ListingModalInfo({
    * reached from the tab strip instead.
    */
   const [selectedLeaseId, setSelectedLeaseId] = useState(null);
+  /*
+   * The lease a Proxy conversation was last about, when the student reopens
+   * it (Wyatt, 2026-12-02): it stays selected even where the student's picks
+   * or the search would not list it, until they pick another.
+   */
+  const [pinnedLeaseId, setPinnedLeaseId] = useState(null);
+  const allLeases = useMemo(
+    () => sortedUnits.flatMap((u) => u.leases ?? []),
+    [sortedUnits]
+  );
   useEffect(() => {
     setSelectedLeaseId((current) =>
-      current && matchingLeases.some((l) => l.id === current)
+      current &&
+      (matchingLeases.some((l) => l.id === current) ||
+        (current === pinnedLeaseId && allLeases.some((l) => l.id === current)))
         ? current
         : matchingLeases[0]?.id ?? null
     );
-  }, [matchingLeases]);
+  }, [matchingLeases, pinnedLeaseId, allLeases]);
 
   const selectedLease =
-    matchingLeases.find((l) => l.id === selectedLeaseId) ?? null;
+    matchingLeases.find((l) => l.id === selectedLeaseId) ??
+    (selectedLeaseId && selectedLeaseId === pinnedLeaseId
+      ? allLeases.find((l) => l.id === selectedLeaseId)
+      : null) ??
+    null;
+
+  /*
+   * Contact is one button per landlord (Wyatt, 2026-12-02), so a message is
+   * about everything the selected lease's landlord offers here, not that one
+   * lease: their leases as the list shows them (the student's picks and the
+   * search), or every one of theirs when the list shows none.
+   */
+  const landlordOfferings = useMemo(() => {
+    const key = selectedLease?.landlordKey ?? selectedLease?.id;
+    if (!key) return [];
+    const mine = (groups) =>
+      groups.flatMap((g) =>
+        (g.leases ?? [])
+          .filter((l) => (l.landlordKey ?? l.id) === key)
+          .map((lease) => ({ lease, beds: g.unit?.bedrooms ?? null }))
+      );
+    const shown = mine(leaseView.groups);
+    return shown.length ? shown : mine(sortedUnits.map((u) => ({ unit: u, leases: u.leases ?? [] })));
+  }, [selectedLease, leaseView.groups, sortedUnits]);
+  const landlordName = selectedLease?.landlordName ?? listing.owner?.name ?? null;
+  const landlordCount = useMemo(
+    () => new Set(allLeases.map((l) => l.landlordKey ?? l.id)).size,
+    [allLeases]
+  );
+
+  // ProxyPanel hands over the lease its conversation was last about. True
+  // when it is still on offer here and is now selected.
+  const selectThreadLease = useCallback(
+    (leaseId) => {
+      if (!allLeases.some((l) => l.id === leaseId)) return false;
+      setPinnedLeaseId(leaseId);
+      setSelectedLeaseId(leaseId);
+      return true;
+    },
+    [allLeases]
+  );
 
   /*
    * Whether to offer furniture rental. Reads unit_leases.furnished — the
@@ -1926,6 +1994,12 @@ export default function ListingModalInfo({
 
   const handleContactLease = (lease) => {
     setSelectedLeaseId(lease.id);
+    /*
+     * With Proxy, a pick holds until the student picks again (PR #493
+     * review, Wyatt 2026-12-02): a filter that hides it must not quietly
+     * move the conversation to another landlord.
+     */
+    if (listing.agent?.live) setPinnedLeaseId(lease.id);
     /*
      * Clicking Contact on a specific lease names that lease's landlord as the
      * recipient, which is who the message is routed to. On a unit with
@@ -2571,6 +2645,9 @@ export default function ListingModalInfo({
                       />
                     </div>
                   )}
+                  {!leasesLoading && hasLeases && leaseView.narrowing && (
+                    <NarrowNote narrowing={leaseView.narrowing} onShowAll={leaseView.showAll} />
+                  )}
                   <div className="-mx-4">
                     <LeaseOptions
                       groups={leaseView.groups}
@@ -2641,7 +2718,22 @@ export default function ListingModalInfo({
                 </Section>
               )}
               {show("contact") && (
-                <Section id="contact" label="Contact" sectionRefs={sectionRefs}>
+                <Section
+                  id="contact"
+                  label="Contact"
+                  sectionRefs={sectionRefs}
+                  subtitle={
+                    // Which lease this message is about (Wyatt, 2026-12-02).
+                    preview ? null : (
+                      <LeaseAbout
+                        offerings={landlordOfferings}
+                        proxyName={listing.agent?.live ? landlordName : undefined}
+                        canChange={landlordCount > 1}
+                        onChange={() => jumpTo("pricing")}
+                      />
+                    )
+                  }
+                >
                   {/*
                    * Proxy first (per-listing agents, PRD v3): on a listing whose
                    * agent is live, Contact is the Proxy conversation, signed in
@@ -2653,6 +2745,7 @@ export default function ListingModalInfo({
                       listing={listing}
                       session={session}
                       selectedLease={selectedLease}
+                      onThreadLease={selectThreadLease}
                       preview={preview}
                       active={activeTab === "contact"}
                       glideOnOpen={false}
@@ -2670,6 +2763,7 @@ export default function ListingModalInfo({
                       listing={listing}
                       session={session}
                       selectedLease={selectedLease}
+                      landlordOfferings={landlordOfferings}
                       onOpenThread={openThread}
                       preview={preview}
                     />

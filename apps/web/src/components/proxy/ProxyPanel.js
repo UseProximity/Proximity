@@ -63,6 +63,7 @@ import ApplyButton from "@/components/listings/ApplyButton";
 import { pickApplication } from "@/lib/listings/applicationLink";
 import ChatSkeleton from "@/components/chat/ChatSkeleton";
 import { announceInboxChange } from "@/components/landlord/landlordSync";
+import FitLine from "@/components/ui/FitLine";
 
 const money = (n) => (n == null ? null : `$${Number(n).toLocaleString("en-US")}`);
 
@@ -74,7 +75,9 @@ const threadOpens = new Map();
 const threadSeen = new Map();
 
 function openThread(listingId, leaseId) {
-  const key = `${listingId}:${leaseId ?? ""}`;
+  // One thread per listing: the lease it opens with only names a thread that
+  // has none yet, so it is no part of the key.
+  const key = listingId;
   if (!threadOpens.has(key)) {
     const p = fetch("/api/proxy/threads", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ listingId, leaseId }) })
       .then(async (r) => ({ ok: r.ok, data: await r.json().catch(() => ({})) }))
@@ -205,11 +208,29 @@ const announce = (threadId, source) => {
 };
 
 /*
+ * "Now answering about ..." (Wyatt, 2026-12-02): the student moved to another
+ * landlord's leases after saying something, so the answers below it are about
+ * those. It stays where the switch happened. A divider in no one's voice, the
+ * way a tour note is, never a bubble; one line, the text shrinking to fit.
+ */
+function LeaseSwitchLine({ msg }) {
+  return (
+    <div className="my-3" role="note">
+      <FitLine text={msg.body} separator=" · " rules className="shrink-0 text-center text-gray-500" />
+    </div>
+  );
+}
+
+function Bubble(props) {
+  return props.msg.leaseSwitch ? <LeaseSwitchLine msg={props.msg} /> : <MessageBubble {...props} />;
+}
+
+/*
  * One message. `first` and `last` place it in a run of messages from the
  * same side: the Proxy icon shows once, on the first, and the corners
  * between stacked bubbles are tighter so the run reads as one block.
  */
-function Bubble({ msg, onReport, animate = false, first = true, last = true }) {
+function MessageBubble({ msg, onReport, animate = false, first = true, last = true }) {
   const shown = useTypeOut(msg.body ?? "", animate && !msg.isMine);
   if (msg.isMine) {
     const corners = `rounded-2xl ${first ? "" : "rounded-tr-md"} ${last ? "rounded-br-md" : "rounded-br-md"}`;
@@ -252,7 +273,7 @@ function Bubble({ msg, onReport, animate = false, first = true, last = true }) {
   );
 }
 
-export default function ProxyPanel({ listing, session, selectedLease = null, preview = false, active = true, tourIntentSignal = 0, fill = false, inputSlot = null, glideOnOpen = true }) {
+export default function ProxyPanel({ listing, session, selectedLease = null, preview = false, active = true, tourIntentSignal = 0, fill = false, inputSlot = null, glideOnOpen = true, onThreadLease = null }) {
   const listingId = listing?._id;
   const choices = leaseChoices(listing);
   const leaseId = selectedLease?.id ?? null;
@@ -291,10 +312,59 @@ export default function ProxyPanel({ listing, session, selectedLease = null, pre
   const tourRef = useRef(tour);
   tourRef.current = tour;
 
+  /*
+   * The lease this conversation is about (Wyatt, 2026-12-02). Reopening it
+   * keeps the one the student last picked: the page is told (onThreadLease)
+   * and selects it, rather than the page's default changing the thread. A
+   * pick the student makes after that is a switch: the thread moves onto it
+   * at once and, once the conversation has started, says so in a line.
+   * Every lease the thread moves onto is handed back to the page to hold, so
+   * a filter that hides it never counts as a pick (PR #493 review).
+   */
+  const threadLeaseRef = useRef(null);
+  const adoptingRef = useRef(false);
+  // Which thread's saved lease has been handed to the page. Waits for the
+  // listing's leases: before they load, the page has nothing to select.
+  const [adoptedFor, setAdoptedFor] = useState(null);
+  const leasesLoaded = choices.length > 0;
+  useEffect(() => {
+    if (!thread?.id || !leasesLoaded || adoptedFor === thread.id) return;
+    const saved = thread.leaseId ?? null;
+    threadLeaseRef.current = saved;
+    // The page says whether it could select it (a lease no longer on offer
+    // cannot be); if not, whatever it has selected is a switch. Handed over
+    // even when the page already shows it, so the page holds it and a filter
+    // cannot move it (PR #493 review).
+    const held = !!saved && onThreadLease?.(saved) === true;
+    adoptingRef.current = held && saved !== leaseId;
+    setAdoptedFor(thread.id);
+  }, [thread?.id, leasesLoaded]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!thread?.id || adoptedFor !== thread.id || !leaseId || preview) return;
+    if (adoptingRef.current) {
+      // Waiting for the page to select the saved lease.
+      if (leaseId === threadLeaseRef.current) adoptingRef.current = false;
+      return;
+    }
+    if (leaseId === threadLeaseRef.current) return;
+    threadLeaseRef.current = leaseId;
+    fetch(`/api/proxy/threads/${thread.id}/lease`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ leaseId }) })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        const cached = threadSeen.get(listingId);
+        if (cached) threadSeen.set(listingId, { ...cached, thread: { ...cached.thread, leaseId } });
+        // The page holds this lease from now on, so only the student's next
+        // pick moves the conversation, never a filter (PR #493 review).
+        if (data) onThreadLease?.(leaseId);
+        if (data?.message) setMessages((prev) => (prev.some((m) => m.id === data.message.id) ? prev : [...prev, data.message]));
+      })
+      .catch(() => {});
+  }, [leaseId, thread?.id, adoptedFor]); // eslint-disable-line react-hooks/exhaustive-deps
+
   useEffect(() => {
     if (!listingId) return;
     let cancelled = false;
-    const seen = threadSeen.get(`${listingId}:${leaseId ?? ""}`);
+    const seen = threadSeen.get(listingId);
     if (seen) {
       setThread(seen.thread);
       setMessages(seen.messages ?? []);
@@ -477,7 +547,7 @@ export default function ProxyPanel({ listing, session, selectedLease = null, pre
     requestAnimationFrame(() => scrollToEnd(true));
     try {
         let streamed = "";
-        const { ok, data } = await postStreamed(thread.id, { body: text, leaseId }, (piece) => {
+        const { ok, data } = await postStreamed(thread.id, { body: text, leaseId: threadLeaseRef.current ?? leaseId }, (piece) => {
           streamed += piece;
           setDraft(streamed);
         });
@@ -588,7 +658,7 @@ export default function ProxyPanel({ listing, session, selectedLease = null, pre
   const tourAllowed = !testMode && choices.length > 0;
   const activeTour = tour && ["requested", "proposed", "messaging", "confirmed"].includes(tour.status) ? tour : null;
   const applyShown = !!pickApplication(listing, selectedLease);
-  const sideOf = (m) => (m.isMine ? "me" : "proxy");
+  const sideOf = (m) => (m.leaseSwitch ? "note" : m.isMine ? "me" : "proxy");
 
   const inputBar = signInNeeded ? (
         <div className="text-sm text-red-700">
@@ -754,7 +824,7 @@ export function ProxyReadOnlyTranscript({ threadId, viewAsId, fill = false }) {
   }, [threadId, viewAsId]);
   if (failed) return <p className="text-sm text-gray-500">Could not load this conversation.</p>;
   if (!messages) return <ChatSkeleton rows={3} />;
-  const sideOf = (m) => (m.isMine ? "me" : "proxy");
+  const sideOf = (m) => (m.leaseSwitch ? "note" : m.isMine ? "me" : "proxy");
   const all = [GREETING_MSG, ...messages];
   return (
     <div className={`flex flex-col gap-3 ${fill ? "min-h-0 flex-1" : ""}`}>

@@ -30,6 +30,7 @@ import { ChevronDown, LayoutGrid } from "lucide-react";
 import { availabilityLabel } from "@/utils/availability";
 import { useLeasePreferences } from "@/context/LeasePreferencesContext";
 import { LEASE_SORTS, compareLeases, listingChoices, listingMatches, listingOfferings, listingPrefs, sortLandlords, sortPlans, sortRent, stableSort } from "@/lib/listings/leaseFit";
+import { narrowLeaseGroups } from "@/lib/listings/browseNarrow";
 import ListedBy from "@/components/listings/ListedBy";
 
 const money = (n) =>
@@ -215,11 +216,20 @@ function Cell({ label, children, className = "" }) {
  * A landlord previewing their draft as a student can try the dropdowns, but
  * nothing is saved: it is not their search.
  */
-export function useListingLeasePrefs(units, preview = false, visitBeds = null) {
+export function useListingLeasePrefs(units, preview = false, visitBeds = null, narrow = null) {
   const shared = useLeasePreferences();
   const [previewPrefs, setPreviewPrefs] = useState(shared.prefs);
   const [visit, setVisit] = useState(visitBeds);
   useEffect(() => setVisit(visitBeds), [visitBeds]);
+  /*
+   * The search this listing was opened from (lib/listings/browseNarrow.js):
+   * only its leases are listed until the student taps "Show all" or picks in
+   * the dropdowns themselves. Keyed on the URL value, so a new search narrows
+   * again.
+   */
+  const narrowKey = narrow ? JSON.stringify(narrow) : "";
+  const [narrowOn, setNarrowOn] = useState(true);
+  useEffect(() => setNarrowOn(true), [narrowKey]);
 
   const saved = preview ? previewPrefs : shared.prefs;
   const offerings = useMemo(() => listingOfferings(units), [units]);
@@ -228,7 +238,17 @@ export function useListingLeasePrefs(units, preview = false, visitBeds = null) {
     [offerings, saved, visit]
   );
   const choices = useMemo(() => listingChoices(offerings, prefs), [offerings, prefs]);
-  const groups = useMemo(() => listingMatches(offerings, prefs), [offerings, prefs]);
+  const picked = useMemo(() => listingMatches(offerings, prefs), [offerings, prefs]);
+  const narrowing = useMemo(
+    () =>
+      narrowLeaseGroups(
+        picked,
+        narrow && narrowOn ? listingMatches(offerings, {}) : null,
+        narrow && narrowOn ? narrow : null
+      ),
+    [picked, offerings, narrow, narrowOn] // eslint-disable-line react-hooks/exhaustive-deps
+  );
+  const groups = narrowing.groups;
 
   // Sort is for this visit only, not saved. Size sorts are offered only when a
   // matching plan has a size, and no sort at all for a single lease.
@@ -248,15 +268,22 @@ export function useListingLeasePrefs(units, preview = false, visitBeds = null) {
    */
   const setPrefs = (patch) => {
     if ("beds" in patch) setVisit(null);
+    setNarrowOn(false);
     if (preview) setPreviewPrefs((p) => ({ ...p, ...patch }));
     else shared.setPrefs(patch);
   };
   const clear = () => {
     setVisit(null);
+    setNarrowOn(false);
     if (preview) setPreviewPrefs({ beds: [], moveIn: null, months: [] });
     else shared.clear();
   };
-  return { prefs, choices, groups, setPrefs, clear, sort, sorts, setSort };
+  return {
+    prefs, choices, groups, setPrefs, clear, sort, sorts, setSort,
+    // { narrowed, noFit, shown, total } for the line above the list.
+    narrowing: narrow && narrowOn ? narrowing : null,
+    showAll: () => setNarrowOn(false),
+  };
 }
 
 export default function LeaseOptions({ groups = [], prefs = null, sort = "match", loading = false, empty = false, onContact, onFloorPlan }) {

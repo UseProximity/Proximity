@@ -168,7 +168,7 @@ function emptyReplyFor(intent, ctx, answered = []) {
  * it seconds sooner (Wyatt, 2026-11-01). A route passes next/server's after;
  * without it the work runs before returning, as it always did.
  */
-export async function handleStudentMessage({ thread, body, userId = null, visitorId = null, ip = null, leaseId = null, testMode = false, testAs = null, defer = null, onReplyDelta = null }) {
+export async function handleStudentMessage({ thread, body, userId = null, visitorId = null, ip = null, leaseId = null, testMode = false, testAs = null, defer = null, onReplyDelta = null, beforePost = null }) {
   const started = Date.now();
   const timings = {};
   const mark = (step) => { timings[step] = Date.now() - started; };
@@ -188,14 +188,23 @@ export async function handleStudentMessage({ thread, body, userId = null, visito
   if (!ctx) return { error: "This listing is no longer available.", status: 404 };
   // The context already holds the student-safe facts (the same filter as the public view).
   const view = ctx.facts;
-  const chosenLeaseId = leaseId ?? thread.lease_id ?? null;
-  const chosenLease = ctx.leases.find((l) => l.id === chosenLeaseId) ?? null;
   const studentTurns = history.filter((m) => m.sender_id !== PROXY_USER_ID).length + 1;
   const firstMessage = !history.some((m) => m.sender_id !== PROXY_USER_ID);
   const later = [];
 
+  /*
+   * Work that must only happen once the message is accepted, saved just
+   * above it: the messages route switches the lease here, so a refused
+   * message never leaves a "Now answering about ..." line behind (PR #493
+   * review, Wyatt 2026-12-02). Returns a message row to show, or null.
+   */
+  const lead = beforePost ? await beforePost() : null;
   const studentMsg = await postMessage({ threadId: thread.id, listingId, senderId: userId, body: text, type: "text", metadata: visitorId && !userId ? { visitor: true } : {} });
-  const out = [studentMsg];
+  const out = lead ? [lead, studentMsg] : [studentMsg];
+  // The thread's lease, once any switch above has run: a lease the switch
+  // refused (another listing, a draft) is not the one being asked about.
+  const chosenLeaseId = thread.lease_id ?? leaseId ?? null;
+  const chosenLease = ctx.leases.find((l) => l.id === chosenLeaseId) ?? null;
 
   // A signed-out visitor giving their email for the alert: handled without
   // the model, never sent to the landlord.
@@ -227,7 +236,19 @@ export async function handleStudentMessage({ thread, body, userId = null, visito
   const allowNudge = nudgeAllowed(thread.proxy_state, studentTurns);
   const state = [
     `Today is ${shortDate(new Date())}.`,
-    chosenLease ? `The student chose lease ${chosenLease.index} (${chosenLease.label}, ${chosenLease.ownerLabel}).` : `The student has not chosen a lease.${ctx.ownerCount > 1 ? " This listing has leases from several owners." : ""}`,
+    /*
+     * Contact is per landlord (Wyatt, 2026-12-02): the student is asking
+     * about every lease the chosen lease's owner has here, not that one.
+     */
+    chosenLease
+      ? (() => {
+          const theirs = ctx.leases.filter((l) => l.landlordKey === chosenLease.landlordKey);
+          const whose = chosenLease.landlordName ? `${chosenLease.landlordName}'s` : "one landlord's";
+          return theirs.length > 1
+            ? `The student is asking about ${whose} leases here: leases ${theirs.map((l) => l.index).join(", ")}. Answer about those unless they ask about another.`
+            : `The student is asking about ${whose} lease here: lease ${chosenLease.index} (${chosenLease.label}).`;
+        })()
+      : `The student has not chosen a landlord.${ctx.ownerCount > 1 ? " This listing has leases from several owners." : ""}`,
     ctx.hasLiveLease ? "Availability: leases are on offer." : "Availability: nothing is on offer right now; do not send questions to the landlord.",
     canAsk ? "Questions you cannot answer will be sent to the landlord."
       : `Questions you cannot answer cannot be sent to the landlord right now; say you do not have that information. Never say you have asked, will ask or are passing anything on to the landlord.${pending ? " The one exception: the student's reply to the landlord's pending clarifying question is passed on, so for that reply follow the clarifying question rule." : ""}`,

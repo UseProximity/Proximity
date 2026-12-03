@@ -111,11 +111,16 @@ function driveTimesToMap(driveTimes) {
  * needs equality, not the value. One keyer per listing, so the same landlord
  * on two units of the building gets the same key.
  */
+/** Who a lease's landlord is, as above: their account, else the contact email, else the lease. */
+export function landlordIdentity(lease, listingRow) {
+  const email = (lease?.contact_email ?? listingRow?.contact_email ?? "").trim().toLowerCase();
+  return lease?.owner_id ? `o:${lease.owner_id}` : email ? `e:${email}` : `l:${lease?.id}`;
+}
+
 export function landlordKeyer() {
   const keys = new Map();
   return (lease, listingRow) => {
-    const email = (lease.contact_email ?? listingRow?.contact_email ?? "").trim().toLowerCase();
-    const identity = lease.owner_id ? `o:${lease.owner_id}` : email ? `e:${email}` : `l:${lease.id}`;
+    const identity = landlordIdentity(lease, listingRow);
     if (!keys.has(identity)) keys.set(identity, `landlord-${keys.size + 1}`);
     return keys.get(identity);
   };

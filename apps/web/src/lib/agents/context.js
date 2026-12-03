@@ -18,6 +18,7 @@ import { UNCLAIMED_OWNER_ID, money, shortDate } from "./sections";
 import { leaseRentBasis } from "@/lib/listings/rentBasis";
 import { isRoomShareListing } from "@/lib/matchmaking/listingConstraints";
 import { loadHiddenRents, roughRangeText } from "@/lib/listings/hiddenRents";
+import { landlordIdentity } from "@/lib/listings/getListing";
 
 const AMENITY_LABELS = {
   air_conditioning: "air conditioning", dishwasher: "dishwasher", gym: "gym", laundry: "laundry", mailroom: "mailroom",
@@ -32,7 +33,7 @@ const SELECT = `
   home_types!home_type_id(label),
   listing_units!listing_id(id, bedrooms, bathrooms, area, name, sort_order, deleted_at, published_at,
     unit_leases!unit_id(id, rent, is_active, unavailable, sublease, available_from, lease_term_months,
-      furnished, owner_id, rent_is_per_person, description, application_url, deleted_at, published_at)),
+      furnished, owner_id, contact_email, contact_name, rent_is_per_person, description, application_url, deleted_at, published_at)),
   listing_landlords!listing_id(user_id, is_primary),
   listing_amenities!listing_id(air_conditioning, dishwasher, gym, laundry, mailroom, microwave, oven, parking, pets_allowed, pool, refrigerator, rooftop, storage, stove, study_room),
   listing_utilities!listing_id(electric, gas, heat, water, internet, trash, cable, sewer, cooling),
@@ -113,7 +114,18 @@ export async function buildProxyContext(listingId) {
         l.furnished === true ? "furnished" : l.furnished === false ? "unfurnished" : null, l.sublease ? "a sublease" : null].filter(Boolean);
       const idx = leases.length + 1;
       leases.push({
-        id: l.id, unitId: u.id, unitName, ownerId: l.owner_id ?? null, ownerKey, ownerLabel, rent: Number(l.rent) > 0 ? Number(l.rent) : null,
+        id: l.id, unitId: u.id, unitName, ownerId: l.owner_id ?? null, ownerKey, ownerLabel,
+        /*
+         * Whose lease this is for the student (PR #493 review, Wyatt
+         * 2026-12-02): the account, else the contact email, as the listing
+         * page and emails tell landlords apart. ownerKey lumps every lease
+         * with no account together, which is right for owner-scoped facts
+         * but not for "this landlord's leases". The name is the account's,
+         * else the lease's contact name, else null.
+         */
+        landlordKey: landlordIdentity(l, row),
+        landlordName: l.owner_id ? owners.get(l.owner_id) ?? null : String(l.contact_name ?? "").trim() || null,
+        rent: Number(l.rent) > 0 ? Number(l.rent) : null,
         label: `${unitName}${Number(l.rent) > 0 ? ` at ${money(l.rent)}` : ""}`, index: idx,
       });
       const notes = l.description ? `. Notes: ${String(l.description).trim().slice(0, 300)}` : "";
@@ -210,7 +222,7 @@ export async function buildProxyContext(listingId) {
     factsInFull,
     leases,
     hasLiveLease: leases.length > 0,
-    ownerCount: new Set(leases.map((l) => l.ownerKey)).size,
+    ownerCount: new Set(leases.map((l) => l.landlordKey)).size,
     primaryOwner,
     contactEmail: row.contact_email ?? null,
     factKeys: [...factKeys],
