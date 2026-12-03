@@ -27,6 +27,8 @@ import { landlordProxyOverview } from "@/lib/agents/landlordChat";
 import { agentsEnabled } from "@/lib/agents/flags";
 import { fmtTourTime } from "@/lib/agents/tourTime";
 import { inboxViewAsId } from "@/lib/users/viewAs";
+import { landlordSummary } from "@/lib/listings/leaseSummary";
+import { landlordOfferingsFor } from "@/lib/chat/inquiryDetails";
 
 const SAFE_START_CHAT_ERRORS = new Set([
   "listing not found",
@@ -53,6 +55,27 @@ async function withTours(rows) {
     if (!t) return row;
     return { ...row, tour: { id: t.id, status: t.status, confirmedText: t.confirmed_slot ? fmtTourTime(t.confirmed_slot) : null, listingTitle: t.listings?.title || t.listings?.address || "the listing" } };
   });
+}
+
+/*
+ * A chat says what the landlord in it offers on the listing, under the
+ * listing in its header (Wyatt, 2026-12-02): "2 leases · 2, 3 bed · 12
+ * months", as the student saw it beside Contact. Best effort: a failed lookup
+ * leaves the header as it was.
+ */
+async function withLeaseSummaries(rows) {
+  const ids = rows.map((t) => t.threadId).filter(Boolean);
+  if (!ids.length) return rows;
+  try {
+    const { data, error } = await supabase.from("chat_threads").select("id, lease_id").in("id", ids).not("lease_id", "is", null);
+    if (error) throw error;
+    const offerings = await landlordOfferingsFor((data ?? []).map((t) => t.lease_id));
+    const byThread = new Map((data ?? []).map((t) => [t.id, landlordSummary(offerings.get(t.lease_id) ?? [])]));
+    return rows.map((row) => (byThread.get(row.threadId) ? { ...row, leaseSummary: byThread.get(row.threadId) } : row));
+  } catch (err) {
+    console.error("GET /api/chat/threads lease summaries:", err?.message ?? err);
+    return rows;
+  }
 }
 
 // GET /api/chat/threads: inbox for the logged-in user, or for the user an
@@ -89,7 +112,7 @@ export async function GET(req) {
         inbox = unblocked.filter((t) => !sandboxIds.has(t.otherUserId));
       }
     }
-    const direct = await withTours((await annotateNoReply(authUser.id, inbox)).map((t) => ({ kind: "direct", ...t })));
+    const direct = await withLeaseSummaries(await withTours((await annotateNoReply(authUser.id, inbox)).map((t) => ({ kind: "direct", ...t }))));
     // The student's Proxy conversations ride along, on their own tab in the
     // overlay. They never fail the inbox. Only clients that ask for them get
     // them (the web overlay passes ?include=proxy; the mobile app does not

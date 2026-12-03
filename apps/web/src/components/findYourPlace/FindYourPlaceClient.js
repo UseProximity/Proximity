@@ -8,6 +8,7 @@ import StepPreferences from "./StepPreferences";
 import StepMatches, { MATCH_PANEL } from "./StepMatches";
 import { ProgressBar, FooterButton, ChoiceDialog } from "./ui";
 import { HANDOFF_VERSION } from "@/lib/findYourPlace/browseHandoff";
+import { encodeLeaseFilters } from "@/lib/listings/browseNarrow";
 import { trackEvent, recordFyp, setListingSource, rememberMatchesShown, getPreviousPath } from "@/utils/analytics";
 import {
   NO_PREFERENCE,
@@ -493,8 +494,11 @@ export default function FindYourPlaceClient() {
     // open behind it (Wyatt, 2026-11-10). `from=matchmaking` is the value the
     // browse page attributes opens, saves and contacts to this flow with. Not
     // `src`: that parameter is a marketing campaign tag (printed QR codes).
+    // `lf`: the answers as browse filters, so the listing lists only the leases
+    // that fit them, as "Browse All Matches" does (lib/listings/browseNarrow.js).
+    const lf = encodeLeaseFilters(results?.browse?.filters);
     window.open(
-      `/browse?panel=${match.listing_id}&from=matchmaking${tab ? `&listingTab=${tab}` : ""}`,
+      `/browse?panel=${match.listing_id}&from=matchmaking${tab ? `&listingTab=${tab}` : ""}${lf ? `&lf=${encodeURIComponent(lf)}` : ""}`,
       "_blank",
       "noopener,noreferrer"
     );

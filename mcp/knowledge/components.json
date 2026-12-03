@@ -1,7 +1,7 @@
 {
   "_description": "All React components in the Proximity app. Update COMPONENT_DESCRIPTIONS in generate-knowledge.mjs when adding new components.",
-  "_generated": "2026-12-02T00:42:36.562Z",
-  "count": 239,
+  "_generated": "2026-12-02T22:28:44.532Z",
+  "count": 241,
   "components": [
     {
       "name": "ErrorReporter",
@@ -754,6 +754,11 @@
       "description": "No description. Run generate after adding a description above."
     },
     {
+      "name": "LeaseContextLines",
+      "file": "src/components/listings/LeaseContextLines.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
       "name": "LeaseOptions",
       "file": "src/components/listings/LeaseOptions.js",
       "description": "No description. Run generate after adding a description above."
@@ -1141,6 +1146,11 @@
     {
       "name": "ConfirmDialog",
       "file": "src/components/ui/ConfirmDialog.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
+      "name": "FitLine",
+      "file": "src/components/ui/FitLine.js",
       "description": "No description. Run generate after adding a description above."
     },
     {

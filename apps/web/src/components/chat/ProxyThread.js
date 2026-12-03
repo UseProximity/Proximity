@@ -14,6 +14,7 @@ import ChatAvatar from "@/components/chat/ChatAvatar";
 import ChatSkeleton from "@/components/chat/ChatSkeleton";
 import ProxyPanel, { ProxyReadOnlyTranscript } from "@/components/proxy/ProxyPanel";
 import { useMessages } from "@/context/MessagesContext";
+import { aboutLandlord } from "@/lib/listings/leaseSummary";
 
 function leaseOf(listing, leaseId) {
   for (const u of listing?.unitTypes ?? []) {
@@ -45,7 +46,28 @@ export default function ProxyThread({ thread, onBack }) {
 
   const title = thread?.listingTitle?.trim() || thread?.listingAddress?.trim() || "Conversation";
   const address = thread?.listingTitle?.trim() && thread?.listingAddress?.trim() !== thread?.listingTitle?.trim() ? thread?.listingAddress : "";
-  const { lease } = leaseOf(listing, thread?.leaseId);
+  /*
+   * The lease this conversation is about: the one saved on it, which the
+   * panel confirms when it loads (it may have changed on the listing since
+   * the inbox row was read). Changing it happens on the listing.
+   */
+  const [leaseId, setLeaseId] = useState(thread?.leaseId ?? null);
+  useEffect(() => setLeaseId(thread?.leaseId ?? null), [thread?.threadId, thread?.leaseId]);
+  const { lease } = leaseOf(listing, leaseId);
+  const onThreadLease = (id) => {
+    if (!leaseOf(listing, id).lease) return false;
+    setLeaseId(id);
+    return true;
+  };
+  // Everything that lease's landlord offers here (Contact is per landlord).
+  const key = lease ? lease.landlordKey ?? lease.id : null;
+  const offerings = key
+    ? (listing?.unitTypes ?? []).flatMap((u) =>
+        (u.leases ?? []).filter((l) => (l.landlordKey ?? l.id) === key).map((l) => ({ lease: l, beds: u.bedrooms ?? null }))
+      )
+    : [];
+  const landlordName = lease?.landlordName ?? listing?.owner?.name ?? null;
+  const answering = aboutLandlord(landlordName, offerings);
 
   return (
     <div className="flex h-full min-h-0 flex-col">
@@ -59,6 +81,17 @@ export default function ProxyThread({ thread, onBack }) {
         <div className="min-w-0 flex-1">
           <Link href={`/listings/${listingId}?listingTab=contact`} className="block truncate text-sm font-semibold text-gray-900 hover:text-red-600 hover:underline" title={`View ${title}`}>{title}</Link>
           {address && <p className="truncate text-xs text-gray-400">{address}</p>}
+          {answering && (
+            <p className="text-[11px] leading-snug text-gray-500">
+              {answering}{" "}
+              <Link
+                href={`/listings/${listingId}?listingTab=pricing`}
+                className="whitespace-nowrap text-gray-400 underline underline-offset-2 hover:text-gray-700"
+              >
+                Change
+              </Link>
+            </p>
+          )}
         </div>
       </div>
       <div className="flex min-h-0 flex-1 flex-col p-4">
@@ -69,7 +102,7 @@ export default function ProxyThread({ thread, onBack }) {
         ) : !listing ? (
           <ChatSkeleton />
         ) : (
-          <ProxyPanel listing={listing} session={session} selectedLease={lease} active fill />
+          <ProxyPanel listing={listing} session={session} selectedLease={lease} onThreadLease={onThreadLease} active fill />
         )}
       </div>
     </div>

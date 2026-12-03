@@ -1,7 +1,7 @@
 {
   "_description": "All files in src/lib and src/utils: path + first line of their file header comment.",
-  "_generated": "2026-12-02T00:42:36.632Z",
-  "count": 387,
+  "_generated": "2026-12-02T22:00:59.759Z",
+  "count": 389,
   "utils": [
     {
       "file": "src/lib/admin/adminDb.js",
@@ -892,6 +892,10 @@
       "description": "Who went to apply (listing_applications), server side."
     },
     {
+      "file": "src/lib/listings/browseNarrow.js",
+      "description": "The search a listing was opened from, carried into its lease list (Wyatt,"
+    },
+    {
       "file": "src/lib/listings/getListing.js",
       "description": "Shared single-listing fetch, extracted from the GET handler of"
     },
@@ -914,6 +918,10 @@
     {
       "file": "src/lib/listings/leasePrefsColumns.js",
       "description": "The account columns behind a student's saved sizes and lease lengths."
+    },
+    {
+      "file": "src/lib/listings/leaseSummary.js",
+      "description": "What a landlord offers here, in words (Wyatt, 2026-12-02). Contact is one"
     },
     {
       "file": "src/lib/listings/listingLink.js",
