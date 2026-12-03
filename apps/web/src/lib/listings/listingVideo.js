@@ -15,7 +15,13 @@
  *               tour's own start screen
  */
 
-export const VIDEO_MAX_BYTES = 250 * 1024 * 1024;
+// The largest file a landlord can pick, and the largest we store. The browser
+// compresses an upload first (lib/listings/compressVideo.js), so what lands is
+// usually much smaller.
+export const VIDEO_MAX_BYTES = 1024 * 1024 * 1024;
+// A browser that can't compress uploads the file as it is, so it is held to
+// the old, lighter limit.
+export const VIDEO_UNCOMPRESSED_MAX_BYTES = 250 * 1024 * 1024;
 export const VIDEO_FILE_TYPES = ["video/mp4", "video/quicktime", "video/webm"];
 
 const YT_ID = /^[A-Za-z0-9_-]{11}$/;
@@ -77,13 +83,15 @@ export function parseVideoLink(raw) {
 
 /**
  * What a stored video_url is. An uploaded file is anything that is not one of
- * the embeddable links; the save route only stores files it issued.
+ * the embeddable links; the save route only stores files it issued. `loopUrl`
+ * (listings.video_loop_url) is an upload's light copy for the silent tile;
+ * without one the tile plays `url`.
  */
-export function describeVideo(url) {
+export function describeVideo(url, loopUrl = null) {
   if (!url) return null;
   const link = parseVideoLink(url);
   if (link) return link;
-  return { kind: "file", url };
+  return { kind: "file", url, loopUrl: loopUrl || null };
 }
 
 /**

@@ -6,13 +6,15 @@
  * Either a link (YouTube, Vimeo or a Matterport tour, the hosts whose players
  * can be embedded) or a file sent straight to R2 through a presigned URL, the
  * same route photos take, so a large file never passes through our server.
+ * A file is compressed in the browser first (lib/listings/compressVideo.js):
+ * a full-resolution copy for the viewer and a light 720p one for the tile.
  * Students see it looping silently in the tile beside the cover photo, and
  * first in the gallery.
  *
  * Only the property owner sets it, like the cover. Anyone else sees it locked.
  */
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Film, Link2, Lock, Trash2, Upload } from "lucide-react";
 import toast from "react-hot-toast";
 import {
@@ -22,6 +24,7 @@ import {
   VIDEO_FILE_TYPES,
   VIDEO_KIND_LABEL,
   VIDEO_MAX_BYTES,
+  VIDEO_UNCOMPRESSED_MAX_BYTES,
 } from "@/lib/listings/listingVideo";
 
 // Some browsers leave a .mov's type blank; go by the name then.
@@ -31,10 +34,20 @@ function fileType(file) {
   return { mp4: "video/mp4", m4v: "video/mp4", mov: "video/quicktime", webm: "video/webm" }[ext] ?? "";
 }
 
-// PUT to R2 with progress, which fetch can't report for an upload.
-function putWithProgress(url, file, type, onProgress) {
+// "tour.mov" -> "tour.mp4" / "tour-loop.mp4", for the compressed copies.
+function mp4Name(name, suffix = "") {
+  const base = name.replace(/\.[^.]+$/, "") || "video";
+  return `${base}${suffix}.mp4`;
+}
+
+// PUT to R2 with progress, which fetch can't report for an upload. Stops when
+// `signal` is aborted (the other file failed, or the landlord canceled).
+function putWithProgress(url, file, type, onProgress, signal) {
   return new Promise((resolve, reject) => {
+    if (signal?.aborted) return reject(new Error("Upload stopped."));
     const xhr = new XMLHttpRequest();
+    signal?.addEventListener("abort", () => xhr.abort(), { once: true });
+    xhr.onabort = () => reject(new Error("Upload stopped."));
     xhr.open("PUT", url);
     xhr.setRequestHeader("Content-Type", type);
     xhr.upload.onprogress = (e) => e.lengthComputable && onProgress(e.loaded / e.total);
@@ -49,7 +62,7 @@ function Preview({ video }) {
   if (video.kind === "file") {
     return (
       <video
-        src={video.url}
+        src={video.loopUrl || video.url}
         muted
         playsInline
         preload="metadata"
@@ -69,16 +82,31 @@ function Preview({ video }) {
 
 export default function EditorVideo({ listing, isPropertyOwner, onChanged }) {
   const listingId = listing?._id || listing?.id;
-  const video = describeVideo(listing?.videoUrl);
+  const video = describeVideo(listing?.videoUrl, listing?.videoLoopUrl);
   const [link, setLink] = useState("");
-  const [busy, setBusy] = useState(null); // null | "link" | "remove" | number (upload progress 0..1)
+  // null | "link" | "remove" | { phase: "compress" | "upload", p: 0..1 }
+  const [busy, setBusy] = useState(null);
+  // The running upload's controller: Cancel aborts it, at any step.
+  const abortRef = useRef(null);
   const inputId = `video-${listingId}`;
+  const working = busy && typeof busy === "object";
 
-  const saveUrl = async (url) => {
+  // Leaving the page mid-compress or mid-upload loses the work, so ask first.
+  useEffect(() => {
+    if (!working) return;
+    const warn = (e) => {
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [working]);
+
+  const saveUrl = async (url, loopUrl = null) => {
     const res = await fetch(`/api/landlord/listings/${listingId}/video`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ url }),
+      body: JSON.stringify(loopUrl ? { url, loopUrl } : { url }),
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error || "Couldn't save the video.");
@@ -111,25 +139,83 @@ export default function EditorVideo({ listing, isPropertyOwner, onChanged }) {
       return;
     }
     if (file.size > VIDEO_MAX_BYTES) {
-      toast.error("Videos can be up to 250 MB. Try a shorter clip, or paste a YouTube link.");
+      toast.error("Videos can be up to 1 GB. Try a shorter clip, or paste a YouTube link.");
       return;
     }
-    setBusy(0);
+    const controller = new AbortController();
+    abortRef.current = controller;
+    const { signal } = controller;
+    // Once this upload has ended (done, failed or canceled), late progress
+    // events from a still-running request never bring the bar back.
+    let live = true;
+    const show = (state) => live && setBusy(state);
+    let cleanup = null;
+    setBusy({ phase: "compress", p: 0 });
     try {
+      // Loaded on demand: the compressor is only needed by a landlord uploading.
+      const { compressVideo } = await import("@/lib/listings/compressVideo");
+      if (signal.aborted) throw new DOMException("Canceled", "AbortError");
+      const out = await compressVideo(file, { onProgress: (p) => show({ phase: "compress", p }), signal });
+      if (signal.aborted) throw new DOMException("Canceled", "AbortError");
+      cleanup = out?.cleanup ?? null;
+
+      // This browser can't compress it: upload it as it is, under the lighter limit.
+      if (!out && file.size > VIDEO_UNCOMPRESSED_MAX_BYTES) {
+        throw new Error(
+          "This browser can't shrink videos, so it can only upload up to 250 MB. Try Chrome or Safari, or a shorter clip."
+        );
+      }
+      const parts = out
+        ? [
+            { blob: out.full, name: out.full === file ? file.name : mp4Name(file.name), type: out.full === file ? type : "video/mp4" },
+            ...(out.loop ? [{ blob: out.loop, name: mp4Name(file.name, "-loop"), type: "video/mp4" }] : []),
+          ]
+        : [{ blob: file, name: file.name, type }];
+      // Never send what the server would refuse after a long upload.
+      if (parts.some((part) => part.blob.size > VIDEO_MAX_BYTES)) {
+        throw new Error("This video is over 1 GB even after shrinking. Try a shorter clip, or paste a YouTube link.");
+      }
+
+      show({ phase: "upload", p: 0 });
       const presignRes = await fetch("/api/upload", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ listingId, kind: "video", files: [{ name: file.name, type }] }),
+        body: JSON.stringify({ listingId, kind: "video", files: parts.map(({ name, type }) => ({ name, type })) }),
       });
       const presignData = await presignRes.json().catch(() => ({}));
       if (!presignRes.ok) throw new Error(presignData.error || "Couldn't start the upload.");
-      const { uploadUrl, publicUrl } = presignData.presigned[0];
-      await putWithProgress(uploadUrl, file, type, (p) => setBusy(p));
-      await saveUrl(publicUrl);
+
+      // One progress bar across both files, weighted by size. The first
+      // failure stops the other upload.
+      const total = parts.reduce((n, part) => n + part.blob.size, 0);
+      const sent = parts.map(() => 0);
+      await Promise.all(
+        parts.map((part, i) =>
+          putWithProgress(
+            presignData.presigned[i].uploadUrl,
+            part.blob,
+            part.type,
+            (p) => {
+              sent[i] = p * part.blob.size;
+              show({ phase: "upload", p: sent.reduce((a, b) => a + b, 0) / total });
+            },
+            signal
+          ).catch((err) => {
+            if (!signal.aborted) controller.abort();
+            throw err;
+          })
+        )
+      );
+      await saveUrl(presignData.presigned[0].publicUrl, presignData.presigned[1]?.publicUrl ?? null);
       toast.success("Video added.");
     } catch (err) {
-      toast.error(err.message || "Upload failed.");
+      if (err?.name === "ConversionCanceledError" || err?.name === "AbortError") toast("Upload canceled.");
+      else toast.error(err.message || "Upload failed.");
     } finally {
+      live = false;
+      if (!signal.aborted) controller.abort();
+      if (abortRef.current === controller) abortRef.current = null;
+      await cleanup?.();
       setBusy(null);
     }
   };
@@ -148,7 +234,6 @@ export default function EditorVideo({ listing, isPropertyOwner, onChanged }) {
     }
   };
 
-  const uploading = typeof busy === "number";
 
   return (
     <div className="border-t border-gray-100 px-4 py-3" data-gap="video">
@@ -175,7 +260,7 @@ export default function EditorVideo({ listing, isPropertyOwner, onChanged }) {
             <button
               type="button"
               onClick={remove}
-              disabled={!!busy || busy === 0}
+              disabled={!!busy}
               className="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 px-2.5 py-1 text-xs font-medium text-gray-700 transition hover:border-red-300 hover:text-red-600 disabled:opacity-50"
             >
               <Trash2 className="h-3.5 w-3.5" />
@@ -189,11 +274,26 @@ export default function EditorVideo({ listing, isPropertyOwner, onChanged }) {
         </div>
       ) : !isPropertyOwner ? (
         <p className="text-xs text-gray-400">None yet. The property owner adds this.</p>
-      ) : uploading ? (
+      ) : working ? (
         <div className="max-w-md">
-          <p className="mb-1 text-xs text-gray-500">Uploading… {Math.round(busy * 100)}%</p>
+          <div className="mb-1 flex items-center justify-between gap-3">
+            <p className="text-xs text-gray-500">
+              {busy.phase === "compress"
+                ? `Preparing your video so it loads fast… ${Math.round(busy.p * 100)}%`
+                : `Uploading… ${Math.round(busy.p * 100)}%`}
+            </p>
+            {busy.phase === "compress" && (
+              <button
+                type="button"
+                onClick={() => abortRef.current?.abort()}
+                className="text-xs font-medium text-gray-500 underline hover:text-red-600"
+              >
+                Cancel
+              </button>
+            )}
+          </div>
           <progress
-            value={busy}
+            value={busy.p}
             max={1}
             className="h-1.5 w-full overflow-hidden rounded-full [&::-moz-progress-bar]:bg-red-600 [&::-webkit-progress-bar]:bg-gray-100 [&::-webkit-progress-value]:bg-red-600"
           />
@@ -238,8 +338,13 @@ export default function EditorVideo({ listing, isPropertyOwner, onChanged }) {
           />
         </div>
       )}
-      {isPropertyOwner && !video && !uploading && (
-        <p className="mt-1.5 text-[11px] text-gray-400">MP4, MOV or WebM, up to 250 MB. MP4 plays in every browser.</p>
+      {isPropertyOwner && !video && !working && (
+        <p className="mt-1.5 text-[11px] text-gray-400">
+          MP4, MOV or WebM, up to 1 GB. We shrink it in your browser so it loads fast, at the same resolution.
+        </p>
+      )}
+      {working && busy.phase === "compress" && (
+        <p className="mt-1.5 text-[11px] text-gray-400">Keep this tab open until it finishes.</p>
       )}
     </div>
   );

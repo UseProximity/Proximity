@@ -1,7 +1,7 @@
 {
   "_description": "All files in src/lib and src/utils: path + first line of their file header comment.",
-  "_generated": "2026-12-03T22:02:55.193Z",
-  "count": 388,
+  "_generated": "2026-12-03T22:15:46.352Z",
+  "count": 389,
   "utils": [
     {
       "file": "src/lib/admin/adminDb.js",
@@ -894,6 +894,10 @@
     {
       "file": "src/lib/listings/browseNarrow.js",
       "description": "The search a listing was opened from, carried into its lease list (Wyatt,"
+    },
+    {
+      "file": "src/lib/listings/compressVideo.js",
+      "description": "Compress a listing video in the landlord's browser before it uploads"
     },
     {
       "file": "src/lib/listings/getListing.js",
