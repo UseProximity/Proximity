@@ -332,8 +332,11 @@ export default function ProxyPanel({ listing, session, selectedLease = null, pre
     const saved = thread.leaseId ?? null;
     threadLeaseRef.current = saved;
     // The page says whether it could select it (a lease no longer on offer
-    // cannot be); if not, whatever it has selected is a switch.
-    adoptingRef.current = !!saved && saved !== leaseId && onThreadLease?.(saved) === true;
+    // cannot be); if not, whatever it has selected is a switch. Handed over
+    // even when the page already shows it, so the page holds it and a filter
+    // cannot move it (PR #493 review).
+    const held = !!saved && onThreadLease?.(saved) === true;
+    adoptingRef.current = held && saved !== leaseId;
     setAdoptedFor(thread.id);
   }, [thread?.id, leasesLoaded]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
