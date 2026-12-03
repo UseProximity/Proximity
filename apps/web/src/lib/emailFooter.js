@@ -24,7 +24,7 @@
  * src/content/legal/. If the company address ever changes, both move together.
  */
 export const POSTAL_ADDRESS =
-  "Proximity LLC, 117 South Lexington Street, Ste 100, Harrisonville, MO 64701";
+  "Proximity LLC, 8151 Clayton Rd, Suite 301, St. Louis, MO 63117";
 export const OPT_OUT_INBOX = "info@useproximity.org";
 
 /*
