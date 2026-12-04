@@ -524,11 +524,11 @@ export default function CampusHub() {
         <div className="absolute inset-0 bg-black/50" />
         <div className="relative z-10 px-4">
           <p className="text-red-300 font-semibold text-sm uppercase tracking-widest mb-2">
-            Washington University in St. Louis
+            Dorm Reviews
           </p>
           <h1 className="text-5xl font-bold mb-3">On Campus Hub</h1>
           <p className="text-white/80 text-lg max-w-xl mx-auto">
-            Verified reviews from real WashU students who lived there.
+            Verified reviews from real students who lived there.
           </p>
         </div>
       </div>
