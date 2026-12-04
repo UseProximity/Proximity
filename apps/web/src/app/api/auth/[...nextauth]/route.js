@@ -5,7 +5,7 @@ export const { GET } = handlers;
 
 // Signing out also drops the prx_vid device cookie, so the next person on a
 // shared browser starts as a new visitor instead of inheriting this one's
-// signed-out chats (lib/matchmaking/anonymousSessions.js).
+// signed-out searches (lib/matchmaking/anonymousSessions.js).
 export async function POST(request, context) {
   const res = await handlers.POST(request, context);
   if (!new URL(request.url).pathname.endsWith("/signout")) return res;

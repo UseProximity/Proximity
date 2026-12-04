@@ -1804,6 +1804,8 @@ export default function ListingModalInfo({
 
   // Hero image loading state
   const [heroImageLoaded, setHeroImageLoaded] = useState(false);
+  // The photo under the video tile; the tile waits for it and the cover.
+  const [sidePhotoLoaded, setSidePhotoLoaded] = useState(false);
   const heroImgWrapperRef = useRef(null);
   useEffect(() => {
     if (!heroImgWrapperRef.current) return;
@@ -2017,7 +2019,7 @@ export default function ListingModalInfo({
     : [];
 
   // The listing's one video, if it has one (lib/listings/listingVideo.js).
-  const video = describeVideo(listing?.videoUrl);
+  const video = describeVideo(listing?.videoUrl, listing?.videoLoopUrl);
 
   /*
    * What the gallery shows: the video first, then every photo at the property
@@ -2306,7 +2308,14 @@ export default function ListingModalInfo({
                   // Mounted on desktop only: the column is hidden on a phone,
                   // and a hidden loop would still play and use the data.
                   desktopTiles && (
-                    <VideoTile key="video" video={tile.video} onClick={openVideo} className="flex-1" />
+                    <VideoTile
+                      key="video"
+                      video={tile.video}
+                      onClick={openVideo}
+                      className="flex-1"
+                      // Photos first: the loop starts once they are in (or after 3s).
+                      ready={(heroImageLoaded || !coverImage) && (sidePhotoLoaded || sideTiles.length < 2)}
+                    />
                   )
                 ) : (
                   <div
@@ -2320,6 +2329,7 @@ export default function ListingModalInfo({
                       fill
                       sizes="(max-width: 768px) 0vw, 35vw"
                       className="object-cover"
+                      onLoad={() => setSidePhotoLoaded(true)}
                     />
                   </div>
                 )

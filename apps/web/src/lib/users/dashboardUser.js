@@ -316,6 +316,7 @@ function serializeListing(l, currentUserId = null, coOwnerMap = {}, metricsMap =
       })),
     // The listing's one video (lib/listings/listingVideo.js), managed beside the photos.
     videoUrl: l.video_url ?? null,
+    videoLoopUrl: l.video_loop_url ?? null,
     rating,
     numReviews,
     numClicks: metricsMap[l.id] ?? 0,

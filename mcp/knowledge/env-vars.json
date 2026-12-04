@@ -1,7 +1,7 @@
 {
   "_description": "Environment variables referenced via process.env in src/. `public` = exposed to the browser (NEXT_PUBLIC_ prefix).",
-  "_generated": "2026-11-25T20:02:52.415Z",
-  "count": 114,
+  "_generated": "2026-12-03T20:55:35.708Z",
+  "count": 115,
   "envVars": [
     {
       "name": "AGENT_LISTING_CAP_USD",
@@ -421,6 +421,10 @@
     },
     {
       "name": "STRIPE_WEBHOOK_SECRET",
+      "public": false
+    },
+    {
+      "name": "STUDENT_CHECKIN_PAUSED",
       "public": false
     },
     {
