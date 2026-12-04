@@ -64,14 +64,14 @@ export default async function WashuLandingPage({ params }) {
             </Link>
             <span className="mx-2">/</span>
             <Link href="/washu" className="hover:text-gray-900">
-              WashU Off-Campus Housing
+              Off-Campus Housing Near WashU
             </Link>
             <span className="mx-2">/</span>
             <span className="text-gray-900">{page.h1}</span>
           </nav>
 
           <span className="inline-block rounded-full bg-red-50 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-red-600 mb-4">
-            WashU Housing
+            Off-Campus Housing
           </span>
           <h1 className="text-4xl md:text-5xl font-black tracking-tight mb-6">
             {page.h1}

@@ -306,10 +306,10 @@ function CTABand() {
           transition={{ duration: 0.6 }}
         >
           <h2 className="text-4xl md:text-5xl font-black text-white mb-4 leading-tight">
-            Your WashU housing search ends here.
+            Your off-campus housing search ends here.
           </h2>
           <p className="text-lg text-red-100 mb-8 max-w-lg mx-auto leading-relaxed">
-            Join WashU students who found housing they love.
+            Join students who found housing they love.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <button
