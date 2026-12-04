@@ -22,7 +22,7 @@ const NAV_COLS = [
   {
     heading: "Housing",
     links: [
-      { label: "WashU Off-Campus Housing", href: "/washu" },
+      { label: "Off-Campus Housing Near WashU", href: "/washu" },
       { label: "Housing Guides", href: "/guides" },
     ],
   },

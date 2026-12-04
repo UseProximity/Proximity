@@ -117,7 +117,7 @@ export const washuPages = [
     kind: "sublease",
     filter: { sublease: true },
     title: "WashU Subleases: Live Listings and How Subletting Works | Proximity",
-    h1: "WashU subleases",
+    h1: "Subleases near WashU",
     metaDescription:
       "Live WashU (WUSTL) sublease listings you can actually browse, plus how subletting works: landlord consent, lease takeovers, and summer sublet timing.",
     targetQueries: [
@@ -137,7 +137,7 @@ export const washuPages = [
     kind: "answer",
     filter: null,
     title: "How Much Does WashU Off-Campus Housing Cost? | Proximity",
-    h1: "What WashU off-campus housing actually costs",
+    h1: "What off-campus housing near WashU actually costs",
     metaDescription:
       "Real benchmark rents near WashU (WUSTL) by neighborhood and bedroom count, per person math, what utilities add, and how off-campus compares to the dorms.",
     targetQueries: [
@@ -211,7 +211,7 @@ export const washuPages = [
     kind: "answer",
     filter: null,
     title: "WashU Graduate Student Housing: Where Grads Actually Live | Proximity",
-    h1: "WashU graduate student housing",
+    h1: "Graduate student housing near WashU",
     metaDescription:
       "Where WashU grad, law, and PhD students live off campus, how to sign a lease from another city or country, and what to know about guarantors and furnished places.",
     targetQueries: [
