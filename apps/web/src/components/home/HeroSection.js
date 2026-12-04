@@ -105,7 +105,7 @@ export default function HeroSection({ sideMargin, initialPopular = null, allList
           >
             Find Your Perfect{" "}
             <span className="block">
-              <span className="text-red-600">WashU</span> Housing.
+              Housing <span className="whitespace-nowrap text-red-600">Near WashU.</span>
             </span>
           </motion.h1>
           <motion.p

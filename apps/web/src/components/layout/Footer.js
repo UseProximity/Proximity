@@ -256,6 +256,9 @@ export default function Footer() {
             </p>
           </div>
         </div>
+        <p className="mt-3 text-center text-xs text-gray-600 sm:text-left">
+          Proximity is independent and not affiliated with Washington University in St. Louis.
+        </p>
       </div>
     </footer>
   );
