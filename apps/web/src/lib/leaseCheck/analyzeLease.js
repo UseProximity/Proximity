@@ -35,7 +35,7 @@ const LeaseAnalysisSchema = z.object({
   overallConfidence: z.number(),
 });
 
-// Belt-and-suspenders (same rule as the matchmaking chat): the prompt forbids em
+// Belt-and-suspenders: the prompt forbids em
 // dashes, but never let one reach a student. Collapse " — " to ", " and any stray
 // em dash to a hyphen, recursively across every string in the analysis.
 function stripEmDashes(value) {

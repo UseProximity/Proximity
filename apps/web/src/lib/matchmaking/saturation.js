@@ -1,7 +1,6 @@
 /*
- * Demand signal shared by matchmaking ranking and suggested listings. Split out
- * of listingFilter.js so callers can import it without that module's load-time
- * side effects (Anthropic client + skill-file read).
+ * Demand signal for suggested listings and the matchmaking dev tools. Its own
+ * module so suggested listings can import it without listingFilter.js.
  */
 import supabase from "@/lib/supabase";
 

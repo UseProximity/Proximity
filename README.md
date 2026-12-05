@@ -146,7 +146,7 @@ There are two Supabase projects, dev and prod, and no local database. Committing
 | Listing detail | `app/listings/[id]/` and `components/listings/ListingModalInfo.js` |
 | Creating a listing | `app/add-listing/page.js`, forks to `components/listings/add/` (manual) or `wizard/` (import) |
 | Subleases | `components/listings/SubleaseFormPanel.js`, `app/add-sublease/` |
-| Matchmaking | `app/matchmaking/`, `components/matchmaking/`, `lib/matchmaking/` |
+| Matchmaking (Find Your Place) | `app/find-your-place/`, `components/findYourPlace/`, `lib/findYourPlace/`, `lib/matchmaking/` |
 | Lease red-flag scanner | `app/lease-check/`, `lib/leaseCheck/` |
 | Reviews (listing + dorm) | `app/review/`, `components/reviews/`, `lib/reviews/` |
 | Landlord dashboard | `app/dashboard/landlord/` (`_sections/`, `_hooks/`, `_modals/`) |
