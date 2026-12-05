@@ -15,14 +15,14 @@ import { ActivityList, Card, day, dayTime, Empty, Fact, ListingStateBadge, perso
 const ROLE_COLORS = { super: "red", admin: "purple", landlord: "blue" };
 const EMAIL_PROBLEMS = new Set(["bounced", "complained", "rejected", "failed"]);
 
-// "3 searches, 1 mobile chat, last Nov 12": Find Your Place searches and the
-// mobile app's Proxy chats, which share one table.
+// "3 searches, 1 old chat, last Nov 12": Find Your Place searches and the
+// retired matchmaking chat's rows, which share one table.
 function sessionsSummary({ total, searches = 0, recent }) {
   if (!total) return "0";
   const chats = total - searches;
   const parts = [];
   if (searches) parts.push(`${searches} ${searches === 1 ? "search" : "searches"}`);
-  if (chats) parts.push(`${chats} mobile ${chats === 1 ? "chat" : "chats"}`);
+  if (chats) parts.push(`${chats} old ${chats === 1 ? "chat" : "chats"}`);
   return `${parts.join(", ")}, last ${day(recent[0]?.updatedAt)}`;
 }
 

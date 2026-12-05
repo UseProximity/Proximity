@@ -1,6 +1,6 @@
 {
   "_description": "All files in src/lib and src/utils: path + first line of their file header comment.",
-  "_generated": "2026-12-03T22:15:46.352Z",
+  "_generated": "2026-12-04T18:06:02.718Z",
   "count": 389,
   "utils": [
     {
@@ -1081,7 +1081,7 @@
     },
     {
       "file": "src/lib/matchmaking/anonymousSessions.js",
-      "description": "Matchmaking before login. Everything the chat route needs to run the Proxy"
+      "description": "Find Your Place before login: what its routes need for a visitor who has no"
     },
     {
       "file": "src/lib/matchmaking/listingConstraints.js",
@@ -1101,7 +1101,7 @@
     },
     {
       "file": "src/lib/matchmaking/saturation.js",
-      "description": "Demand signal shared by matchmaking ranking and suggested listings. Split out"
+      "description": "Demand signal for suggested listings and the matchmaking dev tools. Its own"
     },
     {
       "file": "src/lib/outreach.js",
