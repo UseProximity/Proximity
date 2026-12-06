@@ -197,7 +197,7 @@ export default async function WashuHubPage() {
         <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-red-600 to-rose-700 px-8 py-12 text-center mb-10">
           <div className="absolute -top-16 -right-16 h-64 w-64 rounded-full bg-white/10 blur-2xl" />
           <h2 className="relative text-3xl md:text-4xl font-black text-white mb-3">
-            Your perfect WashU housing, found for you.
+            Your perfect student housing, found for you.
           </h2>
           <p className="relative text-red-50 mb-7 max-w-xl mx-auto leading-relaxed">
             Answer a few quick questions and our housing agent finds the
