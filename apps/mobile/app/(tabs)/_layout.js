@@ -3,7 +3,8 @@
 // "Match", which fits five tabs on small phones.
 // Landlords: Browse | Saved | Listings | Chat | Profile.
 // Icons/colors per design-system/MASTER.md §7: active tab uses `primary`,
-// inactive uses `textMuted`, icons from the shared Lucide set (§6). All tabs
+// inactive uses `textMuted`, icons from the shared Lucide set (§6); this tab's
+// ProximityTabIcon is built on the same Lucide grid. All tabs
 // use the same flat icon treatment (Stage H's raised/logo-mark treatment for
 // this tab was tried and reverted after on-device review, since it read as too
 // special-cased rather than consistent with the rest).
@@ -23,18 +24,19 @@
 import { useEffect } from "react";
 import { AppState } from "react-native";
 import { Tabs } from "expo-router";
-import { Building2, Heart, MessageCircle, Search, Sparkles, User } from "lucide-react-native";
+import { Building2, Heart, MessageCircle, Search, User } from "lucide-react-native";
 import { isLandlord } from "@proximity/auth-core";
 import { useAuthStore } from "../../src/store/authStore";
 import { useChatUnreadStore } from "../../src/store/chatUnreadStore";
 import { startChatRealtime, stopChatRealtime, subscribeInbox } from "../../src/lib/chatRealtime";
+import { ProximityTabIcon } from "../../src/components/icons/ProximityTabIcon";
 import { colors } from "../../src/theme/tokens";
 
 const TAB_ICONS = {
   index: Search,
   saved: Heart,
   "my-listings": Building2,
-  "find-your-place": Sparkles,
+  "find-your-place": ProximityTabIcon,
   chat: MessageCircle,
   profile: User,
 };
