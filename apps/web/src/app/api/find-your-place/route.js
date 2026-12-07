@@ -62,9 +62,9 @@ async function visitorRuns(visitorId) {
  *
  * Signed-out visitors may run it (identified by the prx_vid device cookie) and
  * see their matches; opening or contacting a listing is gated on sign-in by the
- * page. Results are stored in matchmaking_chat_sessions, in the shape the chat
- * flow uses, so "Suggested for you", demand spreading and the mobile app's
- * history all keep reading one table.
+ * page. Results are stored in matchmaking_chat_sessions (the retired matchmaking
+ * chat's table, which its old rows still share), where "Suggested for you" and
+ * demand spreading read them.
  *
  * @auth optional
  */
@@ -130,8 +130,8 @@ export async function POST(request) {
     }
 
     /*
-     * Signed-out searches per network address: FYP_IP_LIMIT an hour, counted
-     * apart from the mobile chat's budget (a dorm shares one address). Only new
+     * Signed-out searches per network address: FYP_IP_LIMIT an hour (a dorm
+     * shares one address). Only new
      * searches count: invalid requests are refused above, and re-running the
      * visitor's own saved search is free. Hitting it is reported as a site
      * error, so the team is emailed the first time and as it keeps happening
@@ -181,7 +181,7 @@ export async function POST(request) {
       } },
       weights: result.weights,
       recommendations,
-      // Readable by the chat clients that still list past sessions.
+      // The same shape as the retired matchmaking chat's rows in this table.
       transcript: [
         { role: "user", content: text || chipSentences(chips) || "Find my place.", ts: now },
         {

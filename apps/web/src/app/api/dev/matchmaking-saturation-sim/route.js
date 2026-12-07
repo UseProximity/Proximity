@@ -4,9 +4,9 @@
  *   GET /api/dev/matchmaking-saturation-sim?n=150&seed=42
  *
  * Streams N synthetic students (a seeded, realistic mix of priorities / budgets /
- * group sizes / neighborhoods) through the EXACT production deterministic top-3
- * path (buildRankContext -> selectTopThree). The TREATMENT pass has saturation ON
- * (production behavior) and is what the report consumes; a CONTROL pass (saturation
+ * group sizes / neighborhoods) through the deterministic top-3 path
+ * (buildRankContext -> selectTopThree). The TREATMENT pass has saturation ON
+ * and is what the report consumes; a CONTROL pass (saturation
  * OFF) is kept for reference. No LLM and no DB writes — pure and repeatable.
  *
  * Returns:
@@ -199,7 +199,7 @@ export async function GET(req) {
 
   const stream = makeStream(n, seed);
 
-  // Pre-derive each student's production preferences/weights once (shared by both
+  // Pre-derive each student's preferences/weights once (shared by both
   // passes so the only difference is whether saturation is applied).
   const derived = stream.map((u) => recomputeFromPreferences(u));
 

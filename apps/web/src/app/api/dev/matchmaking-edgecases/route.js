@@ -123,9 +123,8 @@ const unitBedsOf = (l) => {
 
 function rankOnce(allListings, prefs, saturation) {
   const { preferences: rebuilt, weights } = recomputeFromPreferences(prefs);
-  // recomputeFromPreferences deliberately resets narrowing state (editing an
-  // answer invalidates tradeoffs asked about a different pool), so the harness
-  // re-attaches the auto-prune set it's specifically exercising.
+  // recomputeFromPreferences rebuilds preferences from the answers alone and
+  // drops the prune lists, so the harness re-attaches the ones it's exercising.
   const preferences = { ...rebuilt };
   for (const k of ["_autoPruned", "_narrowed"]) {
     if (prefs[k]?.length) preferences[k] = [...prefs[k]];

@@ -1,10 +1,10 @@
 // Occupant restrictions that landlords write in FREE-TEXT listing descriptions —
 // e.g. "looking for two people (preferably women)" or "grad students only, 21+".
-// The matchmaking ranker otherwise never reads `description`, so a sublease that
-// only wants women, or a 21+ building, can surface for a student it can't
-// actually fit. We extract the restrictions we can recognize, hard-exclude on the
-// one we can verify against the student's account (gender), and surface the rest
-// to the ranking model so it stops recommending obvious mismatches.
+// Matching otherwise never reads `description`, so a sublease that only wants
+// women, or a 21+ building, can surface for a student it can't actually fit. We
+// extract the restrictions we can recognize, hard-exclude on the one we can
+// verify against the student's account (gender), and on a "no pets" ban when
+// the student mentions a pet (listingFilter.js hardEligible).
 //
 // Descriptions are untrusted landlord input, so this module only ever READS them
 // for pattern matching — it never executes or trusts their contents.
@@ -23,9 +23,8 @@ const TENANCY_INTENT_RE =
 // How close (chars) a gender word must be to a tenancy-intent word to count.
 const NEAR_WINDOW = 45;
 
-// Other stated dealbreakers we can recognize. These are surfaced to the ranking
-// model (not hard-filtered) so it can avoid or caveat a mismatch using whatever
-// it knows about the student.
+// Other stated dealbreakers we can recognize, listed by constraintSummary. Only
+// "no pets" is acted on (see above); the rest are not hard-filtered.
 const DEALBREAKER_PATTERNS = [
   { tag: "grad students only", re: /\bgrad(?:uate)?\s+students?\s+(?:only|preferred|pref'?d)\b/i },
   { tag: "students only", re: /\bstudents?\s+only\b/i },
@@ -59,8 +58,8 @@ function detectGenderRestriction(text) {
   return genders.size === 1 ? [...genders][0] : null;
 }
 
-// Memoize per listing object — extraction runs in both the eligibility filter and
-// the ranker's candidate projection, over the same rows.
+// Memoize per listing object: the eligibility filter can extract more than once
+// over the same rows.
 const _cache = new WeakMap();
 
 // Parse a listing's description into the restrictions we can act on:
@@ -78,8 +77,8 @@ function extractListingConstraints(listing) {
   return result;
 }
 
-// Short, human-readable restriction phrases for the ranking model (e.g.
-// "prefers female tenants", "21+", "no pets"). Empty when nothing is restricted.
+// Short, human-readable restriction phrases (e.g. "prefers female tenants",
+// "21+", "no pets"). Empty when nothing is restricted.
 export function constraintSummary(listing) {
   const { gender, dealbreakers } = extractListingConstraints(listing);
   return [...(gender ? [`prefers ${gender} tenants`] : []), ...dealbreakers];
@@ -112,9 +111,9 @@ function inferGenderFromNotes(notes) {
   return null;
 }
 
-// The viewer's gender for matching: their account gender first (stamped onto the
-// session preferences as `_viewerGender` by the chat route), else a clear
-// first-person mention in their notes. null = unknown.
+// The viewer's gender for matching: their account gender first (set as
+// `_viewerGender` by Find Your Place's match.js and by suggestListings.js), else
+// a clear first-person mention in their notes. null = unknown.
 function viewerGenderOf(preferences) {
   return normalizeGender(preferences?._viewerGender) ?? inferGenderFromNotes(preferences?.notes);
 }
@@ -261,8 +260,8 @@ export function isRoomShareListing(listing) {
 const NO_PET_RE = /\bno\s+pets?\b|without (?:the |a )?pets?|prefer(?:s)? no pets?|not bringing (?:a )?pet/;
 const NO_CAR_RE = /\bno\s+car\b|without (?:a )?car|won'?t (?:be )?bring\w* (?:a )?car|do(?:n'?t| not) (?:have|need) (?:a )?(?:car|parking)/;
 
-// Does the student's free-text "anything else?" note ask for a pet-friendly place?
-// Driven entirely by the extras note (there is no dedicated pet question), so a
+// Does the student's free-text note ask for a pet-friendly place? Driven
+// entirely by the note (there is no dedicated pet question), so a
 // student who mentions a cat/dog or "pet friendly" gets pet-friendliness factored
 // into ranking. Returns false when a negation phrase is present.
 export function needsPetFriendly(preferences) {
@@ -271,7 +270,7 @@ export function needsPetFriendly(preferences) {
   return /\b(?:cat|cats|kitten|dog|dogs|puppy|pet|pets)\b|pet[-\s]?friendly/.test(t);
 }
 
-// Does the note ask for parking / mention bringing a car? Same extras-note source.
+// Does the note ask for parking / mention bringing a car? Same note source.
 export function needsParking(preferences) {
   const t = (preferences?.notes ?? "").toString().toLowerCase();
   if (!t || NO_CAR_RE.test(t)) return false;

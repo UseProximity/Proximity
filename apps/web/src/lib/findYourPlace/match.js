@@ -4,7 +4,7 @@
  *   1. PARSE     Haiku reads the free text into preferences (parsePreferences.js).
  *   2. FILTER    Rules, no model. Page 1's answers decide what is eligible:
  *                group size, rent per person, lease length and move-in date,
- *                through the same gates the chat ranker uses (hardEligible /
+ *                through the shared gates (hardEligible /
  *                splitEligible in lib/matchmaking/listingFilter.js), plus the
  *                move-in gate added here. A listing that misses exactly ONE
  *                thing (rent, lease length, a stated requirement, the commute
