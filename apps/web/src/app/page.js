@@ -5,7 +5,7 @@ import {
 } from "@/lib/listings/queryListings";
 
 export const metadata = {
-  title: "WashU Off-Campus Housing & Honest Peer Reviews | Proximity",
+  title: "Off-Campus Housing Near WashU & Honest Peer Reviews | Proximity",
   description:
     "Find your off-campus apartment near WashU with honest peer reviews, verified listings, walk times to campus, and free personalized matchmaking. Built by students, for students.",
   alternates: { canonical: "/" },

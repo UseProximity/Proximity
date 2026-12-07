@@ -16,7 +16,7 @@ This file is a companion to the project knowledge served by the local **`proximi
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | `apps/web`            | Next.js 15 site and the application's only backend: API routes, cron jobs, authentication and server-side database access |
 | `apps/mobile`         | Expo (React Native) app for iOS and Android                                                                               |
-| `packages/shared`     | Constants, formatters, matchmaking question engine (used by web and mobile)                                               |
+| `packages/shared`     | Constants, formatters, Find Your Place questions and options (used by web and mobile)                                     |
 | `packages/auth-core`  | Roles, validators, errors (used by web and mobile)                                                                        |
 | `packages/api-client` | Client for the web API (plain JavaScript, used by mobile only)                                                            |
 | `supabase/migrations` | All SQL migrations                                                                                                        |

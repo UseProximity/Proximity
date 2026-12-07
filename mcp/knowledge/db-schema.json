@@ -2193,7 +2193,7 @@
           "updated_at:timestamptz",
           "expired_at:timestamptz"
         ],
-        "notes": "status=active; pk id; fk user_id->users.id (cascade), NULLABLE since 2026-10-20; visitor_id uuid (device cookie, partial index where not null); expired_at timestamptz (set when an unclaimed signed-out chat is blanked); check owner_check (user_id is not null or visitor_id is not null or expired_at is not null); check status in (in_progress,swiping,recommendations_ready,abandoned); rls: on, with policies (app uses the service role anyway)",
+        "notes": "status=active; pk id; fk user_id->users.id (cascade), NULLABLE since 2026-10-20; visitor_id uuid (device cookie, partial index where not null); expired_at timestamptz (set when an unclaimed signed-out session is blanked); check owner_check (user_id is not null or visitor_id is not null or expired_at is not null); check status in (in_progress,swiping,recommendations_ready,abandoned); rls: on, with policies (app uses the service role anyway)",
         "observed_2026_10_12": {
           "prod_rows": 100,
           "prod_last_write": "2026-10-12"
@@ -2202,7 +2202,7 @@
       {
         "table": "matchmaking_preferences",
         "status": "legacy",
-        "description": "The original (v1) matchmaking form: budget, move-in window, lease_term, furnished, group_size, student_type, area, notes, open_to_roommates, weights. 77 rows, last written 2026-07-16; the chat flow stores preferences inside matchmaking_chat_sessions instead. On staging only /api/cron/purge-accounts touches it. Retirement pending confirmation.",
+        "description": "The original (v1) matchmaking form: budget, move-in window, lease_term, furnished, group_size, student_type, area, notes, open_to_roommates, weights. 77 rows, last written 2026-07-16; Find Your Place stores preferences inside matchmaking_chat_sessions instead. On staging only /api/cron/purge-accounts touches it. Retirement pending confirmation.",
         "columns": [
           "id:uuid",
           "user_id:uuid",

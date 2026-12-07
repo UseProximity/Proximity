@@ -3,7 +3,7 @@ import Link from "next/link";
 import Footer from "@/components/layout/Footer";
 
 export const metadata = {
-  title: "About Proximity — WashU Student Housing, Built by WashU Students",
+  title: "About Proximity: Off-Campus Housing Near WashU, Built by Students",
   description: "Meet the man behind Proximity.",
 };
 

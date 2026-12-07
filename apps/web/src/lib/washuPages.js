@@ -136,7 +136,7 @@ export const washuPages = [
     slug: "housing-cost",
     kind: "answer",
     filter: null,
-    title: "How Much Does WashU Off-Campus Housing Cost? | Proximity",
+    title: "How Much Does Off-Campus Housing Near WashU Cost? | Proximity",
     h1: "What off-campus housing near WashU actually costs",
     metaDescription:
       "Real benchmark rents near WashU (WUSTL) by neighborhood and bedroom count, per person math, what utilities add, and how off-campus compares to the dorms.",

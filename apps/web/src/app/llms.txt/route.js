@@ -53,7 +53,7 @@ export async function GET() {
 
 ## Housing by neighborhood, size, and budget
 
-- [WashU Off-Campus Housing hub](${SITE_URL}/washu): Apartments near WashU organized by neighborhood, bedroom count, and budget, with walk times and student reviews.
+- [Off-Campus Housing Near WashU hub](${SITE_URL}/washu): Apartments near WashU organized by neighborhood, bedroom count, and budget, with walk times and student reviews.
 ${washuLines}
 
 ## Housing guides

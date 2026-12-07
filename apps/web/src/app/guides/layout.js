@@ -4,7 +4,7 @@ import Footer from "@/components/layout/Footer";
 // so the segment default lives here. Guide detail pages override it with
 // their own metadata exports.
 export const metadata = {
-  title: "WashU Off-Campus Housing Guides | Proximity",
+  title: "Guides to Off-Campus Housing Near WashU | Proximity",
   description:
     "Guides to finding off-campus housing near WashU: budgeting, lease checklists, move-in tips, housing types, and advice for parents — written by students.",
 };

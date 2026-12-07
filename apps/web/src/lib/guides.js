@@ -70,7 +70,7 @@ export const guides = [
     ],
   },
   {
-    title: "WashU Off-Campus Housing: A Parent's Guide",
+    title: "Off-Campus Housing Near WashU: A Parent's Guide",
     description:
       "A parent's guide to WashU housing, from dorms and Village housing to off-campus apartments, landlords, leases, and housing costs.",
     author: "Ben Flicker, Founder of Proximity",
