@@ -30,6 +30,7 @@
     "lucide-react": "^0.525.0",
     "mailparser": "^3.9.37",
     "mapbox-gl": "^3.14.0",
+    "mediabunny": "^1.66.5",
     "next": "^15.5.9",
     "next-auth": "^5.0.0-beta.29",
     "nodemailer": "^7.0.7",

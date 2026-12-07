@@ -20,12 +20,14 @@
  *   - behavioral     user_listing_interactions, user_filter_summaries,
  *                    review_votes, waitlist_clicks, listing_applications
  *                    (Apply clicks): deleted outright.
- *   - matchmaking    chat sessions and matchmaking_preferences are KEPT for
- *                    three years (Privacy Policy s8). They record why we showed
- *                    this person the properties we did, so they are erased by
- *                    the retention stage below, not here. (Signed-out chats that
- *                    no account claimed within 30 days are a separate, final
- *                    step of this run: they belong to no one, so their contents are blanked.)
+ *   - matchmaking    matchmaking_chat_sessions (Find Your Place searches, and
+ *                    the retired matchmaking chat's rows) and
+ *                    matchmaking_preferences are KEPT for three years (Privacy
+ *                    Policy s8). They record why we showed this person the
+ *                    properties we did, so they are erased by the retention
+ *                    stage below, not here. (Signed-out sessions that no account
+ *                    claimed within 30 days are a separate, final step of this
+ *                    run: they belong to no one, so their contents are blanked.)
  *   - events         site events (Find Your Place's page and popup tracking,
  *                    the old page-view log): KEPT for the totals but unlinked,
  *                    the account and the device cookie cleared (Wyatt, 2026-11-17).
@@ -460,8 +462,9 @@ export async function GET(req) {
     }
   }
 
-  // Signed-out matchmaking chats that no account ever claimed (see
-  // lib/matchmaking/anonymousSessions.js): nothing links them to a person, so
+  // Signed-out Find Your Place searches (and retired matchmaking chats) that no
+  // account ever claimed (see lib/matchmaking/anonymousSessions.js): nothing
+  // links them to a person, so
   // once their 30-day claim window has passed their contents and device cookie
   // are blanked. The empty row stays so the dashboard's signed-out counts hold.
   let anonymousChatsExpired = 0;
@@ -469,7 +472,7 @@ export async function GET(req) {
   try {
     anonymousChatsExpired = await expireAnonymousSessions();
   } catch (err) {
-    console.error("[purge-accounts] anonymous matchmaking cleanup failed:", err);
+    console.error("[purge-accounts] anonymous matchmaking session cleanup failed:", err);
     anonymousChatsFailed = true;
   }
 

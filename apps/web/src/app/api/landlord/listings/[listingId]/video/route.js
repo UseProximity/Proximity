@@ -10,11 +10,13 @@ import { parseVideoLink, describeVideo, VIDEO_MAX_BYTES } from "@/lib/listings/l
 /*
  * The listing's one video (listings.video_url).
  *
- * PUT    { url }  set or replace it: a YouTube, Vimeo or Matterport link, or the
- *                 public URL of a file just sent to R2 through /api/upload's
- *                 presigned POST with kind "video" (the property's video/
- *                 subfolder, the only place a video file is taken from).
- * DELETE          remove it.
+ * PUT    { url, loopUrl? }  set or replace it: a YouTube, Vimeo or Matterport
+ *                 link, or the public URL of a file just sent to R2 through
+ *                 /api/upload's presigned POST with kind "video" (the
+ *                 property's video/ subfolder, the only place a video file is
+ *                 taken from). With a file, `loopUrl` is its light copy for the
+ *                 silent tile (listings.video_loop_url), checked the same way.
+ * DELETE          remove it, and its light copy.
  *
  * The property owner decides, like the cover photo: the video takes the tile
  * beside it. Staff may too.
@@ -32,7 +34,7 @@ async function gate(listingId) {
   }
   const { data: listing } = await supabase
     .from("listings")
-    .select("id, address, video_url")
+    .select("id, address, video_url, video_loop_url")
     .eq("id", listingId)
     .is("deleted_at", null)
     .maybeSingle();
@@ -84,9 +86,46 @@ async function removeStoredFile(url) {
   }
 }
 
-async function save(listingId, url) {
-  const { error } = await supabase.from("listings").update({ video_url: url }).eq("id", listingId);
+async function save(listingId, url, loopUrl = null) {
+  const { error } = await supabase
+    .from("listings")
+    .update({ video_url: url, video_loop_url: loopUrl })
+    .eq("id", listingId);
   return error;
+}
+
+/*
+ * Check an uploaded file before it is stored: issued for this property, not
+ * already used by anything, and what actually landed is a video no bigger than
+ * the limit. Returns an error message, or null when it is fine. A file that
+ * landed but fails is taken out of the bucket.
+ */
+async function checkUpload(url, listing) {
+  const issued = { publicBase: getPublicBaseUrl(null), folder: addressToFolderSlug(listing.address) };
+  // Not a link we can embed, so it has to be an upload /api/upload issued for
+  // this property. Anything else (a landlord's own site, a Google Drive share)
+  // would send students off the page, which a listing video must not.
+  if (!isIssuedVideoUrl(url, issued)) {
+    return "Paste a YouTube, Vimeo or Matterport link, or upload the video file.";
+  }
+  // A file another listing (or a photo, or a floor plan) already uses is not a
+  // fresh upload, so it is not this listing's to take.
+  if (await imageUrlsInUse([url])) return "That isn't an upload for this listing.";
+  // The browser said how big the file was when it asked to upload it. Check
+  // what actually landed: a presigned URL does not limit the size.
+  let head;
+  try {
+    head = await r2.send(new HeadObjectCommand({ Bucket: getBucket(null), Key: keyFromUrl(url) }));
+  } catch {
+    return "That upload didn't finish. Please try again.";
+  }
+  const tooBig = (head.ContentLength ?? 0) > VIDEO_MAX_BYTES;
+  const notVideo = !String(head.ContentType ?? "").startsWith("video/");
+  if (tooBig || notVideo) {
+    await removeStoredFile(url);
+    return tooBig ? "Videos can be up to 1 GB." : "That file isn't a video.";
+  }
+  return null;
 }
 
 export async function PUT(req, { params }) {
@@ -103,54 +142,45 @@ export async function PUT(req, { params }) {
   // older upload from before the video/ subfolder keeps working.
   if ((link?.url ?? raw) === listing.video_url) return NextResponse.json({ videoUrl: listing.video_url });
 
+  const rawLoop = typeof body?.loopUrl === "string" ? body.loopUrl.trim() : "";
   let url;
+  let loopUrl = null;
   if (link) {
     url = link.url;
   } else {
-    /*
-     * Not a link we can embed, so it has to be an upload /api/upload issued for
-     * this property. Anything else (a landlord's own site, a Google Drive
-     * share) would send students off the page, which a listing video must not.
-     */
     const issued = { publicBase: getPublicBaseUrl(null), folder: addressToFolderSlug(listing.address) };
-    if (!isIssuedVideoUrl(raw, issued)) {
-      return NextResponse.json(
-        { error: "Paste a YouTube, Vimeo or Matterport link, or upload the video file." },
-        { status: 400 }
-      );
+    // The loop copy is only ever taken out of the bucket when it is one this
+    // property was issued (removeStoredFile also keeps anything in use).
+    const dropLoop = async () => {
+      if (rawLoop && rawLoop !== raw && isIssuedVideoUrl(rawLoop, issued)) await removeStoredFile(rawLoop);
+    };
+    const problem = await checkUpload(raw, listing);
+    if (problem) {
+      await dropLoop();
+      return NextResponse.json({ error: problem }, { status: 400 });
     }
-    // A file another listing (or a photo, or a floor plan) already uses is not
-    // a fresh upload, so it is not this listing's to take.
-    if (await imageUrlsInUse([raw])) {
-      return NextResponse.json({ error: "That isn't an upload for this listing." }, { status: 400 });
-    }
-    // The browser said how big the file was when it asked to upload it. Check
-    // what actually landed: a presigned URL does not limit the size.
-    let head;
-    try {
-      head = await r2.send(new HeadObjectCommand({ Bucket: getBucket(null), Key: keyFromUrl(raw) }));
-    } catch {
-      return NextResponse.json({ error: "That upload didn't finish. Please try again." }, { status: 400 });
-    }
-    const tooBig = (head.ContentLength ?? 0) > VIDEO_MAX_BYTES;
-    const notVideo = !String(head.ContentType ?? "").startsWith("video/");
-    if (tooBig || notVideo) {
-      await removeStoredFile(raw);
-      return NextResponse.json(
-        { error: tooBig ? "Videos can be up to 250 MB." : "That file isn't a video." },
-        { status: 400 }
-      );
+    // The loop copy is optional: when it fails its checks, keep the video
+    // without it (the tile then plays the full copy) rather than lose both.
+    if (rawLoop && rawLoop !== raw) {
+      const loopProblem = await checkUpload(rawLoop, listing);
+      if (loopProblem) {
+        console.warn("[listing video] loop copy refused, saving without it:", loopProblem);
+        await dropLoop();
+      } else {
+        loopUrl = rawLoop;
+      }
     }
     url = raw;
   }
 
-  const error = await save(listingId, url);
+  const error = await save(listingId, url, loopUrl);
   if (error) {
     console.error("[listing video] save failed:", error.message);
     return NextResponse.json({ error: "Couldn't save the video." }, { status: 500 });
   }
   if (listing.video_url) await removeStoredFile(listing.video_url);
-  return NextResponse.json({ videoUrl: url });
+  if (listing.video_loop_url) await removeStoredFile(listing.video_loop_url);
+  return NextResponse.json({ videoUrl: url, videoLoopUrl: loopUrl });
 }
 
 export async function DELETE(req, { params }) {
@@ -165,5 +195,6 @@ export async function DELETE(req, { params }) {
     return NextResponse.json({ error: "Couldn't remove the video." }, { status: 500 });
   }
   await removeStoredFile(listing.video_url);
+  if (listing.video_loop_url) await removeStoredFile(listing.video_loop_url);
   return NextResponse.json({ videoUrl: null });
 }

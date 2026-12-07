@@ -96,16 +96,18 @@ export default function HeroSection({ sideMargin, initialPopular = null, allList
           empty ? "" : "min-[1280px]:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]"
         }`}
       >
-        <div className="relative z-20 min-w-0">
+        {/* Sized by its own column (container query units) so the headline is
+            always exactly two lines, shrinking rather than wrapping. */}
+        <div className="relative z-20 min-w-0 [container-type:inline-size]">
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.05 }}
-            className="text-[2.75rem] font-bold leading-[1.05] tracking-tight text-gray-950 sm:text-6xl min-[1280px]:text-[length:clamp(3.75rem,calc(10vw-4.25rem),4.5rem)]"
+            className="whitespace-nowrap text-[length:min(4.5rem,9.4cqw)] font-bold leading-[1.05] tracking-tight text-gray-950"
           >
-            Find Your Perfect{" "}
+            <span className="block">Find Your Perfect</span>
             <span className="block">
-              <span className="text-red-600">WashU</span> Housing.
+              Housing <span className="text-red-600">Near WashU.</span>
             </span>
           </motion.h1>
           <motion.p

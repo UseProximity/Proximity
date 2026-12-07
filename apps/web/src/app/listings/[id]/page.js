@@ -45,7 +45,7 @@ export async function generateMetadata({ params }) {
   }
   const name = listingDisplayName(listing);
   return {
-    title: `${name} | WashU Off-Campus Housing | Proximity`,
+    title: `${name} | Off-Campus Housing Near WashU | Proximity`,
     description: buildDescription(listing),
     alternates: { canonical: `/listings/${id}` },
     openGraph: {

@@ -4,10 +4,9 @@ import { sandboxIdsAmong } from "@/lib/reviewSandbox";
 
 /*
  * Single source of truth for recording that a student contacted a listing.
- * Used by POST /api/contacted (browse page) and the matchmaking chat's
- * contact_owners action so both flows mark up the same contact numbers:
- * the user's contacted list (user_listing_interactions) and the listing's
- * "contacts" metric (landlord dashboard + matchmaking saturation signal).
+ * Used by POST /api/contacted (browse page). It marks up the user's contacted
+ * list (user_listing_interactions) and the listing's "contacts" metric
+ * (landlord dashboard + matchmaking saturation signal).
  *
  * Review sandbox (App Store review accounts): a sandbox student still gets the
  * listing on their own contacted list, but the listing's "contacts" metric is

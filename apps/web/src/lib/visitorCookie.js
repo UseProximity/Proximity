@@ -1,9 +1,10 @@
 /*
  * The prx_vid device cookie: names a signed-out browser across visits. Shared
- * by the waitlist (so repeat clicks from one person don't read as several) and
- * the signed-out matchmaking chat (whose sessions and three-chat cap are keyed
- * by it). One module so both features agree on the name, lifetime and format;
- * a mismatch would reset a device's identity, and with it the chat cap.
+ * by the waitlist (so repeat clicks from one person don't read as several),
+ * signed-out Find Your Place searches (whose rows and run cap are keyed by it)
+ * and lib/agents/access.js. One module so every feature agrees on the name,
+ * lifetime and format; a mismatch would reset a device's identity, and with it
+ * the search cap.
  *
  * HttpOnly and set by the server, so Safari does not expire it the way it does
  * script-set cookies. Cleared at sign-out (api/auth/[...nextauth]) so the next

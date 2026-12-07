@@ -5,7 +5,7 @@
  * The single script to characterize the CURRENT matchmaking algorithm. Run it,
  * read the numbers; change a ranking rule in src/lib/matchmaking/listingFilter.js;
  * run it again and compare. Saturation is part of the algorithm and is always ON
- * here (this mirrors production exactly).
+ * here.
  *
  * The report is built ENTIRELY from one realistic stream of N seeded synthetic
  * students (a market-like mix of priorities / budgets / group sizes / neighbor-
@@ -35,7 +35,7 @@
  * DATA SOURCE (how retrieval works)
  *   Calls one DEV-ONLY route (403s on a production build):
  *     GET /api/dev/matchmaking-saturation-sim?n=&seed=
- *   It builds N seeded students and runs each through the EXACT production path:
+ *   It builds N seeded students and runs each through the deterministic top-3 path:
  *     recomputeFromPreferences -> buildRankContext -> selectTopThree (saturation ON)
  *   and returns a corpus summary plus, per student, their preference summary, full
  *   top-3 picks, and whether the headline fell inside their requested neighborhood.
@@ -147,7 +147,7 @@ w(`| | |`);
 w(`|---|---|`);
 w(`| **Source** | ${baseUrl} (dev DB via \`src/lib/appEnv\`) |`);
 w(`| **Stream** | ${sim.params.n} seeded students, seed ${sim.params.seed} |`);
-w(`| **Saturation** | ON (production behavior) |`);
+w(`| **Saturation** | ON |`);
 
 /* 0 ── PROVENANCE */
 w("");

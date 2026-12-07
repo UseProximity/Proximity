@@ -133,7 +133,7 @@ export async function loadUserRecord(db, id) {
     const name = i.interaction_types?.name;
     if (name in interactions) interactions[name] += 1;
   }
-  // Find Your Place searches and mobile Proxy chats share the table; the
+  // Find Your Place searches and the retired matchmaking chat's rows share the table; the
   // searches are the rows marked preferences._fyp.
   const total = sessionCount?.count ?? rows(sessionRows).length;
   const sessions = { total, searches: Math.min(searchCount?.count ?? 0, total), recent: rows(sessionRows).map((s) => ({ id: s.id, status: s.status, updatedAt: s.updated_at ?? s.created_at })) };

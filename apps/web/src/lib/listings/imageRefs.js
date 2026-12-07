@@ -92,6 +92,7 @@ export async function imageUrlInUse(url, { excludeImageId = null } = {}) {
     photos,
     supabase.from("listing_units").select("id", { count: "exact", head: true }).eq("floor_plan_image_url", url),
     supabase.from("listings").select("id", { count: "exact", head: true }).eq("video_url", url),
+    supabase.from("listings").select("id", { count: "exact", head: true }).eq("video_loop_url", url),
   ]);
   // Fail safe: when we can't tell, treat it as in use (keep the object).
   if (results.some((r) => r.error)) return true;
@@ -110,6 +111,7 @@ export async function imageUrlsInUse(urls) {
     supabase.from("listing_images").select("id", { count: "exact", head: true }).in("url", unique),
     supabase.from("listing_units").select("id", { count: "exact", head: true }).in("floor_plan_image_url", unique),
     supabase.from("listings").select("id", { count: "exact", head: true }).in("video_url", unique),
+    supabase.from("listings").select("id", { count: "exact", head: true }).in("video_loop_url", unique),
   ]);
   if (results.some((r) => r.error)) return true;
   return results.some((r) => (r.count ?? 0) > 0);

@@ -27,7 +27,7 @@ export default function WashuPageJsonLd({ page, content, listings }) {
           {
             "@type": "ListItem",
             position: 2,
-            name: "WashU Off-Campus Housing",
+            name: "Off-Campus Housing Near WashU",
             item: `${SITE_URL}/washu`,
           },
           { "@type": "ListItem", position: 3, name: page.h1, item: url },
