@@ -55,6 +55,8 @@ export default function FindYourPlaceScreen() {
   const { owner, step, question, answers, text, chips, results, loading, error, round } = store;
   const scrollRef = useRef(null);
   const [nudge, setNudge] = useState(0);
+  // Questions whose box holds a typed number out of range (see StepBasics).
+  const [pending, setPending] = useState({});
 
   // Every search starts here, so nothing reaches the AI before the user agrees:
   // until then it goes to page 2, where the notice shakes.
@@ -101,6 +103,7 @@ export default function FindYourPlaceScreen() {
   }
 
   const answered = answeredCount(answers);
+  const currentAnswered = sanitizeAnswers(answers)[QUESTION_KEYS[question - 1]] != null;
   const canStartOver = step > 1 || answered > 0 || answers.modes.length > 0 || !!text || !!results;
   // Full as soon as the matches are asked for, not when they arrive.
   const progress = step === 1 ? ((question - 1) / QUESTION_COUNT) * QUESTIONS_FILL : step === 2 ? QUESTIONS_FILL : 1;
@@ -142,6 +145,7 @@ export default function FindYourPlaceScreen() {
                 question={question}
                 answers={answers}
                 onChange={store.setAnswers}
+                onPendingChange={setPending}
                 onFollowUpShown={() => requestAnimationFrame(() => scrollRef.current?.scrollToEnd({ animated: true }))}
               />
             </View>
@@ -193,9 +197,12 @@ export default function FindYourPlaceScreen() {
           {step === 1 && (
             <FooterButton
               primary
-              disabled={sanitizeAnswers(answers)[QUESTION_KEYS[question - 1]] == null}
+              disabled={!currentAnswered && !pending[question]}
               onPress={() => {
                 Keyboard.dismiss();
+                // An out-of-range number: the blur fixes the box or shows the rent
+                // range, and the student stays here to see it.
+                if (!currentAnswered) return;
                 if (question < QUESTION_COUNT) store.setQuestion(question + 1);
                 // Page 2 once all five are answered, else the question still missing.
                 else if (answered === QUESTION_COUNT) store.setStep(2);

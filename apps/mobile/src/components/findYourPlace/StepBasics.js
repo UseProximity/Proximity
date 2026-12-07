@@ -73,7 +73,7 @@ function MonthPicker({ visible, value, onPick, onClose }) {
   );
 }
 
-export function StepBasics({ question, answers, onChange, onFollowUpShown }) {
+export function StepBasics({ question, answers, onChange, onFollowUpShown, onPendingChange }) {
   const set = (patch) => onChange({ ...answers, ...patch });
 
   // ── People ──────────────────────────────────────────────────────────────
@@ -123,6 +123,16 @@ export function StepBasics({ question, answers, onChange, onFollowUpShown }) {
     const next = slowestMode(modes);
     set({ modes, commuteMax: next && next.id === mode?.id ? answers.commuteMax : null });
   };
+
+  // A typed number the answer does not take yet (out of range). Next stays live
+  // for it: pressing Next closes the keyboard, the blur snaps the box into range
+  // (or the rent message shows) and the student stays on the question.
+  const typed = (draft) => Number.isFinite(parseInt(draft, 10));
+  const groupPending = showGroupBox && typed(groupDraft) && answers.group == null;
+  const leasePending = showLeaseOther && typed(leaseDraft) && answers.lease == null;
+  useEffect(() => {
+    onPendingChange?.({ 1: groupPending, 2: budgetOutOfRange, 3: leasePending });
+  }, [groupPending, budgetOutOfRange, leasePending]);
 
   // Only the current question shows. The others stay mounted, so a typed box keeps
   // its state and its blur (which snaps it into range) still runs after Next / Back.
