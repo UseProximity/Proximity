@@ -1,7 +1,7 @@
 # Proximity Terms of Service
 
 **Effective date:** September 18, 2026
-**Last updated:** December 3, 2026
+**Last updated:** December 5, 2026
 
 These Terms of Service ("Terms") are an agreement between you and **Proximity LLC**
 ("Proximity," "we," "us," or "our"), a limited liability company organized under the laws of
@@ -80,8 +80,8 @@ This matters more here than on most platforms, so we want to be direct about it.
 - **We do not verify landlords or students.** We do not run background checks, credit checks,
   identity verification, or license checks on anyone.
 - **We do not inspect properties.** We have never visited most of the properties listed.
-- **We do not screen or endorse.** A listing appearing on Proximity (including one the
-  matchmaking assistant or Find Your Place recommends, one shown as "Suggested for you", or one Proxy answers
+- **We do not screen or endorse.** A listing appearing on Proximity (including one Find
+  Your Place recommends, one shown as "Suggested for you", or one Proxy answers
   questions about) is not a recommendation, endorsement, or judgment that
   the property or the person renting it is safe, legitimate, lawful, or suitable for you.
 - **Proxy's answers are not promises.** An answer from Proxy, our listing assistant
@@ -162,9 +162,10 @@ your listing in your dashboard at any time.
 **Your listing's assistant.** Where we have turned it on for your listing, Proxy (Section 9B)
 answers students' questions about it. Proxy answers from your listing, from what you have told
 students in Proximity messages, from documents and pages you give us, and from your
-answers to earlier questions. When Proxy cannot answer, it sends you the question, without the
-student's name or contact details, and you can answer in your dashboard or by replying to our
-email. By using it, you agree that:
+answers to earlier questions. When Proxy cannot answer, it sends you the question without
+attaching the student's name or contact details, and with email addresses, phone numbers,
+links, and social handles screened out, and you can answer in your dashboard or by replying
+to our email. By using it, you agree that:
 
 - **Your answers are reused.** An answer you give, with the question it answers, becomes
   part of what Proxy knows about the listing and is given to any student who asks the same
@@ -183,7 +184,9 @@ listing is still available, using a one-click link that does not require signing
 listing goes a long time without being confirmed, or if you tell us a property has been
 leased, we may automatically mark it unavailable so students are not shown stale listings.
 We never delete your listing when we do this, and marking it available again is always
-reversible.
+reversible. Our AI providers also read what you write to students in Proximity messages to
+spot changes to your listing, such as a new rent, a new available date, or a unit that has
+been let, and we may update your listing to match (Privacy Policy §4).
 
 **Property-management system sync (optional).** If you connect a supported
 property-management system, you authorize Proximity to **read** property, unit, pricing, and
@@ -243,8 +246,8 @@ its landlord gives it to us (Section 6).
 **One exception: pages for properties students have reviewed.** When a student reviews a
 building that is not on Proximity, we create a page for it so the review has somewhere to
 live. That page is marked unavailable and shows only the property's address, a Google Street
-View image of it, and its reviews. Nothing on it is offered for rent, and the matchmaking
-assistant never recommends it. If you own the property, you can email
+View image of it, and its reviews. Nothing on it is offered for rent, and Find Your Place
+never recommends it. If you own the property, you can email
 info@useproximity.org to have the page removed, or to claim it as described below.
 
 Earlier on, that permission was usually given verbally or by email rather than in writing.
@@ -319,7 +322,7 @@ and its conversations too.
   limits what you can search, browse, view, or contact directly.
 - **What you enter is sent to our AI provider.** Your answers and what you type, including
   the sentences your chips add, are sent to Anthropic to read your preferences and pick your
-  matches. Your name and gender are not sent. The earlier chat-style matchmaking assistant
+  matches. Nothing from your account or profile, such as your name or gender, is added. The earlier chat-style matchmaking assistant
   also sent your first name, so it could address you naturally, and your recorded gender. Privacy Policy §4 explains this in full.
 - **We keep your searches, conversations, and preferences.** They are a record of what you asked for
   and why we showed you the listings we did. We keep them while your account is open and
@@ -335,7 +338,7 @@ explains how.
 - **It is automated and it can be wrong.** A suggestion means a listing resembles what you
   have looked for, nothing more. It is not advice and not an endorsement (see Section 4).
 - **It never limits what you can see.** Every listing remains available to search, browse,
-  view, and contact. The same gender rule as the matchmaking assistant applies (Section 9).
+  view, and contact. The same gender rule as Find Your Place applies (Section 9).
 - **Landlords cannot pay to be suggested.** Suggestions are not advertising.
 
 ## 9B. Proxy, the listing assistant
@@ -348,10 +351,11 @@ answers questions about that listing. You can use it signed in or signed out.
   given us. Any of that can be incomplete or out of date. Check anything that
   matters, such as rent, fees, or a policy, with the landlord and in your lease.
 - **It passes on what it cannot answer.** Proxy sends your question to the landlord without
-  your name or contact details, and tells you when they answer. The landlord sees a one-line
-  description of what you asked about, such as the unit or lease, not who you are. The
-  question, reworded and without your details, and the landlord's answer may be used to
-  answer other students who ask the same thing.
+  attaching your name or contact details, screens email addresses, phone numbers, links, and
+  social handles out of it, and tells you when they answer. The landlord also sees a one-line
+  description of what you asked about, such as the unit or lease. The question and the
+  landlord's answer, with any context summarised by our AI, which is instructed to leave out
+  anything that identifies you, may be used to answer other students who ask the same thing.
 - **If you are signed out,** Proxy asks for an email address so it can send you the answer.
   We send a link to confirm it is yours, and use it only for this conversation.
 - **We email you about it.** When the landlord answers, or Proxy needs something from you,
@@ -362,7 +366,8 @@ answers questions about that listing. You can use it signed in or signed out.
   housing, and the landlord always decides who they rent to.
 
 Don't share anything with Proxy that you would not want the landlord to read: a question it
-passes on is shown to them as you asked it, without your name.
+passes on is shown to them in your words, with contact details screened out but nothing else
+removed.
 
 ## 9C. Tours
 
@@ -396,10 +401,11 @@ keep only the output. See Privacy Policy §1.7 for exactly what is and is not re
 ## 11. Contacting landlords
 
 When you message someone about a listing, Proximity delivers your message to them inside
-the Services, and may also notify them by email or push notification. When you ask the
-matchmaking assistant to contact an owner for you, Proximity emails the owner your name,
-your email address and the message you approved, **with your email address as the
-reply-to** so they can respond to you directly, and sends you a copy.
+the Services, and may also notify them by email or push notification. Before November 17,
+2026, when you asked the website's matchmaking assistant to contact an owner for you,
+Proximity emailed the owner your name, your email address and the message you approved,
+**with your email address as the reply-to** so they could respond to you directly, and sent
+you a copy.
 
 We do not guarantee that anyone will reply, that a listing is still available, or that the
 recipient is who they say they are. Once an email is delivered, it is in the recipient's
@@ -421,6 +427,10 @@ is read automatically, by our AI provider, to see whether it suggests a time for
 If it does, the other person is asked whether to book or move the tour to that time, and
 nothing changes until they confirm. You can also reply to a tour email to message the other
 person, exactly as if you had written in the app.
+
+**Other automatic reading.** Our AI providers also read a landlord's messages to students to
+spot changes to the listing, and recent conversations are included in a weekly internal
+review of how conversations are going (Privacy Policy §4).
 
 A message you have sent cannot be unsent. If you delete your account, we keep your
 conversations for three years afterwards, with your name and email address as the only
@@ -523,7 +533,7 @@ use our name or logo without our written permission.
 ## 16. Third-party services
 
 The Services rely on third parties, including Google for sign-in and maps imagery, Mapbox
-for maps and travel times, our AI provider for the features in Sections 6, 9, 9B, 9C, 10 and
+for maps and travel times, our AI providers for the features in Sections 6, 9, 9B, 9C, 10 and
 11,
 property-management providers for the sync in Section 6, Stripe for payments and Documenso
 for signing agreements (Section 6A). Listings may also link to
@@ -644,7 +654,7 @@ even if we have been advised of the possibility.
 sublease, or rental arrangement you enter into; the conduct, acts, or omissions of any
 landlord, student, or other user, whether online or in person; the condition, safety,
 legality, or availability of any property; any payment you make to another user; or any
-decision you make in reliance on Find Your Place, the matchmaking assistant, suggested listings, Proxy, or
+decision you make in reliance on Find Your Place (or the earlier matchmaking assistant), suggested listings, Proxy, or
 Lease Check; or any tour, including whether it happens and what happens at it.
 
 **Our total liability** to you for all claims relating to the Services will not exceed
