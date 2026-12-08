@@ -29,6 +29,25 @@ export function nameWithin(a, b, place = "") {
 export const genericName = (n) => /^(?:studio|\d+\s*(?:bed(?:room)?s?|br|bd)(?:\s*[\/,|]?\s*\d+(?:\.\d)?\s*(?:bath(?:room)?s?|ba))?)$/i.test(String(n ?? "").trim());
 
 /*
+ * A plan named by a generic word and one letter or number: "Floor Plan C",
+ * "Plan 2", "Type B", "Layout A". Returns the letter or number (upper case),
+ * else null. Such a name tells plans apart on one page but says nothing
+ * about which of the listing's homes it is: the website's "Floor Plan C"
+ * was a new draft beside 3620 Texas's own "Apt B" (Wyatt, 2026-12-08).
+ */
+export function planLetter(name) {
+  const m = String(name ?? "").trim().match(/^(?:floor\s*plan|floorplan|plan|layout|type|model|style)\s*[-#:.]?\s*([a-z0-9])$/i);
+  return m ? m[1].toUpperCase() : null;
+}
+
+/* A listing unit's own one-letter tag: "Apt B", "B", "Floor Plan B" -> "B". */
+export function unitTag(name) {
+  const t = tokens(name);
+  const last = t[t.length - 1];
+  return last && last.length === 1 ? last.toUpperCase() : null;
+}
+
+/*
  * Whether a website's name for a plan tells one home or plan apart from
  * another (Wyatt, 2026-11-28). No name, a layout alone ("1 bed / 1 bath",
  * "Studio") or the building's address with a layout ("7350 Lindell Blvd
@@ -38,12 +57,12 @@ export const genericName = (n) => /^(?:studio|\d+\s*(?:bed(?:room)?s?|br|bd)(?:\
 export function namesAUnit(name, place = "") {
   const n = String(name ?? "").trim();
   if (!n) return false;
-  if (genericName(n)) return false;
+  if (genericName(n) || planLetter(n)) return false;
   const words = (t) => String(t ?? "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean);
   const placeWords = new Set(words(place));
   const rest = words(n).filter((w) => !placeWords.has(w)).join(" ");
   if (!rest) return false;
-  return !genericName(rest);
+  return !genericName(rest) && !planLetter(rest);
 }
 
 /*
@@ -87,6 +106,20 @@ export function matchUnits(snapUnits, dbUnits, { place = "" } = {}) {
       byName.set(s, hit.u);
     }
   }
+  /*
+   * Then a plan named by a generic word and a letter ("Floor Plan C"): the
+   * listing's one unit with that letter ("Apt C") and the same beds and
+   * baths. A different letter matches nothing here (Wyatt, 2026-12-08).
+   */
+  for (const s of snapUnits) {
+    const letter = byName.has(s) || s.pinnedUnitId ? null : planLetter(s.name);
+    if (!letter || s.bedrooms == null || s.bathrooms == null) continue;
+    const fits = pool.filter((p) => !p.used && unitTag(p.u.name) === letter && Number(p.u.bedrooms) === Number(s.bedrooms) && Number(p.u.bathrooms) === Number(s.bathrooms));
+    if (fits.length === 1) {
+      fits[0].used = true;
+      byName.set(s, fits[0].u);
+    }
+  }
   // Then a name that is the other plus the address, when one unit only fits.
   const sameLayout = (p, s) => (s.bedrooms == null || Number(p.u.bedrooms) === Number(s.bedrooms)) && (s.bathrooms == null || Number(p.u.bathrooms) === Number(s.bathrooms));
   for (const s of snapUnits) {
@@ -105,6 +138,11 @@ export function matchUnits(snapUnits, dbUnits, { place = "" } = {}) {
     }
     // Pinned to a unit that is no longer on the listing: nothing to do.
     if (s.pinnedUnitId) continue;
+    // A lettered plan its letter matched to no unit is never paired by layout or size.
+    if (planLetter(s.name)) {
+      pairs.push({ snap: s, db: null });
+      continue;
+    }
     const sName = norm(s.name);
     let hit = null;
     if (s.bedrooms != null && s.bathrooms != null) {
