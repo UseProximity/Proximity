@@ -64,14 +64,14 @@ export default async function WashuLandingPage({ params }) {
             </Link>
             <span className="mx-2">/</span>
             <Link href="/washu" className="hover:text-gray-900">
-              WashU Off-Campus Housing
+              Off-Campus Housing Near WashU
             </Link>
             <span className="mx-2">/</span>
             <span className="text-gray-900">{page.h1}</span>
           </nav>
 
           <span className="inline-block rounded-full bg-red-50 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-red-600 mb-4">
-            WashU Housing
+            Off-Campus Housing
           </span>
           <h1 className="text-4xl md:text-5xl font-black tracking-tight mb-6">
             {page.h1}
@@ -170,7 +170,7 @@ export default async function WashuLandingPage({ params }) {
         <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-red-600 to-rose-700 px-8 py-12 text-center mb-10">
           <div className="absolute -top-16 -right-16 h-64 w-64 rounded-full bg-white/10 blur-2xl" />
           <h2 className="relative text-3xl md:text-4xl font-black text-white mb-3">
-            Your perfect WashU housing, found for you.
+            Your perfect student housing, found for you.
           </h2>
           <p className="relative text-red-50 mb-7 max-w-xl mx-auto leading-relaxed">
             Answer a few quick questions and our housing agent finds the

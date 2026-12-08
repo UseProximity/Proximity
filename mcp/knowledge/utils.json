@@ -1,7 +1,7 @@
 {
   "_description": "All files in src/lib and src/utils: path + first line of their file header comment.",
-  "_generated": "2026-11-28T22:47:54.628Z",
-  "count": 387,
+  "_generated": "2026-12-04T18:06:02.718Z",
+  "count": 389,
   "utils": [
     {
       "file": "src/lib/admin/adminDb.js",
@@ -892,6 +892,14 @@
       "description": "Who went to apply (listing_applications), server side."
     },
     {
+      "file": "src/lib/listings/browseNarrow.js",
+      "description": "The search a listing was opened from, carried into its lease list (Wyatt,"
+    },
+    {
+      "file": "src/lib/listings/compressVideo.js",
+      "description": "Compress a listing video in the landlord's browser before it uploads"
+    },
+    {
       "file": "src/lib/listings/getListing.js",
       "description": "Shared single-listing fetch, extracted from the GET handler of"
     },
@@ -916,12 +924,20 @@
       "description": "The account columns behind a student's saved sizes and lease lengths."
     },
     {
+      "file": "src/lib/listings/leaseSummary.js",
+      "description": "What a landlord offers here, in words (Wyatt, 2026-12-02). Contact is one"
+    },
+    {
       "file": "src/lib/listings/listingLink.js",
       "description": "Where a tap on a listing card goes. Below 768px the popup is too tight, so a"
     },
     {
       "file": "src/lib/listings/listingSelect.js",
       "description": "The listing shape every non-browse surface reads (matchmaking, saved/contacted"
+    },
+    {
+      "file": "src/lib/listings/listingVideo.js",
+      "description": "A listing's one video (listings.video_url): what kind it is and how to play"
     },
     {
       "file": "src/lib/listings/lookupRateLimit.js",
@@ -1065,15 +1081,7 @@
     },
     {
       "file": "src/lib/matchmaking/anonymousSessions.js",
-      "description": "Matchmaking before login. Everything the chat route needs to run the Proxy"
-    },
-    {
-      "file": "src/lib/matchmaking/chatOrchestrator.js",
-      "description": "No description. Add a top-of-file comment."
-    },
-    {
-      "file": "src/lib/matchmaking/contactNote.js",
-      "description": "No description. Add a top-of-file comment."
+      "description": "Find Your Place before login: what its routes need for a visitor who has no"
     },
     {
       "file": "src/lib/matchmaking/listingConstraints.js",
@@ -1082,10 +1090,6 @@
     {
       "file": "src/lib/matchmaking/listingFilter.js",
       "description": "——— Coherent unit offers ————————————————————————————————————————————————"
-    },
-    {
-      "file": "src/lib/matchmaking/narrowing.js",
-      "description": "No description. Add a top-of-file comment."
     },
     {
       "file": "src/lib/matchmaking/questionEngine.js",
@@ -1097,11 +1101,7 @@
     },
     {
       "file": "src/lib/matchmaking/saturation.js",
-      "description": "Demand signal shared by matchmaking ranking and suggested listings. Split out"
-    },
-    {
-      "file": "src/lib/matchmaking/tradeoffTriage.js",
-      "description": "No description. Add a top-of-file comment."
+      "description": "Demand signal for suggested listings and the matchmaking dev tools. Its own"
     },
     {
       "file": "src/lib/outreach.js",
@@ -1404,10 +1404,6 @@
       "description": "Classify a source URL's host as the landlord's own site or a third-party portal."
     },
     {
-      "file": "src/lib/sourceSync/givenSiteRules.js",
-      "description": "The pure rules behind givenSites.js: which pages and files a sync may"
-    },
-    {
       "file": "src/lib/sourceSync/givenSites.js",
       "description": "The pages a listing may be synced from (Wyatt, 2026-11-07)."
     },
@@ -1422,6 +1418,18 @@
     {
       "file": "src/lib/streetview.js",
       "description": "Google Street View Static API helper."
+    },
+    {
+      "file": "src/lib/studentCheckin/content.js",
+      "description": "Student check-in email: who qualifies and what they get (Ben, 2026-12-03)."
+    },
+    {
+      "file": "src/lib/studentCheckin/health.js",
+      "description": "Daily health check for the student check-in email"
+    },
+    {
+      "file": "src/lib/studentCheckin/run.js",
+      "description": "The daily student check-in send (/api/cron/student-checkin). Who qualifies"
     },
     {
       "file": "src/lib/supabase.js",

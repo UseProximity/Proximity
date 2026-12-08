@@ -10,7 +10,7 @@ import RelatedArticlesMobile from "@/components/guides/RelatedArticlesMobile";
 import ScrollToTop from "@/components/guides/ScrollToTop";
 
 export const metadata = {
-  title: "WashU Off-Campus Housing: A Parent's Guide",
+  title: "Off-Campus Housing Near WashU: A Parent's Guide",
   description:
     "Thinking about off-campus housing near WashU? Compare dorms and apartments, understand costs, and learn what every family should know before signing a lease.",
 };

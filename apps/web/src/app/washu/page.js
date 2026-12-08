@@ -11,12 +11,12 @@ const SITE_URL = "https://useproximity.org";
 
 export const metadata = {
   title:
-    "WashU Off-Campus Housing: Apartments, Rents & Student Reviews | Proximity",
+    "Off-Campus Housing Near WashU: Apartments, Rents & Student Reviews | Proximity",
   description:
-    "The WashU (WUSTL) off-campus housing hub: apartments by neighborhood, bedroom count, and budget, with walk times and honest reviews from WashU students.",
+    "An independent guide to off-campus housing near WashU (WUSTL): apartments by neighborhood, bedroom count, and budget, with walk times and honest reviews from WashU students.",
   alternates: { canonical: "/washu" },
   openGraph: {
-    title: "WashU Off-Campus Housing | Proximity",
+    title: "Off-Campus Housing Near WashU | Proximity",
     description:
       "Apartments near WashU (WUSTL) by neighborhood, bedroom count, and budget, with walk times and honest student reviews.",
     url: "/washu",
@@ -64,7 +64,7 @@ export default async function WashuHubPage() {
           {
             "@type": "ListItem",
             position: 2,
-            name: "WashU Off-Campus Housing",
+            name: "Off-Campus Housing Near WashU",
             item: `${SITE_URL}/washu`,
           },
         ],
@@ -72,7 +72,7 @@ export default async function WashuHubPage() {
       {
         "@type": "CollectionPage",
         "@id": `${SITE_URL}/washu`,
-        name: "WashU Off-Campus Housing",
+        name: "Off-Campus Housing Near WashU",
         description: metadata.description,
         url: `${SITE_URL}/washu`,
       },
@@ -99,8 +99,11 @@ export default async function WashuHubPage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <p className="text-sm text-gray-500 mb-3">
+          Proximity is independent and not affiliated with Washington University in St. Louis.
+        </p>
         <h1 className="text-4xl md:text-5xl font-black tracking-tight mb-5">
-          WashU off-campus housing
+          Off-campus housing near WashU
         </h1>
         <p className="text-lg text-gray-800 leading-relaxed max-w-3xl mb-8 font-medium">
           {content.directAnswer}
@@ -194,7 +197,7 @@ export default async function WashuHubPage() {
         <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-red-600 to-rose-700 px-8 py-12 text-center mb-10">
           <div className="absolute -top-16 -right-16 h-64 w-64 rounded-full bg-white/10 blur-2xl" />
           <h2 className="relative text-3xl md:text-4xl font-black text-white mb-3">
-            Your perfect WashU housing, found for you.
+            Your perfect student housing, found for you.
           </h2>
           <p className="relative text-red-50 mb-7 max-w-xl mx-auto leading-relaxed">
             Answer a few quick questions and our housing agent finds the

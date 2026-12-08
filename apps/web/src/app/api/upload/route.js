@@ -10,7 +10,7 @@ import {
 } from "@/lib/listings/ownership";
 import { insertBatchAsUser } from "@/lib/supabaseWithUser";
 import { isProdData } from "@/lib/appEnv";
-import { imageUrlsInUse, isIssuedUploadUrl } from "@/lib/listings/imageRefs";
+import { addressToFolderSlug, imageUrlsInUse, isIssuedUploadUrl, safeUploadName } from "@/lib/listings/imageRefs";
 import { hasDbRole } from "@/lib/userRole";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -46,9 +46,6 @@ function getPublicBase(db) {
     : process.env.R2_PUBLIC_BASE_URL;
 }
 
-// "1173 Moorlands Dr, St. Louis, MO 63117" → "1173-moorlands"
-// Takes the first two whitespace-tokens from the street part (before first comma),
-// lowercases them, strips non-alphanumeric chars, joins with a dash.
 /*
  * Resolve whether the caller may add photos here, and which unit (if any) to tag
  * the new photos with.
@@ -128,16 +125,6 @@ async function fileIntoGallery({ listingId, scope, urls, userId }) {
   }
 }
 
-function addressToFolderSlug(address) {
-  const street = (address || "").split(",")[0].trim();
-  const tokens = street.toLowerCase().split(/\s+/).filter(Boolean);
-  return tokens
-    .slice(0, 2)
-    .map((t) => t.replace(/[^a-z0-9]/g, ""))
-    .filter(Boolean)
-    .join("-");
-}
-
 export async function PATCH(req) {
   try {
     const requestUser = await getRequestUser(req);
@@ -201,8 +188,7 @@ export async function PATCH(req) {
         if (!file || typeof file.arrayBuffer !== "function") return null;
         const bytes = await file.arrayBuffer();
         const buffer = Buffer.from(bytes);
-        const safeName = (file.name || "upload").replace(/\s+/g, "-");
-        const key = `${folder}/${crypto.randomUUID()}-${safeName}`;
+        const key = `${folder}/${crypto.randomUUID()}-${safeUploadName(file.name)}`;
         await r2.send(
           new PutObjectCommand({
             Bucket: bucket,
@@ -236,7 +222,9 @@ export async function PATCH(req) {
 }
 
 // POST /api/upload — returns presigned PUT URLs for direct browser-to-R2 upload
-// Body: { listingId, db?, files: [{ name, type }] }
+// Body: { listingId, db?, kind?, files: [{ name, type }] }
+// kind "video" files the upload under <folder>/video/, the only place the
+// listing video route takes a file from, and which no photo route accepts.
 export async function POST(req) {
   try {
     const requestUser = await getRequestUser(req);
@@ -244,7 +232,7 @@ export async function POST(req) {
       return Response.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const { listingId, unitId = null, db: requestedDb, files } = await req.json();
+    const { listingId, unitId = null, db: requestedDb, files, kind = null } = await req.json();
     const db = await allowedDb(requestUser, requestedDb);
 
     if (!listingId || !isValidId(listingId)) {
@@ -275,8 +263,8 @@ export async function POST(req) {
 
     const presigned = await Promise.all(
       files.map(async ({ name, type }) => {
-        const safeName = (name || "upload").replace(/\s+/g, "-");
-        const key = `${folder}/${crypto.randomUUID()}-${safeName}`;
+        const sub = kind === "video" ? "video/" : "";
+        const key = `${folder}/${sub}${crypto.randomUUID()}-${safeUploadName(name)}`;
         const command = new PutObjectCommand({ Bucket: bucket, Key: key, ContentType: type });
         const uploadUrl = await getSignedUrl(r2, command, { expiresIn: 300 });
         const publicUrl = `${publicBase}/${key}`;

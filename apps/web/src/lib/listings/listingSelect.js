@@ -17,7 +17,7 @@ export const LISTING_SELECT = `
   id, title, address, longitude, latitude, description,
   lease_type, contact_email, contact_phone, contact_name,
   lease_structure, lease_availability, furnished, move_in_date, sublease_friendly,
-  twenty_one_plus, unavailable, created_at, published_at,
+  twenty_one_plus, unavailable, created_at, published_at, video_url, video_loop_url,
   home_types!home_type_id(label),
   listing_units!listing_id(id, bedrooms, bathrooms, area, deleted_at, published_at,
     name, sort_order, floor_plan_image_url,

@@ -32,7 +32,7 @@ const FYP_EVENT_TYPES = [...CLIENT_EVENTS, ...SERVER_EVENTS].map((name) => `${EV
 
 /*
  * Find Your Place: the three-page flow (basics, then anything else in their own
- * words, then the top four matches) that replaced the Proxy chat on the web on
+ * words, then the top four matches) that replaced the matchmaking chat on
  * 2026-11-15. Shared with partners on the sandbox, so everything here is a
  * total, a share or a trend: never a name, a typed message or a listing.
  *
@@ -41,7 +41,7 @@ const FYP_EVENT_TYPES = [...CLIENT_EVENTS, ...SERVER_EVENTS].map((name) => `${EV
  * (`_fyp.runs` counts the searches), and Start over makes a new one. The row is
  * written when matches are found, so a student who leaves on page 1 or 2 has
  * no row: those drop-offs come from Google Analytics. Rows without _fyp are the
- * Proxy chat, which the mobile app still uses; they get their own small block.
+ * retired matchmaking chat's (removed 2026-11-17); they get their own small block.
  *
  * The moments that leave no row (leaving a page, a failed search, the homepage
  * popup) are recorded in our own `events` table as fyp_* rows
@@ -591,12 +591,12 @@ export default async function loadMatchmaking(period) {
       });
     }),
 
-    safeBlock("Proxy chat (mobile app)", () => {
+    safeBlock("Matchmaking chat (retired)", () => {
       const started = periodTotals(period, chats);
       const done = periodTotals(period, chats.filter((s) => s.status === COMPLETED));
-      return block("Proxy chat (mobile app)", {
+      return block("Matchmaking chat (retired)", {
         description:
-          "The older chat that Find Your Place replaced on the web. The mobile app still uses it, and chats from before the switch are counted here too.",
+          "The older chat that Find Your Place replaced. It was removed on 2026-11-17; its chats are still counted here.",
         tiles: [
           { label: "Chats started", ...started },
           { label: "Chats that reached recommendations", ...done },

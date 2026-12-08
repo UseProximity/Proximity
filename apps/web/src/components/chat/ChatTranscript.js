@@ -394,6 +394,12 @@ export default function ChatTranscript({
               ) : null}
             </div>
           )}
+          {/* Which lease this chat is about (Wyatt, 2026-12-02). */}
+          {thread?.leaseSummary && (
+            <p className="text-xs text-gray-500 truncate" title={thread.leaseSummary}>
+              {thread.leaseSummary}
+            </p>
+          )}
         </div>
         {headerActions}
       </div>

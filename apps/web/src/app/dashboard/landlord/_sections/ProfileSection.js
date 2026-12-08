@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { calcAge } from "@/utils/listingFormatters";
 import DeleteAccountButton from "@/components/account/DeleteAccountButton";
+import ChangePasswordCard from "@/components/account/ChangePasswordCard";
 
 export default function ProfileSection({
   user,
@@ -297,6 +298,8 @@ export default function ProfileSection({
         </div>
       </div>
     </div>
+    {/* Same audience as Delete: both act on the signed-in account. */}
+    {canDeleteAccount && <ChangePasswordCard email={user.email} className="mb-8" />}
     {canDeleteAccount && <DeleteAccountButton variant="card-wide" className="mb-8" />}
     </>
   );

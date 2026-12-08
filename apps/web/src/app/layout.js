@@ -35,7 +35,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
   metadataBase: new URL("https://useproximity.org"),
-  title: "WashU Off-Campus Housing & Honest Peer Reviews | Proximity",
+  title: "Off-Campus Housing Near WashU & Honest Peer Reviews | Proximity",
   description:
     "Find your off-campus apartment near WashU with honest peer reviews, verified listings, and free personalized matchmaking — built by students, for students.",
   // "./" resolves against each route, giving every page a self-canonical
@@ -48,7 +48,7 @@ export const metadata = {
   ...(indexingEnabled() ? {} : { robots: { index: false, follow: false } }),
   openGraph: {
     siteName: "Proximity",
-    title: "WashU Off-Campus Housing & Honest Peer Reviews | Proximity",
+    title: "Off-Campus Housing Near WashU & Honest Peer Reviews | Proximity",
     description:
       "Find your off-campus apartment near WashU with honest peer reviews, verified listings, and free personalized matchmaking — built by students, for students.",
     url: "https://useproximity.org/",

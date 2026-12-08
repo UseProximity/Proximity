@@ -18,6 +18,7 @@ import FiltersPanel from "@/components/listings/FiltersPanel";
 import ComparePanel from "@/components/listings/ComparePanel";
 
 import { setListingSource } from "@/utils/analytics";
+import { encodeLeaseFilters } from "@/lib/listings/browseNarrow";
 
 const MapView = dynamic(() => import("@/components/listings/MapView"), {
   ssr: false,
@@ -293,6 +294,14 @@ export default function AvailableListings({
      */
     if (listing.matchedUnitId) params.set("unit", listing.matchedUnitId);
     else params.delete("unit");
+    /*
+     * The search's lease filters, so the panel lists only the leases that
+     * passed them (lib/listings/browseNarrow.js, Wyatt 2026-12-02). In the URL
+     * for the same reasons as the unit.
+     */
+    const lf = listing.matchedUnitId ? encodeLeaseFilters(filters) : null;
+    if (lf) params.set("lf", lf);
+    else params.delete("lf");
     router.push(`/browse?${params.toString()}`);
     // Fetch full detail (unit_leases for rent, review bodies, IDs for voting)
     loadDetail(String(listing._id));
@@ -304,6 +313,7 @@ export default function AvailableListings({
     const params = new URLSearchParams(searchParams.toString());
     params.delete("panel");
     params.delete("unit");
+    params.delete("lf");
     const qs = params.toString();
     router[replace ? "replace" : "push"](`/browse${qs ? `?${qs}` : ""}`);
   };

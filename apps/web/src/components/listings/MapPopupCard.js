@@ -40,7 +40,7 @@ export function WalkScale({ minutes, label, onPhoto = false }) {
   );
 }
 
-export function ListingCard({ listing, session, onCardClick, isSelected = false, inCompare = false, compact = false }) {
+export function ListingCard({ listing, session, onCardClick, isSelected = false, inCompare = false }) {
   const [imageLoaded, setImageLoaded] = useState(false);
   const imgWrapperRef = useRef(null);
   const imageUrl = listing.images?.[0];
@@ -172,8 +172,7 @@ export function ListingCard({ listing, session, onCardClick, isSelected = false,
           </div>
         )}
         {imageCount > 1 && !listing.unavailable && (
-          // In the compact (matchmaking row) variant, hide on desktop where the card is small.
-          <div className={`absolute bottom-1.5 right-2 bg-black/30 text-white text-[10px] leading-none font-medium px-2 py-1 rounded-full ${compact ? "md:hidden" : ""}`}>
+          <div className="absolute bottom-1.5 right-2 bg-black/30 text-white text-[10px] leading-none font-medium px-2 py-1 rounded-full">
             See all {imageCount} photos
           </div>
         )}
@@ -181,16 +180,16 @@ export function ListingCard({ listing, session, onCardClick, isSelected = false,
       <div className="p-3 bg-[#fafafa] flex flex-col flex-1">
         <div className="flex items-start justify-between gap-2 min-w-0">
           <div className="min-w-0 flex-1">
-            <h3 className={`font-bold text-gray-900 leading-snug truncate ${compact ? "text-sm md:text-xs" : "text-sm"}`}>
+            <h3 className="font-bold text-gray-900 leading-snug truncate text-sm">
               {title}
             </h3>
-            {cityStateZip && !compact && (
+            {cityStateZip && (
               <p className="text-xs text-gray-500 font-normal mt-0.5 truncate">
                 {cityStateZip}
               </p>
             )}
           </div>
-          <span className={`font-bold whitespace-nowrap flex-shrink-0 ${compact ? "text-sm md:text-xs" : "text-sm"} ${listing.unavailable ? "text-gray-400" : "text-[#3C4142]"}`}>
+          <span className={`font-bold whitespace-nowrap flex-shrink-0 text-sm ${listing.unavailable ? "text-gray-400" : "text-[#3C4142]"}`}>
             {getRentRangeLabel(listing.unitTypes)}
             {getRentRangeLabel(listing.unitTypes) !== "Contact for Pricing" && (
               <span className="text-xs font-normal">/mo</span>
@@ -222,11 +221,9 @@ export function ListingCard({ listing, session, onCardClick, isSelected = false,
         })()}
       </div>
       <div className={`absolute bottom-0 left-0 h-0.5 bg-red-600 transition-[width] duration-300 group-hover:w-full ${isSelected ? "w-full" : "w-0"}`} />
-      {!compact && (
-        <div className="absolute top-3 right-3 z-[2]">
-          <HeartIcon listingId={listing._id} />
-        </div>
-      )}
+      <div className="absolute top-3 right-3 z-[2]">
+        <HeartIcon listingId={listing._id} />
+      </div>
     </div>
   );
 }

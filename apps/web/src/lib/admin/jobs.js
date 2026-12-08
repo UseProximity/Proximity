@@ -35,6 +35,8 @@ const JOBS = {
   "agent-sync": { does: "Queues the daily website sync for every listing that is due.", trace: ["listing_source_monitors", "last_checked_at", "last page checked"], every: 2 },
   "agent-digest": { does: "Emails the team the daily agents digest.", trace: ["sent_emails", "created_at", "last digest email", (q) => q.eq("kind", "agent_digest")], every: 2 },
   "agent-knowledge": { does: "Queues the Monday read of every listing's website into what Proxy knows; each hourly run picks up listings not read yet this week.", trace: ["listing_import_jobs", "finished_at", "last website read", (q) => q.contains("target", { knowledge: true })], every: 7 },
+  "student-checkin": { does: "Emails students who went quiet 14 to 60 days ago, once ever, asking where their housing search stands.", trace: ["student_checkin_runs", "started_at", "last run", (q) => q.eq("kind", "send")], every: 1 },
+  "student-checkin-health": { does: "Checks the student check-in email for failed runs, failed sends and bounces, and emails info@ if something is wrong.", trace: ["student_checkin_runs", "started_at", "last run", (q) => q.eq("kind", "health")], every: 1 },
 };
 
 // "0 14 * * 1" -> "Mondays at 2:00 PM UTC". Covers the shapes vercel.json uses.

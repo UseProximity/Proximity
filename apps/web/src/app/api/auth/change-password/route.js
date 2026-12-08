@@ -3,6 +3,45 @@ import { NextResponse } from "next/server";
 import supabase from "@/lib/supabase";
 import { getRequestUser } from "@/lib/getRequestUser";
 
+/**
+ * @auth user
+ * Whether the signed-in account has a password to change, and whether it is a
+ * Google or Apple account. With no password, the web settings card offers to set
+ * one (POST /api/auth/set-password) and only names Google or Apple when one of
+ * those flags is set: importer-created and invited accounts have neither.
+ */
+export async function GET(req) {
+  try {
+    const user = await getRequestUser(req);
+    if (!user?.id) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    const { data, error } = await supabase
+      .from("users")
+      .select("password_hash, google_account, apple_account")
+      .eq("id", user.id)
+      .single();
+
+    if (error || !data) {
+      return NextResponse.json({ error: "User not found" }, { status: 404 });
+    }
+
+    return NextResponse.json({
+      hasPassword: !!data.password_hash,
+      oauth: !!(data.google_account || data.apple_account),
+    });
+  } catch (err) {
+    console.error("Change password status error:", err);
+    return NextResponse.json({ error: "Failed to load password status" }, { status: 500 });
+  }
+}
+
+/**
+ * @auth user
+ * Change the signed-in account's password. Used by the web account settings
+ * card and the mobile app's Change password screen.
+ */
 export async function POST(req) {
   try {
     const user = await getRequestUser(req);
@@ -69,9 +108,8 @@ export async function POST(req) {
       );
     }
 
-    // Hash new password
-    const salt = await bcrypt.genSalt(10);
-    const newPasswordHash = await bcrypt.hash(newPassword, salt);
+    // Same cost as sign-up and the reset flow.
+    const newPasswordHash = await bcrypt.hash(newPassword, 12);
 
     // Update password in database
     const { error: updateError } = await supabase

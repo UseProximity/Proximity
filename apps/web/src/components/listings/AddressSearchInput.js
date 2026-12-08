@@ -53,12 +53,29 @@ function campusFirst(features, center) {
   return [...near, ...far];
 }
 
+/**
+ * Mapbox suggestions for `query`, campus-first, untrimmed (up to FETCH_LIMIT).
+ * Also used by forms that check a typed address against the list without
+ * showing it (the signer's mailing address).
+ */
+export async function searchAddresses(query, center) {
+  const token = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
+  const res = await fetch(
+    `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(query)}.json?access_token=${token}&autocomplete=true&country=us&proximity=${center.longitude},${center.latitude}&types=address,poi&limit=${FETCH_LIMIT}`
+  );
+  const data = await res.json();
+  return campusFirst(data.features || [], center);
+}
+
 const AddressSearchInput = forwardRef(function AddressSearchInput(
   {
     value,
     onChange,
     onSelectSuggestion,
     onKeyDown,
+    onBlur,
+    // True when the value is already settled (a caller confirmed it): no search for it.
+    confirmed = false,
     placeholder,
     className,
     type = "text",
@@ -75,6 +92,8 @@ const AddressSearchInput = forwardRef(function AddressSearchInput(
   // The value a picked suggestion put in the box: no new search for it, so the
   // list does not open again over the choice just made.
   const pickedRef = useRef(null);
+  // Focus moved from the box to another field (see onBlur).
+  const leftRef = useRef(false);
 
   const center =
     near && near.latitude != null && near.longitude != null
@@ -87,30 +106,26 @@ const AddressSearchInput = forwardRef(function AddressSearchInput(
     clearTimeout(timerRef.current);
     if (pickedRef.current !== null && value === pickedRef.current) return;
     pickedRef.current = null;
-    if (!value || value.length < 2) {
+    if (!value || value.length < 2 || confirmed) {
       setSuggestions([]);
       setOpen(false);
       return;
     }
     timerRef.current = setTimeout(async () => {
       try {
-        const token = process.env.NEXT_PUBLIC_MAPBOX_TOKEN;
-        const res = await fetch(
-          `https://api.mapbox.com/geocoding/v5/mapbox.places/${encodeURIComponent(value)}.json?access_token=${token}&autocomplete=true&country=us&proximity=${centerLng},${centerLat}&types=address,poi&limit=${FETCH_LIMIT}`
-        );
-        const data = await res.json();
-        const feats = campusFirst(data.features || [], {
-          latitude: centerLat,
-          longitude: centerLng,
-        }).slice(0, SHOWN_LIMIT);
+        const feats = (
+          await searchAddresses(value, { latitude: centerLat, longitude: centerLng })
+        ).slice(0, SHOWN_LIMIT);
         setSuggestions(feats);
-        setOpen(feats.length > 0);
+        // A search that lands after the landlord moved to another field does not
+        // reopen the list.
+        setOpen(feats.length > 0 && !leftRef.current);
       } catch {
         setSuggestions([]);
       }
     }, 300);
     return () => clearTimeout(timerRef.current);
-  }, [value, centerLat, centerLng]);
+  }, [value, centerLat, centerLng, confirmed]);
 
   // Close on outside click
   useEffect(() => {
@@ -142,6 +157,21 @@ const AddressSearchInput = forwardRef(function AddressSearchInput(
         value={value}
         onChange={onChange}
         onKeyDown={handleKeyDown}
+        // Moving to another field (Tab, or tapping the next box) closes the list.
+        // A blur with nowhere to go keeps it: iOS blurs the box when the keyboard is
+        // hidden, and the list is what the student wants to tap. A click elsewhere
+        // on the page still closes it (the mousedown listener above). Picking a
+        // suggestion does not blur the box: its mousedown is prevented.
+        onFocus={() => {
+          leftRef.current = false;
+        }}
+        onBlur={(e) => {
+          if (e.relatedTarget && !wrapperRef.current?.contains(e.relatedTarget)) {
+            leftRef.current = true;
+            setOpen(false);
+          }
+          onBlur?.(e);
+        }}
         placeholder={placeholder}
         className={className}
         autoComplete="off"
@@ -152,6 +182,8 @@ const AddressSearchInput = forwardRef(function AddressSearchInput(
             <button
               key={f.id}
               type="button"
+              // Out of the Tab order, so Tab leaves the box for the next field.
+              tabIndex={-1}
               onMouseDown={(e) => { e.preventDefault(); handleSelect(f); }}
               className="w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors border-b border-gray-50 last:border-0"
             >

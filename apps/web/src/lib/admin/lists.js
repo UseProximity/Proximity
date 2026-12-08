@@ -397,7 +397,7 @@ export const LISTS = {
   // ── Student activity ──────────────────────────────────────────────────────
   "matchmaking-sessions": {
     title: "Find Your Place searches",
-    note: "Each Find Your Place search (saved once matches are found), plus the mobile app's Proxy chats, which share the table until the app moves to Find Your Place.",
+    note: "Each Find Your Place search (saved once matches are found), plus the retired matchmaking chat's rows (removed 2026-11-17), which share the table.",
     columns: [["when", "Last active"], ["who", "Who"], ["kind", "Kind"], ["status", "Got to"], ["started", "Started"]],
     async load(db) {
       // `fyp` is the Find Your Place marker, present (if emptied, once a
@@ -408,7 +408,7 @@ export const LISTS = {
       const chatStatus = { recommendations_ready: "Got recommendations", swiping: "Swiping", in_progress: "In progress", abandoned: "Abandoned" };
       const isSearch = (r) => r.fyp != null;
       return {
-        filters: [{ key: "search", label: "Find Your Place" }, { key: "chat", label: "Proxy chat (mobile)" }],
+        filters: [{ key: "search", label: "Find Your Place" }, { key: "chat", label: "Matchmaking chat (retired)" }],
         rows: rows.map((r) => {
           const search = isSearch(r);
           const runs = Number(r.fyp?.runs) || 1;
@@ -418,7 +418,7 @@ export const LISTS = {
             cells: {
               when: date(r.updated_at ?? r.created_at),
               who: person(people.get(r.user_id), "Signed-out visitor"),
-              kind: search ? lines("Find Your Place", runs > 1 ? `searched ${runs} times` : null) : "Proxy chat (mobile)",
+              kind: search ? lines("Find Your Place", runs > 1 ? `searched ${runs} times` : null) : "Matchmaking chat (retired)",
               status: search ? badge("Got matches", "green") : badge(chatStatus[r.status] ?? r.status, colors[r.status]),
               started: date(r.created_at),
             },
