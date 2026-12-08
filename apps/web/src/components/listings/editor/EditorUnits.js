@@ -28,7 +28,7 @@ import toast from "react-hot-toast";
 import { publishErrorToast } from "@/components/listings/publishErrorToast";
 import { ArrowDownWideNarrow, Plus, Trash2 } from "lucide-react";
 import { availabilityLabel } from "@/utils/availability";
-import { clampCount } from "@/utils/unitCounts";
+import { clampCount, clampWholeCount } from "@/utils/unitCounts";
 import { UnitFloorPlan } from "./EditorImageRows";
 import SubleaseConsentCheckbox from "@/components/listings/SubleaseConsentCheckbox";
 import LeaseTermPicker from "@/components/listings/LeaseTermPicker";
@@ -572,7 +572,7 @@ function UnitPanel({ unit, listing, isPropertyOwner, currentUserEmail, onChanged
           <label className="block">
             <span className="text-[10px] font-medium uppercase tracking-wide text-gray-400">Beds</span>
             <input type="number" min="0" className={`mt-1 w-full ${field} ${bad("bedrooms")}`} value={draft.bedrooms}
-              onChange={(e) => set({ bedrooms: clampCount(e.target.value) })} />
+              onChange={(e) => set({ bedrooms: clampWholeCount(e.target.value) })} />
           </label>
           <label className="block">
             <span className="text-[10px] font-medium uppercase tracking-wide text-gray-400">Baths</span>

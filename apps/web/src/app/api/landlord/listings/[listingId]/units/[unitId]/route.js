@@ -6,6 +6,7 @@ import { isPropertyOwner, canAddUnitPhotos } from "@/lib/listings/ownership";
 import { cleanUnitName } from "@/utils/unitName";
 import { findUnitNamed } from "@/lib/listings/unitNames";
 import { recordDashboardSave, coreValuesBefore } from "@/lib/agents/coreWrites";
+import { isValidCount, isWholeCount } from "@/utils/unitCounts";
 
 /*
  * Edit ONE unit's physical facts.
@@ -20,10 +21,18 @@ import { recordDashboardSave, coreValuesBefore } from "@/lib/agents/coreWrites";
  *
  * @auth user
  */
+// A blank (empty or only spaces) is null, a number or numeric string is a
+// number, and anything else (true, "abc", an object) is NaN so the checks below
+// refuse it instead of Number() quietly turning true into 1 or " " into 0.
+const toCount = (v) => {
+  if (v == null || (typeof v === "string" && v.trim() === "")) return null;
+  if (typeof v !== "number" && typeof v !== "string") return NaN;
+  return Number(v);
+};
 const EDITABLE = {
-  bedrooms: (v) => (v === "" || v == null ? null : Number(v)),
-  bathrooms: (v) => (v === "" || v == null ? null : Number(v)),
-  area: (v) => (v === "" || v == null ? null : Number(v)),
+  bedrooms: toCount,
+  bathrooms: toCount,
+  area: toCount,
   name: cleanUnitName,
   floor_plan_image_url: (v) => (typeof v === "string" ? v.trim() || null : null),
 };
@@ -150,27 +159,35 @@ export async function PATCH(req, { params }) {
     );
   }
 
-  // Room counts are physical facts, so a negative is a slipped spinner click
-  // rather than an answer. listing_units carries a CHECK for the same reason;
-  // this is here so the landlord gets a sentence instead of a 500.
-  for (const column of ["bedrooms", "bathrooms", "area"]) {
-    if (patch[column] != null && patch[column] < 0) {
-      return NextResponse.json(
-        { error: "Bedrooms, bathrooms, and square footage can't be negative." },
-        { status: 400 }
-      );
-    }
-  }
-
-  // Bedrooms and bathrooms are NOT NULL on listing_units: a cleared box is a
-  // missing answer, so say so instead of letting the database turn it into a 500.
+  // Every count is checked here so the landlord gets a sentence instead of a
+  // 500. Bedrooms and bathrooms are NOT NULL on listing_units, so a cleared box
+  // is a missing answer. Square footage may be blank.
   for (const column of ["bedrooms", "bathrooms"]) {
-    if (column in patch && (patch[column] == null || Number.isNaN(patch[column]))) {
+    if (column in patch && patch[column] == null) {
       return NextResponse.json(
         { error: "A unit needs a number of bedrooms and bathrooms." },
         { status: 400 }
       );
     }
+  }
+  // Room counts are physical facts, so a negative is a slipped spinner click
+  // rather than an answer (listing_units carries a CHECK for the same reason).
+  // Infinity and non-numbers are refused too: JSON sends Infinity as null, which
+  // would clear the column or hit the NOT NULL above.
+  for (const column of ["bedrooms", "bathrooms", "area"]) {
+    if (patch[column] != null && !isValidCount(patch[column])) {
+      return NextResponse.json(
+        { error: "Bedrooms, bathrooms, and square footage must be numbers of zero or more." },
+        { status: 400 }
+      );
+    }
+  }
+  // listing_units.bedrooms is an integer column, so a 2.5 would fail in Postgres.
+  if (patch.bedrooms != null && !isWholeCount(patch.bedrooms)) {
+    return NextResponse.json(
+      { error: "Bedrooms must be a whole number." },
+      { status: 400 }
+    );
   }
 
   if (!Object.keys(patch).length) {
