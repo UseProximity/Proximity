@@ -12,7 +12,7 @@
  * shadowRows is pure; saveShadowRows writes and never throws.
  */
 
-import { TRUST, ROUGH_CAP, decide, fieldGroup, websiteFreshness } from "./score.js";
+import { TRUST, ROUGH_CAP, JEV_CONFIRMED, decide, fieldGroup, websiteFreshness } from "./score.js";
 import { sameName, stableJson } from "./match.js";
 import { sameValue } from "./learnRules.js";
 
@@ -287,7 +287,7 @@ export const PAGE_READ_SOURCES = new Set(["model", "pattern", "recipe", "portalS
  */
 export function rescoreWithJev(row, jev) {
   const inp = row._in;
-  const stored = { status: jev.status, model: jev.model ?? null, parts: jev.parts ?? [], error: jev.error ?? null };
+  const stored = { status: jev.status, model: jev.model ?? null, parts: jev.parts ?? [], error: jev.error ?? null, ...(jev.ownBlock != null ? { ownBlock: !!jev.ownBlock } : {}) };
   if (!inp) return { ...row, jev: stored };
   const pageRead = PAGE_READ_SOURCES.has(row.source);
   let readQuality = inp.claim.readQuality;
@@ -312,7 +312,27 @@ export function rescoreWithJev(row, jev) {
     if (part.soft) continue;
     readQuality = Math.min(readQuality, part.invert ? 1 - part.p : part.p);
   }
-  const claim = { ...inp.claim, readQuality, rightThing };
+  /*
+   * A model read of a rent Jev confirms (JEV_CONFIRMED or more on the exact
+   * price, and the price itself, not a starting-at one or a range), taken
+   * from the unit's own block of text, is trusted like structured data
+   * (Wyatt, 2026-12-08). A price off a plan list or a neighbour's card is
+   * not the unit's own block (jev.ownBlock, set by jevPass).
+   */
+  let trust = inp.claim.trust;
+  const rentPart = (jev.parts ?? []).find((p) => p.part === "rent");
+  const typePart = (jev.parts ?? []).find((p) => p.part === "rentType");
+  const jevConfirmed =
+    row.source === "model" &&
+    jev.status === "ok" &&
+    jev.ownBlock === true &&
+    inp.field === "rent" &&
+    rentPart?.p != null &&
+    rentPart.p >= JEV_CONFIRMED &&
+    rentType === "exact" &&
+    (!typePart || typePart.choice === "exact");
+  if (jevConfirmed) trust = Math.max(trust, TRUST.jevConfirmed);
+  const claim = { ...inp.claim, trust, readQuality, rightThing };
   let verdict = decide({ ...inp, rentType, claim }, inp.current);
   if (pageRead && jev.status !== "ok" && jev.status !== "skipped") {
     verdict = { ...verdict, apply: false, borderline: false, reason: jev.status === "no_text" ? "Jev had no page text to check this against; it waits for the next read" : "Jev could not check this read; it waits for the next read" };
@@ -321,6 +341,7 @@ export function rescoreWithJev(row, jev) {
   if (inp.blocked) verdict = { ...verdict, apply: false, borderline: false, reason: inp.blocked };
   return {
     ...row,
+    trust,
     read_quality: round(readQuality),
     right_thing: round(rightThing),
     score: round(verdict.score),

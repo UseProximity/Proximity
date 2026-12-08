@@ -78,6 +78,34 @@ export function unitWindow(pages, unit, others = []) {
 }
 
 /*
+ * Text that starts a section about other places: listing sites show their
+ * neighbours' prices under these (Lyndon on Zillow, 2026-12-08).
+ */
+const OTHER_PLACES = /\b(nearby (apartments|rentals|homes|properties)|similar (apartments|rentals|homes|properties|listings)|you may also like|other (apartments|properties) (near|nearby)|more (apartments|rentals) (near|nearby)|people also (viewed|searched))\b/i;
+
+/*
+ * Whether a unit's evidence block states this exact price as the unit's own:
+ * the block names the unit, and the price comes after the name with no
+ * other place's section ("Nearby apartments") in between. A price found only
+ * on a plan list or a neighbour's card is not the unit's own.
+ */
+export function priceInOwnBlock(text, name, rent) {
+  const t = String(text ?? "");
+  const re = nameRe(name);
+  if (!t || !re) return false;
+  const m = re.exec(t);
+  if (!m) return false;
+  const after = t.slice(m.index + m[0].length);
+  let at = -1;
+  for (const needle of rentNeedles(rent)) {
+    const i = after.search(new RegExp(`(?<![0-9,])${escapeRe(needle)}(?![0-9])`));
+    if (i >= 0 && (at < 0 || i < at)) at = i;
+  }
+  if (at < 0) return false;
+  return !OTHER_PLACES.test(after.slice(0, at));
+}
+
+/*
  * pages    [{ url, text }], main page first
  * units    the snapshot's units
  * address  the listing's address, to note whether any page states it

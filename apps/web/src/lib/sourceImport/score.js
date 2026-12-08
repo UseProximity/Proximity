@@ -32,7 +32,13 @@ export const TRUST = {
   portalSite: 0.7, // Zillow, Apartments.com
   pattern: 0.6, // the pattern parser
   haiku: 0.6, // Haiku, at import only
+  // A model read of a price Jev confirms at JEV_CONFIRMED or more, taken from
+  // the unit's own block of page text (Wyatt, 2026-12-08; proposed 11/24).
+  jevConfirmed: 0.85,
 };
+
+/* The Jev probability on the exact price that lifts a model read to TRUST.jevConfirmed. */
+export const JEV_CONFIRMED = 0.9;
 
 export const MARGIN = 0.15;
 
