@@ -13,7 +13,7 @@ import { PutObjectCommand, GetObjectCommand, DeleteObjectCommand } from "@aws-sd
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { r2 } from "@/lib/r2";
 import supabase from "@/lib/supabase";
-import { auth } from "@/auth";
+import { getRequestUser } from "@/lib/getRequestUser";
 import { isProdData } from "@/lib/appEnv";
 import { analyzeLease, Anthropic, LEASE_MODEL } from "@/lib/leaseCheck/analyzeLease";
 import { buildPropertyContext } from "@/lib/leaseCheck/propertyContext";
@@ -68,12 +68,12 @@ function countPdfPages(buffer) {
 // POST /api/lease-check — body { files: [{ name, type, size }] }
 export async function POST(req) {
   try {
-    const session = await auth();
-    if (!session?.user?.id) {
+    const user = await getRequestUser(req);
+    if (!user?.id) {
       return Response.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    if (leaseCheckRateLimited(session.user.id)) {
+    if (leaseCheckRateLimited(user.id)) {
       return Response.json(
         { error: "That's a lot of leases. Try again in an hour." },
         { status: 429 }
@@ -107,7 +107,7 @@ export async function POST(req) {
     const { data: row, error: insertError } = await supabase
       .from("lease_checks")
       .insert({
-        user_id: session.user.id,
+        user_id: user.id,
         file_name:
           files.length === 1
             ? files[0].name.slice(0, 200)
@@ -141,7 +141,7 @@ export async function POST(req) {
     );
 
     // Started is recorded for drop-off only; completed is the headline outcome.
-    await recordOutcome(req, { outcome: "lease_check_started", userId: session.user.id, userRole: session.user.role ?? null, subjectId: row.id });
+    await recordOutcome(req, { outcome: "lease_check_started", userId: user.id, userRole: user.role ?? null, subjectId: row.id });
     return Response.json({ leaseCheckId: row.id, presigned });
   } catch (error) {
     console.error("[lease-check] presign error:", error);
@@ -157,8 +157,8 @@ export async function PUT(req) {
   let claimedCheckId = null;
   let analysisSaved = false;
   try {
-    const session = await auth();
-    if (!session?.user?.id) {
+    const user = await getRequestUser(req);
+    if (!user?.id) {
       return Response.json({ error: "Unauthorized" }, { status: 401 });
     }
 
@@ -175,7 +175,7 @@ export async function PUT(req) {
       .from("lease_checks")
       .select("id, summary")
       .eq("id", leaseCheckId)
-      .eq("user_id", session.user.id)
+      .eq("user_id", user.id)
       .is("deleted_at", null)
       .maybeSingle();
     if (!check) {
@@ -205,7 +205,7 @@ export async function PUT(req) {
       .from("lease_checks")
       .update({ analysis_started_at: new Date().toISOString() })
       .eq("id", leaseCheckId)
-      .eq("user_id", session.user.id)
+      .eq("user_id", user.id)
       .is("summary", null)
       .or(`analysis_started_at.is.null,analysis_started_at.lt.${staleBefore}`)
       .select("id")
@@ -287,13 +287,13 @@ export async function PUT(req) {
         match_confidence: context.matchConfidence,
       })
       .eq("id", leaseCheckId)
-      .eq("user_id", session.user.id);
+      .eq("user_id", user.id);
     if (updateError) {
       console.error("[lease-check] persist failed:", updateError);
     }
 
     analysisSaved = !updateError;
-    await recordOutcome(req, { outcome: "lease_check_completed", userId: session.user.id, userRole: session.user.role ?? null, subjectId: leaseCheckId });
+    await recordOutcome(req, { outcome: "lease_check_completed", userId: user.id, userRole: user.role ?? null, subjectId: leaseCheckId });
     return Response.json({
       leaseCheckId,
       summary: analysis.summary,
@@ -339,17 +339,17 @@ export async function PUT(req) {
 }
 
 // GET /api/lease-check — the user's past completed checks
-export async function GET() {
+export async function GET(req) {
   try {
-    const session = await auth();
-    if (!session?.user?.id) {
+    const user = await getRequestUser(req);
+    if (!user?.id) {
       return Response.json({ error: "Unauthorized" }, { status: 401 });
     }
 
     const { data, error } = await supabase
       .from("lease_checks")
       .select("id, file_name, summary, flags, unreadable_pages, created_at")
-      .eq("user_id", session.user.id)
+      .eq("user_id", user.id)
       .is("deleted_at", null)
       .not("summary", "is", null)
       .order("created_at", { ascending: false })
