@@ -106,3 +106,17 @@ test("the Jev pass stops at the run's deadline (PR 483 review)", async () => {
   assert.equal(asked, 0);
   assert.ok(out.every((r) => !r.jev || r.jev.status !== "ok"));
 });
+
+test("a Jev threshold a person set lets a confirmed answer stop pulling read quality down", async () => {
+  const ask = fakeAsk((q) => (q.type === "predicate" ? { type: "predicate", probability: 0.82 } : { type: "choice", choice: "exact", probabilities: [{ value: "exact", probability: 0.95 }] }));
+  const [none] = await jevPass({ rows: rows(), snapshot, state, on: true, ask });
+  assert.equal(none.read_quality, 0.82);
+  const [set] = await jevPass({ rows: rows(), snapshot, state, on: true, ask, thresholds: { rent: 0.8 } });
+  assert.equal(set.read_quality, 1);
+  // A threshold for another kind changes nothing here.
+  const [other] = await jevPass({ rows: rows(), snapshot, state, on: true, ask, thresholds: { date: 0.5 } });
+  assert.equal(other.read_quality, 0.82);
+  // Under the threshold, Jev's answer counts as before.
+  const [under] = await jevPass({ rows: rows(), snapshot, state, on: true, ask, thresholds: { rent: 0.85 } });
+  assert.equal(under.read_quality, 0.82);
+});

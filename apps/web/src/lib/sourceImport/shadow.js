@@ -15,6 +15,7 @@
 import { TRUST, ROUGH_CAP, decide, fieldGroup, websiteFreshness } from "./score.js";
 import { sameName, stableJson } from "./match.js";
 import { sameValue } from "./learnRules.js";
+import { jevKindOf, PART_OF } from "./jevAccuracy.js";
 
 /* The action a change is, for its bar. */
 export function actionOf(c) {
@@ -285,7 +286,13 @@ export const PAGE_READ_SOURCES = new Set(["model", "pattern", "recipe", "portalS
  * it at ROUGH_CAP; the right-building answer scales right thing. A page-read
  * change Jev could not check waits for the next read (PRD).
  */
-export function rescoreWithJev(row, jev) {
+/*
+ *   thresholds  Jev thresholds a person set, by kind (jevThresholds.js). A
+ *               change whose answer to its kind's main question reaches its
+ *               kind's threshold counts as confirmed: Jev does not pull its
+ *               read quality down. Kinds with none keep using Jev's answer as is.
+ */
+export function rescoreWithJev(row, jev, thresholds = {}) {
   const inp = row._in;
   const stored = { status: jev.status, model: jev.model ?? null, parts: jev.parts ?? [], error: jev.error ?? null };
   if (!inp) return { ...row, jev: stored };
@@ -293,6 +300,8 @@ export function rescoreWithJev(row, jev) {
   let readQuality = inp.claim.readQuality;
   let rightThing = inp.claim.rightThing;
   let rentType = inp.rentType;
+  const kind = jevKindOf({ ...row, jev: { parts: jev.parts ?? [] } });
+  const setAt = kind && jev.model !== "code" ? thresholds?.[kind] : null;
   for (const part of jev.parts ?? []) {
     if (part.p == null) continue;
     if (part.rightThing) {
@@ -310,7 +319,9 @@ export function rescoreWithJev(row, jev) {
     }
     // A new lease's date or lengths the text does not state do not sink its price.
     if (part.soft) continue;
-    readQuality = Math.min(readQuality, part.invert ? 1 - part.p : part.p);
+    const p = part.invert ? 1 - part.p : part.p;
+    if (setAt != null && part.part === PART_OF[kind] && p >= setAt) continue;
+    readQuality = Math.min(readQuality, p);
   }
   const claim = { ...inp.claim, readQuality, rightThing };
   let verdict = decide({ ...inp, rentType, claim }, inp.current);

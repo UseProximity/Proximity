@@ -7,6 +7,7 @@ import { randomUUID } from "node:crypto";
 import supabase from "@/lib/supabase";
 import { shadowRows } from "./shadow.js";
 import { jevPass } from "./jevPass.js";
+import { jevThresholdsInForce } from "./jevThresholds.js";
 
 export const shadowScoresOn = () => String(process.env.SYNC_SHADOW_SCORES ?? "").toLowerCase() !== "false";
 
@@ -133,7 +134,7 @@ export async function saveShadowScores({ listingId, monitorId, changes, snapshot
     const [landlordEdits, { priorRuns, priorRunsSeen, priorValues }] = await Promise.all([landlordEditTimes(listingId), priorRunsFor(listingId)]);
     const scored = shadowRows({ changes, snapshot, state, learnings, landlordEdits, syncBlanks, priorRuns, priorRunsSeen, priorValues, holdReason });
     if (!scored.length) return [];
-    const full = await jevPass({ rows: scored, snapshot, state, runDeadline: jevDeadline });
+    const full = await jevPass({ rows: scored, snapshot, state, runDeadline: jevDeadline, thresholds: await jevThresholdsInForce() });
     const rows = full.map(({ _in, _i, ...r }) => ({ ...r, jev: r.jev ?? null }));
     const runId = randomUUID();
     const runAt = new Date().toISOString();
