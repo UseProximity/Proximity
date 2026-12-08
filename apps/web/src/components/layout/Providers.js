@@ -30,10 +30,10 @@ function MessagesNavigateBridge() {
   return null;
 }
 
-export default function Providers({ children, session }) {
+export default function Providers({ children, session, gaEnabled = false }) {
   return (
     <SessionProvider session={session} refetchOnWindowFocus={false}>
-      <GoogleSignupTracker />
+      <GoogleSignupTracker gaEnabled={gaEnabled} />
       <FavoritesProvider>
         <LeasePreferencesProvider>
           <MessagesProvider>

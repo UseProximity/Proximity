@@ -21,3 +21,15 @@ export function markGoogleSignupTracked(userId, storage) {
     storage?.setItem(trackedKey(userId), "1");
   } catch {}
 }
+
+/*
+ * Whether the event can actually be handed over yet. On a first page load this
+ * component's effect runs before <Analytics /> sets up window.va and before the
+ * GA init script creates window.dataLayer, and both senders silently drop an
+ * event sent too early. GA is only mounted in production (layout.js), so it is
+ * only waited for there.
+ */
+export function analyticsReady(win, gaEnabled) {
+  if (!win || typeof win.va !== "function") return false;
+  return !gaEnabled || Array.isArray(win.dataLayer);
+}

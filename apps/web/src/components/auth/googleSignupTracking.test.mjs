@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { shouldTrackGoogleSignup, markGoogleSignupTracked, trackedKey } from "./googleSignupTracking.js";
+import { shouldTrackGoogleSignup, markGoogleSignupTracked, trackedKey, analyticsReady } from "./googleSignupTracking.js";
 
 const mem = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v) }; };
 
@@ -24,4 +24,14 @@ test("still tracks when storage is unavailable", () => {
   assert.equal(shouldTrackGoogleSignup({ id: "u3", newGoogleSignup: true }, broken), true);
   assert.equal(shouldTrackGoogleSignup({ id: "u3", newGoogleSignup: true }, null), true);
   markGoogleSignupTracked("u3", broken);
+});
+
+test("waits for Vercel Analytics, and for GA only where GA is mounted", () => {
+  const va = () => {};
+  assert.equal(analyticsReady({}, false), false);
+  assert.equal(analyticsReady({ va }, false), true);
+  assert.equal(analyticsReady({ va }, true), false);
+  assert.equal(analyticsReady({ dataLayer: [] }, true), false);
+  assert.equal(analyticsReady({ va, dataLayer: [] }, true), true);
+  assert.equal(analyticsReady(undefined, false), false);
 });
