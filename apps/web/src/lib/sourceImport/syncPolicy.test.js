@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { bareCoveredPlan, churnCheck, decideSyncChange, DENY, smallPriceMove, uniformRepricing } from "./syncPolicy.js";
+import { bareCoveredPlan, churnCheck, decideSyncChange, DENY, smallPriceMove, uniformRepricing, withoutSingleBedBasis } from "./syncPolicy.js";
 
 const full = { snapshot: { unitListComplete: true } };
 const partial = { snapshot: { unitListComplete: false } };
@@ -201,4 +201,27 @@ test("a building repricing every plan by one step, read by code, is no churn", (
 test("an unnamed plan is a note, never a new unit", () => {
   const d = decide({ kind: "unit_new", unnamedPlan: true, detail: { op: "none", draft: true } });
   assert.deepEqual(d, { apply: false, reason: DENY.unnamedPlan });
+});
+
+/* 6009 Odell (Wyatt, 2026-12-08): five one-bedroom rooms flipping basis held the listing. */
+const odell = (i, extra = {}) => ({ kind: "rent_change", unitId: `b${i}`, leaseId: `l${i}`, field: "rent,rentIsPerPerson", old: { rent: 900, rentIsPerPerson: false }, new: { rent: 900, rentIsPerPerson: true }, verdict: { apply: true }, ...extra });
+const oneBeds = new Map([0, 1, 2, 3, 4].map((i) => [`b${i}`, 1]));
+
+test("a per person / whole unit switch on a one-bedroom is no churn", () => {
+  const changes = [0, 1, 2, 3].map((i) => odell(i));
+  assert.ok(churnCheck({ changes, existingLeases: 5, existingUnits: 5 }), "counts without unit beds, as before");
+  assert.equal(churnCheck({ changes, existingLeases: 5, existingUnits: 5, unitBeds: oneBeds }), null);
+});
+
+test("the same switch on a two-bedroom still counts", () => {
+  const twoBeds = new Map([0, 1, 2, 3, 4].map((i) => [`b${i}`, 2]));
+  assert.ok(churnCheck({ changes: [0, 1, 2, 3].map((i) => odell(i)), existingLeases: 5, existingUnits: 5, unitBeds: twoBeds }));
+});
+
+test("a one-bedroom switch still counts for what else it moves", () => {
+  const dated = [0, 1, 2, 3].map((i) => odell(i, { field: "rent,rentIsPerPerson,availableFrom", old: { rent: 900, rentIsPerPerson: false, availableFrom: "2027-02-01" }, new: { rent: 900, rentIsPerPerson: true, availableFrom: null } }));
+  assert.ok(churnCheck({ changes: dated, existingLeases: 5, existingUnits: 5, unitBeds: oneBeds }));
+  const repriced = [0, 1, 2, 3].map((i) => odell(i, { old: { rent: 900, rentIsPerPerson: false }, new: { rent: 1200 + i * 37, rentIsPerPerson: true } }));
+  assert.ok(churnCheck({ changes: repriced, existingLeases: 5, existingUnits: 5, unitBeds: oneBeds }));
+  assert.equal(withoutSingleBedBasis(repriced[0], oneBeds).field, "rent");
 });

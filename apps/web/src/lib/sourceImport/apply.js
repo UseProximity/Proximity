@@ -1420,7 +1420,8 @@ export async function applySnapshot({ snapshot, listingId, userId = null, mode =
     // Read by code alone (a recipe or the building's feed): a same-step
     // repricing across the building is let through (syncPolicy.uniformRepricing).
     const codeRead = !!snapshot.trace?.codeOnly;
-    churn = churnCheck({ changes, existingLeases: existing, existingUnits: state.listing_units.length, policyRun: policyRun || !!takeover, portalPriced, codeRead });
+    const unitBeds = new Map(state.listing_units.map((u) => [u.id, u.bedrooms]));
+    churn = churnCheck({ changes, existingLeases: existing, existingUnits: state.listing_units.length, policyRun: policyRun || !!takeover, portalPriced, codeRead, unitBeds });
     if (churn) holdReason = "churn_hold";
   }
 

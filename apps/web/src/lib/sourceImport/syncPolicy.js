@@ -195,8 +195,35 @@ export function uniformRepricing(moves, { codeRead = false } = {}) {
   return sameWay && (sameDollars || sameShare);
 }
 
-export function churnCheck({ changes, existingLeases, existingUnits, policyRun = true, portalPriced = false, codeRead = false }) {
-  const counted = changes.filter((c) => !c.detail?.fromUnitPage && (!policyRun || c.verdict?.apply));
+/*
+ * A switch between per person and whole unit on a home with one bedroom (or
+ * a studio) is the same price either way: one person rents the whole unit.
+ * The change is seen without that switch, so it counts toward churn only for
+ * what else it moves (6009 Odell's rooms flipped back and forth and held a
+ * five-lease listing, 11/25 and 11/27; Wyatt, 2026-12-08).
+ *   unitBeds  Map unit id -> bedrooms
+ */
+export function withoutSingleBedBasis(c, unitBeds) {
+  const unitId = c.unitId ?? c.detail?.unitId ?? null;
+  const beds = unitId != null ? unitBeds?.get?.(unitId) : undefined;
+  if (beds == null || Number(beds) > 1) return c;
+  if (c.old?.rentIsPerPerson === undefined && c.new?.rentIsPerPerson === undefined) return c;
+  const strip = (v) => {
+    if (!v || typeof v !== "object") return v;
+    const { rentIsPerPerson: _basis, ...rest } = v;
+    return rest;
+  };
+  const field = String(c.field ?? "").split(",").filter((f) => f && f !== "rentIsPerPerson").join(",");
+  const rentMoved = Number(c.old?.rent) !== Number(c.new?.rent);
+  return { ...c, field, old: strip(c.old), new: strip(c.new), basisOnly: !rentMoved };
+}
+
+export function churnCheck({ changes, existingLeases, existingUnits, policyRun = true, portalPriced = false, codeRead = false, unitBeds = null }) {
+  const counted = changes
+    .filter((c) => !c.detail?.fromUnitPage && (!policyRun || c.verdict?.apply))
+    .map((c) => (unitBeds ? withoutSingleBedBasis(c, unitBeds) : c))
+    // Nothing left but a single-bedroom basis switch with the rent unchanged.
+    .filter((c) => !(c.basisOnly && !/\b(availableFrom|unavailable|leaseTermMonths|apartments)\b/.test(c.field ?? "")));
   const goesLive = (c) => c.kind === "unit_new" && !c.detail?.draft;
   const movesRent = (c) => c.kind === "rent_change" || (c.kind === "lease_updated" && /\brent\b/.test(c.field ?? ""));
   // Prices going both up and down in one run: no move is small.
@@ -207,7 +234,11 @@ export function churnCheck({ changes, existingLeases, existingUnits, policyRun =
     ? 0
     : counted.reduce((n, c) => {
         if (goesLive(c)) return n + Math.max(1, (c.detail?.offers ?? []).length);
-        if (c.kind === "rent_change") return small(c) ? n : n + 1;
+        if (c.kind === "rent_change") {
+          // A single-bedroom basis switch with the rent unchanged: what else it moves.
+          if (c.basisOnly) return /\b(availableFrom|unavailable)\b/.test(c.field ?? "") ? n + 1 : n;
+          return small(c) ? n : n + 1;
+        }
         if (["lease_new", "lease_withdrawn", "unit_relisted"].includes(c.kind)) return n + 1;
         // Field names are the change's keys (planLeaseUpdate): rent,
         // rentIsPerPerson, leaseTermMonths, availableFrom, apartments.
