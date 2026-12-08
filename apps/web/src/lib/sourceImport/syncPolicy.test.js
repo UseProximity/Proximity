@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { bareCoveredPlan, churnCheck, decideSyncChange, DENY, smallPriceMove, uniformRepricing, withoutSingleBedBasis } from "./syncPolicy.js";
+import { bareCoveredPlan, churnCheck, decideSyncChange, DENY, smallPriceMove, uniformRepricing, withoutSingleBedBasis, heldToSettle, seenBy } from "./syncPolicy.js";
 
 const full = { snapshot: { unitListComplete: true } };
 const partial = { snapshot: { unitListComplete: false } };
@@ -224,4 +224,35 @@ test("a one-bedroom switch still counts for what else it moves", () => {
   const repriced = [0, 1, 2, 3].map((i) => odell(i, { old: { rent: 900, rentIsPerPerson: false }, new: { rent: 1200 + i * 37, rentIsPerPerson: true } }));
   assert.ok(churnCheck({ changes: repriced, existingLeases: 5, existingUnits: 5, unitBeds: oneBeds }));
   assert.equal(withoutSingleBedBasis(repriced[0], oneBeds).field, "rent");
+});
+
+/* Union at the Grove (Wyatt, 2026-12-08): held drops were cleared by reads that never saw those units. */
+const heldDrop = (name, unitId) => ({ id: name, kind: "rent_change", unit_key: `n:${name}`, field: "rent", new_value: { rent: 1165 }, detail: { churnHeld: true, unitId, leaseId: `l-${name}` } });
+const open = [heldDrop("ivas10", "u10"), heldDrop("blakes3", "u3")];
+
+test("a read that found no units clears no held change", () => {
+  assert.deepEqual(heldToSettle(open, { current: [], ...seenBy({ units: [] }, []) }), []);
+});
+
+test("a read that missed a unit leaves its held change open", () => {
+  const snap = { units: [{ key: "n:ivas10" }] };
+  const cleared = heldToSettle(open, { current: [], ...seenBy(snap, []) });
+  assert.deepEqual(cleared.map((e) => e.id), ["ivas10"]);
+});
+
+test("a read that saw the unit and still holds the same change keeps it open", () => {
+  const snap = { units: [{ key: "n:ivas10" }, { key: "n:blakes3" }] };
+  const current = [{ kind: "rent_change", unitKey: "n:ivas10", leaseId: "l-ivas10", field: "rent", new: { rent: 1165 } }];
+  assert.deepEqual(heldToSettle(open, { current, ...seenBy(snap, current) }).map((e) => e.id), ["blakes3"]);
+});
+
+test("a unit seen under a new key still counts as seen through its listing unit", () => {
+  const snap = { units: [{ key: "n:iva-s10", pinnedUnitId: "u10" }] };
+  assert.deepEqual(heldToSettle(open, { current: [], ...seenBy(snap, []) }).map((e) => e.id), ["ivas10"]);
+});
+
+test("a held change about no one unit clears only on a read that found units", () => {
+  const listingWide = [{ id: "p", kind: "property_updated", unit_key: null, field: "description", new_value: "x", detail: { churnHeld: true } }];
+  assert.equal(heldToSettle(listingWide, { current: [], ...seenBy({ units: [] }, []) }).length, 0);
+  assert.equal(heldToSettle(listingWide, { current: [], ...seenBy({ units: [{ key: "n:a" }] }, []) }).length, 1);
 });

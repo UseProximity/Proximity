@@ -24,6 +24,7 @@
 
 // A relative path, not "@/utils/unitFormat": syncPolicy.test.js runs under node --test, which does not know the alias.
 import { unitFormat } from "../../utils/unitFormat.js";
+import { stableJson } from "./match.js";
 
 export const DENY = {
   landlord: "set by the landlord, who wins",
@@ -268,4 +269,30 @@ export function bareCoveredPlan(snap, dbUnits) {
   const units = dbUnits ?? [];
   if (!units.some((u) => unitFormat(u.name) === "apartment")) return false;
   return units.some((u) => Number(u.bedrooms) === Number(snap.bedrooms) && Number(u.bathrooms) === Number(snap.bathrooms));
+}
+
+/*
+ * Held changes a later read may clear (apply.js settleHeldForTeam).
+ */
+export function heldToSettle(open, { current, seenKeys, seenUnitIds }) {
+  const keyOf = (kind, unitKey, leaseId, field, value) => `${kind}|${unitKey ?? ""}|${leaseId ?? ""}|${field ?? ""}|${stableJson(value ?? null)}`;
+  const still = new Set((current ?? []).map((c) => keyOf(c.kind, c.unitKey, c.leaseId ?? c.detail?.leaseId, c.field, c.new)));
+  return (open ?? []).filter((e) => {
+    if (still.has(keyOf(e.kind, e.unit_key, e.detail?.leaseId, e.field, e.new_value))) return false;
+    const unitId = e.detail?.unitId ?? null;
+    if (e.unit_key || unitId) return (!!e.unit_key && seenKeys.has(e.unit_key)) || (!!unitId && seenUnitIds.has(unitId));
+    // Not about one unit: only a read that found units speaks for the listing.
+    return seenKeys.size > 0;
+  });
+}
+
+/* The website units a read saw, by key, and the listing units they stand for. */
+export function seenBy(snapshot, changes) {
+  const seenKeys = new Set((snapshot?.units ?? []).map((u) => u?.key).filter(Boolean));
+  const seenUnitIds = new Set((snapshot?.units ?? []).map((u) => u?.pinnedUnitId).filter(Boolean));
+  for (const c of changes ?? []) {
+    const unitId = c.unitId ?? c.detail?.unitId;
+    if (unitId && c.unitKey && seenKeys.has(c.unitKey) && c.kind !== "lease_withdrawn") seenUnitIds.add(unitId);
+  }
+  return { seenKeys, seenUnitIds };
 }

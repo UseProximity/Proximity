@@ -34,7 +34,7 @@ import { listingUnitFormat, formatConflict } from "@/utils/unitFormat";
 import { nextUnitSortOrder } from "@/lib/listings/unitNames";
 import { copyRemoteImage, copyRemoteImages, addressSlug } from "./assets.js";
 import { judgeChange } from "./model.js";
-import { bareCoveredPlan, churnCheck, decideSyncChange, DENY } from "./syncPolicy.js";
+import { bareCoveredPlan, churnCheck, decideSyncChange, DENY, heldToSettle, seenBy } from "./syncPolicy.js";
 import { loadLearnings, saveLearnings, writtenRows } from "./learn.js";
 import { applyAliases, convertRentBasis, isSyncBlank, learnableSiteName, rentBasisFrom, renamedUnitKey, trimForLandlord } from "./learnRules.js";
 import { summarize } from "./snapshot.js";
@@ -1001,16 +1001,20 @@ const leaseWritten = (row) => Object.fromEntries(LEASE_WRITTEN.filter((k) => k i
  * longer holds: the website moved on, or this run applied them itself. They
  * are cleared, so the team never applies a price the website has dropped.
  * One the run still holds stays as the same open event (recordEvents).
+ *
+ * Only for what this read actually saw (Wyatt, 2026-12-08): a read that
+ * missed a unit says nothing about that unit's held change. Union at the
+ * Grove's ten real $125 drops were cleared twice by reads that never saw
+ * those units (a read finding 0 units on 11/27, a weekday code read on
+ * 12/7 that sees 34 of 60). A held change for a unit the read missed waits
+ * for a read that sees it, or expires (expireHeldChanges).
  */
-async function settleHeldForTeam({ listingId, current }) {
+async function settleHeldForTeam({ listingId, current, seen }) {
   const { data: open } = await supabase.from("listing_source_events").select("id, kind, unit_key, field, new_value, detail")
     .eq("listing_id", listingId).eq("status", "open").contains("detail", { churnHeld: true }).limit(500);
   if (!open?.length) return;
-  const keyOf = (kind, unitKey, leaseId, field, value) => `${kind}|${unitKey ?? ""}|${leaseId ?? ""}|${field ?? ""}|${stableJson(value ?? null)}`;
-  const still = new Set(current.map((c) => keyOf(c.kind, c.unitKey, c.leaseId ?? c.detail?.leaseId, c.field, c.new)));
   const now = new Date().toISOString();
-  for (const e of open) {
-    if (still.has(keyOf(e.kind, e.unit_key, e.detail?.leaseId, e.field, e.new_value))) continue;
+  for (const e of heldToSettle(open, { current, ...seen })) {
     await supabase.from("listing_source_events")
       .update({ status: "rejected", verdict: "rejected", verdict_at: now, detail: { ...e.detail, clearedBy: "superseded" } })
       .eq("id", e.id).eq("status", "open");
@@ -1556,7 +1560,7 @@ export async function applySnapshot({ snapshot, listingId, userId = null, mode =
     }
     await recordEvents({ monitorId, listingId, changes: applied, applied: true, status: "applied" });
     const deniedNew = await recordEvents({ monitorId, listingId, changes: denied, applied: false, status: "rejected" });
-    if (monitorId) await settleHeldForTeam({ listingId, current: held });
+    if (monitorId) await settleHeldForTeam({ listingId, current: held, seen: seenBy(snapshot, changes) });
     await recordEvents({ monitorId, listingId, changes: held, applied: false, status: "open" });
     if (holdReason && monitorId) {
       await recordEvents({ monitorId, listingId, changes: [{ kind: holdReason, field: "run", old: null, new: { changes: changes.length }, auto: false, denyReason: DENY.churn, detail: { op: "none", label } }], applied: false, status: "rejected" });
