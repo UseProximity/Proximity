@@ -122,7 +122,7 @@ function leaseFieldsDiffer(lease, synced, changed) {
  *   learnings      learn.js: synced (what the sync last wrote)
  *   landlordEdits  Map scope id ("<lease id>", "<unit id>", "property:<f>") -> ISO time of the edit
  *   syncBlanks     lease ids the sync itself left blank
- *   priorRuns      Map change key -> runs in a row it was planned before this one
+ *   priorRuns      Map streak key (streakKey) -> runs in a row it was planned before this one
  *   holdReason     today's run-level hold, if any
  * Returns rows for listing_sync_scores (no ids, no timestamps).
  */
@@ -220,7 +220,7 @@ export function shadowRows({ changes, snapshot, state, learnings, landlordEdits 
         : { by: "sync", score: TRUST.pattern, rentType: roughForRough ? rentType : "exact" };
 
     const freshness = websiteFreshness({ landlordEdited, movedSinceLandlord });
-    const readsInRow = 1 + (priorRuns.get(key) ?? 0);
+    const readsInRow = 1 + (priorRuns.get(streakKey(key)) ?? 0);
     let verdict = decide({ action, field, rentType, inferred, readsInRow, claim: { trust, readQuality, rightThing, freshness } }, current);
     // Descriptions and specials change on the weekly read only (Wyatt, 2026-11-24).
     if (c.kind === "property_updated") verdict = { ...verdict, apply: false, borderline: false, reason: "descriptions and specials change on the weekly read, not the daily sync" };
@@ -353,6 +353,21 @@ export function rescoreWithJev(row, jev) {
     borderline: !!verdict.borderline,
     jev: stored,
   };
+}
+
+/*
+ * The key a "seen N reads in a row" streak is counted on: the change key,
+ * without the website unit's key when the change names a lease. One lease's
+ * change is the same change whichever key a read gave its unit: the Sunday
+ * model read keys Union's IvaS1 "n:ivas1", the weekday code read that misses
+ * it has no unit key, and the switch reset the streak every week, so a
+ * withdrawal seen on five reads still said "seen gone on 1 read" (2026-12-08).
+ * Works on stored keys too, so the streak carries across this change.
+ */
+export function streakKey(key) {
+  const m = String(key ?? "").match(/^([^|]*)\|([^|]*)\|([^|]*)\|/);
+  if (!m || !m[3]) return key;
+  return `${m[1]}||${m[3]}|${String(key).slice(m[0].length)}`;
 }
 
 /* The same change across runs: kind, unit, lease, field and new value. */

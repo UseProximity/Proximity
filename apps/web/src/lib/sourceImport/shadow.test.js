@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { shadowRows, actionOf, changeKey, saidOtherwiseBefore, sourceOf } from "./shadow.js";
+import { shadowRows, actionOf, changeKey, saidOtherwiseBefore, sourceOf, streakKey } from "./shadow.js";
 import { TRUST } from "./score.js";
 
 const NOW = Date.parse("2026-11-24T12:00:00Z");
@@ -46,9 +46,9 @@ test("a withdrawal needs the second read in a row", () => {
   const full = { ...snapshot, unitListComplete: true };
   const [first] = shadowRows({ changes: [w], snapshot: full, state, learnings, now: NOW });
   assert.equal(first.ledger_apply, false);
-  const [partial] = shadowRows({ changes: [w], snapshot, state, learnings, priorRuns: new Map([[changeKey(w), 1]]), now: NOW });
+  const [partial] = shadowRows({ changes: [w], snapshot, state, learnings, priorRuns: new Map([[streakKey(changeKey(w)), 1]]), now: NOW });
   assert.equal(partial.ledger_apply, false); // the read did not see the whole list
-  const [second] = shadowRows({ changes: [w], snapshot: full, state, learnings, priorRuns: new Map([[changeKey(w), 1]]), now: NOW });
+  const [second] = shadowRows({ changes: [w], snapshot: full, state, learnings, priorRuns: new Map([[streakKey(changeKey(w)), 1]]), now: NOW });
   assert.equal(second.ledger_apply, true);
 });
 
@@ -114,7 +114,7 @@ test("a duplicate unit's lease is withdrawn on the second read, whatever the rea
   const w = { kind: "lease_withdrawn", unitId: "u1", leaseId: "l1", field: "unavailable", old: null, new: { unavailable: true }, verdict: { apply: false }, note: "a duplicate of 7350 Lindell Blvd. -302", detail: { duplicateOf: "u9" } };
   const [first] = shadowRows({ changes: [w], snapshot, state, learnings, now: NOW });
   assert.equal(first.ledger_apply, false);
-  const [second] = shadowRows({ changes: [w], snapshot, state, learnings, priorRuns: new Map([[changeKey(w), 1]]), now: NOW });
+  const [second] = shadowRows({ changes: [w], snapshot, state, learnings, priorRuns: new Map([[streakKey(changeKey(w)), 1]]), now: NOW });
   assert.equal(second.ledger_apply, true);
   assert.equal(second.trust, 0.9);
 });
@@ -151,4 +151,16 @@ test("Zillow and Apartments.com reads carry the listing-site trust (PR 483 revie
   assert.equal(s.source, "portalSite");
   assert.equal(s.trust, TRUST.portalSite);
   assert.equal(sourceOf({ detail: {} }, { fromModel: true }, { sourceUrl: "https://example.com", platform: "generic" }).source, "model");
+});
+
+test("a lease's change keeps its streak whichever unit key a read gave it (Union, 2026-12-08)", () => {
+  const sunday = changeKey({ kind: "lease_withdrawn", unitKey: "n:ivas1", leaseId: "l9", field: "unavailable", new: true });
+  const weekday = changeKey({ kind: "lease_withdrawn", unitKey: null, leaseId: "l9", field: "unavailable", new: true });
+  assert.notEqual(sunday, weekday);
+  assert.equal(streakKey(sunday), streakKey(weekday));
+  // No lease: the unit key is the change's identity and stays.
+  const unit = changeKey({ kind: "unit_new", unitKey: "n:tokyo", field: "unit", new: { name: "Tokyo|x" } });
+  assert.equal(streakKey(unit), unit);
+  // A new value holding "|" survives.
+  assert.ok(streakKey(changeKey({ kind: "lease_updated", unitKey: "n:a", leaseId: "l1", field: "apartments", new: { apartments: "A|B" } })).endsWith('"A|B"}'));
 });

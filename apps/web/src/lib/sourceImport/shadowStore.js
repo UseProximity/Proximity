@@ -5,7 +5,7 @@
 
 import { randomUUID } from "node:crypto";
 import supabase from "@/lib/supabase";
-import { shadowRows } from "./shadow.js";
+import { shadowRows, streakKey } from "./shadow.js";
 import { jevPass } from "./jevPass.js";
 
 export const shadowScoresOn = () => String(process.env.SYNC_SHADOW_SCORES ?? "").toLowerCase() !== "false";
@@ -76,10 +76,10 @@ async function priorRunsFor(listingId) {
       keysBy.set(r.run_id, new Set());
       runs.push(r.run_id);
     }
-    if (r.change_key !== RUN_MARKER) keysBy.get(r.run_id).add(r.change_key);
+    if (r.change_key !== RUN_MARKER) keysBy.get(r.run_id).add(streakKey(r.change_key));
   }
   const out = new Map();
-  const all = new Set((data ?? []).map((r) => r.change_key).filter((k) => k !== RUN_MARKER));
+  const all = new Set((data ?? []).filter((r) => r.change_key !== RUN_MARKER).map((r) => streakKey(r.change_key)));
   for (const key of all) {
     let n = 0;
     for (const run of runs) {
