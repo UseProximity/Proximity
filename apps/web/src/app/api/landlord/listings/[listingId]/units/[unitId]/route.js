@@ -162,6 +162,17 @@ export async function PATCH(req, { params }) {
     }
   }
 
+  // Bedrooms and bathrooms are NOT NULL on listing_units: a cleared box is a
+  // missing answer, so say so instead of letting the database turn it into a 500.
+  for (const column of ["bedrooms", "bathrooms"]) {
+    if (column in patch && (patch[column] == null || Number.isNaN(patch[column]))) {
+      return NextResponse.json(
+        { error: "A unit needs a number of bedrooms and bathrooms." },
+        { status: 400 }
+      );
+    }
+  }
+
   if (!Object.keys(patch).length) {
     return NextResponse.json({ error: "Nothing to update." }, { status: 400 });
   }
