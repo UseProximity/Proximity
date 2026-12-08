@@ -1,7 +1,7 @@
 {
   "_description": "All React components in the Proximity app. Update COMPONENT_DESCRIPTIONS in generate-knowledge.mjs when adding new components.",
-  "_generated": "2026-12-08T22:30:51.172Z",
-  "count": 242,
+  "_generated": "2026-12-09T22:31:48.314Z",
+  "count": 243,
   "components": [
     {
       "name": "ErrorReporter",
@@ -861,6 +861,11 @@
     {
       "name": "ShareButton",
       "file": "src/components/listings/ShareButton.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
+      "name": "ShowMoreListings",
+      "file": "src/components/listings/ShowMoreListings.js",
       "description": "No description. Run generate after adding a description above."
     },
     {
