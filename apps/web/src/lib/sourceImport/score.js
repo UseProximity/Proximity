@@ -179,8 +179,11 @@ export function decide(change, current = null) {
 const fmt = (n) => (Math.round(n * 100) / 100).toFixed(2);
 
 /* The part that pulled a claim down, in words. */
-function weakest(claim = {}) {
+export function weakest(claim = {}) {
   const parts = [
+    // Trust is a part too: a model read's 0.6 is often what holds it back (it
+    // once said "read quality at 0.98" while trust was 0.6, 2026-11-29).
+    ["source trust", claim.trust ?? 1],
     ["read quality", claim.readQuality ?? 1],
     ["right-thing check", claim.rightThing ?? 1],
     ["freshness", claim.freshness ?? 1],
