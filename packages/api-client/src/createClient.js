@@ -3,6 +3,7 @@ import { createDormReviewsResource } from "./resources/dormReviews.js";
 import { createTestimonialsResource } from "./resources/testimonials.js";
 import { createFindYourPlaceResource } from "./resources/findYourPlace.js";
 import { createLandlordResource } from "./resources/landlord.js";
+import { createLeaseCheckResource } from "./resources/leaseCheck.js";
 import { AuthResource } from "./resources/auth.js";
 import { UserResource } from "./resources/user.js";
 import { FavoritesResource } from "./resources/favorites.js";
@@ -47,6 +48,7 @@ class ApiClient {
     this.testimonials = createTestimonialsResource(this);
     this.findYourPlace = createFindYourPlaceResource(this);
     this.landlord = createLandlordResource(this);
+    this.leaseCheck = createLeaseCheckResource(this);
     this.auth = new AuthResource(this);
     this.user = new UserResource(this);
     this.favorites = new FavoritesResource(this);

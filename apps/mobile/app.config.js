@@ -43,13 +43,14 @@ module.exports = {
       // Adds the com.apple.developer.applesignin entitlement (iOS only).
       "expo-apple-authentication",
       ["@rnmapbox/maps", { RNMapboxMapsVersion: "11.20.1" }],
-      // Library-only picking for chat photos with no live camera capture,
-      // so camera/microphone permissions are declined rather than requested.
+      // Photo library for chat photos and Lease Check; the camera for Lease Check only
+      // (photographing a paper lease). No video, so the microphone is declined.
       [
         "expo-image-picker",
         {
-          photosPermission: "Proximity uses your photo library so you can send photos in your messages.",
-          cameraPermission: false,
+          photosPermission:
+            "Proximity uses your photo library so you can send photos in your messages and add photos of your lease to Lease Check.",
+          cameraPermission: "Proximity uses your camera so you can photograph your lease for Lease Check.",
           microphonePermission: false,
         },
       ],

@@ -13,6 +13,7 @@ import { useRouter } from "expo-router";
 import Constants from "expo-constants";
 import {
   ChevronRight,
+  FileSearch,
   FileText,
   LogOut,
   Lock,
@@ -220,6 +221,16 @@ export default function ProfileScreen() {
             />
           </View>
         </Pressable>
+
+        {/* Tools: Lease Check, for every role as on the website. */}
+        <ProfileSection title="Tools">
+          <MenuItem
+            label="Lease Check"
+            icon={FileSearch}
+            onPress={() => router.push("/lease-check")}
+            showBorder={false}
+          />
+        </ProfileSection>
 
         {/* Account Section */}
         <ProfileSection title="Account">
