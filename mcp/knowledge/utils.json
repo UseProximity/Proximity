@@ -1,7 +1,7 @@
 {
   "_description": "All files in src/lib and src/utils: path + first line of their file header comment.",
-  "_generated": "2026-12-09T22:00:38.235Z",
-  "count": 393,
+  "_generated": "2026-12-09T22:31:58.873Z",
+  "count": 395,
   "utils": [
     {
       "file": "src/lib/admin/adminDb.js",
@@ -1316,6 +1316,10 @@
       "description": "Read a landlord's website into a snapshot."
     },
     {
+      "file": "src/lib/sourceImport/readers/appfolio.js",
+      "description": "AppFolio vacancy pages, read by code (Ben, 2026-12-09)."
+    },
+    {
       "file": "src/lib/sourceImport/readers/document.js",
       "description": "Files a landlord's site links to instead of putting the numbers on the"
     },
@@ -1338,6 +1342,10 @@
     {
       "file": "src/lib/sourceImport/readers/g5.js",
       "description": "G5 (g5marketingcloud.com) inventory reader."
+    },
+    {
+      "file": "src/lib/sourceImport/readers/linkIndex.js",
+      "description": "A landlord's own list of available apartments, one link per apartment"
     },
     {
       "file": "src/lib/sourceImport/readers/portals.js",
