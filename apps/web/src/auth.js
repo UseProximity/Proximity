@@ -233,7 +233,7 @@ const config = {
 
       return true;
     },
-    async jwt({ token, user, account, trigger }) {
+    async jwt({ token, user, account, trigger, session }) {
       // Credentials sign-in: user.id is the DB id returned from authorize()
       if (account?.provider === "credentials" && user?.id) {
         const fields = await loadUserTokenFields(user.id);
@@ -321,6 +321,11 @@ const config = {
           token.role = "student";
           token.profileComplete = false;
           token.roleCheckedAt = Date.now();
+          // Google Ads / Analytics: the email form fires "Sign Up Completed" in
+          // the browser, but this account was created here, mid-redirect, where
+          // no browser code runs. Flag it so GoogleSignupTracker fires the event
+          // once the student lands back on the site, then clears the flag.
+          token.newGoogleSignup = !!newUser?.id;
         } else {
           const imageUpdate = image ? { image, google_account: true } : { google_account: true };
           const { error } = await supabase
@@ -366,6 +371,9 @@ const config = {
       // the refresh below re-read role and profile_complete from the DB now.
       if (trigger === "update") {
         token.roleCheckedAt = 0;
+        // GoogleSignupTracker reports the new-signup flag as sent. Only ever
+        // clears the flag, so an untrusted payload cannot do harm with it.
+        if (session?.googleSignupTracked) token.newGoogleSignup = false;
       }
 
       // Auto-heal stale role/profile_complete from DB.
@@ -444,6 +452,7 @@ const config = {
       session.user.role = token.role ?? "student";
       session.user.profileComplete = token.profileComplete ?? false;
       session.user.viaEmailLink = !!token.viaEmailLink;
+      session.user.newGoogleSignup = !!token.newGoogleSignup;
       return session;
     },
   },

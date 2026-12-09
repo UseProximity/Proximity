@@ -1,3 +1,5 @@
+import { queueSessionUpdate } from "@/lib/auth/sessionUpdates";
+
 /*
  * Turn the signed-in account into a landlord.
  *
@@ -8,15 +10,18 @@
  * without a sign-out.
  *
  * `update` is the function from next-auth's useSession. Resolves true if the
- * role was changed.
+ * role was changed. Queued with other session updates (sessionUpdates.js) so a
+ * concurrent one cannot land after this and restore the student role.
  */
-export async function becomeLandlord(update) {
-  const res = await fetch("/api/editProfile", {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ role: "landlord" }),
+export function becomeLandlord(update) {
+  return queueSessionUpdate(async () => {
+    const res = await fetch("/api/editProfile", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ role: "landlord" }),
+    });
+    if (!res.ok) return false;
+    await update({ role: "landlord" });
+    return true;
   });
-  if (!res.ok) return false;
-  await update({ role: "landlord" });
-  return true;
 }
