@@ -107,6 +107,20 @@ test("the Jev pass stops at the run's deadline (PR 483 review)", async () => {
   assert.ok(out.every((r) => !r.jev || r.jev.status !== "ok"));
 });
 
+test("a Jev threshold a person set lets a confirmed answer stop pulling read quality down", async () => {
+  const ask = fakeAsk((q) => (q.type === "predicate" ? { type: "predicate", probability: 0.82 } : { type: "choice", choice: "exact", probabilities: [{ value: "exact", probability: 0.95 }] }));
+  const [none] = await jevPass({ rows: rows(), snapshot, state, on: true, ask });
+  assert.equal(none.read_quality, 0.82);
+  const [set] = await jevPass({ rows: rows(), snapshot, state, on: true, ask, thresholds: { rent: 0.8 } });
+  assert.equal(set.read_quality, 1);
+  // A threshold for another kind changes nothing here.
+  const [other] = await jevPass({ rows: rows(), snapshot, state, on: true, ask, thresholds: { date: 0.5 } });
+  assert.equal(other.read_quality, 0.82);
+  // Under the threshold, Jev's answer counts as before.
+  const [under] = await jevPass({ rows: rows(), snapshot, state, on: true, ask, thresholds: { rent: 0.85 } });
+  assert.equal(under.read_quality, 0.82);
+});
+
 /*
  * Jev-confirmed trust (Wyatt, 2026-12-08). Union at the Grove 12/6: the
  * model read IvaS10 at $1,165 from its own block, Jev 0.98, exact.
@@ -174,4 +188,14 @@ test("a lone unit's starting-at price read as exact is never lifted", async () =
   const scored = shadowRows({ changes: [change], snapshot: snap, state: unionState, learnings: { synced: new Map([["lease:l10", { rent: 1290 }]]) }, now: NOW });
   const [r] = await jevPass({ rows: scored, snapshot: snap, state: unionState, on: true, ask: jevSays(0.98) });
   assert.equal(r.trust, 0.6);
+});
+
+test("the Jev-confirmed cut-off follows a rent threshold a person set, never under 0.8", async () => {
+  const snap = unionSnap();
+  const [at85] = await jevPass({ rows: unionRows(snap), snapshot: snap, state: unionState, on: true, ask: jevSays(0.86) });
+  assert.equal(at85.trust, 0.6);
+  const [set] = await jevPass({ rows: unionRows(snap), snapshot: snap, state: unionState, on: true, ask: jevSays(0.86), thresholds: { rent: 0.85 } });
+  assert.equal(set.trust, 0.85);
+  const [floor] = await jevPass({ rows: unionRows(snap), snapshot: snap, state: unionState, on: true, ask: jevSays(0.7), thresholds: { rent: 0.5 } });
+  assert.equal(floor.trust, 0.6);
 });

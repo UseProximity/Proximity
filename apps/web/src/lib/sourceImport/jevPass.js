@@ -31,7 +31,7 @@ const PAGE_ASK_CHARS = 24000;
  *                ends at its own budget or this, whichever is first, so the
  *                run keeps time to apply what it decided (PR 483 review)
  */
-export async function jevPass({ rows, snapshot, state, ask = askJev, on = jevOn(), now = Date.now(), runDeadline = null }) {
+export async function jevPass({ rows, snapshot, state, ask = askJev, on = jevOn(), now = Date.now(), runDeadline = null, thresholds = {} }) {
   if (!on) return rows;
   const deadline = Math.min(now + JEV_BUDGET_MS, runDeadline ?? Infinity);
   const ev = snapshot?.evidence ?? null;
@@ -171,7 +171,7 @@ export async function jevPass({ rows, snapshot, state, ask = askJev, on = jevOn(
     // id, not by the page's words: the answer is kept on the row, not scored.
     const tiedByFeed = ["feed", "portal", "unit_page"].includes(row.source);
     const parts = buildingPart ? [...res.parts, tiedByFeed ? { ...buildingPart, rightThing: false, soft: true, note: "not scored for a feed" } : buildingPart] : res.parts;
-    const out = rescoreWithJev(row, { ...res, parts });
+    const out = rescoreWithJev(row, { ...res, parts }, thresholds);
     return { ...out, jev: { ...out.jev, text: res.text ?? null, url: res.url ?? null } };
   });
 }

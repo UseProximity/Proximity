@@ -1,7 +1,7 @@
 {
   "_description": "All files in src/lib and src/utils: path + first line of their file header comment.",
-  "_generated": "2026-12-08T21:33:40.177Z",
-  "count": 390,
+  "_generated": "2026-12-09T22:00:38.235Z",
+  "count": 393,
   "utils": [
     {
       "file": "src/lib/admin/adminDb.js",
@@ -1268,8 +1268,20 @@
       "description": "Jev (TypeSafe AI's decision model) through Vercel AI Gateway: yes/no and"
     },
     {
+      "file": "src/lib/sourceImport/jevAccuracy.js",
+      "description": "How often Jev is right, from what happened after each change (Wyatt,"
+    },
+    {
       "file": "src/lib/sourceImport/jevPass.js",
       "description": "The Jev pass over one run's shadow-scored changes (shadow.js, jev.js)."
+    },
+    {
+      "file": "src/lib/sourceImport/jevScorecard.js",
+      "description": "The Jev scorecard from the database (jevAccuracy.js does the judging):"
+    },
+    {
+      "file": "src/lib/sourceImport/jevThresholds.js",
+      "description": "Jev thresholds a person has set (table jev_thresholds), one per kind of"
     },
     {
       "file": "src/lib/sourceImport/jobs.js",
