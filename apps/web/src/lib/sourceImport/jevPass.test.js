@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { jevPass } from "./jevPass.js";
 import { shadowRows } from "./shadow.js";
-import { collectEvidence, textHasAddress, findUnit } from "./evidence.js";
+import { collectEvidence, textHasAddress, findUnit, priceInOwnBlock } from "./evidence.js";
 
 const NOW = Date.parse("2026-11-24T12:00:00Z");
 const state = { title: "The Lofts", address: "6100 Delmar Blvd, St. Louis, MO", listing_units: [{ id: "u1", name: "Pershing", bedrooms: 2, bathrooms: 2, area: 900, unit_leases: [{ id: "l1", rent: 1500 }] }] };
@@ -157,4 +157,21 @@ test("a price that only appears in a nearby-apartments section is not the unit's
   assert.equal(r.jev.ownBlock, false);
   assert.equal(r.trust, 0.6);
   assert.equal(r.ledger_apply, false);
+});
+
+// PR 508 review fixes.
+test("only the first dollar price after the unit's name is its own", () => {
+  assert.equal(priceInOwnBlock("IvaS10 Studio 1165 sq ft Call for pricing ... Studio $1,290", "IvaS10", 1165), false);
+  assert.equal(priceInOwnBlock("IvaS10 Studio 460 sq ft Call for pricing IvaB2 2 bed $1,165", "IvaS10", 1165), false);
+  assert.equal(priceInOwnBlock("IvaS10 Studio 460 sq ft $1,165 per month", "IvaS10", 1165), true);
+  assert.equal(priceInOwnBlock("IvaS10 Studio $1165/mo", "IvaS10", 1165), true);
+  assert.equal(priceInOwnBlock("IvaS10 call 314-555-1165", "IvaS10", 1165), false);
+});
+
+test("a lone unit's starting-at price read as exact is never lifted", async () => {
+  const snap = unionSnap();
+  const change = { ...unionChange, facts: { ...unionChange.facts, rentOnlyUnit: true } };
+  const scored = shadowRows({ changes: [change], snapshot: snap, state: unionState, learnings: { synced: new Map([["lease:l10", { rent: 1290 }]]) }, now: NOW });
+  const [r] = await jevPass({ rows: scored, snapshot: snap, state: unionState, on: true, ask: jevSays(0.98) });
+  assert.equal(r.trust, 0.6);
 });

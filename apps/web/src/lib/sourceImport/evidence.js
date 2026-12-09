@@ -85,24 +85,28 @@ const OTHER_PLACES = /\b(nearby (apartments|rentals|homes|properties)|similar (a
 
 /*
  * Whether a unit's evidence block states this exact price as the unit's own:
- * the block names the unit, and the price comes after the name with no
- * other place's section ("Nearby apartments") in between. A price found only
- * on a plan list or a neighbour's card is not the unit's own.
+ * the block names the unit, and the first dollar price after the name, within
+ * OWN_PRICE_REACH characters and with no other place's section ("Nearby
+ * apartments") in between, is this price. A bare number is not a price: "1165
+ * sq ft" or a phone number never counts, and neither does the next plan's
+ * price after a "Call for pricing" (PR 508 review).
  */
+const OWN_PRICE_REACH = 600;
+// The unit says it has no price of its own: a price after this is the next one's.
+const NO_PRICE = /\b(?:(?:call|contact|inquire|ask)(?:\s+us)?\s+(?:for|about)\s+(?:pricing|price|rates?)|price\s+on\s+request|pricing\s+unavailable)\b/i;
 export function priceInOwnBlock(text, name, rent) {
   const t = String(text ?? "");
   const re = nameRe(name);
-  if (!t || !re) return false;
+  const want = Math.round(Number(rent));
+  if (!t || !re || !(want > 0)) return false;
   const m = re.exec(t);
   if (!m) return false;
-  const after = t.slice(m.index + m[0].length);
-  let at = -1;
-  for (const needle of rentNeedles(rent)) {
-    const i = after.search(new RegExp(`(?<![0-9,])${escapeRe(needle)}(?![0-9])`));
-    if (i >= 0 && (at < 0 || i < at)) at = i;
-  }
-  if (at < 0) return false;
-  return !OTHER_PLACES.test(after.slice(0, at));
+  const after = t.slice(m.index + m[0].length, m.index + m[0].length + OWN_PRICE_REACH);
+  const price = /\$\s?(\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{2})?(?![0-9])/.exec(after);
+  if (!price) return false;
+  if (Number(price[1].replace(/,/g, "")) !== want) return false;
+  const before = after.slice(0, price.index);
+  return !OTHER_PLACES.test(before) && !NO_PRICE.test(before);
 }
 
 /*
