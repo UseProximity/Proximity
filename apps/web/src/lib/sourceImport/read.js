@@ -76,7 +76,9 @@ import { findSecureCafe, readSecureCafe } from "./readers/securecafe.js";
 import { walkPortal, MIN_PORTAL_RUN_MS, PORTAL_RUN_MS } from "./readers/portalWalk.js";
 import { WALKED_PORTALS, isWalkedPortal } from "./readers/portals.js";
 import { confirmFloorPlans } from "./readers/floorPlanVision.js";
-import { ZILLOW_HOST_RE, parseZillowGallery } from "./readers/zillow.js";
+import { ZILLOW_HOST_RE, parseZillowGallery, parseZillowListing, isZillowUnitPage } from "./readers/zillow.js";
+import { isAppfolioListings, parseAppfolioListings, appfolioUnitsAt } from "./readers/appfolio.js";
+import { isPublishedDoc, zillowLinksIn, linksAtAddress, unitNameFromLinkText, cleanZillowUrl } from "./readers/linkIndex.js";
 import { readWithModel, sortPhotosByUnit, choosePagesToExplore, reviewNotes, judgeSamePlan } from "./model.js";
 import { isoDate, makeSnapshot, money, num, unitKey } from "./snapshot.js";
 
@@ -349,6 +351,12 @@ function unitsFromFloorPlans(result) {
  * Sheet itself rather than a page that links to it: read it as a file.
  */
 async function fetchMain(url) {
+  // A Zillow rental page: one raw render serves the page data, the gallery and the text.
+  if (isZillowUnitPage(url)) {
+    const raw = await renderPage(url, { waitMs: 2000, raw: true });
+    if (!raw?.html) throw new DraftFetchError("unreachable");
+    return { html: raw.html, finalUrl: url, zillowRaw: true };
+  }
   if (isDocumentUrl(url)) {
     const doc = await readDocument(url);
     if (doc) return doc.page;
@@ -802,7 +810,7 @@ export function readProperty(args) {
  * where that unit's data lives, so nothing else is opened: no own-site hop,
  * no floor plan index, no per-apartment pages, no exploring for gaps.
  */
-async function readPropertyInner({ pastedUrl: rawPasted, target, onStep = () => {}, knownPortal = null, onlyThisPage = false, allowUrl = null, deep = false, deadline = null, stopWhenPending = false, daily = false, recipeFor = null, _crawl = null, _brandName = null, _modelDraft = null }) {
+async function readPropertyInner({ pastedUrl: rawPasted, target, onStep = () => {}, knownPortal = null, onlyThisPage = false, allowUrl = null, deep = false, deadline = null, stopWhenPending = false, daily = false, recipeFor = null, skipUrls = null, _crawl = null, _brandName = null, _modelDraft = null }) {
   const pastedUrl = withScheme(String(rawPasted ?? target.levelUrl ?? target.url).trim());
   const startUrl = withScheme(String(target.levelUrl ?? pastedUrl).trim());
   const notes = [];
@@ -823,6 +831,9 @@ async function readPropertyInner({ pastedUrl: rawPasted, target, onStep = () => 
     crawl.add(main);
   }
   const brandName = _brandName ?? extractSiteBrand(main.html);
+  // A landlord's list of open apartments, or a Zillow unit page: read by its
+  // own reader below, with nothing else on the site opened first.
+  const ownReaderPage = isPublishedDoc(main.finalUrl) || isZillowUnitPage(main.finalUrl) || isAppfolioListings(main.finalUrl);
 
   // The property's own page, then its own website if the company page only
   // points at it (Keeley's buildings each have one), then its floor plans.
@@ -841,7 +852,7 @@ async function readPropertyInner({ pastedUrl: rawPasted, target, onStep = () => 
     if (url && !isListingPortal(url) && !detectPmsPortal(url) && !isNeverSourceUrl(url)) unverified = url;
   }
   console.log(`[source-import] ${target.name}: start ${startUrl}, target ${targetUrl ?? unverified ?? "(none)"}${unverified ? " (unlinked, will verify)" : ""}`);
-  if ((targetUrl ?? unverified) && (targetUrl ?? unverified) !== main.finalUrl) {
+  if (!ownReaderPage && (targetUrl ?? unverified) && (targetUrl ?? unverified) !== main.finalUrl) {
     onStep(`Opening ${target.name}`);
     const page = await crawl.follow(targetUrl ?? unverified);
     if (page && unverified) {
@@ -855,7 +866,7 @@ async function readPropertyInner({ pastedUrl: rawPasted, target, onStep = () => 
     if (page && targetUrl) propPage = page;
     else if (!page) console.log(`[source-import] ${target.name}: could not open ${targetUrl ?? unverified}`);
   }
-  if (propPage && !onlyThisPage) {
+  if (propPage && !onlyThisPage && !ownReaderPage) {
     const ownSite = findPropertyOwnSite(crawl.structureOf(propPage), propPage.finalUrl, target.name);
     if (ownSite) {
       const ownPage = await crawl.follow(ownSite);
@@ -882,7 +893,7 @@ async function readPropertyInner({ pastedUrl: rawPasted, target, onStep = () => 
 
   // A small landlord's page per apartment, only the ones carrying this
   // property's street number when a number is known.
-  if (!onlyThisPage && (!targetUrl || targetUrl === main.finalUrl)) {
+  if (!onlyThisPage && !ownReaderPage && (!targetUrl || targetUrl === main.finalUrl)) {
     const readable = (l) => {
       try {
         return `${l.text} ${decodeURIComponent(l.url)}`;
@@ -903,6 +914,117 @@ async function readPropertyInner({ pastedUrl: rawPasted, target, onStep = () => 
   let confidence = "low";
   // A feed or portal lists every plan; a reader that stopped short does not.
   let readerComplete = true;
+
+  /*
+   * 0z. A Zillow rental page, read from its page data (readers/zillow.js).
+   * Code reads it every day, so a landlord who reprices on Zillow daily is
+   * kept current. A bot check says nothing about the unit and fails the read
+   * (the sync leaves the unit as it is); an apartment off the market is a
+   * unit the landlord has let.
+   */
+  let zillowRead = null;
+  if (isZillowUnitPage(main.finalUrl) || isZillowUnitPage(startUrl)) {
+    zillowRead = parseZillowListing(main.html, { url: main.finalUrl });
+    if (zillowRead.status === "blocked") throw new DraftFetchError("bot_check");
+    if (zillowRead.status === "unreadable" && daily) throw new DraftFetchError("unreadable_page");
+    if (zillowRead.unit) {
+      platform = "zillow";
+      readerUnits = [zillowRead.unit];
+      confidence = "high";
+      console.log(`[source-import] ${target.name}: zillow page ${zillowRead.status}${zillowRead.unit.offers[0] ? `, $${zillowRead.unit.offers[0].rent}` : ""}`);
+    }
+  }
+
+  /*
+   * 0a. An AppFolio vacancy page (<account>.appfolio.com/listings,
+   * readers/appfolio.js): the company's open apartments in plain HTML, kept
+   * to the ones at this listing's address. Its own site loads the same list
+   * by script, which a read never saw (Ben, 2026-12-09).
+   */
+  if (!readerUnits.length && isAppfolioListings(main.finalUrl)) {
+    const items = parseAppfolioListings(main.html, { pageUrl: main.finalUrl });
+    readerUnits = appfolioUnitsAt(items, target.address);
+    platform = "appfolio";
+    // The page lists every apartment the company has open: a read of it is the whole list.
+    confidence = items.length ? "high" : "low";
+    readerComplete = items.length > 0;
+    console.log(`[source-import] ${target.name}: appfolio list has ${items.length} apartment(s), ${readerUnits.length} at this address`);
+    /*
+     * Read by code alone, every day and on the weekly read. The page is the
+     * company's whole list, so on the weekly read an apartment not on it is
+     * let; a daily read leaves that to the weekly one (Wyatt, 2026-11-25).
+     * A list that held apartments, none of them here, is a real read, not an
+     * empty one (sync.js does not retry it).
+     */
+    if (items.length) {
+      const snapshot = makeSnapshot({ sourceUrl: main.finalUrl, indexUrl: null, platform: "appfolio", confidence: "high", unitListComplete: !daily, property: { name: target.name ?? null, address: target.address ?? null }, units: readerUnits, notes: [] });
+      snapshot.trace = { pages: [{ url: main.finalUrl }], refused: crawl.refused, reader: "appfolio", codeOnly: true };
+      snapshot.evidence = collectEvidence([{ url: main.finalUrl, text: htmlToText(main.html) }], snapshot.units, target.address ?? null);
+      snapshot.listRead = true;
+      return snapshot;
+    }
+  }
+
+  /*
+   * 0i. The landlord's own list of open apartments (a published Google Doc,
+   * readers/linkIndex.js): each link at this listing's address is one
+   * apartment's Zillow page, read by code. Pages the listing already has as
+   * a unit's own page are left to that page (mergeUnitPages), so each is
+   * read once. The links are the landlord's own, so they are read even
+   * though the sync otherwise keeps to the sites the landlord gave us.
+   */
+  let indexDoc = null;
+  if (!readerUnits.length && isPublishedDoc(main.finalUrl)) {
+    const links = linksAtAddress(zillowLinksIn(main.html), target.address);
+    const skip = new Set((skipUrls ?? []).map((u) => cleanZillowUrl(u)).filter(Boolean));
+    indexDoc = { url: main.finalUrl, links: links.map((l) => l.url), read: [], failed: [] };
+    for (const l of links) {
+      if (skip.has(l.url)) continue;
+      if (timeLeft() < 60000) break;
+      onStep("Reading an apartment's Zillow page");
+      try {
+        const page = await renderPage(l.url, { waitMs: 2000, raw: true });
+        const z = parseZillowListing(page?.html, { url: l.url });
+        if (!z.unit || z.status !== "for_rent") {
+          indexDoc.failed.push({ url: l.url, status: page?.html ? z.status : "unreachable" });
+          continue;
+        }
+        indexDoc.read.push(l.url);
+        readerUnits.push({ ...z.unit, name: z.unit.name ?? unitNameFromLinkText(l.text, target.address), zillowUrl: l.url, source: "the landlord's list of open apartments" });
+      } catch (err) {
+        indexDoc.failed.push({ url: l.url, status: err?.code ?? "failed" });
+      }
+    }
+    platform = "link-index";
+    // Read by code; what is not on the list is left to each unit's own page.
+    confidence = "high";
+    readerComplete = !indexDoc.failed.length;
+    console.log(`[source-import] ${target.name}: landlord's list has ${links.length} apartment(s) here, ${indexDoc.read.length} read, ${links.length - indexDoc.read.length - indexDoc.failed.length} left to their unit pages, ${indexDoc.failed.length} not read`);
+  }
+  /*
+   * The list is read by code alone, every day and on the weekly read: it is
+   * a list of links, with nothing for the model to read about the building
+   * (and every other building of the landlord's on it).
+   */
+  if (indexDoc) {
+    const snapshot = makeSnapshot({
+      sourceUrl: main.finalUrl,
+      indexUrl: null,
+      platform: "link-index",
+      confidence: "high",
+      // What is not on the list is decided by each unit's own page, not by its absence here.
+      unitListComplete: false,
+      property: { name: target.name ?? null, address: target.address ?? null },
+      units: readerUnits,
+      notes: [],
+    });
+    snapshot.trace = { pages: crawl.fetched.map((f) => ({ url: f.finalUrl })), refused: crawl.refused, reader: "link-index", codeOnly: true };
+    snapshot.evidence = collectEvidence([], snapshot.units, target.address ?? null);
+    snapshot.indexDoc = indexDoc;
+    // Each new apartment's Zillow page, by unit key, so the sync can make it that unit's own page.
+    snapshot.indexDoc.pageByKey = Object.fromEntries(readerUnits.filter((u) => u.zillowUrl).map((u) => [unitKey(u), u.zillowUrl]));
+    return snapshot;
+  }
 
   // 0. G5 inventory service (Mills and other G5-hosted estates).
   let g5Concessions = [];
@@ -1344,7 +1466,7 @@ async function readPropertyInner({ pastedUrl: rawPasted, target, onStep = () => 
     zillowHost = false;
   }
   if (zillowHost) {
-    const raw = await renderPage(main.finalUrl, { waitMs: 2000, raw: true });
+    const raw = main.zillowRaw ? main : await renderPage(main.finalUrl, { waitMs: 2000, raw: true });
     const gallery = parseZillowGallery(raw?.html);
     zillowGallery = gallery;
     if (gallery.length) {
@@ -1618,6 +1740,11 @@ async function readPropertyInner({ pastedUrl: rawPasted, target, onStep = () => 
   snapshot.portalPending = portalPending;
   // The portal was found but read nothing: the sync tells the team.
   snapshot.portalUnread = portalUnread;
+  // A Zillow page that says the apartment is off the market: the landlord let it.
+  if (zillowRead?.status === "off_market") snapshot.offMarket = true;
+  if (zillowRead?.property) snapshot.zillow = zillowRead.property;
+  // The landlord's list of open apartments: which links it had here and which were read.
+  if (indexDoc) snapshot.indexDoc = indexDoc;
   snapshot.portalUnreadKept = portalUnread ? portalUnreadKept : null;
   return snapshot;
 }
