@@ -69,6 +69,7 @@ import { findLeaseTerms } from "@/lib/listingDraft/floorPlanUnits";
 import { findFlyerCandidates, readInclusionsFlyer } from "./readers/flyer.js";
 import { sanitizeDescription } from "./sanitize.js";
 import { isNeverSourceUrl } from "@/lib/sourceSync/classify";
+import { offSiteFileAllowed } from "@/lib/sourceSync/givenSiteRules";
 import { EMBEDDED_HINT_RE, parseEmbeddedFloorPlans } from "./readers/rentcafeEmbedded.js";
 import { G5_HINT_RE, findG5Urns, fetchG5Locations, fetchG5Inventory } from "./readers/g5.js";
 import { parseEmbeddedProperties } from "./readers/embeddedProperties.js";
@@ -114,8 +115,10 @@ class Crawl {
    * allowUrl: when set, the only pages this read may open (a sync reads the
    * sites a landlord gave us and nothing else, lib/sourceSync/givenSites.js).
    */
-  constructor({ allowUrl = null } = {}) {
+  constructor({ allowUrl = null, name = null } = {}) {
     this.allowUrl = allowUrl;
+    // The building's name, for files kept off its site (offSiteFileAllowed).
+    this.name = name;
     this.refused = [];
     this.pages = []; // [{ url, text }] for the model, first = main
     this.fetched = []; // raw fetched pages, same order
@@ -165,7 +168,7 @@ class Crawl {
       ...extractAllLinks(this.structureOf(fetched), fetched.finalUrl, LINK_CAP).filter((l) => !seen.has(l.url)),
       // Linked files and embedded frames, from the page as served (frames
       // are stripped from its text), for the page hunt to choose.
-      ...extractDocumentLinks(fetched.html, fetched.finalUrl).filter((l) => !seen.has(l.url)),
+      ...extractDocumentLinks(fetched.html, fetched.finalUrl).filter((l) => !seen.has(l.url)).map((l) => ({ ...l, from: fetched.finalUrl })),
     ].slice(0, LINK_CAP * 2);
   }
   has(url) {
@@ -176,7 +179,7 @@ class Crawl {
     // Already read: hand back the page rather than nothing, so a floor plans
     // link that points at the page we are on still counts as found.
     if (this.has(url)) return this.fetched.find((f) => f.finalUrl === url) ?? null;
-    if (this.allowUrl && !this.allowUrl(url)) return this.refuse(url);
+    if (this.allowUrl && !this.allowUrl(url) && !this.fileOffSite(url)) return this.refuse(url);
     if (isDocumentUrl(url)) return this.readFile(url);
     try {
       const sub = await fetchPageSmart(url);
@@ -189,6 +192,16 @@ class Crawl {
       if (err?.code === "document") return this.readFile(url);
       return null;
     }
+  }
+  /*
+   * A file a page of the given sites links to, kept on a file host (a floor
+   * plan PDF on cdn.shopify.com): read like a page of the site when it is
+   * about this building (givenSites.offSiteFileAllowed).
+   */
+  fileOffSite(url) {
+    if (!isDocumentUrl(url)) return false;
+    const link = this.links.find((l) => l.url === url && l.kind === "file" && l.from);
+    return !!link && offSiteFileAllowed({ url, from: link.from, text: link.text, given: this.allowUrl?.given ?? [], name: this.name });
   }
   refuse(url) {
     if (this.refused.length < 50 && !this.refused.includes(url)) this.refused.push(url);
@@ -810,7 +823,7 @@ async function readPropertyInner({ pastedUrl: rawPasted, target, onStep = () => 
   // given (deadline, set by the sync), exploring less and walking a portal
   // on the next run rather than running out of time.
   const timeLeft = () => (deadline ? deadline - Date.now() : Infinity);
-  const crawl = _crawl ?? new Crawl({ allowUrl });
+  const crawl = _crawl ?? new Crawl({ allowUrl, name: target?.name ?? null });
   let main = crawl.fetched[0] ?? null;
   let modelCost = 0;
 

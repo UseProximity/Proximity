@@ -1,7 +1,7 @@
 {
   "_description": "All files in src/lib and src/utils: path + first line of their file header comment.",
-  "_generated": "2026-12-08T22:30:51.245Z",
-  "count": 392,
+  "_generated": "2026-12-09T22:00:38.235Z",
+  "count": 393,
   "utils": [
     {
       "file": "src/lib/admin/adminDb.js",
@@ -1414,6 +1414,10 @@
     {
       "file": "src/lib/sourceSync/classify.js",
       "description": "Classify a source URL's host as the landlord's own site or a third-party portal."
+    },
+    {
+      "file": "src/lib/sourceSync/givenSiteRules.js",
+      "description": "The pure rules behind givenSites.js: which pages and files a sync may"
     },
     {
       "file": "src/lib/sourceSync/givenSites.js",

@@ -59,3 +59,11 @@ test("a starting-at price with no per-length prices lands on the 12 month lease"
   assert.equal(startingAtTerm([6, 12]), 12);
   assert.equal(startingAtTerm([9, 10]), 10);
 });
+
+test("the reason names the part that is actually lowest, trust included", () => {
+  const v = decide({ action: "update", field: "rent", claim: { trust: 0.6, readQuality: 0.98, rightThing: 1, freshness: 1 } }, { by: "sync", score: 0.6 });
+  assert.equal(v.apply, false);
+  assert.match(v.reason, /lowest part: source trust at 0\.60/);
+  const w = decide({ action: "update", field: "rent", claim: { trust: 0.9, readQuality: 0.5, rightThing: 1, freshness: 1 } }, { by: "sync", score: 0.6 });
+  assert.match(w.reason, /lowest part: read quality at 0\.50/);
+});
