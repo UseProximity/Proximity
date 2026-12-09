@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { jevPass } from "./jevPass.js";
 import { shadowRows } from "./shadow.js";
-import { collectEvidence, textHasAddress, findUnit } from "./evidence.js";
+import { collectEvidence, textHasAddress, findUnit, priceInOwnBlock } from "./evidence.js";
 
 const NOW = Date.parse("2026-11-24T12:00:00Z");
 const state = { title: "The Lofts", address: "6100 Delmar Blvd, St. Louis, MO", listing_units: [{ id: "u1", name: "Pershing", bedrooms: 2, bathrooms: 2, area: 900, unit_leases: [{ id: "l1", rent: 1500 }] }] };
@@ -105,4 +105,97 @@ test("the Jev pass stops at the run's deadline (PR 483 review)", async () => {
   const out = await jevPass({ rows: rows(), snapshot, state, ask, on: true, runDeadline: Date.now() - 1 });
   assert.equal(asked, 0);
   assert.ok(out.every((r) => !r.jev || r.jev.status !== "ok"));
+});
+
+test("a Jev threshold a person set lets a confirmed answer stop pulling read quality down", async () => {
+  const ask = fakeAsk((q) => (q.type === "predicate" ? { type: "predicate", probability: 0.82 } : { type: "choice", choice: "exact", probabilities: [{ value: "exact", probability: 0.95 }] }));
+  const [none] = await jevPass({ rows: rows(), snapshot, state, on: true, ask });
+  assert.equal(none.read_quality, 0.82);
+  const [set] = await jevPass({ rows: rows(), snapshot, state, on: true, ask, thresholds: { rent: 0.8 } });
+  assert.equal(set.read_quality, 1);
+  // A threshold for another kind changes nothing here.
+  const [other] = await jevPass({ rows: rows(), snapshot, state, on: true, ask, thresholds: { date: 0.5 } });
+  assert.equal(other.read_quality, 0.82);
+  // Under the threshold, Jev's answer counts as before.
+  const [under] = await jevPass({ rows: rows(), snapshot, state, on: true, ask, thresholds: { rent: 0.85 } });
+  assert.equal(under.read_quality, 0.82);
+});
+
+/*
+ * Jev-confirmed trust (Wyatt, 2026-12-08). Union at the Grove 12/6: the
+ * model read IvaS10 at $1,165 from its own block, Jev 0.98, exact.
+ */
+const unionText = "Studio / 1 Bath\nIvaS10\nStudio\n/ 1 Bath\n460 sq. ft\n$1,165 per month\n12mo lease\n$500\ndeposit\nView Details\nIvaS11\nStudio\n$1,290 per month";
+const unionUnits = [{ key: "n:ivas10", name: "IvaS10", bedrooms: 0, bathrooms: 1, offers: [{ rent: 1165, rentExact: true, dateStated: true }], fromModel: true }, { key: "n:ivas11", name: "IvaS11", offers: [{ rent: 1290, rentExact: true }], fromModel: true }];
+const unionSnap = (text = unionText, us = unionUnits) => ({ trace: { reader: "recipe" }, units: us, evidence: collectEvidence([{ url: "https://union.test/floorplans", text }], us) });
+const unionState = { title: "Union", address: "4200 Manchester Ave", listing_units: [{ id: "u10", name: "IvaS10", bedrooms: 0, bathrooms: 1, unit_leases: [{ id: "l10", rent: 1290 }] }] };
+const unionChange = { kind: "rent_change", unitKey: "n:ivas10", unitId: "u10", leaseId: "l10", field: "rent", old: { rent: 1290 }, new: { rent: 1165 }, facts: { rentExact: true, fromModel: true }, verdict: { apply: false } };
+const unionRows = (snap) => shadowRows({ changes: [unionChange], snapshot: snap, state: unionState, learnings: { synced: new Map([["lease:l10", { rent: 1290 }]]) }, now: NOW });
+const jevSays = (rentP, choice = "exact") => fakeAsk((q) => (q.type === "predicate" ? { type: "predicate", probability: rentP } : { type: "choice", choice, probabilities: [{ value: "exact", probability: choice === "exact" ? 0.86 : 0.01 }, { value: choice, probability: 0.95 }] }));
+
+test("a model read Jev confirms on the unit's own block is trusted at 0.85 and moves the rent", async () => {
+  const snap = unionSnap();
+  const [r] = await jevPass({ rows: unionRows(snap), snapshot: snap, state: unionState, on: true, ask: jevSays(0.98) });
+  assert.equal(r.source, "model");
+  assert.equal(r.jev.ownBlock, true);
+  assert.equal(r.trust, 0.85);
+  assert.equal(r.score, 0.833);
+  assert.equal(r.ledger_apply, true);
+});
+
+test("a misread Jev doubts keeps the model trust and does not apply (ICON $250)", async () => {
+  const snap = unionSnap();
+  const [r] = await jevPass({ rows: unionRows(snap), snapshot: snap, state: unionState, on: true, ask: jevSays(0.02) });
+  assert.equal(r.trust, 0.6);
+  assert.equal(r.ledger_apply, false);
+});
+
+test("Jev at 0.89 is not enough to lift the trust", async () => {
+  const snap = unionSnap();
+  const [r] = await jevPass({ rows: unionRows(snap), snapshot: snap, state: unionState, on: true, ask: jevSays(0.89) });
+  assert.equal(r.trust, 0.6);
+  assert.equal(r.ledger_apply, false);
+});
+
+test("a starting-at price is never lifted", async () => {
+  const snap = unionSnap();
+  const [r] = await jevPass({ rows: unionRows(snap), snapshot: snap, state: unionState, on: true, ask: jevSays(0.98, "starting_at") });
+  assert.equal(r.trust, 0.6);
+  assert.equal(r.ledger_apply, false);
+});
+
+test("a price that only appears in a nearby-apartments section is not the unit's own block", async () => {
+  const text = "IvaS10\nStudio\n460 sq. ft\nCall for pricing\nNearby apartments for rent\nParc Frontenac $1,165 - $1,400\nIvaS11 $1,290";
+  const snap = unionSnap(text);
+  const [r] = await jevPass({ rows: unionRows(snap), snapshot: snap, state: unionState, on: true, ask: jevSays(0.98) });
+  assert.equal(r.jev.ownBlock, false);
+  assert.equal(r.trust, 0.6);
+  assert.equal(r.ledger_apply, false);
+});
+
+// PR 508 review fixes.
+test("only the first dollar price after the unit's name is its own", () => {
+  assert.equal(priceInOwnBlock("IvaS10 Studio 1165 sq ft Call for pricing ... Studio $1,290", "IvaS10", 1165), false);
+  assert.equal(priceInOwnBlock("IvaS10 Studio 460 sq ft Call for pricing IvaB2 2 bed $1,165", "IvaS10", 1165), false);
+  assert.equal(priceInOwnBlock("IvaS10 Studio 460 sq ft $1,165 per month", "IvaS10", 1165), true);
+  assert.equal(priceInOwnBlock("IvaS10 Studio $1165/mo", "IvaS10", 1165), true);
+  assert.equal(priceInOwnBlock("IvaS10 call 314-555-1165", "IvaS10", 1165), false);
+});
+
+test("a lone unit's starting-at price read as exact is never lifted", async () => {
+  const snap = unionSnap();
+  const change = { ...unionChange, facts: { ...unionChange.facts, rentOnlyUnit: true } };
+  const scored = shadowRows({ changes: [change], snapshot: snap, state: unionState, learnings: { synced: new Map([["lease:l10", { rent: 1290 }]]) }, now: NOW });
+  const [r] = await jevPass({ rows: scored, snapshot: snap, state: unionState, on: true, ask: jevSays(0.98) });
+  assert.equal(r.trust, 0.6);
+});
+
+test("the Jev-confirmed cut-off follows a rent threshold a person set, never under 0.8", async () => {
+  const snap = unionSnap();
+  const [at85] = await jevPass({ rows: unionRows(snap), snapshot: snap, state: unionState, on: true, ask: jevSays(0.86) });
+  assert.equal(at85.trust, 0.6);
+  const [set] = await jevPass({ rows: unionRows(snap), snapshot: snap, state: unionState, on: true, ask: jevSays(0.86), thresholds: { rent: 0.85 } });
+  assert.equal(set.trust, 0.85);
+  const [floor] = await jevPass({ rows: unionRows(snap), snapshot: snap, state: unionState, on: true, ask: jevSays(0.7), thresholds: { rent: 0.5 } });
+  assert.equal(floor.trust, 0.6);
 });

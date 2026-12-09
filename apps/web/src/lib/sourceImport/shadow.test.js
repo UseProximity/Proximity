@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { shadowRows, actionOf, changeKey, saidOtherwiseBefore, sourceOf, PAGE_READ_SOURCES } from "./shadow.js";
+import { shadowRows, actionOf, changeKey, saidOtherwiseBefore, sourceOf, streakKey, streaksFrom, RUN_MARKER, PAGE_READ_SOURCES } from "./shadow.js";
 import { TRUST } from "./score.js";
 
 const NOW = Date.parse("2026-11-24T12:00:00Z");
@@ -46,9 +46,9 @@ test("a withdrawal needs the second read in a row", () => {
   const full = { ...snapshot, unitListComplete: true };
   const [first] = shadowRows({ changes: [w], snapshot: full, state, learnings, now: NOW });
   assert.equal(first.ledger_apply, false);
-  const [partial] = shadowRows({ changes: [w], snapshot, state, learnings, priorRuns: new Map([[changeKey(w), 1]]), now: NOW });
+  const [partial] = shadowRows({ changes: [w], snapshot, state, learnings, priorRuns: new Map([[streakKey(changeKey(w)), 1]]), now: NOW });
   assert.equal(partial.ledger_apply, false); // the read did not see the whole list
-  const [second] = shadowRows({ changes: [w], snapshot: full, state, learnings, priorRuns: new Map([[changeKey(w), 1]]), now: NOW });
+  const [second] = shadowRows({ changes: [w], snapshot: full, state, learnings, priorRuns: new Map([[streakKey(changeKey(w)), 1]]), now: NOW });
   assert.equal(second.ledger_apply, true);
 });
 
@@ -114,7 +114,7 @@ test("a duplicate unit's lease is withdrawn on the second read, whatever the rea
   const w = { kind: "lease_withdrawn", unitId: "u1", leaseId: "l1", field: "unavailable", old: null, new: { unavailable: true }, verdict: { apply: false }, note: "a duplicate of 7350 Lindell Blvd. -302", detail: { duplicateOf: "u9" } };
   const [first] = shadowRows({ changes: [w], snapshot, state, learnings, now: NOW });
   assert.equal(first.ledger_apply, false);
-  const [second] = shadowRows({ changes: [w], snapshot, state, learnings, priorRuns: new Map([[changeKey(w), 1]]), now: NOW });
+  const [second] = shadowRows({ changes: [w], snapshot, state, learnings, priorRuns: new Map([[streakKey(changeKey(w)), 1]]), now: NOW });
   assert.equal(second.ledger_apply, true);
   assert.equal(second.trust, 0.9);
 });
@@ -164,4 +164,44 @@ test("a unit page's lease lengths read from the landlord's prose go to Jev; its 
   assert.equal(sourceOf(c("rent, leaseTermMonths"), textUnit, {}).source, "unit_page");
   // Lengths from Zillow's own field: no Jev.
   assert.equal(sourceOf(c("leaseTermMonths"), { key: "unit-page:u1" }, {}).source, "unit_page");
+});
+
+test("a lease's change keeps its streak whichever unit key a read gave it (Union, 2026-12-08)", () => {
+  const sunday = changeKey({ kind: "lease_withdrawn", unitKey: "n:ivas1", leaseId: "l9", field: "unavailable", new: true });
+  const weekday = changeKey({ kind: "lease_withdrawn", unitKey: null, leaseId: "l9", field: "unavailable", new: true });
+  assert.notEqual(sunday, weekday);
+  assert.equal(streakKey(sunday), streakKey(weekday));
+  // No lease: the unit key is the change's identity and stays.
+  const unit = changeKey({ kind: "unit_new", unitKey: "n:tokyo", field: "unit", new: { name: "Tokyo|x" } });
+  assert.equal(streakKey(unit), unit);
+  // A new value holding "|" survives.
+  assert.ok(streakKey(changeKey({ kind: "lease_updated", unitKey: "n:a", leaseId: "l1", field: "apartments", new: { apartments: "A|B" } })).endsWith('"A|B"}'));
+});
+
+// PR 508 review fixes.
+test("unnamed plan notes are not a unit jump", () => {
+  const notes = ["Floor Plan C", "Floor Plan F"].map((name) => ({ kind: "unit_new", unitKey: `n:${name}`, field: "unit", unnamedPlan: true, old: null, new: { name }, detail: { op: "none", draft: true } }));
+  const rent = { kind: "rent_change", unitKey: "n:pershing", unitId: "u1", leaseId: "l1", field: "rent", old: { rent: 1500 }, new: { rent: 1450 }, facts: { rentExact: true }, verdict: { apply: true } };
+  const rows = shadowRows({ changes: [rent, ...notes], snapshot, state, learnings: { synced: new Map([["lease:l1", { rent: 1500 }]]) }, now: NOW });
+  assert.equal(rows[0].right_thing, 1);
+});
+
+test("a partial read that missed the unit neither counts nor breaks a withdrawal streak", () => {
+  const gone = "lease_withdrawn|||l9|unavailable|true".replace("|||", "||");
+  const row = (run, extra = {}) => ({ run_id: run, change_key: gone, unit_key: null, unit_id: "u9", ...extra });
+  const marker = (run, complete, seenUnits = []) => ({ run_id: run, change_key: RUN_MARKER, new_value: { complete, seenUnits } });
+  // Newest first: three partial weekday reads that missed u9, then a full Sunday read.
+  const data = [row("r3"), marker("r3", false), row("r2"), marker("r2", false), row("r1"), marker("r1", false), row("r0"), marker("r0", true)];
+  assert.equal(streaksFrom(data).priorRuns.get(streakKey(gone)), 1);
+  // A partial read that saw u9 priced breaks it.
+  const seen = [row("r1"), marker("r1", false), marker("r2", false, ["u9"]), row("r0"), marker("r0", true)];
+  assert.equal(streaksFrom([...seen.slice(2)]).priorRuns.get(streakKey(gone)), undefined);
+  // A read that saw the unit with its price gone counts whatever its list.
+  assert.equal(streaksFrom([row("r1", { unit_key: "n:u9" }), marker("r1", false), row("r0"), marker("r0", true)]).priorRuns.get(streakKey(gone)), 2);
+});
+
+test("streaks on other changes still count every run", () => {
+  const key = "rent_change|n:a|l1|rent|{\"rent\":1225}";
+  const data = [{ run_id: "r2", change_key: key }, { run_id: "r2", change_key: RUN_MARKER, new_value: { complete: false, seenUnits: [] } }, { run_id: "r1", change_key: key }];
+  assert.equal(streaksFrom(data).priorRuns.get(streakKey(key)), 2);
 });

@@ -73,6 +73,14 @@ export async function runDailyBatch({ limit = 500 } = {}) {
   } catch (err) {
     console.error("[agent-sync] sub-pages:", err?.message ?? err);
   }
+  // Held changes nobody decided within a week expire (sourceImport/apply.js).
+  let expiredHeld = 0;
+  try {
+    const { expireHeldChanges } = await import("@/lib/sourceImport/apply");
+    expiredHeld = await expireHeldChanges();
+  } catch (err) {
+    console.error("[agent-sync] expiring held changes:", err?.message ?? err);
+  }
   const monitors = await dueMonitors({ limit });
   const batchId = randomUUID();
   let queued = 0;
@@ -82,7 +90,7 @@ export async function runDailyBatch({ limit = 500 } = {}) {
     if (r.job && !r.already) queued++;
     else if (r.already) already++;
   }
-  return { due: monitors.length, queued, already, batchId, subpages: subpages ? { sites: subpages.sites, attached: subpages.attached.length } : null };
+  return { due: monitors.length, queued, already, batchId, expiredHeld, subpages: subpages ? { sites: subpages.sites, attached: subpages.attached.length } : null };
 }
 
 /*

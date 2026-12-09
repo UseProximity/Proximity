@@ -67,3 +67,11 @@ test("a withdrawal the page states outright does not wait for a second read (Wya
   // Off the market on its own page, or gone twice in a row: it applies.
   assert.equal(decide({ ...change, stated: true }, { by: "sync", score: TRUST.pattern }).apply, true);
 });
+
+test("the reason names the part that is actually lowest, trust included", () => {
+  const v = decide({ action: "update", field: "rent", claim: { trust: 0.6, readQuality: 0.98, rightThing: 1, freshness: 1 } }, { by: "sync", score: 0.6 });
+  assert.equal(v.apply, false);
+  assert.match(v.reason, /lowest part: source trust at 0\.60/);
+  const w = decide({ action: "update", field: "rent", claim: { trust: 0.9, readQuality: 0.5, rightThing: 1, freshness: 1 } }, { by: "sync", score: 0.6 });
+  assert.match(w.reason, /lowest part: read quality at 0\.50/);
+});
