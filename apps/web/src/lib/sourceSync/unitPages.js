@@ -216,7 +216,14 @@ export async function mergeUnitPages({ listing, snapshot, onStep = () => {}, dai
     // The building page's version of a pinned unit gives way to its own page.
     const pinnedIds = new Set(pinnedUnits.map((u) => u.pinnedUnitId));
     const pinnedDb = (dbUnits ?? []).filter((u) => pinnedIds.has(u.id)).map((u) => ({ ...u, unit_leases: [] }));
-    const { pairs } = matchUnits(snapshot.units ?? [], pinnedDb);
+    /*
+     * Not on a read of the landlord's list of open apartments: every
+     * apartment it read is a page no unit has (the rest were skipped), so it
+     * is never the same apartment as a pinned one. Matched by layout, a new
+     * 1E was taken for an unnamed 1W of the same size and dropped (dev,
+     * 2026-12-09).
+     */
+    const { pairs } = snapshot.indexDoc ? { pairs: [] } : matchUnits(snapshot.units ?? [], pinnedDb);
     const shadowed = new Set(pairs.filter((x) => x.db).map((x) => x.snap));
     snapshot.units = [...(snapshot.units ?? []).filter((u) => !shadowed.has(u)), ...pinnedUnits];
   }

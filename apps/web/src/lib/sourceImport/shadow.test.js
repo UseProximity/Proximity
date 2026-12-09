@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { shadowRows, actionOf, changeKey, saidOtherwiseBefore, sourceOf } from "./shadow.js";
+import { shadowRows, actionOf, changeKey, saidOtherwiseBefore, sourceOf, PAGE_READ_SOURCES } from "./shadow.js";
 import { TRUST } from "./score.js";
 
 const NOW = Date.parse("2026-11-24T12:00:00Z");
@@ -151,4 +151,17 @@ test("Zillow and Apartments.com reads carry the listing-site trust (PR 483 revie
   assert.equal(s.source, "portalSite");
   assert.equal(s.trust, TRUST.portalSite);
   assert.equal(sourceOf({ detail: {} }, { fromModel: true }, { sourceUrl: "https://example.com", platform: "generic" }).source, "model");
+});
+
+test("a unit page's lease lengths read from the landlord's prose go to Jev; its page-data facts do not (2026-12-09)", () => {
+  const c = (field, kind = "lease_updated") => ({ kind, field, detail: { fromUnitPage: "https://www.zillow.com/homedetails/x/1_zpid/" } });
+  const textUnit = { key: "unit-page:u1", textFacts: true };
+  assert.equal(sourceOf(c("leaseTermMonths"), textUnit, {}).source, "unit_page_text");
+  assert.equal(sourceOf(c("availableFrom"), textUnit, {}).source, "unit_page_text");
+  assert.ok(PAGE_READ_SOURCES.has("unit_page_text"));
+  // A price on the same page is page data: no Jev.
+  assert.equal(sourceOf(c("rent", "rent_change"), textUnit, {}).source, "unit_page");
+  assert.equal(sourceOf(c("rent, leaseTermMonths"), textUnit, {}).source, "unit_page");
+  // Lengths from Zillow's own field: no Jev.
+  assert.equal(sourceOf(c("leaseTermMonths"), { key: "unit-page:u1" }, {}).source, "unit_page");
 });
