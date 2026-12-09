@@ -633,7 +633,9 @@ export function planChanges({ state, snapshot, mode, ownerIds, withdrawnBySync =
     };
     for (const l of goneLeases) {
       if (mode === "import") continue;
-      push({ kind: "lease_withdrawn", facts: priceFacts, unitKey: snap.key, unitId: db.id, leaseId: l.id, field: "unavailable", old: false, new: true, detail: { op: "lease_withdraw", leaseId: l.id, label, rent: l.rent } });
+      // A Zillow page that says the apartment is off the market (the listing's own page): stated, like a unit page.
+      const offMarket = !!snapshot.offMarket && !snap.available;
+      push({ kind: "lease_withdrawn", facts: priceFacts, unitKey: snap.key, unitId: db.id, leaseId: l.id, field: "unavailable", old: false, new: true, ...(offMarket ? { note: "the listing's Zillow page says it is off the market, so it is treated as let" } : {}), detail: { op: "lease_withdraw", leaseId: l.id, label, rent: l.rent, ...(offMarket ? { offMarket: true } : {}) } });
     }
   }
   /*
@@ -646,7 +648,7 @@ export function planChanges({ state, snapshot, mode, ownerIds, withdrawnBySync =
    * under a new name.
    */
   if (mode === "sync") {
-    // A page that answered 404 twice in a row (snapshot.pageGone) says every unit is let.
+    // A page that still answered 404 a day after the first time (snapshot.pageGone) says every unit it showed is let.
     const readsLettings = !!snapshot.pageGone || (ordered.length > 0 && !pricesUnknown);
     // Units whose own page could not be read today: no reading, no verdict.
     // A page that keeps failing shows in the sources report instead.
@@ -661,7 +663,7 @@ export function planChanges({ state, snapshot, mode, ownerIds, withdrawnBySync =
        * review): one the landlord added by hand, one from another import
        * link or one the team loaded was never there, and stays as it is.
        */
-      if (!u.source_seen_at && !snapshot.pageGone) {
+      if (!u.source_seen_at) {
         push({ kind: "missing_unit", unitId: u.id, field: "unit", old: { name: u.name, bedrooms: u.bedrooms, bathrooms: u.bathrooms }, new: null, auto: false, notFromSite: true, detail: { op: "none", unitId: u.id, label, notFromSite: true } });
         continue;
       }
@@ -718,7 +720,7 @@ export function planChanges({ state, snapshot, mode, ownerIds, withdrawnBySync =
           ...(!lookalike && shadow ? { auto: false, judge: false, lookalike: true, note: `the draft ${shadow} may be this unit renamed; publishing or deleting that draft settles it` } : {}),
           ...(twin ? { note: `a duplicate of ${twin.name}, which the website shows with the same lease` } : {}),
           ...(namedPlans.length ? { note: `the website now names its ${label} plans (${namedPlans.slice(0, 4).join(", ")}${namedPlans.length > 4 ? " and more" : ""})` } : {}),
-          ...(snapshot.pageGone ? { note: "the listing's page has answered 404 twice in a row, so it is treated as let" } : {}),
+          ...(snapshot.pageGone ? { note: "the listing's page still answered 404 a day after it first did, so it is treated as let" } : {}),
           detail: { op: "lease_withdraw", leaseId: l.id, unitId: u.id, label, rent: l.rent, unitGone: true, ...(snapshot.pageGone ? { pageGone: true } : {}), ...(twin ? { duplicateOf: twin.id, duplicateOfName: twin.name } : {}), ...(namedPlans.length ? { supersededBy: namedPlans } : {}) },
         });
       }
@@ -733,7 +735,7 @@ export function planChanges({ state, snapshot, mode, ownerIds, withdrawnBySync =
       if (!u) continue;
       c.detail = { ...c.detail, fromUnitPage: u.fromUnitPage, ...(u.unitPageGone ? { unitPageGone: true } : {}), ...(u.offMarket ? { offMarket: true } : {}), ...(u.confirmedGone ? { confirmedGone: true } : {}) };
       if (u.unitPageGone && c.kind === "lease_withdrawn") {
-        c.note = u.offMarket ? "the unit's own page says it is off the market, so it is treated as let" : u.confirmedGone ? "the unit's own page has answered 404 twice in a row, so it is treated as let" : "the unit's own page is gone, so it is treated as let";
+        c.note = u.offMarket ? "the unit's own page says it is off the market, so it is treated as let" : u.confirmedGone ? "the unit's own page still answered 404 a day after it first did, so it is treated as let" : "the unit's own page is gone, so it is treated as let";
       }
     }
   }

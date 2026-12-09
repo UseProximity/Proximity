@@ -161,7 +161,13 @@ test("a unit page's lease lengths read from the landlord's prose go to Jev; its 
   assert.ok(PAGE_READ_SOURCES.has("unit_page_text"));
   // A price on the same page is page data: no Jev.
   assert.equal(sourceOf(c("rent", "rent_change"), textUnit, {}).source, "unit_page");
-  assert.equal(sourceOf(c("rent, leaseTermMonths"), textUnit, {}).source, "unit_page");
+  // A rent change carrying lengths read from the text, a new lease and a new unit: Jev (PR 512 review).
+  assert.equal(sourceOf(c("rent, leaseTermMonths", "rent_change"), textUnit, {}).source, "unit_page_text");
+  assert.equal(sourceOf(c("lease", "lease_new"), textUnit, {}).source, "unit_page_text");
+  // From the landlord's list rather than a unit's own page: still Jev, at structured trust.
+  const fromList = sourceOf({ kind: "unit_new", field: "unit", detail: {} }, textUnit, { platform: "link-index" });
+  assert.equal(fromList.source, "unit_page_text");
+  assert.equal(fromList.trust, TRUST.structured);
   // Lengths from Zillow's own field: no Jev.
   assert.equal(sourceOf(c("leaseTermMonths"), { key: "unit-page:u1" }, {}).source, "unit_page");
 });

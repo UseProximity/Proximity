@@ -139,7 +139,7 @@ export function currentScore(current, field) {
  *              inferred, rentType: "exact" | "starting_at" | "range",
  *              readsInRow, stated }
  *            stated: a withdrawal the page says outright (off the market, or
- *            gone twice in a row), which does not wait for a second read
+ *            still gone a day later), which does not wait for a second read
  *   current  as currentScore, plus { rentType, empty }
  * Returns { apply, score, current, need, bar, borderline, reason, hidden }.
  *   need      what the score had to reach: max(bar, current + MARGIN)

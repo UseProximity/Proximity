@@ -58,10 +58,37 @@ export function zillowLinksIn(html) {
   return out;
 }
 
-/* "6651 Kingsbury Boulevard, University City, ..." -> { number: "6651", street: "kingsbury" }. */
+const DIRECTIONS = new Set(["n", "s", "e", "w", "north", "south", "east", "west"]);
+const SAINT = new Set(["st", "saint"]);
+const MOUNT = new Set(["mt", "mount"]);
+const STREET_TYPES = new Set(["st", "street", "ave", "avenue", "blvd", "boulevard", "dr", "drive", "rd", "road", "pl", "place", "ct", "court", "ln", "lane", "way", "pkwy", "parkway", "ter", "terrace"]);
+
+/*
+ * A street's name from the words after its number: a direction is skipped,
+ * and "St. Louis" and "Saint Louis" are one street ("saintlouis"), as are
+ * "Mt." and "Mount". Null when there is no name word.
+ */
+export function streetName(words) {
+  const w = words.map((x) => String(x).toLowerCase().replace(/[^a-z0-9]/g, "")).filter(Boolean);
+  let i = 0;
+  if (DIRECTIONS.has(w[i]) && w[i + 1] && !STREET_TYPES.has(w[i + 1])) i += 1;
+  const first = w[i];
+  if (!first) return null;
+  const next = w[i + 1];
+  if (next && !STREET_TYPES.has(next) && SAINT.has(first)) return `saint${next}`;
+  if (next && !STREET_TYPES.has(next) && MOUNT.has(first)) return `mount${next}`;
+  return first;
+}
+
+/*
+ * "6651 Kingsbury Boulevard, University City, ..." -> { number: "6651", street: "kingsbury" }.
+ * A range ("4440-4450 Manchester Ave") is its first number; "739 Leland Ave #1" is 739.
+ */
 export function streetOf(address) {
-  const m = String(address ?? "").match(/^\s*(\d{1,6})\s+(?:(?:n|s|e|w|north|south|east|west)\.?\s+)?([a-z0-9]+)/i);
-  return m ? { number: m[1], street: m[2].toLowerCase() } : null;
+  const m = String(address ?? "").match(/^\s*(\d{1,6})(?:\s*-\s*\d{1,6})?[a-z]?\s+([^,#\[]+)/i);
+  if (!m) return null;
+  const street = streetName(m[2].split(/\s+/));
+  return street ? { number: m[1], street } : null;
 }
 
 /*
@@ -75,10 +102,9 @@ export function linksAtAddress(links, address) {
   if (!at) return [];
   return links.filter((l) => {
     const slug = l.url.match(/\/homedetails\/([^/]+)\//i)?.[1] ?? "";
-    const parts = slug.split("-").map((p) => p.toLowerCase());
+    const parts = slug.split("-");
     if (parts[0] !== at.number) return false;
-    const street = /^(n|s|e|w)$/.test(parts[1]) ? parts[2] : parts[1];
-    return street === at.street;
+    return streetName(parts.slice(1)) === at.street;
   });
 }
 
@@ -91,7 +117,11 @@ export function linksAtAddress(links, address) {
 export function unitNameFromLinkText(text, address) {
   const at = streetOf(address);
   let rest = String(text ?? "");
-  if (at) rest = rest.replace(new RegExp(`^\\s*${at.number}\\s+(?:[nsew]\\.?\\s+)?${at.street}\\w*\\s*`, "i"), "");
+  // The address part: the number and the street's words, up to the first dash or apartment token.
+  if (at) rest = rest.replace(new RegExp(`^\\s*${at.number}\\s+(?:(?:[nsew]|st|mt)\\.?\\s+)?[a-z]+\\s*`, "i"), "");
   const m = rest.match(/^[\s-]*([0-9]{1,2}[A-Z]{1,2}|[A-Z]{1,2}[0-9]{0,2})\b(?!\s*(?:st|nd|rd|th|floor|bed|bath))/);
   return m && !/^(st|nd|rd|th)$/i.test(m[1]) ? m[1].toUpperCase() : null;
 }
+
+// A unit's name without its "Apt", "Unit" or "#", letters and digits only, lowercased ("Apt 1E" is 1E).
+export const bareName = (name) => String(name ?? "").toLowerCase().replace(/^\s*(?:apt\.?|apartment|unit|suite|ste\.?|#)\s*#?\s*/, "").replace(/[^a-z0-9]/g, "");

@@ -1,7 +1,7 @@
 // node --test src/lib/sourceImport/readers/zillow.test.js
 import test from "node:test";
 import assert from "node:assert/strict";
-import { parseZillowListing, zillowUnitName, leaseFactsFromText, utilitiesFromText, isZillowUnitPage } from "./zillow.js";
+import { parseZillowListing, zillowUnitName, leaseFactsFromText, utilitiesFromText, isZillowUnitPage, zillowDate } from "./zillow.js";
 
 const TODAY = new Date("2026-12-09T12:00:00Z");
 
@@ -101,4 +101,26 @@ test("utilities are the building's share only", () => {
 test("isZillowUnitPage knows a homedetails page", () => {
   assert.equal(isZillowUnitPage("https://www.zillow.com/homedetails/739-Leland-Ave-1-Saint-Louis-MO-63130/2100305364_zpid/"), true);
   assert.equal(isZillowUnitPage("https://www.zillow.com/b/6623-kingsbury-blvd-saint-louis-mo-5fvnpw"), false);
+});
+
+test("a missing or unknown homeStatus is unreadable, never off the market (PR 512 review)", () => {
+  const { homeStatus: _s, ...noStatus } = KINGSBURY_1E;
+  assert.equal(parseZillowListing(page(noStatus), { today: TODAY }).status, "unreadable");
+  assert.equal(parseZillowListing(page({ ...KINGSBURY_1E, homeStatus: "COMING_SOON" }), { today: TODAY }).status, "unreadable");
+});
+
+test("a past date in the text never makes a later unit available now; Zillow's date wins (PR 512 review)", () => {
+  const r = parseZillowListing(page({ ...KINGSBURY_1E, description: "Renovated starting May 1, 2024. Year lease.", resoFacts: { availabilityDate: Date.parse("2027-06-01"), leaseTerm: "1 Year" } }), { today: TODAY });
+  assert.equal(r.unit.offers[0].availableFrom, "2027-06-01");
+  // No Zillow date: a future date from the text fills it, and Jev checks it.
+  const t = parseZillowListing(page({ ...KINGSBURY_1E, description: "Available June 1, 2027. Renovated starting May 1, 2024.", resoFacts: { leaseTerm: "1 Year" } }), { today: TODAY });
+  assert.equal(t.unit.offers[0].availableFrom, "2027-06-01");
+  assert.equal(t.unit.textFacts, true);
+});
+
+test("availabilityDate as milliseconds or a date string; nonsense is no date (PR 512 review)", () => {
+  assert.equal(zillowDate(1798761600000), "2027-01-01");
+  assert.equal(zillowDate("2027-06-01"), "2027-06-01");
+  assert.equal(zillowDate("soon"), null);
+  assert.equal(parseZillowListing(page({ ...KINGSBURY_1E, resoFacts: { availabilityDate: "2027-06-01", leaseTerm: "1 Year" } }), { today: TODAY }).unit.offers[0].availableFrom, "2027-06-01");
 });

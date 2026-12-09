@@ -577,6 +577,8 @@ async function renderPageUncached(rawUrl, { waitMs = 0, raw = false, actions = n
     return {
       html: html.slice(0, MAX_BYTES * 3),
       finalUrl: data?.data?.metadata?.url || rawUrl,
+      // The status the site answered the render with (404 for a deleted Zillow page).
+      status: Number(data?.data?.metadata?.statusCode) || null,
       returns: (data?.data?.actions?.javascriptReturns ?? []).map((r) => r?.value),
       screenshots: data?.data?.actions?.screenshots ?? [],
     };
@@ -613,6 +615,9 @@ async function renderPageViaFirecrawl(rawUrl, waitMs = 0) {
     return {
       html: html.slice(0, MAX_BYTES * 2),
       finalUrl: data?.data?.metadata?.url || rawUrl,
+      // Kept for a 404 check: the cleaned html drops the page's <title>.
+      status: Number(data?.data?.metadata?.statusCode) || null,
+      title: typeof data?.data?.metadata?.title === "string" ? data.data.metadata.title : null,
     };
   } catch {
     return null;
@@ -693,14 +698,25 @@ export async function tryRenderPage(rawUrl) {
   return withLinkHtml(best, structured);
 }
 
+// Codes where a render service can't help (or must not be asked to try).
+const NO_RENDER_CODES = new Set(["bad_url", "unsupported_scheme", "private_address", "dns_failed", "document"]);
+
 /*
- * Codes where a render service can't help (or must not be asked to try).
- * A 404 or 410 is the site saying the page is gone: rendered, it comes back
- * as the "Page not found" page, which a read took for an ordinary page and
- * kept FrontDoor's 4220 Vista on offer for days after it was let
- * (2026-12-09). The sync decides what a gone page means (two in a row).
+ * A page that answers 404 or 410. Rendered, a gone page comes back as its
+ * "Page not found" page, which a read took for an ordinary page and kept
+ * FrontDoor's 4220 Vista on offer for days after it was let (2026-12-09).
+ * But a single-page app on static hosting answers 404 for every deep link
+ * and renders fine, and some sites answer bots with 404. So one render is
+ * tried: real content is the page; a not-found page, or next to nothing,
+ * is the 404 it said it was.
  */
-const NO_RENDER_CODES = new Set(["bad_url", "unsupported_scheme", "private_address", "dns_failed", "document", "http_404", "http_410"]);
+const GONE_CODES = new Set(["http_404", "http_410"]);
+const NOT_FOUND_TEXT_RE = /\b(page (?:was )?not found|404|not be found|no longer (?:available|exists)|doesn'?t exist|does not exist|couldn'?t find|could not find|listing (?:is )?(?:no longer|not) available)\b/i;
+export function looksNotFound(html, pageTitle = null) {
+  const text = htmlToText(html ?? "");
+  const title = pageTitle ?? String(html ?? "").match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "";
+  return text.length < 800 || NOT_FOUND_TEXT_RE.test(title) || NOT_FOUND_TEXT_RE.test(text.slice(0, 600));
+}
 
 // 10-minute page cache so the pick-a-property second request (and background
 // queue prefetches) don't re-download pages this instance just fetched.
@@ -784,6 +800,14 @@ async function fetchPageSmartUncached(rawUrl) {
 
   let bestLen = page ? htmlToText(page.html).length : 0;
   let structured = anchorCount(page?.html) ? page : null;
+  // A 404 or 410: one render, kept only if it is a real page (looksNotFound).
+  if (!page && fetchErr && GONE_CODES.has(fetchErr.code)) {
+    const rendered = await RENDER_FALLBACKS[0]?.(rawUrl);
+    if (!rendered || looksNotFound(rendered.html, rendered.title)) throw fetchErr;
+    page = withLinkHtml(rendered, anchorCount(rendered.html) ? rendered : null);
+    cachePut(rawUrl, page);
+    return page;
+  }
   if (bestLen < 800) {
     for (const render of RENDER_FALLBACKS) {
       const rendered = await render(rawUrl);

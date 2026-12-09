@@ -15,19 +15,20 @@
  * What counts as "gone" (Wyatt, 2026-12-09): a page that says so. A Zillow
  * page marked off the market is gone the day it is read, by the daily code
  * read too, because the page states it. A page that answers 404 or 410 is
- * gone on the second read in a row (one could be a site's bad hour), and the
+ * gone when it still does a day later (one could be a site's bad hour), and the
  * first is recorded as not_found with the unit left as it is. A bot check,
  * a timeout or a page no reader knows says nothing, and changes nothing.
  */
 import supabase from "@/lib/supabase";
 import { readProperty, DraftFetchError } from "@/lib/sourceImport/read";
 import { matchUnits } from "@/lib/sourceImport/apply";
-import { unitKey } from "@/lib/sourceImport/snapshot";
+import { bareName } from "@/lib/sourceImport/readers/linkIndex";
 import { classifySourceUrl } from "./classify.js";
 import { givenSiteFilter } from "./givenSites.js";
 
-// A page that answers with these is gone, not just unreachable today, once it has said so twice in a row.
+// A page that answers with these is gone, not just unreachable today, once it still says so a day later.
 const GONE_CODES = new Set(["http_404", "http_410"]);
+const GONE_AFTER_MS = 18 * 60 * 60 * 1000;
 
 const unitLabel = (u) => u.name || [u.bedrooms != null ? `${u.bedrooms} bed` : null, u.bathrooms != null ? `${u.bathrooms} bath` : null].filter(Boolean).join(" / ") || "Unit";
 
@@ -107,8 +108,10 @@ export async function mergeUnitPages({ listing, snapshot, onStep = () => {}, dai
     let error = null;
     let found = null;
     let pageText = null;
-    // Gone because the page answered 404 or 410 a second time in a row.
+    // Gone because the page still answered 404 or 410 a day after the first time.
     let confirmedGone = false;
+    // A repeat 404 within the day keeps the first one's time.
+    let keepCheckedAt = false;
     try {
       const snap = await readProperty({
         pastedUrl: p.url,
@@ -125,7 +128,7 @@ export async function mergeUnitPages({ listing, snapshot, onStep = () => {}, dai
         results.push({ unitId: db.id, unit: unitLabel(db), url: p.url, status: "skipped", error: null });
         continue;
       }
-      pageText = snap.zillow?.description ?? null;
+      pageText = [snap.zillow?.factsLine, snap.zillow?.description].filter(Boolean).join("\n\n") || null;
       const units = snap.units ?? [];
       // The page's unit: the only one, else whichever pairs with this unit.
       if (units.length === 1) found = units[0];
@@ -139,14 +142,21 @@ export async function mergeUnitPages({ listing, snapshot, onStep = () => {}, dai
     } catch (err) {
       const code = err instanceof DraftFetchError ? err.code : null;
       if (code && GONE_CODES.has(code)) {
-        if (p.last_status === "not_found" || p.last_status === "gone") {
+        // Gone once it still says so a day after the first 404; a read in between neither confirms it nor restarts the day.
+        const firstAt = p.last_status === "not_found" && p.last_checked_at ? Date.parse(p.last_checked_at) : null;
+        if (p.last_status === "gone" || (firstAt && Date.now() - firstAt >= GONE_AFTER_MS)) {
           status = "gone";
           confirmedGone = true;
+        } else if (firstAt) {
+          status = "not_found";
+          keepCheckedAt = true;
+          error = `the page answered ${code.replace("http_", "")}; the unit is treated as let if tomorrow's read says the same`;
+          unreadUnitIds.push(db.id);
         }
         else {
           // The first 404: noted, and the unit stays as it is until the next read says it again.
           status = "not_found";
-          error = `the page answered ${code.replace("http_", "")}; the unit is treated as let if the next read says the same`;
+          error = `the page answered ${code.replace("http_", "")}; the unit is treated as let if tomorrow's read says the same`;
           unreadUnitIds.push(db.id);
         }
       } else {
@@ -200,7 +210,7 @@ export async function mergeUnitPages({ listing, snapshot, onStep = () => {}, dai
     await supabase
       .from("listing_unit_pages")
       .update({
-        last_checked_at: now,
+        ...(keepCheckedAt ? {} : { last_checked_at: now }),
         last_status: status,
         last_error: error,
         ...(status === "ok" ? { last_seen_at: now } : {}),
@@ -231,9 +241,9 @@ export async function mergeUnitPages({ listing, snapshot, onStep = () => {}, dai
 }
 
 /*
- * After a sync applied a read of the landlord's list of open apartments
- * (readers/linkIndex.js): an apartment first seen there has a unit now, and
- * its Zillow page becomes that unit's own page, so from the next read on it
+ * After a sync read the landlord's list of open apartments
+ * (readers/linkIndex.js): an apartment first seen there that has a unit now
+ * gets its Zillow page as that unit's own page, so from the next read on it
  * is read like the rest (daily, by code, its own unit). A unit that already
  * has a page keeps it. Returns how many pages were added.
  */
@@ -249,8 +259,8 @@ export async function attachIndexPages({ listingId, snapshot }) {
   let added = 0;
   for (const [key, url] of Object.entries(byKey)) {
     if (usedUrls.has(url)) continue;
-    // By name only: two unnamed units of one layout are not told apart here.
-    const matches = (units ?? []).filter((u) => !withPage.has(u.id) && u.name && unitKey(u) === key);
+    // By name only ("Apt 1E" is 1E): two unnamed units of one layout are not told apart here.
+    const matches = (units ?? []).filter((u) => !withPage.has(u.id) && u.name && bareName(u.name) === bareName(key.replace(/^n:/, "")));
     if (matches.length !== 1) continue;
     const r = await setUnitPage({ listingId, unitId: matches[0].id, rawUrl: url });
     if (r.ok) {

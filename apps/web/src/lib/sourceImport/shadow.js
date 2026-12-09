@@ -67,16 +67,17 @@ export function portalSiteOf(url) {
 export function sourceOf(c, snapUnit, snapshot) {
   const platform = String(snapshot?.trace?.reader ?? snapshot?.platform ?? "generic");
   /*
-   * A unit's own page. Lease lengths or a move-in date its reader took from
-   * the landlord's prose (a Zillow description: "Shorter lease from January
-   * - May 31") are a judgement call, so Jev checks them against that text
-   * before they apply; prices and fields read from page data are not.
+   * Lease lengths or a move-in date a reader took from a landlord's prose
+   * (a Zillow description: "Shorter lease from January - May 31") are a
+   * judgement call, so Jev checks them against that text, beside the page's
+   * own facts in words, before they apply: on an update, on a new lease and
+   * on a new unit, from a unit's own page or from the landlord's list (PR
+   * 512 review). Prices and fields read from page data alone are not asked.
    */
-  if (c.detail?.fromUnitPage) {
-    const textField = /leaseTermMonths|availableFrom/.test(c.field ?? "") && !/\brent\b/.test(c.field ?? "");
-    if (snapUnit?.textFacts && c.kind === "lease_updated" && textField) return { source: "unit_page_text", trust: TRUST.feed, platform: "unit_page" };
-    return { source: "unit_page", trust: TRUST.feed, platform };
+  if (snapUnit?.textFacts && (/leaseTermMonths|availableFrom/.test(c.field ?? "") || ["lease_new", "unit_new"].includes(c.kind))) {
+    return { source: "unit_page_text", trust: c.detail?.fromUnitPage ? TRUST.feed : TRUST.structured, platform: c.detail?.fromUnitPage ? "unit_page" : platform };
   }
+  if (c.detail?.fromUnitPage) return { source: "unit_page", trust: TRUST.feed, platform };
   if (snapUnit?.readBy === "recipe") return { source: "recipe", trust: TRUST.recipe, platform: `recipe${snapshot?.recipe?.platformKey ? `/${snapshot.recipe.platformKey}` : ""}` };
   if (snapUnit?.readBy === "pattern") return { source: "pattern", trust: TRUST.pattern, platform: "pattern" };
   // A change with no website unit behind it (a withdrawal) on a read code made.
@@ -235,8 +236,8 @@ export function shadowRows({ changes, snapshot, state, learnings, landlordEdits 
     const readsInRow = 1 + (priorRuns.get(streakKey(key)) ?? 0);
     /*
      * A withdrawal the page states outright (Wyatt, 2026-12-09): a unit's own
-     * page that says it is off the market, or a page that has answered 404
-     * twice in a row (the sync counted those reads). It does not wait for a
+     * page that says it is off the market, or a page that still answered 404
+     * a day after it first did (the sync counted those reads). It does not wait for a
      * second read; one that is only missing from a read still does.
      */
     const stated = action === "withdraw" && !!(c.detail?.offMarket || c.detail?.confirmedGone || c.detail?.pageGone);

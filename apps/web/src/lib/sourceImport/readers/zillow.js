@@ -198,6 +198,21 @@ export function leaseFactsFromText(text, today = new Date(), { firstMoveIn = nul
   return { dates: [...dates].sort(), terms: [...terms].sort((a, b) => a - b) };
 }
 
+/*
+ * homeStatus values for a home that is not on offer. A let rental comes back
+ * OTHER; the rest are Zillow's sold and withdrawn states.
+ */
+const OFF_MARKET_STATUSES = new Set(["OTHER", "OFF_MARKET", "RECENTLY_SOLD", "SOLD", "PENDING", "NOT_FOR_RENT", "NOT_FOR_SALE"]);
+
+/* Zillow's availabilityDate (milliseconds, or occasionally a date string) as YYYY-MM-DD, or null. */
+export function zillowDate(value) {
+  if (value == null || value === "") return null;
+  const ms = Number.isFinite(Number(value)) ? Number(value) : Date.parse(String(value));
+  if (!Number.isFinite(ms)) return null;
+  const d = new Date(ms);
+  return Number.isNaN(d.getTime()) ? null : d.toISOString().slice(0, 10);
+}
+
 /* Zillow's "1 Year", "6 Months", "Month-to-month"; null when unknown. */
 function termFromZillow(value) {
   const s = String(value ?? "").toLowerCase();
@@ -238,7 +253,7 @@ export function utilitiesFromText(text) {
  *   { status: "for_rent", unit, property }   an apartment on offer
  *   { status: "off_market", unit }           the landlord took it off (let)
  *   { status: "blocked" }                    a bot check, nothing read
- *   { status: "unreadable" }                 no page data we recognise
+ *   { status: "unreadable" }                 no page data we recognise, or a status we do not know
  * unit is a snapshot unit (snapshot.js); property holds the page's facts
  * about the home (description, utilities, pets, furnished) and its broker.
  */
@@ -259,22 +274,26 @@ export function parseZillowListing(rawHtml, { url = null, today = new Date() } =
     photos: [],
     source: "the Zillow page",
   };
-  const forRent = String(p.homeStatus ?? "").toUpperCase() === "FOR_RENT";
-  if (!forRent) return { status: "off_market", homeStatus: p.homeStatus ?? null, unit: { ...base, available: false, offers: [] } };
+  const status = String(p.homeStatus ?? "").toUpperCase();
+  // Only a status Zillow is known to give a let or withdrawn home is off the market; a missing or new one is not read as let.
+  if (OFF_MARKET_STATUSES.has(status)) return { status: "off_market", homeStatus: p.homeStatus, unit: { ...base, available: false, offers: [] } };
+  if (status !== "FOR_RENT") return { status: "unreadable", homeStatus: p.homeStatus ?? null };
 
   const description = String(p.description ?? "").trim() || null;
   const todayIso = today.toISOString().slice(0, 10);
-  const stated = rf.availabilityDate ? new Date(Number(rf.availabilityDate)).toISOString().slice(0, 10) : null;
+  const stated = zillowDate(rf.availabilityDate);
   const facts = leaseFactsFromText(description, today, { firstMoveIn: stated && stated > todayIso ? stated : null });
-  // The soonest move-in on offer: Zillow's date, else the first one the text gives.
-  const from = [stated, ...facts.dates].filter(Boolean).sort()[0] ?? null;
+  // Dates in the text that are already past ("renovated May 1, 2024") are not move-in dates.
+  const textDates = facts.dates.filter((d) => d >= todayIso);
+  // The move-in date: Zillow's own field when it has one, else the soonest the text gives.
+  const from = stated ?? textDates[0] ?? null;
   // The landlord's own words win; Zillow's lease field (often a default "1 Year") only when they say nothing.
   const terms = [...new Set((facts.terms.length ? facts.terms : [termFromZillow(rf.leaseTerm)]).filter((n) => Number.isInteger(n) && n >= 1 && n <= 36))].sort((a, b) => a - b);
   const rent = Number(p.price ?? p.baseRent) || null;
   const pets = Array.isArray(rf.allowedPets) ? rf.allowedPets : [];
   const petsAllowed = rf.hasPetsAllowed === true ? true : pets.some((x) => /no pets/i.test(x)) ? false : pets.length ? true : null;
   // Lease lengths or a move-in date taken from the landlord's prose, not Zillow's fields: Jev checks those.
-  const textFacts = facts.terms.length > 0 || (!stated && facts.dates.length > 0);
+  const textFacts = facts.terms.length > 0 || (!stated && textDates.length > 0);
   return {
     status: "for_rent",
     unit: {
@@ -295,6 +314,8 @@ export function parseZillowListing(rawHtml, { url = null, today = new Date() } =
     },
     property: {
       description,
+      // What the page's data says, in words: Jev reads it beside the description.
+      factsLine: [rent ? `Rent: $${rent} a month.` : null, base.bedrooms != null ? `${base.bedrooms} bed, ${base.bathrooms ?? "?"} bath.` : null, base.area ? `${base.area} sq ft.` : null, stated ? `Date available: ${stated}.` : null, rf.leaseTerm ? `Lease term: ${rf.leaseTerm}.` : null].filter(Boolean).join(" "),
       utilities: utilitiesFromText(description),
       petsAllowed,
       furnished: rf.furnished === true ? true : rf.furnished === false ? false : null,

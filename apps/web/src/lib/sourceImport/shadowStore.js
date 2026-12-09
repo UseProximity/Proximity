@@ -16,16 +16,14 @@ export const shadowScoresOn = () => String(process.env.SYNC_SHADOW_SCORES ?? "")
  * a daily sync in place of the rules in syncPolicy.js and the churn guard.
  * Off unless SYNC_LEDGER_DECIDES=true.
  */
-export const ledgerDecides = (listingId = null) => {
-  if (!shadowScoresOn()) return false;
-  if (String(process.env.SYNC_LEDGER_DECIDES ?? "").toLowerCase() === "true") return true;
-  /*
-   * Listing by listing first (Wyatt, 2026-12-09): SYNC_LEDGER_LISTINGS is a
-   * comma list of listing ids the ledger decides for while the switch is off
-   * for everyone else (Roberts Realty's 12 listings to start).
-   */
-  return !!listingId && String(process.env.SYNC_LEDGER_LISTINGS ?? "").split(",").map((x) => x.trim()).filter(Boolean).includes(String(listingId));
-};
+export const ledgerDecidesAll = () => shadowScoresOn() && String(process.env.SYNC_LEDGER_DECIDES ?? "").toLowerCase() === "true";
+/*
+ * Listing by listing first (Wyatt, 2026-12-09): SYNC_LEDGER_LISTINGS is a
+ * comma list of listing ids the ledger decides for while the switch is off
+ * for everyone else (Roberts Realty's 12 listings to start).
+ */
+export const ledgerListingIds = () => (shadowScoresOn() ? String(process.env.SYNC_LEDGER_LISTINGS ?? "").split(",").map((x) => x.trim()).filter(Boolean) : []);
+export const ledgerDecides = (listingId = null) => ledgerDecidesAll() || (!!listingId && ledgerListingIds().includes(String(listingId)));
 
 /* When the landlord last set each lease, unit and property field, by scope id. */
 async function landlordEditTimes(listingId) {
@@ -112,7 +110,7 @@ async function saveRunMarker(listingId, monitorId, { runId = randomUUID(), runAt
  * stopping at "unchanged", or the second read would never come (PR 483 review).
  */
 export async function awaitingSecondRead(listingId) {
-  if (!ledgerDecides()) return false;
+  if (!ledgerDecides(listingId)) return false;
   const { data, error } = await supabase.from("listing_sync_scores").select("run_id, action, ledger_apply, reads_in_row, score, need")
     .eq("listing_id", listingId).order("run_at", { ascending: false }).limit(300);
   if (error || !data?.length) return false;

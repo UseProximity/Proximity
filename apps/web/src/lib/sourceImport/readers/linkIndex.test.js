@@ -1,7 +1,7 @@
 // node --test src/lib/sourceImport/readers/linkIndex.test.js
 import test from "node:test";
 import assert from "node:assert/strict";
-import { zillowLinksIn, linksAtAddress, unwrapGoogleRedirect, unitNameFromLinkText, streetOf, isPublishedDoc } from "./linkIndex.js";
+import { zillowLinksIn, linksAtAddress, unwrapGoogleRedirect, unitNameFromLinkText, streetOf, isPublishedDoc, bareName } from "./linkIndex.js";
 
 // Roberts Realty's published doc, two lines of it, as Google serves it.
 const link = (zillowPath, text) =>
@@ -43,4 +43,23 @@ test("a link's text names the apartment when the Zillow page does not", () => {
 test("only a published doc counts", () => {
   assert.equal(isPublishedDoc("https://docs.google.com/document/d/e/2PACX-1vT5Bk2AYouCrfKwqYVDrxN1DihOjUWNOF/pub"), true);
   assert.equal(isPublishedDoc("https://docs.google.com/document/d/1abcdefghijklmnopqrstuvwxyz/edit"), false);
+});
+
+test("street names match across Saint and St., ranges and unit marks (PR 512 review)", () => {
+  assert.deepEqual(streetOf("3910 St. Louis Ave"), { number: "3910", street: "saintlouis" });
+  assert.deepEqual(streetOf("3910 Saint Louis Avenue"), { number: "3910", street: "saintlouis" });
+  assert.deepEqual(streetOf("4440-4450 Manchester Ave"), { number: "4440", street: "manchester" });
+  assert.deepEqual(streetOf("739 Leland Ave #1"), { number: "739", street: "leland" });
+  assert.deepEqual(streetOf("3450 Wisconsin Avenue [Apt. #F13], St. Louis"), { number: "3450", street: "wisconsin" });
+  assert.equal(streetOf(null), null);
+  // A Zillow slug on Saint Louis Ave matches a listing on "St. Louis Ave".
+  const links = [{ url: "https://www.zillow.com/homedetails/3910-Saint-Louis-Ave-APT-2-Saint-Louis-MO-63110/1_zpid/", text: "" }];
+  assert.equal(linksAtAddress(links, "3910 St. Louis Ave, St. Louis").length, 1);
+});
+
+test("a unit's name matches with or without its Apt, Unit or # (PR 512 review)", () => {
+  assert.equal(bareName("Apt 1E"), "1e");
+  assert.equal(bareName("#2"), "2");
+  assert.equal(bareName("Unit 2S"), "2s");
+  assert.equal(bareName("1E"), bareName("n:1e".replace(/^n:/, "")));
 });

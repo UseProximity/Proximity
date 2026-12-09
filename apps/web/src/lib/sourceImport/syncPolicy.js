@@ -77,8 +77,8 @@ export function decideSyncChange(c, { snapshot }) {
     }
     case "lease_withdrawn": {
       if (c.lookalike) return { apply: false, reason: c.note ?? DENY.unknown };
-      // The page itself says so: a unit's own page gone or off the market, or the listing's page gone twice in a row.
-      if (fromUnitPage || d.unitPageGone || d.pageGone) return { apply: true, reason: null };
+      // The page itself says so: a unit's own page gone or off the market, or the listing's page still gone a day later.
+      if (fromUnitPage || d.unitPageGone || d.pageGone || d.offMarket) return { apply: true, reason: null };
       /*
        * Settled by what the read did see, not by what it missed: a duplicate
        * whose twin the website shows with the same lease, or a layout-named
@@ -229,7 +229,7 @@ export function withoutSingleBedBasis(c, unitBeds) {
 
 export function churnCheck({ changes, existingLeases, existingUnits, policyRun = true, portalPriced = false, codeRead = false, unitBeds = null }) {
   const counted = changes
-    // What a page states outright (a unit's own page, a listing page gone twice) is not a misread to guard against.
+    // What a page states outright (a unit's own page, a listing page gone a day later) is not a misread to guard against.
     .filter((c) => !c.detail?.fromUnitPage && !c.detail?.pageGone && (!policyRun || c.verdict?.apply))
     .map((c) => (unitBeds ? withoutSingleBedBasis(c, unitBeds) : c))
     // Nothing left but a single-bedroom basis switch with the rent unchanged.

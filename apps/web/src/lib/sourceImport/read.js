@@ -367,6 +367,8 @@ async function fetchMain(url) {
   // A Zillow rental page: one raw render serves the page data, the gallery and the text.
   if (isZillowUnitPage(url)) {
     const raw = await renderPage(url, { waitMs: 2000, raw: true });
+    // A deleted page: Zillow answers the render 404 or 410.
+    if (raw?.status === 404 || raw?.status === 410) throw new DraftFetchError(`http_${raw.status}`);
     if (!raw?.html) throw new DraftFetchError("unreachable");
     return { html: raw.html, finalUrl: url, zillowRaw: true };
   }
@@ -1003,7 +1005,7 @@ async function readPropertyInner({ pastedUrl: rawPasted, target, onStep = () => 
           continue;
         }
         indexDoc.read.push(l.url);
-        readerUnits.push({ ...z.unit, name: z.unit.name ?? unitNameFromLinkText(l.text, target.address), zillowUrl: l.url, source: "the landlord's list of open apartments" });
+        readerUnits.push({ ...z.unit, name: z.unit.name ?? unitNameFromLinkText(l.text, target.address), zillowUrl: l.url, evidenceText: [z.property?.factsLine, z.property?.description].filter(Boolean).join("\n\n"), source: "the landlord's list of open apartments" });
       } catch (err) {
         indexDoc.failed.push({ url: l.url, status: err?.code ?? "failed" });
       }
@@ -1033,6 +1035,9 @@ async function readPropertyInner({ pastedUrl: rawPasted, target, onStep = () => 
     });
     snapshot.trace = { pages: crawl.fetched.map((f) => ({ url: f.finalUrl })), refused: crawl.refused, reader: "link-index", codeOnly: true };
     snapshot.evidence = collectEvidence([], snapshot.units, target.address ?? null);
+    // Each apartment's own Zillow page, as its evidence: Jev checks lease facts read from its text.
+    snapshot.evidence.units ??= {};
+    for (const u of readerUnits) if (u.evidenceText) snapshot.evidence.units[unitKey(u)] = { url: u.zillowUrl, text: u.evidenceText.slice(0, 4000) };
     snapshot.indexDoc = indexDoc;
     // Each new apartment's Zillow page, by unit key, so the sync can make it that unit's own page.
     snapshot.indexDoc.pageByKey = Object.fromEntries(readerUnits.filter((u) => u.zillowUrl).map((u) => [unitKey(u), u.zillowUrl]));
