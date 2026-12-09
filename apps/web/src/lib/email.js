@@ -1430,7 +1430,7 @@ function describeChange(c) {
 }
 
 /* A synced listing worth a line in the digest: it changed, was held or failed, or its leasing portal was not read. */
-export const needsLook = (i) => (i.status !== "unchanged" && i.status !== "ok") || !!i.portalUnread;
+export const needsLook = (i) => !["unchanged", "ok", "skipped"].includes(i.status) || !!i.portalUnread;
 
 /*
  * What a leasing portal that was not read means for the listing. When the
@@ -1444,7 +1444,8 @@ export async function sendSourceSyncDigestEmail({ to, items, baseUrl }) {
   const block = (i) => {
     const link = `${baseUrl}/dashboard/admin/listings?listing=${encodeURIComponent(i.listingId)}`;
     const head = `<p style="margin:16px 0 4px"><strong>${escapeHtml(i.listing)}</strong> <span style="color:#666">(${escapeHtml(i.status)}${i.platform ? `, ${escapeHtml(i.platform)}` : ""}${i.confidence ? `, ${escapeHtml(i.confidence)} confidence` : ""})</span><br><a href="${link}" style="color:#dc2626;font-size:12px">open in admin</a></p>`;
-    if (i.status === "failed") return `${head}<p style="color:#b91c1c;margin:0">Failed: ${escapeHtml(i.error)}</p>`;
+    if (i.status === "failed" || i.status === "empty_read") return `${head}<p style="color:#b91c1c;margin:0">${i.status === "failed" ? "Failed" : "Nothing read"}: ${escapeHtml(i.error)}</p>`;
+    if (i.status === "not_found") return `${head}<p style="color:#b45309;margin:0">${escapeHtml(i.note)}</p>`;
     const applied = (i.applied ?? []).map((c) => `<li>${describeChange(c)}</li>`).join("");
     const held = (i.held ?? []).map((c) => `<li>${describeChange(c)}${c.detail?.judge?.reason ? ` <span style="color:#666">(${escapeHtml(c.detail.judge.reason)})</span>` : ""}</li>`).join("");
     // Denied by the sync itself (lib/sourceImport/syncPolicy.js), with why.

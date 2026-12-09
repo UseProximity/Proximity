@@ -169,8 +169,15 @@ export async function jevPass({ rows, snapshot, state, ask = askJev, on = jevOn(
     if (!res) return row;
     // A feed, portal or unit page is tied to the listing by its own address or
     // id, not by the page's words: the answer is kept on the row, not scored.
-    const tiedByFeed = ["feed", "portal", "unit_page"].includes(row.source);
-    const parts = buildingPart ? [...res.parts, tiedByFeed ? { ...buildingPart, rightThing: false, soft: true, note: "not scored for a feed" } : buildingPart] : res.parts;
+    const tiedByFeed = ["feed", "portal", "unit_page", "unit_page_text"].includes(row.source);
+    /*
+     * A unit page's text (and an apartment from the landlord's list, matched
+     * to the listing by its address in code) is tied to its unit already:
+     * Jev's own right-building answer is kept, not scored (Zillow names 6605
+     * Kingsbury "Kingsbury Ave", 63112).
+     */
+    const own = row.source === "unit_page_text" ? res.parts.map((x) => (x.rightThing ? { ...x, rightThing: false, soft: true, note: "not scored for a unit's own page" } : x)) : res.parts;
+    const parts = buildingPart ? [...own, tiedByFeed ? { ...buildingPart, rightThing: false, soft: true, note: "not scored for a feed" } : buildingPart] : own;
     const out = rescoreWithJev(row, { ...res, parts }, thresholds);
     return { ...out, jev: { ...out.jev, text: res.text ?? null, url: res.url ?? null } };
   });

@@ -633,7 +633,9 @@ export function planChanges({ state, snapshot, mode, ownerIds, withdrawnBySync =
     };
     for (const l of goneLeases) {
       if (mode === "import") continue;
-      push({ kind: "lease_withdrawn", facts: priceFacts, unitKey: snap.key, unitId: db.id, leaseId: l.id, field: "unavailable", old: false, new: true, detail: { op: "lease_withdraw", leaseId: l.id, label, rent: l.rent } });
+      // A Zillow page that says the apartment is off the market (the listing's own page): stated, like a unit page.
+      const offMarket = !!snapshot.offMarket && !snap.available;
+      push({ kind: "lease_withdrawn", facts: priceFacts, unitKey: snap.key, unitId: db.id, leaseId: l.id, field: "unavailable", old: false, new: true, ...(offMarket ? { note: "the listing's Zillow page says it is off the market, so it is treated as let" } : {}), detail: { op: "lease_withdraw", leaseId: l.id, label, rent: l.rent, ...(offMarket ? { offMarket: true } : {}) } });
     }
   }
   /*
@@ -646,7 +648,8 @@ export function planChanges({ state, snapshot, mode, ownerIds, withdrawnBySync =
    * under a new name.
    */
   if (mode === "sync") {
-    const readsLettings = ordered.length > 0 && !pricesUnknown;
+    // A page that still answered 404 a day after the first time (snapshot.pageGone) says every unit it showed is let.
+    const readsLettings = !!snapshot.pageGone || (ordered.length > 0 && !pricesUnknown);
     // Units whose own page could not be read today: no reading, no verdict.
     // A page that keeps failing shows in the sources report instead.
     const unread = new Set(snapshot.unreadUnitIds ?? []);
@@ -717,7 +720,8 @@ export function planChanges({ state, snapshot, mode, ownerIds, withdrawnBySync =
           ...(!lookalike && shadow ? { auto: false, judge: false, lookalike: true, note: `the draft ${shadow} may be this unit renamed; publishing or deleting that draft settles it` } : {}),
           ...(twin ? { note: `a duplicate of ${twin.name}, which the website shows with the same lease` } : {}),
           ...(namedPlans.length ? { note: `the website now names its ${label} plans (${namedPlans.slice(0, 4).join(", ")}${namedPlans.length > 4 ? " and more" : ""})` } : {}),
-          detail: { op: "lease_withdraw", leaseId: l.id, unitId: u.id, label, rent: l.rent, unitGone: true, ...(twin ? { duplicateOf: twin.id, duplicateOfName: twin.name } : {}), ...(namedPlans.length ? { supersededBy: namedPlans } : {}) },
+          ...(snapshot.pageGone ? { note: "the listing's page still answered 404 a day after it first did, so it is treated as let" } : {}),
+          detail: { op: "lease_withdraw", leaseId: l.id, unitId: u.id, label, rent: l.rent, unitGone: true, ...(snapshot.pageGone ? { pageGone: true } : {}), ...(twin ? { duplicateOf: twin.id, duplicateOfName: twin.name } : {}), ...(namedPlans.length ? { supersededBy: namedPlans } : {}) },
         });
       }
     }
@@ -729,8 +733,10 @@ export function planChanges({ state, snapshot, mode, ownerIds, withdrawnBySync =
     for (const c of changes) {
       const u = pinned.get(c.unitId ?? c.detail?.unitId);
       if (!u) continue;
-      c.detail = { ...c.detail, fromUnitPage: u.fromUnitPage, ...(u.unitPageGone ? { unitPageGone: true } : {}) };
-      if (u.unitPageGone && c.kind === "lease_withdrawn") c.note = "the unit's own page is gone, so it is treated as let";
+      c.detail = { ...c.detail, fromUnitPage: u.fromUnitPage, ...(u.unitPageGone ? { unitPageGone: true } : {}), ...(u.offMarket ? { offMarket: true } : {}), ...(u.confirmedGone ? { confirmedGone: true } : {}) };
+      if (u.unitPageGone && c.kind === "lease_withdrawn") {
+        c.note = u.offMarket ? "the unit's own page says it is off the market, so it is treated as let" : u.confirmedGone ? "the unit's own page still answered 404 a day after it first did, so it is treated as let" : "the unit's own page is gone, so it is treated as let";
+      }
     }
   }
   // The listing's units the website showed this time (source_seen_at).
@@ -1451,7 +1457,7 @@ export async function applySnapshot({ snapshot, listingId, userId = null, mode =
      * Nothing is held for a person; a change that misses is scored again on
      * the next read. A run the scores could not be made for keeps the rules.
      */
-    if (ledgerDecides() && scored.length) {
+    if (ledgerDecides(listingId) && scored.length) {
       const byIndex = new Map(scored.map((r) => [r._i, r]));
       changes.forEach((c, i) => {
         const r = byIndex.get(i);

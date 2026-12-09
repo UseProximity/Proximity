@@ -212,7 +212,8 @@ export async function runSyncJob(job, { onStep = () => {} } = {}) {
     // A landlord's sync reads the whole site next, in its own job.
     knowledge: !target.force,
   });
-  if (item.status === "failed") throw new Error(item.error);
+  // Nothing was read (a page that answered 404, or no apartments found): the person who asked sees why.
+  if (item.status === "failed" || item.status === "not_found" || item.status === "empty_read") throw new Error(item.error ?? item.note ?? "Nothing could be read from the website");
   return item;
 }
 

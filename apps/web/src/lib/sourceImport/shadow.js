@@ -66,6 +66,17 @@ export function portalSiteOf(url) {
 
 export function sourceOf(c, snapUnit, snapshot) {
   const platform = String(snapshot?.trace?.reader ?? snapshot?.platform ?? "generic");
+  /*
+   * Lease lengths or a move-in date a reader took from a landlord's prose
+   * (a Zillow description: "Shorter lease from January - May 31") are a
+   * judgement call, so Jev checks them against that text, beside the page's
+   * own facts in words, before they apply: on an update, on a new lease and
+   * on a new unit, from a unit's own page or from the landlord's list (PR
+   * 512 review). Prices and fields read from page data alone are not asked.
+   */
+  if (snapUnit?.textFacts && (/leaseTermMonths|availableFrom/.test(c.field ?? "") || ["lease_new", "unit_new"].includes(c.kind))) {
+    return { source: "unit_page_text", trust: c.detail?.fromUnitPage ? TRUST.feed : TRUST.structured, platform: c.detail?.fromUnitPage ? "unit_page" : platform };
+  }
   if (c.detail?.fromUnitPage) return { source: "unit_page", trust: TRUST.feed, platform };
   if (snapUnit?.readBy === "recipe") return { source: "recipe", trust: TRUST.recipe, platform: `recipe${snapshot?.recipe?.platformKey ? `/${snapshot.recipe.platformKey}` : ""}` };
   if (snapUnit?.readBy === "pattern") return { source: "pattern", trust: TRUST.pattern, platform: "pattern" };
@@ -223,7 +234,14 @@ export function shadowRows({ changes, snapshot, state, learnings, landlordEdits 
 
     const freshness = websiteFreshness({ landlordEdited, movedSinceLandlord });
     const readsInRow = 1 + (priorRuns.get(streakKey(key)) ?? 0);
-    let verdict = decide({ action, field, rentType, inferred, readsInRow, claim: { trust, readQuality, rightThing, freshness } }, current);
+    /*
+     * A withdrawal the page states outright (Wyatt, 2026-12-09): a unit's own
+     * page that says it is off the market, or a page that still answered 404
+     * a day after it first did (the sync counted those reads). It does not wait for a
+     * second read; one that is only missing from a read still does.
+     */
+    const stated = action === "withdraw" && !!(c.detail?.offMarket || c.detail?.confirmedGone || c.detail?.pageGone);
+    let verdict = decide({ action, field, rentType, inferred, readsInRow, stated, claim: { trust, readQuality, rightThing, freshness } }, current);
     // Descriptions and specials change on the weekly read only (Wyatt, 2026-11-24).
     if (c.kind === "property_updated") verdict = { ...verdict, apply: false, borderline: false, reason: "descriptions and specials change on the weekly read, not the daily sync" };
     // The listing gate (billing, agreement) and units owned elsewhere stand whatever the score.
@@ -261,7 +279,7 @@ export function shadowRows({ changes, snapshot, state, learnings, landlordEdits 
       policy_reason: holdReason ? `run held: ${holdReason}` : c.verdict?.reason ?? null,
       landlord_edited: landlordEdited,
       // What decide() was given, so a Jev pass can score it again (never stored).
-      _in: { action, field, rentType, roughForRough: !!roughForRough, settled, settledBy: c.note ?? null, onlyUnit: c.facts?.rentOnlyUnit === true, inferred, readsInRow, claim: { trust, readQuality, rightThing, freshness }, current, weekly: c.kind === "property_updated", blocked, unitName: db?.name ?? snapUnit?.name ?? null,
+      _in: { action, field, rentType, stated, roughForRough: !!roughForRough, settled, settledBy: c.note ?? null, onlyUnit: c.facts?.rentOnlyUnit === true, inferred, readsInRow, claim: { trust, readQuality, rightThing, freshness }, current, weekly: c.kind === "property_updated", blocked, unitName: db?.name ?? snapUnit?.name ?? null,
         // Whether the website itself has used this unit's name (the sync made it, or an alias was learned).
         unitSiteNamed: !!db && (String(learnings?.synced?.get(`unit:${db.id}`)?.siteKey ?? "").startsWith("n:") || [...(learnings?.aliases?.values?.() ?? [])].includes(db.id)),
         unitLayout: db ? [db.bedrooms != null ? `${Number(db.bedrooms) === 0 ? "studio" : `${db.bedrooms} bed`}` : null, db.bathrooms != null ? `${db.bathrooms} bath` : null, Number(db.area) > 0 ? `${Number(db.area).toLocaleString("en-US")} sq ft` : null].filter(Boolean).join(", ") : null },
@@ -277,7 +295,7 @@ const round = (n) => Math.round(Number(n) * 1000) / 1000;
  * unit page is taken as read (1.0), and so is structured data (embedded JSON
  * such as RentCafe's), which is not in the visible text Jev reads.
  */
-export const PAGE_READ_SOURCES = new Set(["model", "pattern", "recipe", "portalSite"]);
+export const PAGE_READ_SOURCES = new Set(["model", "pattern", "recipe", "portalSite", "unit_page_text"]);
 
 /*
  * Score a row again with Jev's answers (jev.js).

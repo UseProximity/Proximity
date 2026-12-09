@@ -28,3 +28,10 @@ test("never a file linked from a page off the given sites, or kept on an unknown
   assert.equal(offSiteFileAllowed({ url: "https://randomhost.net/UNIVERSITY_SQUARE.pdf", from: given[0], given, name: "University Square" }), false);
   assert.equal(offSiteFileAllowed({ url: pdf, from: null, given, name: "University Square" }), false);
 });
+
+test("a published Google Doc given as a source allows that doc alone (Roberts Realty, 2026-12-09)", () => {
+  const doc = "https://docs.google.com/document/d/e/2PACX-1vT5Bk2AYouCrfKwqYVDrxN1DihOjUWNOF-y5ALhjKgDkiVAEPhmj9UfzHTQCq8MzOrgrnlECI-UqDIk/pub";
+  assert.equal(onGivenSite(doc, [doc]), true);
+  assert.equal(onGivenSite("https://docs.google.com/document/d/e/2PACX-somebodyelsesdoc0000000000/pub", [doc]), false);
+  assert.equal(onGivenSite("https://www.google.com/url?q=https://www.zillow.com/", [doc]), false);
+});

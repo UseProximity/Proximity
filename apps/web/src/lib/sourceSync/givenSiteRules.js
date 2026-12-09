@@ -4,7 +4,7 @@
  * tested on their own.
  */
 // A relative path, not "@/lib/sourceSync/classify": givenSiteRules.test.js runs under node --test, which does not know the alias.
-import { registrableDomain, isPortalHost, isSharedSiteHost, sharedSiteRoot } from "./classify.js";
+import { registrableDomain, isPortalHost, isSharedSiteHost, sharedSiteRoot, isPublishedDocUrl } from "./classify.js";
 
 function parse(url) {
   try {
@@ -25,6 +25,11 @@ export function onGivenSite(url, given) {
   for (const g of given ?? []) {
     const gu = parse(g);
     if (!gu) continue;
+    // A published Google Doc: that doc and nothing else on google.com.
+    if (isPublishedDocUrl(g)) {
+      if (u.hostname === gu.hostname && trimPath(u.pathname) === trimPath(gu.pathname)) return true;
+      continue;
+    }
     if (isPortalHost(gu.hostname)) {
       if (u.hostname.replace(/^www\./, "") !== gu.hostname.replace(/^www\./, "")) continue;
       const base = trimPath(gu.pathname);

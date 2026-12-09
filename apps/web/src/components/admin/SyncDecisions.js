@@ -142,7 +142,7 @@ export default function SyncDecisions({ search = "", readOnly = false }) {
   return (
     <div>
       <p className="mb-3 text-sm text-gray-600">
-        Every change the website sync found in the last {data.days} day{data.days === 1 ? "" : "s"}, with what it was read from, its score and why it did or did not apply. Decisions are being made by <strong>{data.decidedBy === "scores" ? "the new scoring" : "the old rules"}</strong>; each row also shows what the other one would have done.
+        Every change the website sync found in the last {data.days} day{data.days === 1 ? "" : "s"}, with what it was read from, its score and why it did or did not apply. Decisions are being made by <strong>{data.decidedBy === "scores" ? "the new scoring" : data.decidedBy === "some" ? `the new scoring for ${data.ledgerListings} listing${data.ledgerListings === 1 ? "" : "s"} and the old rules for the rest` : "the old rules"}</strong>; each row also shows what the other one would have done.
       </p>
       <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[["Applied", c.applied], ["Not applied", c.notApplied], ["Borderline", c.borderline], ["Undone", c.undone]].map(([k, v]) => (
