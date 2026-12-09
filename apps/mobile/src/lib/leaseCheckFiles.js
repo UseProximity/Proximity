@@ -44,6 +44,22 @@ function typeOf(mimeType, name) {
   return TYPES_BY_EXTENSION[ext] ?? "";
 }
 
+// The server reads each file's type from the extension at the end of its name, and
+// keeps at most the first 100 characters of that name. So every name sent ends in an
+// extension for the file's real type (an existing one that fits is kept), within 100.
+const MAX_NAME_LENGTH = 100;
+
+function uploadName(name, type) {
+  const match = /\.([^.]*)$/.exec(name);
+  const ext =
+    match && TYPES_BY_EXTENSION[match[1].toLowerCase()] === type
+      ? match[1]
+      : Object.keys(TYPES_BY_EXTENSION).find((key) => TYPES_BY_EXTENSION[key] === type);
+  if (!ext) return name;
+  const base = (match ? name.slice(0, match.index) : name) || "lease";
+  return `${base.slice(0, MAX_NAME_LENGTH - ext.length - 1)}.${ext}`;
+}
+
 export function isAllowedType(type) {
   return ALLOWED_TYPES.has(type);
 }
@@ -111,8 +127,14 @@ export async function pickPdfs() {
   return { status: "ok", files };
 }
 
-// Web's compressImage(): the file to upload in place of `file` (PDFs as they are).
+// Web's compressImage(): the file to upload in place of `file` (PDFs as they are),
+// named for what it really is.
 export async function prepareLeaseFile(file) {
+  const ready = await compress(file);
+  return { ...ready, name: uploadName(ready.name, ready.type) };
+}
+
+async function compress(file) {
   if (file.type === PDF_TYPE) return file;
   const mustConvert = MUST_CONVERT.has(file.type);
   if (!mustConvert && file.size < COMPRESS_THRESHOLD_BYTES) return file;
@@ -127,7 +149,7 @@ export async function prepareLeaseFile(file) {
   if (!encoded.bytes || (!mustConvert && encoded.bytes >= file.size)) return file;
   return {
     uri: encoded.uri,
-    name: file.name.replace(/\.[^.]+$/, ".jpg"),
+    name: file.name,
     type: "image/jpeg",
     size: encoded.bytes,
   };
