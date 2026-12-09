@@ -256,3 +256,25 @@ test("a held change about no one unit clears only on a read that found units", (
   assert.equal(heldToSettle(listingWide, { current: [], ...seenBy({ units: [] }, []) }).length, 0);
   assert.equal(heldToSettle(listingWide, { current: [], ...seenBy({ units: [{ key: "n:a" }] }, []) }).length, 1);
 });
+
+// PR 508 review fixes.
+test("a uniform repricing bigger than 15% goes through the guard", () => {
+  const move = (id, before, after) => ({ kind: "rent_change", leaseId: id, field: "rent", old: { rent: before }, new: { rent: after } });
+  const tenth = [move("a", 1500, 150), move("b", 1800, 180), move("c", 2000, 200), move("d", 1000, 100)];
+  assert.equal(uniformRepricing(tenth, { codeRead: true }), false);
+  assert.notEqual(churnCheck({ changes: tenth, existingLeases: 10, existingUnits: 4, policyRun: false, codeRead: true }), null);
+  const tenPercent = [move("a", 1250, 1125), move("b", 1300, 1175), move("c", 1350, 1225)];
+  assert.equal(uniformRepricing(tenPercent, { codeRead: true }), true);
+});
+
+test("a unit the read paired under another key with nothing to change is seen", () => {
+  const open = [{ id: "e1", kind: "rent_change", unit_key: "n:ivas10", field: "rent", new_value: { rent: 1165 }, detail: { unitId: "u10", leaseId: "l10" } }];
+  const changes = [];
+  changes.seenUnitIds = ["u10"];
+  const seen = seenBy({ units: [{ key: "r:ivas10" }] }, changes);
+  assert.deepEqual(heldToSettle(open, { current: [], ...seen }).map((e) => e.id), ["e1"]);
+});
+
+test("an unnamed plan note is never applied by the sync", () => {
+  assert.equal(decideSyncChange({ kind: "unit_new", unnamedPlan: true, detail: {} }, { snapshot: {} }).apply, false);
+});

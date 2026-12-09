@@ -178,6 +178,12 @@ const priceDirection = (c) => {
  * prices (the Coronado/Lindell mix-up) do not land on one shared step.
  */
 const UNIFORM_MIN_MOVES = 3;
+/*
+ * And no bigger than this share: a real repricing is a few percent, while a
+ * dropped digit (-90%), per-person prices read as whole-unit (-50%) or
+ * months-free net rents (-25%) are uniform too (Wyatt, 2026-12-09).
+ */
+export const UNIFORM_MAX_SHARE = 0.15;
 export function uniformRepricing(moves, { codeRead = false } = {}) {
   if (!codeRead || moves.length < UNIFORM_MIN_MOVES) return false;
   const steps = [];
@@ -187,6 +193,7 @@ export function uniformRepricing(moves, { codeRead = false } = {}) {
     const before = Number(c.old?.rent);
     const after = Number(c.new?.rent);
     if (!(before > 0) || !(after > 0) || before === after) return false;
+    if (Math.abs(after - before) / before > UNIFORM_MAX_SHARE) return false;
     steps.push({ dollars: after - before, share: (after - before) / before });
   }
   const sameWay = new Set(steps.map((s) => Math.sign(s.dollars))).size === 1;
@@ -286,10 +293,15 @@ export function heldToSettle(open, { current, seenKeys, seenUnitIds }) {
   });
 }
 
-/* The website units a read saw, by key, and the listing units they stand for. */
+/*
+ * The website units a read saw, by key, and the listing units they stand
+ * for: pinned, paired this run (changes.seenUnitIds, set by planChanges,
+ * whatever key the read gave the unit and whether or not anything changed),
+ * or named by a change under a key the read saw.
+ */
 export function seenBy(snapshot, changes) {
   const seenKeys = new Set((snapshot?.units ?? []).map((u) => u?.key).filter(Boolean));
-  const seenUnitIds = new Set((snapshot?.units ?? []).map((u) => u?.pinnedUnitId).filter(Boolean));
+  const seenUnitIds = new Set([...(snapshot?.units ?? []).map((u) => u?.pinnedUnitId), ...(changes?.seenUnitIds ?? [])].filter(Boolean));
   for (const c of changes ?? []) {
     const unitId = c.unitId ?? c.detail?.unitId;
     if (unitId && c.unitKey && seenKeys.has(c.unitKey) && c.kind !== "lease_withdrawn") seenUnitIds.add(unitId);
