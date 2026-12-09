@@ -111,3 +111,36 @@ test("the same letter with another layout is not that unit", () => {
   const { pairs } = matchUnits([{ key: "n:floorplanf", name: "Floor Plan F", bedrooms: 2, bathrooms: 2 }], texas);
   assert.equal(pairs[0].db, null);
 });
+
+// PR 508 review fixes.
+test("a lettered plan still pairs by size with a unit that has no letter of its own", () => {
+  const db = [
+    { id: "a", name: "2 Bedroom", bedrooms: 2, bathrooms: 1, area: 900 },
+    { id: "b", name: "1 Bedroom", bedrooms: 1, bathrooms: 1, area: 600 },
+  ];
+  const { pairs, unmatched } = matchUnits([
+    { key: "n:plana", name: "Plan A", bedrooms: 2, bathrooms: 1, area: 900 },
+    { key: "n:planb", name: "Plan B", bedrooms: 1, bathrooms: 1, area: 600 },
+  ], db);
+  assert.deepEqual(pairs.map((p) => p.db?.id), ["a", "b"]);
+  assert.equal(unmatched.length, 0);
+});
+
+test("a lettered plan never pairs by size with a unit tagged another letter", () => {
+  const { pairs } = matchUnits([{ key: "n:plana", name: "Plan A", bedrooms: 2, bathrooms: 1, area: 900 }], [{ id: "c", name: "Apt C", bedrooms: 2, bathrooms: 1, area: 900 }]);
+  assert.equal(pairs[0].db, null);
+});
+
+test("longer layout-only names are not unit names", () => {
+  for (const n of ["Studio / 1 Bath", "Two Bedroom", "2 Bed 2 Bath Townhome", "1 Bedroom Apartment", "3 Bed / 2.5 Bath", "Two Bedroom Two Bath"]) {
+    assert.equal(namesAUnit(n), false, n);
+  }
+  for (const n of ["Tokyo", "BlakeA1", "302", "The Aspen"]) assert.equal(namesAUnit(n), true, n);
+});
+
+test("a short number that is also a word of the address is still a unit's name", () => {
+  assert.equal(namesAUnit("302", "302 N Euclid Ave Euclid Lofts"), true);
+  assert.equal(namesAUnit("7350 Lindell Blvd Studio", "7350 Lindell Blvd"), false);
+  assert.equal(namesAUnit("Euclid Lofts", "302 N Euclid Ave Euclid Lofts"), false);
+  assert.equal(namesAUnit("Tokyo", "Tokyo Lofts"), false);
+});
