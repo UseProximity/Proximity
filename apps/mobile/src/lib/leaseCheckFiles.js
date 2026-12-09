@@ -88,13 +88,14 @@ export async function pickFromCamera({ startIndex = 0 } = {}) {
   return { status: "ok", files: await Promise.all(result.assets.map((a, i) => fromAsset(a, startIndex + i))) };
 }
 
-export async function pickFromLibrary({ startIndex = 0 } = {}) {
+// `limit` is the room left in the list (1 or more).
+export async function pickFromLibrary({ startIndex = 0, limit = LEASE_MAX_FILES } = {}) {
   const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
   if (!permission.granted) return { status: "denied" };
   const result = await ImagePicker.launchImageLibraryAsync({
     mediaTypes: "images",
     allowsMultipleSelection: true,
-    selectionLimit: LEASE_MAX_FILES,
+    selectionLimit: limit,
     quality: 1,
   });
   if (result.canceled) return { status: "cancelled" };
@@ -102,7 +103,8 @@ export async function pickFromLibrary({ startIndex = 0 } = {}) {
 }
 
 // Copied into the cache first, as chat does, so the file stays readable after the
-// picker's temporary access ends (Android content:// URIs).
+// picker's temporary access ends (Android content:// URIs). The picker offers PDFs
+// only, so each file is a PDF even when a provider reports a generic type.
 export async function pickPdfs() {
   const picked = await File.pickFileAsync({ mimeTypes: [PDF_TYPE], multipleFiles: true });
   if (picked.canceled) return { status: "cancelled" };
@@ -119,7 +121,7 @@ export async function pickPdfs() {
       return {
         uri: file.uri,
         name: original.name || `lease-${i + 1}.pdf`,
-        type: typeOf(original.type, original.name) || PDF_TYPE,
+        type: PDF_TYPE,
         size: (await readBlob(file.uri)).size,
       };
     })

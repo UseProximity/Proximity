@@ -89,6 +89,9 @@ export default function LeaseCheckScreen() {
   const [copied, setCopied] = useState(false);
   const creepTimer = useRef(null);
   const copiedTimer = useRef(null);
+  // False once the screen is closed: a check still in flight then finishes without
+  // touching it (its result shows under Past checks next time).
+  const mounted = useRef(true);
 
   const loadHistory = () =>
     apiClient.leaseCheck
@@ -100,18 +103,20 @@ export default function LeaseCheckScreen() {
     if (userId) loadHistory();
   }, [userId]);
 
-  useEffect(
-    () => () => {
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
       clearInterval(creepTimer.current);
       clearTimeout(copiedTimer.current);
-    },
-    []
-  );
+    };
+  }, []);
 
   const busy = phase === "uploading" || phase === "reading" || phase === "checking";
 
   const fail = (message) => {
     clearInterval(creepTimer.current);
+    if (!mounted.current) return;
     showError(message);
     setPhase("idle");
     setPct(0);
@@ -133,7 +138,11 @@ export default function LeaseCheckScreen() {
       [pickPdfs, null, null, E.OPEN_FILES],
     ][index];
     try {
-      const picked = await pick({ startIndex: files.length });
+      if (pick === pickFromLibrary && files.length >= LEASE_MAX_FILES) {
+        showError(E.maxFiles(LEASE_MAX_FILES));
+        return;
+      }
+      const picked = await pick({ startIndex: files.length, limit: LEASE_MAX_FILES - files.length });
       if (picked.status === "denied") {
         Alert.alert(accessTitle, access, [
           { text: "Cancel", style: "cancel" },
@@ -164,6 +173,7 @@ export default function LeaseCheckScreen() {
   // A slow, honestly-labeled creep while the lease is read (60-120s). Never fakes 100%.
   const startCreep = () => {
     clearInterval(creepTimer.current);
+    if (!mounted.current) return;
     creepTimer.current = setInterval(() => {
       setPct((current) => Math.min(90, current + (90 - current) * 0.025));
     }, 1000);
@@ -274,7 +284,7 @@ export default function LeaseCheckScreen() {
       <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === "ios" ? "padding" : undefined}>
         <ScrollView
           keyboardShouldPersistTaps="handled"
-          contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 8, paddingBottom: 40 }}
+          contentContainerClassName="px-5 pt-2 pb-10"
         >
           <Text className="text-sm font-semibold uppercase tracking-[3px] text-red-500">Lease Check</Text>
           <Text accessibilityRole="header" className="mt-4 text-[28px] font-bold leading-9 tracking-tight text-gray-900">

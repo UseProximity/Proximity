@@ -196,16 +196,14 @@ export const ERROR_MESSAGES = {
     OPEN_CAMERA: "Couldn't open the camera. Try again.",
     OPEN_PHOTOS: "Couldn't open your photos. Try again.",
     OPEN_FILES: "Couldn't open your files. Try again.",
-    // The API's own answers, which web shows as they arrive (mapped below).
+    // The API's answers that are written for people, shown as web shows them (mapped
+    // below). Its technical ones are left out and fall back to the screen's message.
     SERVER: [
       "That's a lot of leases. Try again in an hour.",
-      "No files provided",
       "Max 25 files",
       "PDF or photos only",
-      "Invalid file size",
       "Files exceed 32MB total",
       "Couldn't start the check",
-      "Already analyzed",
       "This lease is already being checked.",
       "That format didn't survive the trip. Try a PDF or JPEG.",
       "That's a big lease. Keep it under 100 pages.",

@@ -1,13 +1,14 @@
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { ChevronDown } from "lucide-react-native";
+import { colors } from "../../theme/tokens";
 
 // Web's components/lease-check/FlagCard.js: collapsed by default, severity and title
 // only; expanding shows the explanation, the quoted clause and the question to ask.
 const SEVERITY_STYLES = {
-  red: { box: "bg-red-50 border border-red-200", text: "text-red-700", icon: "#b91c1c" },
-  yellow: { box: "bg-amber-50 border border-amber-400", text: "text-amber-900", icon: "#78350f" },
-  green: { box: "bg-emerald-50 border border-emerald-200", text: "text-emerald-800", icon: "#065f46" },
+  red: { box: "bg-red-50 border border-red-200", text: "text-red-700", icon: colors.primaryPressed },
+  yellow: { box: "bg-amber-50 border border-amber-400", text: "text-amber-900", icon: colors.flagYellowText },
+  green: { box: "bg-emerald-50 border border-emerald-200", text: "text-emerald-800", icon: colors.flagGreenText },
 };
 
 const SEVERITY_LABELS = {
