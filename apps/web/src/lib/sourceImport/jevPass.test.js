@@ -189,3 +189,13 @@ test("a lone unit's starting-at price read as exact is never lifted", async () =
   const [r] = await jevPass({ rows: scored, snapshot: snap, state: unionState, on: true, ask: jevSays(0.98) });
   assert.equal(r.trust, 0.6);
 });
+
+test("the Jev-confirmed cut-off follows a rent threshold a person set, never under 0.8", async () => {
+  const snap = unionSnap();
+  const [at85] = await jevPass({ rows: unionRows(snap), snapshot: snap, state: unionState, on: true, ask: jevSays(0.86) });
+  assert.equal(at85.trust, 0.6);
+  const [set] = await jevPass({ rows: unionRows(snap), snapshot: snap, state: unionState, on: true, ask: jevSays(0.86), thresholds: { rent: 0.85 } });
+  assert.equal(set.trust, 0.85);
+  const [floor] = await jevPass({ rows: unionRows(snap), snapshot: snap, state: unionState, on: true, ask: jevSays(0.7), thresholds: { rent: 0.5 } });
+  assert.equal(floor.trust, 0.6);
+});

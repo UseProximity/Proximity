@@ -12,7 +12,7 @@
  * shadowRows is pure; saveShadowRows writes and never throws.
  */
 
-import { TRUST, ROUGH_CAP, JEV_CONFIRMED, decide, fieldGroup, websiteFreshness } from "./score.js";
+import { TRUST, ROUGH_CAP, JEV_CONFIRMED, JEV_CONFIRMED_FLOOR, decide, fieldGroup, websiteFreshness } from "./score.js";
 import { sameName, stableJson } from "./match.js";
 import { sameValue } from "./learnRules.js";
 import { jevKindOf, PART_OF } from "./jevAccuracy.js";
@@ -332,6 +332,8 @@ export function rescoreWithJev(row, jev, thresholds = {}) {
    * not the unit's own block (jev.ownBlock, set by jevPass).
    */
   let trust = inp.claim.trust;
+  // The cut-off follows a rent threshold a person set on the scorecard, never under JEV_CONFIRMED_FLOOR (PR 509 review).
+  const confirmedAt = thresholds?.rent != null ? Math.max(JEV_CONFIRMED_FLOOR, Number(thresholds.rent)) : JEV_CONFIRMED;
   const rentPart = (jev.parts ?? []).find((p) => p.part === "rent");
   const typePart = (jev.parts ?? []).find((p) => p.part === "rentType");
   const jevConfirmed =
@@ -340,7 +342,7 @@ export function rescoreWithJev(row, jev, thresholds = {}) {
     jev.ownBlock === true &&
     inp.field === "rent" &&
     rentPart?.p != null &&
-    rentPart.p >= JEV_CONFIRMED &&
+    rentPart.p >= confirmedAt &&
     rentType === "exact" &&
     // A lone unit's "from $X" is taken as exact by the reader, so Jev is not
     // asked the rent-type question: that price stays at a model read's trust.

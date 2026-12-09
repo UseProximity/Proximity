@@ -39,6 +39,8 @@ export const TRUST = {
 
 /* The Jev probability on the exact price that lifts a model read to TRUST.jevConfirmed. */
 export const JEV_CONFIRMED = 0.9;
+/* The lowest a person-set rent threshold can bring that cut-off (jevThresholds.js). */
+export const JEV_CONFIRMED_FLOOR = 0.8;
 
 export const MARGIN = 0.15;
 
