@@ -3,6 +3,7 @@
  * open, given the URLs a landlord gave us. No database, so they can be
  * tested on their own.
  */
+// A relative path, not "@/lib/sourceSync/classify": givenSiteRules.test.js runs under node --test, which does not know the alias.
 import { registrableDomain, isPortalHost, isSharedSiteHost, sharedSiteRoot } from "./classify.js";
 
 function parse(url) {
