@@ -6,6 +6,7 @@
  *      Set a kind's Jev threshold, or put the previous one back. Super admins only.
  *
  * @auth admin
+ * @auth POST super
  */
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;

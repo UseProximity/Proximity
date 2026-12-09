@@ -71,7 +71,8 @@ export default function JevAccuracy({ readOnly = false }) {
           <span className="tabular-nums">{data.labelled} labelled by what happened after</span>
           <span>{data.model}</span>
         </div>
-        <p className="mt-2 text-gray-500">A change counts as right when later reads keep saying it or a person applied it, and as wrong when the next reads stop saying it, put the old value back, or a person rejected it. An Undo or a landlord edit counts half. A change is labelled once it is 7 days old or 2 later reads saw its unit. &ldquo;Yes&rdquo; means Jev&apos;s answer reached the kind&apos;s threshold.</p>
+        <p className="mt-2 text-gray-500">A change counts as right when later reads keep saying it or a person applied it, and as wrong when the next reads stop saying it, put the old value back, or a person rejected it. An Undo or a landlord edit counts half. A change is labelled once it is 7 days old or 2 later reads saw its unit. &ldquo;Yes&rdquo; means Jev&apos;s answer reached the kind&apos;s threshold. A read only counts for a unit it saw: a removal proposed again by a read that missed the unit does not confirm it.</p>
+        {data.truncated && <p className="mt-2 font-medium text-amber-700">More changes than one scorecard reads: the oldest are left out.</p>}
       </div>
 
       <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">

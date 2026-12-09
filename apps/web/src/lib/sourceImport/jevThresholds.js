@@ -10,8 +10,8 @@
  */
 
 import supabase from "@/lib/supabase";
-import { DEFAULT_JEV_THRESHOLDS, JEV_KINDS } from "./jevAccuracy.js";
-import { JEV_MODEL } from "./jev.js";
+import { DEFAULT_JEV_THRESHOLDS, JEV_KINDS, JEV_TUNABLE } from "@/lib/sourceImport/jevAccuracy";
+import { JEV_MODEL } from "@/lib/sourceImport/jev";
 
 const CACHE_MS = 5 * 60000;
 let cache = null;
@@ -64,6 +64,7 @@ export async function latestJevThresholdRows({ model = JEV_MODEL } = {}) {
 /* A person applies a threshold. */
 export async function applyJevThreshold({ kind, threshold, userId, note = null, model = JEV_MODEL }) {
   if (!JEV_KINDS.includes(kind)) return { error: "Unknown kind of change" };
+  if (!JEV_TUNABLE.has(kind)) return { error: "A threshold has no effect on this kind of change" };
   const t = Number(threshold);
   if (!Number.isFinite(t) || t < 0.05 || t > 0.99) return { error: "A threshold is between 0.05 and 0.99" };
   const now = await jevThresholdsInForce({ model, fresh: true });
