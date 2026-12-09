@@ -42,6 +42,13 @@ export const WEAK = 0.5;
 
 const DAY = 86400000;
 export const PART_OF = { rent: "rent", date: "date", terms: "terms", withdrawal: "listed", basis: "basis", specs: "specs", new_unit: "specs" };
+/*
+ * Kinds a threshold changes the scoring of. The basis question is asked as a
+ * rough one: its answer only caps a price as rough (shadow.js rescoreWithJev)
+ * and never reaches the threshold check, so a threshold there would do
+ * nothing (PR 509 review).
+ */
+export const JEV_TUNABLE = new Set(JEV_KINDS.filter((k) => k !== "basis"));
 const SPEC_FIELDS = new Set(["bedrooms", "bathrooms", "area"]);
 const GONE = new Set(["lease_withdrawn", "missing_unit"]);
 
@@ -75,6 +82,31 @@ export function jevProbability(row, kind = jevKindOf(row)) {
 const scopeOf = (r) => r.lease_id ?? r.unit_id ?? r.unit_key ?? null;
 const same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 const fieldValue = (v, field) => (v && typeof v === "object" && !Array.isArray(v) && field in v ? v[field] : v);
+const MAIN_FIELDS = ["rent", "availableFrom", "leaseTermMonths", "rentIsPerPerson", "bedrooms", "bathrooms", "area", "unavailable"];
+/* The field a change is about: a rent change that also sets its basis is about the rent. */
+const mainField = (r) => {
+  const fields = String(r?.field ?? "").split(",").filter(Boolean);
+  return MAIN_FIELDS.find((f) => fields.includes(f)) ?? r?.field ?? null;
+};
+/*
+ * One change across reads, whatever key a read gave it (PR 509 review): the
+ * Sunday read keys a unit "n:ivas1" and a weekday read "r:ivas1" or none,
+ * and a value can gain or lose fields such as rentIsPerPerson. The lease or
+ * unit, the kind, the field it is about and that field's new value.
+ */
+export function changeIdentity(r) {
+  if (!r || r.change_key === "run") return null;
+  const scope = scopeOf(r);
+  if (!scope) return r.change_key;
+  if (r.kind === "lease_withdrawn" || r.kind === "unit_new" || r.kind === "unit_relisted") return `${r.kind}|${scope}`;
+  const f = mainField(r);
+  return `${scope}|${f}|${JSON.stringify(fieldValue(r.new_value, f) ?? null)}`;
+}
+/* What a read's run marker says it saw: { complete, seenUnits } or null (before 2026-12-09). */
+const markerOf = (run) => {
+  const m = run.rows.find((x) => x.change_key === "run")?.new_value;
+  return m && typeof m === "object" && "complete" in m ? m : null;
+};
 
 /*
  * Label every Jev-checked change.
@@ -117,20 +149,30 @@ export function labelChanges({ scores = [], events = [], fixItems = [], edits = 
       runs.get(r.run_id).rows.push(r);
     }
     const ordered = [...runs.values()].sort((a, b) => String(a.at).localeCompare(String(b.at)));
-    // The first Jev-checked row of each change.
+    // The first Jev-checked row of each change, and every key it was saved under.
     const first = new Map();
+    const keysOf = new Map();
     for (const run of ordered) {
       for (const r of run.rows) {
-        if (r.change_key === "run" || first.has(r.change_key)) continue;
+        const id = changeIdentity(r);
+        if (!id) continue;
+        if (!keysOf.has(id)) keysOf.set(id, new Set());
+        keysOf.get(id).add(r.change_key);
+        if (first.has(id)) continue;
         const kind = jevKindOf(r);
         const p = jevProbability(r, kind);
         if (p == null) continue;
-        first.set(r.change_key, { row: r, kind, p, at: run.at });
+        first.set(id, { row: r, kind, p, at: run.at, id });
       }
     }
-    for (const [changeKey, f] of first) {
+    for (const [id, f] of first) {
+      const changeKey = f.row.change_key;
       const base = { listingId, changeKey, kind: f.kind, p: f.p, platform: f.row.platform ?? null, model: f.row.jev?.model ?? null, at: f.at };
-      const lab = labelOne({ f, ordered, event: eventBy.get(`${listingId}|${changeKey}`), fix: fixBy.get(`${listingId}|${changeKey}`), editsBy, now });
+      const keys = [...keysOf.get(id)];
+      const pick = (m) => keys.map((k) => m.get(`${listingId}|${k}`)).filter(Boolean);
+      const events = pick(eventBy);
+      const event = events.find(personDecided) ?? events.sort((a, b) => String(b.created_at ?? "").localeCompare(String(a.created_at ?? "")))[0];
+      const lab = labelOne({ f, ordered, event, fix: pick(fixBy)[0], editsBy, now });
       out.push({ ...base, ...lab });
     }
   }
@@ -160,25 +202,47 @@ function labelOne({ f, ordered, event, fix, editsBy, now }) {
     if (later) return { label: "wrong", weight: WEAK, why: "the landlord edited it again" };
   }
 
-  // What later reads that saw the same unit or lease said.
-  const oldV = fieldValue(r.old_value, r.field);
-  const newV = fieldValue(r.new_value, r.field);
+  /*
+   * What later reads that saw the same unit or lease said. Whether a read saw
+   * it comes from its run marker (every listing unit it paired, and whether
+   * it saw the website's whole unit list), so a read that saw the unit and
+   * planned nothing for it counts: an applied change held, a proposed one
+   * was not said again. A read with no marker (before 2026-12-09) counts
+   * only if it planned something for the unit (PR 509 review).
+   */
+  const f0 = mainField(r);
+  const oldV = fieldValue(r.old_value, f0);
+  const newV = fieldValue(r.new_value, f0);
+  const withdrawal = r.kind === "lease_withdrawn";
   let confirms = 0;
   let seen = 0;
   for (const run of ordered) {
     if (String(run.at) <= String(f.at)) continue;
     const mine = run.rows.filter((x) => x.change_key !== "run" && scope && scopeOf(x) === scope);
-    if (!mine.length) continue; // this read did not see the unit
-    // A read proposing to withdraw it did not see it either (Union's weekday
-    // reads miss 26 of its 60 units), unless the change is that withdrawal.
-    if (r.kind !== "lease_withdrawn" && mine.some((x) => GONE.has(x.kind))) continue;
+    const marker = markerOf(run);
+    const again = mine.some((x) => changeIdentity(x) === f.id);
+    const sawUnit = marker ? marker.complete || (!!r.unit_id && (marker.seenUnits ?? []).includes(r.unit_id)) : mine.length > 0;
+    if (withdrawal) {
+      /*
+       * A withdrawal proposed again counts only from a read that saw the
+       * unit (its price gone from the plan: the row has the website unit's
+       * key) or the whole unit list. A partial read that missed the unit
+       * (Union's weekday reads see 34 of 60) says nothing either way.
+       */
+      const sawItGone = again && (marker?.complete || mine.some((x) => changeIdentity(x) === f.id && !!x.unit_key));
+      if (again && !sawItGone) continue;
+      if (!again && !sawUnit) continue;
+    } else {
+      if (!sawUnit) continue; // this read did not see the unit
+      // A read proposing to withdraw it says the unit is gone, not what its value is.
+      if (mine.some((x) => GONE.has(x.kind))) continue;
+    }
     seen += 1;
-    const again = mine.some((x) => x.change_key === r.change_key);
-    const other = mine.find((x) => x.change_key !== r.change_key && (x.field === r.field || (r.kind === "lease_withdrawn" && x.kind === "unit_relisted")));
+    const other = mine.find((x) => changeIdentity(x) !== f.id && (mainField(x) === f0 || (withdrawal && x.kind === "unit_relisted")));
     if (applied) {
       // Applied: a later read proposing a change to the same field.
       if (other) {
-        const v = fieldValue(other.new_value, other.field);
+        const v = fieldValue(other.new_value, f0);
         if (same(v, oldV) || other.kind === "unit_relisted") {
           if (seen <= QUICK_READS && confirms < QUICK_READS) return { label: "wrong", weight: 1, why: "the next reads put the old value back" };
           break;
@@ -191,7 +255,7 @@ function labelOne({ f, ordered, event, fix, editsBy, now }) {
       // Not applied: the website still saying it proposes it again.
       if (again) {
         confirms += 1;
-      } else if (other && !same(fieldValue(other.new_value, other.field), newV)) {
+      } else if (other && !same(fieldValue(other.new_value, f0), newV)) {
         if (confirms >= QUICK_READS) return { label: "right", weight: 1, why: "it held, then the website changed again" };
         return { label: null, weight: 0, why: "the website moved again before it held" };
       } else if (seen <= QUICK_READS && confirms < QUICK_READS) {
@@ -258,6 +322,10 @@ export function suggestThreshold(items, current, { target = TARGET_PRECISION, mi
     if (now.yes < MIN_YES || now.precision == null) return { threshold: null, from: current, ok: true, reason: `too few changes reach the threshold to judge Jev's yes (${now.yes} of ${MIN_YES})` };
   }
   const threshold = good.length ? Math.min(...good) : Math.max(...candidates);
+  // Already as high as a threshold goes, and Jev's yes is still short (PR 509 review).
+  if (!good.length && Math.abs(threshold - current) < 1e-9) {
+    return { threshold: null, from: current, ok: true, reason: `Jev's yes is under ${Math.round(target * 100)}% right even at today's threshold, and it cannot go higher` };
+  }
   const reason = good.length
     ? `the lowest threshold where Jev's yes is still at least ${Math.round(target * 100)}% right`
     : `Jev's yes is under ${Math.round(target * 100)}% right at every threshold within ${MAX_STEP} of today's, so raise it`;
@@ -284,7 +352,10 @@ export function scorecard(labelled, thresholds = DEFAULT_JEV_THRESHOLDS) {
       checked: items.length,
       unlabelled: items.filter((c) => !c.label).length,
       ...scoreAt(items, t(kind)),
-      suggestion: suggestThreshold(items, t(kind)),
+      tunable: JEV_TUNABLE.has(kind),
+      suggestion: JEV_TUNABLE.has(kind)
+        ? suggestThreshold(items, t(kind))
+        : { threshold: null, from: t(kind), ok: true, reason: "Jev's answer here only marks a price as rough, so a threshold would change nothing" },
     };
   });
   const group = (keyOf) => {

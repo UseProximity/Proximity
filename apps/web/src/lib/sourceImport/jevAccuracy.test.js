@@ -146,3 +146,50 @@ test("the scorecard covers every kind, by model and by platform", () => {
   assert.equal(card.byPlatform.length, 2);
   assert.ok(MIN_LABELLED === 50);
 });
+
+// PR 509 review fixes.
+const seenMarker = (run, at, complete, seenUnits = []) => ({ listing_id: "L", run_id: run, run_at: at, change_key: "run", kind: "run", new_value: { complete, seenUnits } });
+const goneRow = (run, at, { unitKey = null, p = 0.3 } = {}) => ({ listing_id: "L", run_id: run, run_at: at, change_key: `lease_withdrawn|${unitKey ?? ""}|l9|unavailable|true`, kind: "lease_withdrawn", lease_id: "l9", unit_id: "u9", unit_key: unitKey, field: "unavailable", old_value: false, new_value: true, platform: "recipe", jev: jev("listed", 1 - p, { invert: true }) });
+
+test("the same change under another key is one change, and the re-proposal confirms it", () => {
+  const sunday = rentRow("r1", day(0), { key: "rent_change|n:a|l1|rent|{\"rent\":1225}" });
+  const weekday = (run, at) => ({ ...rentRow(run, at, { key: "rent_change||l1|rent,rentIsPerPerson|{\"rent\":1225,\"rentIsPerPerson\":false}" }), field: "rent,rentIsPerPerson", new_value: { rent: 1225, rentIsPerPerson: false }, jev: null });
+  const out = labelChanges({ scores: [sunday, weekday("r2", day(1)), weekday("r3", day(2))], now: NOW });
+  assert.equal(out.length, 1);
+  assert.equal(out[0].label, "right");
+});
+
+test("withdrawals proposed again by partial reads that missed the unit confirm nothing", () => {
+  const scores = [goneRow("r1", day(0)), seenMarker("r1", day(0), true), goneRow("r2", day(1)), seenMarker("r2", day(1), false), goneRow("r3", day(2)), seenMarker("r3", day(2), false)];
+  const [c] = labelChanges({ scores, now: Date.parse(day(3)) });
+  assert.equal(c.label, null);
+  // The same proposals from reads that saw the whole list do.
+  const full = [goneRow("r1", day(0)), seenMarker("r1", day(0), true), goneRow("r2", day(1)), seenMarker("r2", day(1), true), goneRow("r3", day(2)), seenMarker("r3", day(2), true)];
+  assert.equal(labelChanges({ scores: full, now: Date.parse(day(3)) })[0].label, "right");
+});
+
+test("a read that saw the unit and planned nothing for it counts", () => {
+  // Proposed, then a read saw the unit and did not say it: a misread.
+  const proposed = labelChanges({ scores: [rentRow("r1", day(0)), seenMarker("r1", day(0), false, ["u1"]), seenMarker("r2", day(1), false, ["u1"])], now: NOW });
+  assert.equal(proposed[0].label, "wrong");
+  // Applied, then two reads saw the unit and proposed nothing: it held.
+  const applied = labelChanges({ scores: [{ ...rentRow("r1", day(0)), policy_apply: true }, seenMarker("r2", day(1), false, ["u1"]), seenMarker("r3", day(2), false, ["u1"])], now: NOW });
+  assert.equal(applied[0].label, "right");
+  // A marker that did not see the unit says nothing.
+  const missed = labelChanges({ scores: [rentRow("r1", day(0)), seenMarker("r2", day(1), false, ["u7"])], now: Date.parse(day(2)) });
+  assert.equal(missed[0].label, null);
+});
+
+test("at the highest threshold a short yes says it cannot go higher", () => {
+  const items = [...Array(50)].map(() => ({ label: "right", p: 0.97 })).concat([...Array(10)].map(() => ({ label: "wrong", p: 0.97 })));
+  const s = suggestThreshold(items, 0.95);
+  assert.equal(s.threshold, null);
+  assert.match(s.reason, /cannot go higher/);
+});
+
+test("per person or whole unit has no threshold to tune", () => {
+  const card = scorecard([]);
+  const basis = card.kinds.find((k) => k.kind === "basis");
+  assert.equal(basis.tunable, false);
+  assert.equal(basis.suggestion.threshold, null);
+});
