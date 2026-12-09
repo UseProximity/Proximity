@@ -1,7 +1,7 @@
 {
   "_description": "All React components in the Proximity app. Update COMPONENT_DESCRIPTIONS in generate-knowledge.mjs when adding new components.",
-  "_generated": "2026-12-08T22:45:38.662Z",
-  "count": 243,
+  "_generated": "2026-12-09T22:30:37.918Z",
+  "count": 244,
   "components": [
     {
       "name": "ErrorReporter",
@@ -86,6 +86,11 @@
     {
       "name": "ImageManagerPanel",
       "file": "src/components/admin/ImageManagerPanel.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
+      "name": "JevAccuracy",
+      "file": "src/components/admin/JevAccuracy.js",
       "description": "No description. Run generate after adding a description above."
     },
     {

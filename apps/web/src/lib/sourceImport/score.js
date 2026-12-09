@@ -32,7 +32,15 @@ export const TRUST = {
   portalSite: 0.7, // Zillow, Apartments.com
   pattern: 0.6, // the pattern parser
   haiku: 0.6, // Haiku, at import only
+  // A model read of a price Jev confirms at JEV_CONFIRMED or more, taken from
+  // the unit's own block of page text (Wyatt, 2026-12-08; proposed 11/24).
+  jevConfirmed: 0.85,
 };
+
+/* The Jev probability on the exact price that lifts a model read to TRUST.jevConfirmed. */
+export const JEV_CONFIRMED = 0.9;
+/* The lowest a person-set rent threshold can bring that cut-off (jevThresholds.js). */
+export const JEV_CONFIRMED_FLOOR = 0.8;
 
 export const MARGIN = 0.15;
 
@@ -173,8 +181,11 @@ export function decide(change, current = null) {
 const fmt = (n) => (Math.round(n * 100) / 100).toFixed(2);
 
 /* The part that pulled a claim down, in words. */
-function weakest(claim = {}) {
+export function weakest(claim = {}) {
   const parts = [
+    // Trust is a part too: a model read's 0.6 is often what holds it back (it
+    // once said "read quality at 0.98" while trust was 0.6, 2026-11-29).
+    ["source trust", claim.trust ?? 1],
     ["read quality", claim.readQuality ?? 1],
     ["right-thing check", claim.rightThing ?? 1],
     ["freshness", claim.freshness ?? 1],

@@ -24,6 +24,7 @@
 
 // A relative path, not "@/utils/unitFormat": syncPolicy.test.js runs under node --test, which does not know the alias.
 import { unitFormat } from "../../utils/unitFormat.js";
+import { stableJson } from "./match.js";
 
 export const DENY = {
   landlord: "set by the landlord, who wins",
@@ -37,6 +38,7 @@ export const DENY = {
   notFromSite: "not on the website, left as is: the website has never shown this unit",
   churn: "too much changed at once, so the whole run was skipped",
   recipeAdded: "a new name only code found on the page; the weekly read confirms it is a unit before it is added",
+  unnamedPlan: "the website does not name this plan, so it is not added as a new unit next to the listing's own (a note for the team)",
   unknown: "not a change the sync makes on its own",
 };
 
@@ -50,6 +52,7 @@ export function decideSyncChange(c, { snapshot }) {
   // Holds set while planning, each with its own reason in the note.
   if (c.protected) return { apply: false, reason: DENY.landlord };
   if (c.elsewhere) return { apply: false, reason: c.note ?? DENY.unknown };
+  if (c.unnamedPlan) return { apply: false, reason: DENY.unnamedPlan };
   if (c.gated && c.kind !== "unit_new") return { apply: false, reason: c.note ?? "the landlord cannot publish yet" };
   // A unit's own page speaks for that unit alone and is always taken.
   const fromUnitPage = !!d.fromUnitPage;
@@ -164,18 +167,86 @@ const priceDirection = (c) => {
   return before > 0 && after > 0 ? Math.sign(after - before) : 0;
 };
 
-export function churnCheck({ changes, existingLeases, existingUnits, policyRun = true, portalPriced = false }) {
-  const counted = changes.filter((c) => !c.detail?.fromUnitPage && (!policyRun || c.verdict?.apply));
+/*
+ * A building repricing every plan by the same amount (Union at the Grove,
+ * 2026-11-28: sixteen rents each down $125 with "Up to 3 Months Free",
+ * held by this guard and every one of them right on the page). True when the
+ * run was read by code alone from the building's own site or feed (each
+ * price from its unit's own block, no model), at least UNIFORM_MIN_MOVES
+ * known rents move, all the same way, and all by the same dollar amount or
+ * the same share, with no apartment numbers changing. Another building's
+ * prices (the Coronado/Lindell mix-up) do not land on one shared step.
+ */
+const UNIFORM_MIN_MOVES = 3;
+/*
+ * And no bigger than this share: a real repricing is a few percent, while a
+ * dropped digit (-90%), per-person prices read as whole-unit (-50%) or
+ * months-free net rents (-25%) are uniform too (Wyatt, 2026-12-09).
+ */
+export const UNIFORM_MAX_SHARE = 0.15;
+export function uniformRepricing(moves, { codeRead = false } = {}) {
+  if (!codeRead || moves.length < UNIFORM_MIN_MOVES) return false;
+  const steps = [];
+  for (const c of moves) {
+    if (c.old?.rentIsPerPerson !== undefined || c.new?.rentIsPerPerson !== undefined) return false;
+    if (c.new?.apartments !== undefined) return false;
+    const before = Number(c.old?.rent);
+    const after = Number(c.new?.rent);
+    if (!(before > 0) || !(after > 0) || before === after) return false;
+    if (Math.abs(after - before) / before > UNIFORM_MAX_SHARE) return false;
+    steps.push({ dollars: after - before, share: (after - before) / before });
+  }
+  const sameWay = new Set(steps.map((s) => Math.sign(s.dollars))).size === 1;
+  const spread = (xs) => Math.max(...xs) - Math.min(...xs);
+  const sameDollars = spread(steps.map((s) => s.dollars)) <= 1;
+  const sameShare = spread(steps.map((s) => s.share)) <= 0.005;
+  return sameWay && (sameDollars || sameShare);
+}
+
+/*
+ * A switch between per person and whole unit on a home with one bedroom (or
+ * a studio) is the same price either way: one person rents the whole unit.
+ * The change is seen without that switch, so it counts toward churn only for
+ * what else it moves (6009 Odell's rooms flipped back and forth and held a
+ * five-lease listing, 11/25 and 11/27; Wyatt, 2026-12-08).
+ *   unitBeds  Map unit id -> bedrooms
+ */
+export function withoutSingleBedBasis(c, unitBeds) {
+  const unitId = c.unitId ?? c.detail?.unitId ?? null;
+  const beds = unitId != null ? unitBeds?.get?.(unitId) : undefined;
+  if (beds == null || Number(beds) > 1) return c;
+  if (c.old?.rentIsPerPerson === undefined && c.new?.rentIsPerPerson === undefined) return c;
+  const strip = (v) => {
+    if (!v || typeof v !== "object") return v;
+    const { rentIsPerPerson: _basis, ...rest } = v;
+    return rest;
+  };
+  const field = String(c.field ?? "").split(",").filter((f) => f && f !== "rentIsPerPerson").join(",");
+  const rentMoved = Number(c.old?.rent) !== Number(c.new?.rent);
+  return { ...c, field, old: strip(c.old), new: strip(c.new), basisOnly: !rentMoved };
+}
+
+export function churnCheck({ changes, existingLeases, existingUnits, policyRun = true, portalPriced = false, codeRead = false, unitBeds = null }) {
+  const counted = changes
+    .filter((c) => !c.detail?.fromUnitPage && (!policyRun || c.verdict?.apply))
+    .map((c) => (unitBeds ? withoutSingleBedBasis(c, unitBeds) : c))
+    // Nothing left but a single-bedroom basis switch with the rent unchanged.
+    .filter((c) => !(c.basisOnly && !/\b(availableFrom|unavailable|leaseTermMonths|apartments)\b/.test(c.field ?? "")));
   const goesLive = (c) => c.kind === "unit_new" && !c.detail?.draft;
   const movesRent = (c) => c.kind === "rent_change" || (c.kind === "lease_updated" && /\brent\b/.test(c.field ?? ""));
   // Prices going both up and down in one run: no move is small.
   const directions = new Set(counted.filter(movesRent).map(priceDirection).filter(Boolean));
-  const small = (c) => directions.size < 2 && smallPriceMove(c);
+  const uniform = uniformRepricing(counted.filter(movesRent), { codeRead });
+  const small = (c) => uniform || (directions.size < 2 && smallPriceMove(c));
   const touched = portalPriced
     ? 0
     : counted.reduce((n, c) => {
         if (goesLive(c)) return n + Math.max(1, (c.detail?.offers ?? []).length);
-        if (c.kind === "rent_change") return small(c) ? n : n + 1;
+        if (c.kind === "rent_change") {
+          // A single-bedroom basis switch with the rent unchanged: what else it moves.
+          if (c.basisOnly) return /\b(availableFrom|unavailable)\b/.test(c.field ?? "") ? n + 1 : n;
+          return small(c) ? n : n + 1;
+        }
         if (["lease_new", "lease_withdrawn", "unit_relisted"].includes(c.kind)) return n + 1;
         // Field names are the change's keys (planLeaseUpdate): rent,
         // rentIsPerPerson, leaseTermMonths, availableFrom, apartments.
@@ -205,4 +276,35 @@ export function bareCoveredPlan(snap, dbUnits) {
   const units = dbUnits ?? [];
   if (!units.some((u) => unitFormat(u.name) === "apartment")) return false;
   return units.some((u) => Number(u.bedrooms) === Number(snap.bedrooms) && Number(u.bathrooms) === Number(snap.bathrooms));
+}
+
+/*
+ * Held changes a later read may clear (apply.js settleHeldForTeam).
+ */
+export function heldToSettle(open, { current, seenKeys, seenUnitIds }) {
+  const keyOf = (kind, unitKey, leaseId, field, value) => `${kind}|${unitKey ?? ""}|${leaseId ?? ""}|${field ?? ""}|${stableJson(value ?? null)}`;
+  const still = new Set((current ?? []).map((c) => keyOf(c.kind, c.unitKey, c.leaseId ?? c.detail?.leaseId, c.field, c.new)));
+  return (open ?? []).filter((e) => {
+    if (still.has(keyOf(e.kind, e.unit_key, e.detail?.leaseId, e.field, e.new_value))) return false;
+    const unitId = e.detail?.unitId ?? null;
+    if (e.unit_key || unitId) return (!!e.unit_key && seenKeys.has(e.unit_key)) || (!!unitId && seenUnitIds.has(unitId));
+    // Not about one unit: only a read that found units speaks for the listing.
+    return seenKeys.size > 0;
+  });
+}
+
+/*
+ * The website units a read saw, by key, and the listing units they stand
+ * for: pinned, paired this run (changes.seenUnitIds, set by planChanges,
+ * whatever key the read gave the unit and whether or not anything changed),
+ * or named by a change under a key the read saw.
+ */
+export function seenBy(snapshot, changes) {
+  const seenKeys = new Set((snapshot?.units ?? []).map((u) => u?.key).filter(Boolean));
+  const seenUnitIds = new Set([...(snapshot?.units ?? []).map((u) => u?.pinnedUnitId), ...(changes?.seenUnitIds ?? [])].filter(Boolean));
+  for (const c of changes ?? []) {
+    const unitId = c.unitId ?? c.detail?.unitId;
+    if (unitId && c.unitKey && seenKeys.has(c.unitKey) && c.kind !== "lease_withdrawn") seenUnitIds.add(unitId);
+  }
+  return { seenKeys, seenUnitIds };
 }

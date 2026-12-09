@@ -12,9 +12,10 @@
  * shadowRows is pure; saveShadowRows writes and never throws.
  */
 
-import { TRUST, ROUGH_CAP, decide, fieldGroup, websiteFreshness } from "./score.js";
+import { TRUST, ROUGH_CAP, JEV_CONFIRMED, JEV_CONFIRMED_FLOOR, decide, fieldGroup, websiteFreshness } from "./score.js";
 import { sameName, stableJson } from "./match.js";
 import { sameValue } from "./learnRules.js";
+import { jevKindOf, PART_OF } from "./jevAccuracy.js";
 
 /* The action a change is, for its bar. */
 export function actionOf(c) {
@@ -122,7 +123,7 @@ function leaseFieldsDiffer(lease, synced, changed) {
  *   learnings      learn.js: synced (what the sync last wrote)
  *   landlordEdits  Map scope id ("<lease id>", "<unit id>", "property:<f>") -> ISO time of the edit
  *   syncBlanks     lease ids the sync itself left blank
- *   priorRuns      Map change key -> runs in a row it was planned before this one
+ *   priorRuns      Map streak key (streakKey) -> runs in a row it was planned before this one
  *   holdReason     today's run-level hold, if any
  * Returns rows for listing_sync_scores (no ids, no timestamps).
  */
@@ -132,7 +133,8 @@ export function shadowRows({ changes, snapshot, state, learnings, landlordEdits 
   const leasesById = new Map((state?.listing_units ?? []).flatMap((u) => u.unit_leases ?? []).map((l) => [l.id, l]));
   const rows = [];
   const existingUnits = (state?.listing_units ?? []).length;
-  const newUnits = (changes ?? []).filter((c) => c.kind === "unit_new").length;
+  // A note about a plan the website does not name never becomes a unit, so it is no jump (PR 508 review).
+  const newUnits = (changes ?? []).filter((c) => c.kind === "unit_new" && !c.unnamedPlan).length;
   const runRight = newUnits > MAX_NEW_UNITS || newUnits > Math.max(1, existingUnits * 0.5) ? UNIT_JUMP_RIGHT : 1;
   for (const c of changes ?? []) {
     if (c.kind === "missing_unit") continue; // a note, not a change
@@ -220,13 +222,13 @@ export function shadowRows({ changes, snapshot, state, learnings, landlordEdits 
         : { by: "sync", score: TRUST.pattern, rentType: roughForRough ? rentType : "exact" };
 
     const freshness = websiteFreshness({ landlordEdited, movedSinceLandlord });
-    const readsInRow = 1 + (priorRuns.get(key) ?? 0);
+    const readsInRow = 1 + (priorRuns.get(streakKey(key)) ?? 0);
     let verdict = decide({ action, field, rentType, inferred, readsInRow, claim: { trust, readQuality, rightThing, freshness } }, current);
     // Descriptions and specials change on the weekly read only (Wyatt, 2026-11-24).
     if (c.kind === "property_updated") verdict = { ...verdict, apply: false, borderline: false, reason: "descriptions and specials change on the weekly read, not the daily sync" };
     // The listing gate (billing, agreement) and units owned elsewhere stand whatever the score.
     // So does the hold on a unit that may be a new one renamed: neither side is acted on until the landlord settles it.
-    const blocked = (c.gated && c.kind !== "unit_new") || c.elsewhere || c.lookalike ? c.note ?? "blocked by the listing gate" : null;
+    const blocked = (c.gated && c.kind !== "unit_new") || c.elsewhere || c.lookalike || c.unnamedPlan ? c.note ?? "blocked by the listing gate" : null;
     if (blocked) verdict = { ...verdict, apply: false, borderline: false, reason: blocked };
 
     rows.push({
@@ -285,14 +287,22 @@ export const PAGE_READ_SOURCES = new Set(["model", "pattern", "recipe", "portalS
  * it at ROUGH_CAP; the right-building answer scales right thing. A page-read
  * change Jev could not check waits for the next read (PRD).
  */
-export function rescoreWithJev(row, jev) {
+/*
+ *   thresholds  Jev thresholds a person set, by kind (jevThresholds.js). A
+ *               change whose answer to its kind's main question reaches its
+ *               kind's threshold counts as confirmed: Jev does not pull its
+ *               read quality down. Kinds with none keep using Jev's answer as is.
+ */
+export function rescoreWithJev(row, jev, thresholds = {}) {
   const inp = row._in;
-  const stored = { status: jev.status, model: jev.model ?? null, parts: jev.parts ?? [], error: jev.error ?? null };
+  const stored = { status: jev.status, model: jev.model ?? null, parts: jev.parts ?? [], error: jev.error ?? null, ...(jev.ownBlock != null ? { ownBlock: !!jev.ownBlock } : {}) };
   if (!inp) return { ...row, jev: stored };
   const pageRead = PAGE_READ_SOURCES.has(row.source);
   let readQuality = inp.claim.readQuality;
   let rightThing = inp.claim.rightThing;
   let rentType = inp.rentType;
+  const kind = jevKindOf({ ...row, jev: { parts: jev.parts ?? [] } });
+  const setAt = kind && jev.model !== "code" ? thresholds?.[kind] : null;
   for (const part of jev.parts ?? []) {
     if (part.p == null) continue;
     if (part.rightThing) {
@@ -310,9 +320,36 @@ export function rescoreWithJev(row, jev) {
     }
     // A new lease's date or lengths the text does not state do not sink its price.
     if (part.soft) continue;
-    readQuality = Math.min(readQuality, part.invert ? 1 - part.p : part.p);
+    const p = part.invert ? 1 - part.p : part.p;
+    if (setAt != null && part.part === PART_OF[kind] && p >= setAt) continue;
+    readQuality = Math.min(readQuality, p);
   }
-  const claim = { ...inp.claim, readQuality, rightThing };
+  /*
+   * A model read of a rent Jev confirms (JEV_CONFIRMED or more on the exact
+   * price, and the price itself, not a starting-at one or a range), taken
+   * from the unit's own block of text, is trusted like structured data
+   * (Wyatt, 2026-12-08). A price off a plan list or a neighbour's card is
+   * not the unit's own block (jev.ownBlock, set by jevPass).
+   */
+  let trust = inp.claim.trust;
+  // The cut-off follows a rent threshold a person set on the scorecard, never under JEV_CONFIRMED_FLOOR (PR 509 review).
+  const confirmedAt = thresholds?.rent != null ? Math.max(JEV_CONFIRMED_FLOOR, Number(thresholds.rent)) : JEV_CONFIRMED;
+  const rentPart = (jev.parts ?? []).find((p) => p.part === "rent");
+  const typePart = (jev.parts ?? []).find((p) => p.part === "rentType");
+  const jevConfirmed =
+    row.source === "model" &&
+    jev.status === "ok" &&
+    jev.ownBlock === true &&
+    inp.field === "rent" &&
+    rentPart?.p != null &&
+    rentPart.p >= confirmedAt &&
+    rentType === "exact" &&
+    // A lone unit's "from $X" is taken as exact by the reader, so Jev is not
+    // asked the rent-type question: that price stays at a model read's trust.
+    !inp.onlyUnit &&
+    (!typePart || typePart.choice === "exact");
+  if (jevConfirmed) trust = Math.max(trust, TRUST.jevConfirmed);
+  const claim = { ...inp.claim, trust, readQuality, rightThing };
   let verdict = decide({ ...inp, rentType, claim }, inp.current);
   if (pageRead && jev.status !== "ok" && jev.status !== "skipped") {
     verdict = { ...verdict, apply: false, borderline: false, reason: jev.status === "no_text" ? "Jev had no page text to check this against; it waits for the next read" : "Jev could not check this read; it waits for the next read" };
@@ -321,6 +358,7 @@ export function rescoreWithJev(row, jev) {
   if (inp.blocked) verdict = { ...verdict, apply: false, borderline: false, reason: inp.blocked };
   return {
     ...row,
+    trust,
     read_quality: round(readQuality),
     right_thing: round(rightThing),
     score: round(verdict.score),
@@ -332,6 +370,88 @@ export function rescoreWithJev(row, jev) {
     borderline: !!verdict.borderline,
     jev: stored,
   };
+}
+
+/*
+ * The key a "seen N reads in a row" streak is counted on: the change key,
+ * without the website unit's key when the change names a lease. One lease's
+ * change is the same change whichever key a read gave its unit: the Sunday
+ * model read keys Union's IvaS1 "n:ivas1", the weekday code read that misses
+ * it has no unit key, and the switch reset the streak every week, so a
+ * withdrawal seen on five reads still said "seen gone on 1 read" (2026-12-08).
+ * Works on stored keys too, so the streak carries across this change.
+ */
+export function streakKey(key) {
+  const m = String(key ?? "").match(/^([^|]*)\|([^|]*)\|([^|]*)\|/);
+  if (!m || !m[3]) return key;
+  return `${m[1]}||${m[3]}|${String(key).slice(m[0].length)}`;
+}
+
+export const RUN_MARKER = "run";
+
+/* What a run's marker records about the read: { complete, seenUnits }. */
+export function runSeen(snapshot, changes) {
+  return { complete: !!snapshot?.unitListComplete, seenUnits: [...new Set(changes?.seenUnitIds ?? [])] };
+}
+
+const isWithdrawKey = (key) => String(key ?? "").startsWith("lease_withdrawn|");
+
+/*
+ * For each streak key, how many of the listing's latest runs in a row
+ * planned it. Pure, for tests: rows newest first, as priorRunsFor reads them.
+ *
+ * A withdrawal counts only on a read that saw the unit (the row has the
+ * website unit's key: its price is gone from the plan) or saw the whole unit
+ * list. A partial read that missed the unit says nothing either way: it
+ * neither counts nor breaks the streak (Union's weekday code reads see 34 of
+ * 60 units). A run with no marker (before this change) that planned it
+ * without a unit key does not count either.
+ */
+export function streaksFrom(data) {
+  const runs = [];
+  const keysBy = new Map();
+  const info = new Map();
+  const unitOf = new Map();
+  for (const r of data ?? []) {
+    if (!keysBy.has(r.run_id)) {
+      keysBy.set(r.run_id, new Map());
+      runs.push(r.run_id);
+    }
+    if (r.change_key === RUN_MARKER) {
+      if (r.new_value && typeof r.new_value === "object" && "complete" in r.new_value) info.set(r.run_id, r.new_value);
+      continue;
+    }
+    const k = streakKey(r.change_key);
+    const keys = keysBy.get(r.run_id);
+    keys.set(k, keys.get(k) || !!r.unit_key);
+    if (r.unit_id && !unitOf.has(k)) unitOf.set(k, r.unit_id);
+  }
+  const out = new Map();
+  const all = new Set((data ?? []).filter((r) => r.change_key !== RUN_MARKER).map((r) => streakKey(r.change_key)));
+  for (const key of all) {
+    let n = 0;
+    for (const run of runs) {
+      const keys = keysBy.get(run);
+      const seen = info.get(run);
+      if (!isWithdrawKey(key)) {
+        if (!keys.has(key)) break;
+        n += 1;
+        continue;
+      }
+      const unit = unitOf.get(key);
+      const sawUnit = !!seen && (seen.complete || (!!unit && (seen.seenUnits ?? []).includes(unit)));
+      if (keys.has(key)) {
+        if (keys.get(key) || seen?.complete) n += 1;
+        continue;
+      }
+      // Not planned: a read that saw the unit (or the whole list) breaks the
+      // streak; a partial one that missed it is skipped.
+      if (seen && !sawUnit) continue;
+      break;
+    }
+    if (n) out.set(key, n);
+  }
+  return { priorRuns: out, priorRunsSeen: runs.length > 0 };
 }
 
 /* The same change across runs: kind, unit, lease, field and new value. */

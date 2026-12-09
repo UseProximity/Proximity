@@ -15,6 +15,7 @@
  * LANDLORD_GONE_NOTICES to true.
  */
 import { syncHealth } from "@/lib/sourceImport/decisions";
+import { jevScorecard } from "@/lib/sourceImport/jevScorecard";
 import supabase from "@/lib/supabase";
 import { getBaseUrl, portalUnreadLine, sendAgentDigestEmail, sendTourEmail } from "@/lib/email";
 import { ALERT_TO } from "@/lib/sourceImport/sync";
@@ -288,6 +289,21 @@ export async function buildDigest({ now = new Date(), days = 1 } = {}) {
     });
   } catch (err) {
     console.error("[agent-digest] sync health failed:", err?.message ?? err);
+  }
+
+  // How often Jev is right per kind of change, and any threshold suggestion waiting (Wyatt, 2026-12-08).
+  try {
+    const j = await jevScorecard({ days: 45 });
+    const pc = (n) => (n == null ? "n/a" : `${Math.round(n * 100)}%`);
+    const waiting = j.kinds.filter((k) => k.suggestion?.threshold != null);
+    sections.push({
+      title: "Jev accuracy (last 45 days)",
+      rows: [["Changes Jev checked", j.checked], ["Labelled by what happened after", j.labelled], ["Threshold suggestions waiting", waiting.length]],
+      list: j.kinds.filter((k) => k.checked).map((k) => `${k.label}: yes right ${pc(k.precision)}, accuracy ${pc(k.accuracy)}, ${k.labelled} labelled, threshold ${Number(k.threshold).toFixed(2)}${k.suggestion?.threshold != null ? `; suggested ${Number(k.suggestion.threshold).toFixed(2)}` : ""}`),
+      note: "Suggestions are applied (and undone) on the admin Agents page under Jev accuracy.",
+    });
+  } catch (err) {
+    console.error("[agent-digest] jev scorecard failed:", err?.message ?? err);
   }
 
   return { day: w.label, sections, gone: gone ?? [], baseUrl, inquiries: L.length, syncs: syncs.length };
