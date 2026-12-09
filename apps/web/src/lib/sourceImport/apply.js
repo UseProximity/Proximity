@@ -316,6 +316,8 @@ export function planChanges({ state, snapshot, mode, ownerIds, withdrawnBySync =
     (a, b) => (a.bedrooms ?? 99) - (b.bedrooms ?? 99) || (a.bathrooms ?? 99) - (b.bathrooms ?? 99) || (a.area ?? 0) - (b.area ?? 0) || String(a.name ?? "").localeCompare(String(b.name ?? ""))
   );
   const place = `${state.address ?? ""} ${state.title ?? ""}`;
+  // Whether the listing names its homes ("Apt B", "Tokyo", "302"), not just its layouts.
+  const tracksNamedUnits = state.listing_units.some((u) => namesAUnit(u.name, place));
   const { pairs, unmatched } = matchUnits(ordered, state.listing_units, { place });
   /*
    * A site that prices nothing ("Call For Price" on every plan, LOCAL on
@@ -366,9 +368,11 @@ export function planChanges({ state, snapshot, mode, ownerIds, withdrawnBySync =
        * University Square's page showing three bare layouts next to Tokyo,
        * London and Rome). It is kept as a note. A listing with no units yet
        * still takes it, or a site that never names its plans could never be
-       * listed.
+       * listed. Only a listing that tracks named units: one made of layout
+       * plans alone ("Studio", "1 Bedroom", LOCAL on Delmar) still gains a
+       * new layout (PR 508 review).
        */
-      if (mode === "sync" && state.listing_units.length && !namesAUnit(snap.name, place)) {
+      if (mode === "sync" && tracksNamedUnits && !namesAUnit(snap.name, place)) {
         push({ kind: "unit_new", unitKey: snap.key, field: "unit", old: null, unnamedPlan: true, note: DENY.unnamedPlan,
           new: { name: snap.name, bedrooms: snap.bedrooms, bathrooms: snap.bathrooms, area: snap.area, offers: (snap.offers ?? []).length },
           detail: { op: "none", label, draft: true } });
@@ -664,8 +668,9 @@ export function planChanges({ state, snapshot, mode, ownerIds, withdrawnBySync =
         push({ kind: "missing_unit", unitId: u.id, field: "unit", old: { name: u.name, bedrooms: u.bedrooms, bathrooms: u.bathrooms }, new: null, auto: false, detail: { op: "none", unitId: u.id, label } });
         continue;
       }
+      // A note about an unnamed plan never becomes a unit, so it is not this one renamed (PR 508 review).
       const lookalike = changes.find(
-        (c) => c.kind === "unit_new" && Number(c.new?.bedrooms) === Number(u.bedrooms) && Number(c.new?.bathrooms) === Number(u.bathrooms)
+        (c) => c.kind === "unit_new" && !c.unnamedPlan && Number(c.new?.bedrooms) === Number(u.bedrooms) && Number(c.new?.bathrooms) === Number(u.bathrooms)
       );
       /*
        * Perhaps the same unit under a new name. Neither side is acted on as if
@@ -1025,7 +1030,9 @@ async function settleHeldForTeam({ listingId, current, seen }) {
  * A held change nobody decided within HELD_DAYS expires (Wyatt, 2026-11-28:
  * six changes sat waiting from Nov 24 to 28). Expired is rejected with no
  * person's verdict and a note, so nothing on the listing moves and the next
- * read proposes it again if the website still says it.
+ * read proposes it again if the website still says it. Not marked as the
+ * sync's own denial (autoDenied), or it would come back in Sync decisions
+ * with an Apply now button for a week-old price (PR 508 review).
  */
 export const HELD_DAYS = 7;
 export async function expireHeldChanges({ now = Date.now() } = {}) {
@@ -1035,7 +1042,7 @@ export async function expireHeldChanges({ now = Date.now() } = {}) {
   const at = new Date(now).toISOString();
   for (const e of old ?? []) {
     await supabase.from("listing_source_events")
-      .update({ status: "rejected", verdict: "rejected", verdict_at: at, detail: { ...e.detail, clearedBy: "expired", autoDenied: `nobody decided it within ${HELD_DAYS} days` } })
+      .update({ status: "rejected", verdict: "rejected", verdict_at: at, detail: { ...e.detail, clearedBy: "expired", expiredNote: `nobody decided it within ${HELD_DAYS} days` } })
       .eq("id", e.id).eq("status", "open");
   }
   return (old ?? []).length;
@@ -1464,8 +1471,8 @@ export async function applySnapshot({ snapshot, listingId, userId = null, mode =
       const checked = await checkStuck({ listingId, listingLabel: label, rows: scored, changes });
       for (const [i, v] of checked) {
         const c = changes[i];
-        // Another building's unit, one a person removed, or one that may be renamed: never the checker's to apply.
-        if (!c || c.undoneAt || (c.gated && c.kind !== "unit_new") || c.elsewhere || c.lookalike) continue;
+        // Another building's unit, one a person removed, one that may be renamed or a note: never the checker's to apply.
+        if (!c || c.undoneAt || (c.gated && c.kind !== "unit_new") || c.elsewhere || c.lookalike || c.unnamedPlan) continue;
         c.verdict = { apply: v.verdict === "apply", reason: v.reason };
         if (v.verdict === "apply") c.note = v.reason;
         c.ledger = { ...c.ledger, checker: v.verdict };

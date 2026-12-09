@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { shadowRows, actionOf, changeKey, saidOtherwiseBefore, sourceOf, streakKey } from "./shadow.js";
+import { shadowRows, actionOf, changeKey, saidOtherwiseBefore, sourceOf, streakKey, streaksFrom, RUN_MARKER } from "./shadow.js";
 import { TRUST } from "./score.js";
 
 const NOW = Date.parse("2026-11-24T12:00:00Z");
@@ -163,4 +163,32 @@ test("a lease's change keeps its streak whichever unit key a read gave it (Union
   assert.equal(streakKey(unit), unit);
   // A new value holding "|" survives.
   assert.ok(streakKey(changeKey({ kind: "lease_updated", unitKey: "n:a", leaseId: "l1", field: "apartments", new: { apartments: "A|B" } })).endsWith('"A|B"}'));
+});
+
+// PR 508 review fixes.
+test("unnamed plan notes are not a unit jump", () => {
+  const notes = ["Floor Plan C", "Floor Plan F"].map((name) => ({ kind: "unit_new", unitKey: `n:${name}`, field: "unit", unnamedPlan: true, old: null, new: { name }, detail: { op: "none", draft: true } }));
+  const rent = { kind: "rent_change", unitKey: "n:pershing", unitId: "u1", leaseId: "l1", field: "rent", old: { rent: 1500 }, new: { rent: 1450 }, facts: { rentExact: true }, verdict: { apply: true } };
+  const rows = shadowRows({ changes: [rent, ...notes], snapshot, state, learnings: { synced: new Map([["lease:l1", { rent: 1500 }]]) }, now: NOW });
+  assert.equal(rows[0].right_thing, 1);
+});
+
+test("a partial read that missed the unit neither counts nor breaks a withdrawal streak", () => {
+  const gone = "lease_withdrawn|||l9|unavailable|true".replace("|||", "||");
+  const row = (run, extra = {}) => ({ run_id: run, change_key: gone, unit_key: null, unit_id: "u9", ...extra });
+  const marker = (run, complete, seenUnits = []) => ({ run_id: run, change_key: RUN_MARKER, new_value: { complete, seenUnits } });
+  // Newest first: three partial weekday reads that missed u9, then a full Sunday read.
+  const data = [row("r3"), marker("r3", false), row("r2"), marker("r2", false), row("r1"), marker("r1", false), row("r0"), marker("r0", true)];
+  assert.equal(streaksFrom(data).priorRuns.get(streakKey(gone)), 1);
+  // A partial read that saw u9 priced breaks it.
+  const seen = [row("r1"), marker("r1", false), marker("r2", false, ["u9"]), row("r0"), marker("r0", true)];
+  assert.equal(streaksFrom([...seen.slice(2)]).priorRuns.get(streakKey(gone)), undefined);
+  // A read that saw the unit with its price gone counts whatever its list.
+  assert.equal(streaksFrom([row("r1", { unit_key: "n:u9" }), marker("r1", false), row("r0"), marker("r0", true)]).priorRuns.get(streakKey(gone)), 2);
+});
+
+test("streaks on other changes still count every run", () => {
+  const key = "rent_change|n:a|l1|rent|{\"rent\":1225}";
+  const data = [{ run_id: "r2", change_key: key }, { run_id: "r2", change_key: RUN_MARKER, new_value: { complete: false, seenUnits: [] } }, { run_id: "r1", change_key: key }];
+  assert.equal(streaksFrom(data).priorRuns.get(streakKey(key)), 2);
 });

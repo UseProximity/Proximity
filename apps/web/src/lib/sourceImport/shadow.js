@@ -132,7 +132,8 @@ export function shadowRows({ changes, snapshot, state, learnings, landlordEdits 
   const leasesById = new Map((state?.listing_units ?? []).flatMap((u) => u.unit_leases ?? []).map((l) => [l.id, l]));
   const rows = [];
   const existingUnits = (state?.listing_units ?? []).length;
-  const newUnits = (changes ?? []).filter((c) => c.kind === "unit_new").length;
+  // A note about a plan the website does not name never becomes a unit, so it is no jump (PR 508 review).
+  const newUnits = (changes ?? []).filter((c) => c.kind === "unit_new" && !c.unnamedPlan).length;
   const runRight = newUnits > MAX_NEW_UNITS || newUnits > Math.max(1, existingUnits * 0.5) ? UNIT_JUMP_RIGHT : 1;
   for (const c of changes ?? []) {
     if (c.kind === "missing_unit") continue; // a note, not a change
@@ -330,6 +331,9 @@ export function rescoreWithJev(row, jev) {
     rentPart?.p != null &&
     rentPart.p >= JEV_CONFIRMED &&
     rentType === "exact" &&
+    // A lone unit's "from $X" is taken as exact by the reader, so Jev is not
+    // asked the rent-type question: that price stays at a model read's trust.
+    !inp.onlyUnit &&
     (!typePart || typePart.choice === "exact");
   if (jevConfirmed) trust = Math.max(trust, TRUST.jevConfirmed);
   const claim = { ...inp.claim, trust, readQuality, rightThing };
@@ -368,6 +372,73 @@ export function streakKey(key) {
   const m = String(key ?? "").match(/^([^|]*)\|([^|]*)\|([^|]*)\|/);
   if (!m || !m[3]) return key;
   return `${m[1]}||${m[3]}|${String(key).slice(m[0].length)}`;
+}
+
+export const RUN_MARKER = "run";
+
+/* What a run's marker records about the read: { complete, seenUnits }. */
+export function runSeen(snapshot, changes) {
+  return { complete: !!snapshot?.unitListComplete, seenUnits: [...new Set(changes?.seenUnitIds ?? [])] };
+}
+
+const isWithdrawKey = (key) => String(key ?? "").startsWith("lease_withdrawn|");
+
+/*
+ * For each streak key, how many of the listing's latest runs in a row
+ * planned it. Pure, for tests: rows newest first, as priorRunsFor reads them.
+ *
+ * A withdrawal counts only on a read that saw the unit (the row has the
+ * website unit's key: its price is gone from the plan) or saw the whole unit
+ * list. A partial read that missed the unit says nothing either way: it
+ * neither counts nor breaks the streak (Union's weekday code reads see 34 of
+ * 60 units). A run with no marker (before this change) that planned it
+ * without a unit key does not count either.
+ */
+export function streaksFrom(data) {
+  const runs = [];
+  const keysBy = new Map();
+  const info = new Map();
+  const unitOf = new Map();
+  for (const r of data ?? []) {
+    if (!keysBy.has(r.run_id)) {
+      keysBy.set(r.run_id, new Map());
+      runs.push(r.run_id);
+    }
+    if (r.change_key === RUN_MARKER) {
+      if (r.new_value && typeof r.new_value === "object" && "complete" in r.new_value) info.set(r.run_id, r.new_value);
+      continue;
+    }
+    const k = streakKey(r.change_key);
+    const keys = keysBy.get(r.run_id);
+    keys.set(k, keys.get(k) || !!r.unit_key);
+    if (r.unit_id && !unitOf.has(k)) unitOf.set(k, r.unit_id);
+  }
+  const out = new Map();
+  const all = new Set((data ?? []).filter((r) => r.change_key !== RUN_MARKER).map((r) => streakKey(r.change_key)));
+  for (const key of all) {
+    let n = 0;
+    for (const run of runs) {
+      const keys = keysBy.get(run);
+      const seen = info.get(run);
+      if (!isWithdrawKey(key)) {
+        if (!keys.has(key)) break;
+        n += 1;
+        continue;
+      }
+      const unit = unitOf.get(key);
+      const sawUnit = !!seen && (seen.complete || (!!unit && (seen.seenUnits ?? []).includes(unit)));
+      if (keys.has(key)) {
+        if (keys.get(key) || seen?.complete) n += 1;
+        continue;
+      }
+      // Not planned: a read that saw the unit (or the whole list) breaks the
+      // streak; a partial one that missed it is skipped.
+      if (seen && !sawUnit) continue;
+      break;
+    }
+    if (n) out.set(key, n);
+  }
+  return { priorRuns: out, priorRunsSeen: runs.length > 0 };
 }
 
 /* The same change across runs: kind, unit, lease, field and new value. */
