@@ -23,6 +23,7 @@ import {
   Info,
   Trash2,
 } from "lucide-react-native";
+import { isLandlord } from "@proximity/auth-core";
 import { useAuth } from "../../src/hooks/useAuth";
 import { useFavoritesStore } from "../../src/store/favoritesStore";
 import apiClient from "../../src/lib/apiClient";
@@ -222,15 +223,18 @@ export default function ProfileScreen() {
           </View>
         </Pressable>
 
-        {/* Tools: Lease Check, for every role as on the website. */}
-        <ProfileSection title="Tools">
-          <MenuItem
-            label="Lease Check"
-            icon={FileSearch}
-            onPress={() => router.push("/lease-check")}
-            showBorder={false}
-          />
-        </ProfileSection>
+        {/* Tools: Lease Check, for students. Hidden from landlords by the same rule
+            that hides the Find Your Place tab from them ((tabs)/_layout.js). */}
+        {!isLandlord(user.role) && (
+          <ProfileSection title="Tools">
+            <MenuItem
+              label="Lease Check"
+              icon={FileSearch}
+              onPress={() => router.push("/lease-check")}
+              showBorder={false}
+            />
+          </ProfileSection>
+        )}
 
         {/* Account Section */}
         <ProfileSection title="Account">
