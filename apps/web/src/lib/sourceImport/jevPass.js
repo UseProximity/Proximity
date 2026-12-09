@@ -5,7 +5,7 @@
 
 import { rescoreWithJev, PAGE_READ_SOURCES } from "./shadow.js";
 import { askJev, jevOn, questionsFor, expectedProbability, JEV_MODEL } from "./jev.js";
-import { textHasAddress, unitWindow } from "./evidence.js";
+import { textHasAddress, unitWindow, priceInOwnBlock } from "./evidence.js";
 
 // At most this many Jev calls per sync run (one per unit with changes).
 export const JEV_CALLS_PER_RUN = 40;
@@ -146,7 +146,13 @@ export async function jevPass({ rows, snapshot, state, ask = askJev, on = jevOn(
       const r = await ask(text, asks.map((a) => a.question));
       calls += 1;
       cost += r.costUsd;
-      for (const i of idxs) results.set(i, { status: "ok", model: r.model, parts: [], text: text.slice(0, KEEP_TEXT), url: win?.url ?? null });
+      for (const i of idxs) {
+        // The unit's own block (named, its price after its name): what lets Jev lift a model read's trust.
+        const unitName = units.get(rows[i].unit_key)?.name ?? null;
+        const rent = rows[i].new_value?.rent;
+        const ownBlock = !!(win && win !== ev?.page && unitName && rent != null && priceInOwnBlock(text, unitName, rent));
+        results.set(i, { status: "ok", model: r.model, parts: [], text: text.slice(0, KEEP_TEXT), url: win?.url ?? null, ownBlock });
+      }
       for (const a of asks) {
         const ans = r.answers[a.question.name];
         results.get(a.row).parts.push({ part: a.part, p: expectedProbability(ans, a.expect), choice: ans?.choice ?? null, rough: !!a.expect.rough, invert: !!a.expect.invert, soft: !!a.expect.soft, question: a.question.instructions });
