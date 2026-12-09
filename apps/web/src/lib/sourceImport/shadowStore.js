@@ -15,7 +15,16 @@ export const shadowScoresOn = () => String(process.env.SYNC_SHADOW_SCORES ?? "")
  * a daily sync in place of the rules in syncPolicy.js and the churn guard.
  * Off unless SYNC_LEDGER_DECIDES=true.
  */
-export const ledgerDecides = () => shadowScoresOn() && String(process.env.SYNC_LEDGER_DECIDES ?? "").toLowerCase() === "true";
+export const ledgerDecides = (listingId = null) => {
+  if (!shadowScoresOn()) return false;
+  if (String(process.env.SYNC_LEDGER_DECIDES ?? "").toLowerCase() === "true") return true;
+  /*
+   * Listing by listing first (Wyatt, 2026-12-09): SYNC_LEDGER_LISTINGS is a
+   * comma list of listing ids the ledger decides for while the switch is off
+   * for everyone else (Roberts Realty's 12 listings to start).
+   */
+  return !!listingId && String(process.env.SYNC_LEDGER_LISTINGS ?? "").split(",").map((x) => x.trim()).filter(Boolean).includes(String(listingId));
+};
 
 /* When the landlord last set each lease, unit and property field, by scope id. */
 async function landlordEditTimes(listingId) {

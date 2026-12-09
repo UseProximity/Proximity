@@ -30,10 +30,10 @@ import { isNeverSourceUrl, sourceKindEnabled } from "@/lib/sourceSync/classify";
 import { readProperty, DraftFetchError } from "./read.js";
 import { nextSundayCheckAt } from "./readers/portalWalkParse.js";
 import { applySnapshot } from "./apply.js";
-import { fingerprint, summarize } from "./snapshot.js";
+import { fingerprint, summarize, makeSnapshot } from "./snapshot.js";
 import { syncSpecials, markStaleSources } from "@/lib/agents/pages";
 import { ensureAgent } from "@/lib/agents/store";
-import { mergeUnitPages } from "@/lib/sourceSync/unitPages";
+import { mergeUnitPages, unitPagesFor, attachIndexPages } from "@/lib/sourceSync/unitPages";
 import { givenSiteFilterFor } from "@/lib/sourceSync/givenSites";
 import { hiddenRentsMissing, touchHiddenRents } from "@/lib/listings/hiddenRents";
 
@@ -77,6 +77,27 @@ const KNOWLEDGE_CUTOFF_MS = 200000;
 const JEV_CUTOFF_MS = 225000;
 export const nextCheckAt = (days, now = Date.now()) => new Date(now + days * 86400000 - SCHEDULE_SLACK_MS).toISOString();
 const plusDays = (days) => nextCheckAt(days);
+
+// The listing's page answering these is gone, once it has said so twice in a row.
+const PAGE_GONE_CODES = new Set(["http_404", "http_410"]);
+
+/* A read of a page that is gone: no units, and the list is complete, so every live lease is withdrawn. */
+function pageGoneSnapshot({ url, listing }) {
+  const snapshot = makeSnapshot({ sourceUrl: url, indexUrl: null, platform: "gone", confidence: "high", unitListComplete: true, property: { name: listing.title ?? null, address: listing.address ?? null }, units: [], notes: [] });
+  snapshot.trace = { pages: [], refused: [], reader: "gone" };
+  snapshot.pageGone = true;
+  return snapshot;
+}
+
+/* How many live, published leases the listing shows students today. */
+async function liveLeaseCount(listingId) {
+  const { data } = await supabase
+    .from("listing_units")
+    .select("id, unit_leases(id, unavailable, is_active, deleted_at, published_at)")
+    .eq("listing_id", listingId)
+    .is("deleted_at", null);
+  return (data ?? []).flatMap((u) => u.unit_leases ?? []).filter((l) => !l.deleted_at && l.is_active && !l.unavailable && l.published_at).length;
+}
 
 /*
  * A published listing with a source URL and no monitor row gets one. The 36
@@ -197,21 +218,44 @@ export async function syncMonitor(m, { force = false, autoApply = null, onStep =
     await ensureAgent(listing.id);
     // Only the sites the landlord gave us (Wyatt, 2026-11-07).
     const allowUrl = await givenSiteFilterFor(listing.id);
-    const snapshot = await readProperty({
+    // Pages that are a unit's own page are read once, by mergeUnitPages, not again from the landlord's list.
+    const unitPageUrls = (await unitPagesFor(listing.id).catch(() => [])).filter((p) => p.enabled).map((p) => p.url);
+    const read = ({ deep: readDeep, daily }) => readProperty({
       allowUrl,
       pastedUrl: m.index_url ?? m.source_url,
       target: { name: listing.title ?? listing.address, address: listing.address, url: m.source_url, levelUrl: m.index_url },
       knownPortal: m.portal ?? null,
-      deep: goDeep,
-      // Every day but the weekly deep read: code reads, no model (recipes).
-      daily: !goDeep && recipesOn(),
+      deep: readDeep,
+      daily,
       recipeFor: (platformKey) => loadRecipes(listing.id, platformKey),
       deadline: started + READ_BUDGET_MS,
       // Nothing is applied while a portal walk is unfinished, so the read
       // stops there and leaves the run's time to the walk.
       stopWhenPending: true,
+      skipUrls: unitPageUrls,
       onStep,
     });
+    let snapshot;
+    try {
+      // Every day but the weekly deep read: code reads, no model (recipes).
+      snapshot = await read({ deep: goDeep, daily: !goDeep && recipesOn() });
+    } catch (err) {
+      /*
+       * The listing's own page answers 404 or 410 (Wyatt, 2026-12-09): the
+       * first time it is noted and nothing changes; the second time in a row
+       * the page is gone, and the listing's leases are withdrawn (never
+       * deleted; they come back if the page does).
+       */
+      const code = err instanceof DraftFetchError ? err.code : null;
+      if (!PAGE_GONE_CODES.has(code)) throw err;
+      if (m.last_status !== "not_found" && m.last_status !== "gone") {
+        const note = `The listing's page answered ${code.replace("http_", "")}. If it says the same on the next read, the listing's leases are taken down`;
+        await supabase.from("listing_source_monitors").update({ last_checked_at: new Date().toISOString(), last_status: "not_found", last_error: note, next_check_at: plusDays(interval) }).eq("id", m.id);
+        console.log(`[source-sync] ${label}: ${note}`);
+        return { listingId: listing.id, listing: label, status: "not_found", note, seconds: Math.round((Date.now() - started) / 1000), applied: [], held: [], denied: [], pages: [], unitPages: [] };
+      }
+      snapshot = pageGoneSnapshot({ url: m.source_url, listing });
+    }
     if (snapshot.portal) await supabase.from("listing_source_monitors").update({ portal: snapshot.portal }).eq("id", m.id);
     // The recipe this read used or worked out (recipeStore.js).
     await noteRecipeRun({ info: snapshot.recipe });
@@ -219,9 +263,10 @@ export async function syncMonitor(m, { force = false, autoApply = null, onStep =
     // A site no recipe can read: the daily sync leaves the listing as it is.
     if (snapshot.dailySkipped) {
       const note = "This website is read on the weekly deep read only: code cannot read its units, and the daily sync uses no model";
-      await supabase.from("listing_source_monitors").update({ last_checked_at: new Date().toISOString(), last_status: "ok", last_error: null, consecutive_failures: 0, next_check_at: plusDays(interval) }).eq("id", m.id);
+      // "skipped", not "ok": nothing was read today (Ben, 2026-12-09).
+      await supabase.from("listing_source_monitors").update({ last_checked_at: new Date().toISOString(), last_status: "skipped", last_error: null, consecutive_failures: 0, next_check_at: plusDays(interval) }).eq("id", m.id);
       console.log(`[source-sync] ${label}: ${note}`);
-      return { listingId: listing.id, listing: label, status: "ok", platform: "none", confidence: "low", seconds: Math.round((Date.now() - started) / 1000), applied: [], held: [], denied: [], holdReason: null, refused: snapshot.trace?.refused ?? [], summary: null, pages: [], unitPages: [], note, dailySkipped: true };
+      return { listingId: listing.id, listing: label, status: "skipped", platform: "none", confidence: "low", seconds: Math.round((Date.now() - started) / 1000), applied: [], held: [], denied: [], holdReason: null, refused: snapshot.trace?.refused ?? [], summary: null, pages: [], unitPages: [], note, dailySkipped: true };
     }
     /*
      * A leasing portal too large to walk in one run: what it has so far is
@@ -242,7 +287,36 @@ export async function syncMonitor(m, { force = false, autoApply = null, onStep =
     }
     // Units with their own page: read those pages alone and trust them for
     // their unit (lib/sourceSync/unitPages.js).
-    const { pages: unitPages } = await mergeUnitPages({ listing, snapshot, onStep, daily: !goDeep && recipesOn() });
+    let { pages: unitPages } = await mergeUnitPages({ listing, snapshot, onStep, daily: !goDeep && recipesOn() });
+    /*
+     * A read that found no units on a listing that shows some (Ben,
+     * 2026-12-09: 11 of 72 monitored listings, about 290 live units, were
+     * not seen by the sync all week, units loading in a widget). That is a
+     * failed read, not a let building. The sync tries once more the same day
+     * with a deep read (the model may read the page); if that finds none
+     * either, nothing is applied and the monitor says empty_read.
+     */
+    if (!snapshot.pageGone && !snapshot.listRead && !(snapshot.units ?? []).length && !(snapshot.unreadUnitIds ?? []).length && (await liveLeaseCount(listing.id)) > 0) {
+      let retried = null;
+      if (!goDeep && Date.now() - started < READ_BUDGET_MS - 90000) {
+        onStep("No apartments read; reading the website more deeply");
+        retried = await read({ deep: true, daily: false }).catch((e) => {
+          console.warn(`[source-sync] ${label}: deeper read failed: ${e?.message}`);
+          return null;
+        });
+        if (retried?.portalPending) retried = null;
+        if (retried) ({ pages: unitPages } = await mergeUnitPages({ listing, snapshot: retried, onStep, daily: false }));
+      }
+      if (!retried || !(retried.units ?? []).length) {
+        const note = `No apartments read from the website${retried ? ", even on a deeper read" : ""}, while the listing shows some. Nothing was changed`;
+        await keepSnapshot(m.id, { ok: false, error: note });
+        await supabase.from("listing_source_monitors").update({ last_checked_at: new Date().toISOString(), last_status: "empty_read", last_error: note, consecutive_failures: (m.consecutive_failures ?? 0) + 1, next_check_at: plusDays(interval) }).eq("id", m.id);
+        console.warn(`[source-sync] ${label}: ${note}`);
+        return { listingId: listing.id, listing: label, status: "empty_read", error: note, platform: snapshot.platform, seconds: Math.round((Date.now() - started) / 1000), applied: [], held: [], denied: [], pages: [], unitPages };
+      }
+      console.log(`[source-sync] ${label}: deeper read found ${retried.units.length} unit(s)`);
+      snapshot = retried;
+    }
     await keepSnapshot(m.id, { ok: true, snapshot });
     const fp = fingerprint(snapshot);
     // Photos weekly (Wyatt, 2026-11-12): the deep read, or a sync someone
@@ -270,6 +344,8 @@ export async function syncMonitor(m, { force = false, autoApply = null, onStep =
     if (!unchanged) {
       onStep("Saving");
       result = await applySnapshot({ snapshot, listingId: listing.id, mode: "sync", monitorId: m.id, autoApply: autoApply ?? m.auto_apply !== false, listingLabel: label, userId: actorId, churnGuard: !force, images, jevDeadline: started + JEV_CUTOFF_MS });
+      // An apartment first seen on the landlord's list: its Zillow page becomes that unit's own page.
+      if (snapshot.indexDoc?.pageByKey) await attachIndexPages({ listingId: listing.id, snapshot }).catch((e) => console.error("[source-sync] index pages:", e?.message));
       // Skipped for churn: the team hears at once, the first day in a row.
       if (result?.churn && m.last_status !== "suppressed") {
         await sendSourceSyncSkippedEmail({ to: ALERT_TO, listing: label, listingId: listing.id, sourceUrl: m.source_url, touched: result.churn.touched, existing: result.churn.existing, newUnits: result.churn.newUnits, units: result.churn.units, baseUrl }).catch((e) => console.error("[source-sync] skipped email:", e?.message));

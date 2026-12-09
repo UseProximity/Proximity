@@ -74,7 +74,8 @@ export function decideSyncChange(c, { snapshot }) {
     }
     case "lease_withdrawn": {
       if (c.lookalike) return { apply: false, reason: c.note ?? DENY.unknown };
-      if (fromUnitPage || d.unitPageGone) return { apply: true, reason: null };
+      // The page itself says so: a unit's own page gone or off the market, or the listing's page gone twice in a row.
+      if (fromUnitPage || d.unitPageGone || d.pageGone) return { apply: true, reason: null };
       /*
        * Settled by what the read did see, not by what it missed: a duplicate
        * whose twin the website shows with the same lease, or a layout-named
@@ -165,7 +166,8 @@ const priceDirection = (c) => {
 };
 
 export function churnCheck({ changes, existingLeases, existingUnits, policyRun = true, portalPriced = false }) {
-  const counted = changes.filter((c) => !c.detail?.fromUnitPage && (!policyRun || c.verdict?.apply));
+  // What a page states outright (a unit's own page, a listing page gone twice) is not a misread to guard against.
+  const counted = changes.filter((c) => !c.detail?.fromUnitPage && !c.detail?.pageGone && (!policyRun || c.verdict?.apply));
   const goesLive = (c) => c.kind === "unit_new" && !c.detail?.draft;
   const movesRent = (c) => c.kind === "rent_change" || (c.kind === "lease_updated" && /\brent\b/.test(c.field ?? ""));
   // Prices going both up and down in one run: no move is small.

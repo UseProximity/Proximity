@@ -129,7 +129,9 @@ export function currentScore(current, field) {
  * Decide one change.
  *   change   { action, field, claim: { trust, readQuality, rightThing, freshness },
  *              inferred, rentType: "exact" | "starting_at" | "range",
- *              readsInRow }
+ *              readsInRow, stated }
+ *            stated: a withdrawal the page says outright (off the market, or
+ *            gone twice in a row), which does not wait for a second read
  *   current  as currentScore, plus { rentType, empty }
  * Returns { apply, score, current, need, bar, borderline, reason, hidden }.
  *   need      what the score had to reach: max(bar, current + MARGIN)
@@ -157,7 +159,7 @@ export function decide(change, current = null) {
   if (rentField && change.rentType && change.rentType !== "exact" && !filling && current?.rentType === "exact") {
     return { ...out, apply: false, borderline: false, reason: "the website shows a starting-at price, which never replaces an exact one" };
   }
-  if (change.action === "withdraw" && (change.readsInRow ?? 1) < WITHDRAW_READS) {
+  if (change.action === "withdraw" && !change.stated && (change.readsInRow ?? 1) < WITHDRAW_READS) {
     return { ...out, apply: false, borderline: Math.abs(score - need) <= BORDERLINE, reason: `seen gone on ${change.readsInRow ?? 1} read; it takes ${WITHDRAW_READS} in a row` };
   }
   const apply = score >= need;

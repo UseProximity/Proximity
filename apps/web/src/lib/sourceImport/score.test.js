@@ -59,3 +59,11 @@ test("a starting-at price with no per-length prices lands on the 12 month lease"
   assert.equal(startingAtTerm([6, 12]), 12);
   assert.equal(startingAtTerm([9, 10]), 10);
 });
+
+test("a withdrawal the page states outright does not wait for a second read (Wyatt, 2026-12-09)", () => {
+  const change = { action: "withdraw", field: "unavailable", readsInRow: 1, claim: { trust: TRUST.feed, readQuality: 1, rightThing: 1, freshness: 1 } };
+  // Only missing from a read: it waits.
+  assert.equal(decide(change, { by: "sync", score: TRUST.pattern }).apply, false);
+  // Off the market on its own page, or gone twice in a row: it applies.
+  assert.equal(decide({ ...change, stated: true }, { by: "sync", score: TRUST.pattern }).apply, true);
+});

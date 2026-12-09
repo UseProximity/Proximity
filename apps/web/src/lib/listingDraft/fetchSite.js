@@ -693,8 +693,14 @@ export async function tryRenderPage(rawUrl) {
   return withLinkHtml(best, structured);
 }
 
-// Codes where a render service can't help (or must not be asked to try).
-const NO_RENDER_CODES = new Set(["bad_url", "unsupported_scheme", "private_address", "dns_failed", "document"]);
+/*
+ * Codes where a render service can't help (or must not be asked to try).
+ * A 404 or 410 is the site saying the page is gone: rendered, it comes back
+ * as the "Page not found" page, which a read took for an ordinary page and
+ * kept FrontDoor's 4220 Vista on offer for days after it was let
+ * (2026-12-09). The sync decides what a gone page means (two in a row).
+ */
+const NO_RENDER_CODES = new Set(["bad_url", "unsupported_scheme", "private_address", "dns_failed", "document", "http_404", "http_410"]);
 
 // 10-minute page cache so the pick-a-property second request (and background
 // queue prefetches) don't re-download pages this instance just fetched.

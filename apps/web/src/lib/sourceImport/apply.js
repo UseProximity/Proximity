@@ -627,7 +627,8 @@ export function planChanges({ state, snapshot, mode, ownerIds, withdrawnBySync =
    * under a new name.
    */
   if (mode === "sync") {
-    const readsLettings = ordered.length > 0 && !pricesUnknown;
+    // A page that answered 404 twice in a row (snapshot.pageGone) says every unit is let.
+    const readsLettings = !!snapshot.pageGone || (ordered.length > 0 && !pricesUnknown);
     // Units whose own page could not be read today: no reading, no verdict.
     // A page that keeps failing shows in the sources report instead.
     const unread = new Set(snapshot.unreadUnitIds ?? []);
@@ -641,7 +642,7 @@ export function planChanges({ state, snapshot, mode, ownerIds, withdrawnBySync =
        * review): one the landlord added by hand, one from another import
        * link or one the team loaded was never there, and stays as it is.
        */
-      if (!u.source_seen_at) {
+      if (!u.source_seen_at && !snapshot.pageGone) {
         push({ kind: "missing_unit", unitId: u.id, field: "unit", old: { name: u.name, bedrooms: u.bedrooms, bathrooms: u.bathrooms }, new: null, auto: false, notFromSite: true, detail: { op: "none", unitId: u.id, label, notFromSite: true } });
         continue;
       }
@@ -697,7 +698,8 @@ export function planChanges({ state, snapshot, mode, ownerIds, withdrawnBySync =
           ...(!lookalike && shadow ? { auto: false, judge: false, lookalike: true, note: `the draft ${shadow} may be this unit renamed; publishing or deleting that draft settles it` } : {}),
           ...(twin ? { note: `a duplicate of ${twin.name}, which the website shows with the same lease` } : {}),
           ...(namedPlans.length ? { note: `the website now names its ${label} plans (${namedPlans.slice(0, 4).join(", ")}${namedPlans.length > 4 ? " and more" : ""})` } : {}),
-          detail: { op: "lease_withdraw", leaseId: l.id, unitId: u.id, label, rent: l.rent, unitGone: true, ...(twin ? { duplicateOf: twin.id, duplicateOfName: twin.name } : {}), ...(namedPlans.length ? { supersededBy: namedPlans } : {}) },
+          ...(snapshot.pageGone ? { note: "the listing's page has answered 404 twice in a row, so it is treated as let" } : {}),
+          detail: { op: "lease_withdraw", leaseId: l.id, unitId: u.id, label, rent: l.rent, unitGone: true, ...(snapshot.pageGone ? { pageGone: true } : {}), ...(twin ? { duplicateOf: twin.id, duplicateOfName: twin.name } : {}), ...(namedPlans.length ? { supersededBy: namedPlans } : {}) },
         });
       }
     }
@@ -709,8 +711,10 @@ export function planChanges({ state, snapshot, mode, ownerIds, withdrawnBySync =
     for (const c of changes) {
       const u = pinned.get(c.unitId ?? c.detail?.unitId);
       if (!u) continue;
-      c.detail = { ...c.detail, fromUnitPage: u.fromUnitPage, ...(u.unitPageGone ? { unitPageGone: true } : {}) };
-      if (u.unitPageGone && c.kind === "lease_withdrawn") c.note = "the unit's own page is gone, so it is treated as let";
+      c.detail = { ...c.detail, fromUnitPage: u.fromUnitPage, ...(u.unitPageGone ? { unitPageGone: true } : {}), ...(u.offMarket ? { offMarket: true } : {}), ...(u.confirmedGone ? { confirmedGone: true } : {}) };
+      if (u.unitPageGone && c.kind === "lease_withdrawn") {
+        c.note = u.offMarket ? "the unit's own page says it is off the market, so it is treated as let" : u.confirmedGone ? "the unit's own page has answered 404 twice in a row, so it is treated as let" : "the unit's own page is gone, so it is treated as let";
+      }
     }
   }
   // The listing's units the website showed this time (source_seen_at).
@@ -1401,7 +1405,7 @@ export async function applySnapshot({ snapshot, listingId, userId = null, mode =
      * Nothing is held for a person; a change that misses is scored again on
      * the next read. A run the scores could not be made for keeps the rules.
      */
-    if (ledgerDecides() && scored.length) {
+    if (ledgerDecides(listingId) && scored.length) {
       const byIndex = new Map(scored.map((r) => [r._i, r]));
       changes.forEach((c, i) => {
         const r = byIndex.get(i);
