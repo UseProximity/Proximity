@@ -13,6 +13,7 @@ import { useRouter } from "expo-router";
 import Constants from "expo-constants";
 import {
   ChevronRight,
+  FileSearch,
   FileText,
   LogOut,
   Lock,
@@ -22,6 +23,7 @@ import {
   Info,
   Trash2,
 } from "lucide-react-native";
+import { isLandlord } from "@proximity/auth-core";
 import { useAuth } from "../../src/hooks/useAuth";
 import { useFavoritesStore } from "../../src/store/favoritesStore";
 import apiClient from "../../src/lib/apiClient";
@@ -220,6 +222,19 @@ export default function ProfileScreen() {
             />
           </View>
         </Pressable>
+
+        {/* Tools: Lease Check, for students. Hidden from landlords by the same rule
+            that hides the Find Your Place tab from them ((tabs)/_layout.js). */}
+        {!isLandlord(user.role) && (
+          <ProfileSection title="Tools">
+            <MenuItem
+              label="Lease Check"
+              icon={FileSearch}
+              onPress={() => router.push("/lease-check")}
+              showBorder={false}
+            />
+          </ProfileSection>
+        )}
 
         {/* Account Section */}
         <ProfileSection title="Account">

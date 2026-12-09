@@ -48,7 +48,7 @@ function fileNameFor(original, mimeType, index) {
   return `${base}.${EXTENSIONS[mimeType]}`;
 }
 
-async function readBlob(uri) {
+export async function readBlob(uri) {
   const response = await fetch(uri);
   return response.blob();
 }
@@ -71,8 +71,9 @@ export async function pickChatPhotos({ limit }) {
 
 // Re-encodes the original as a JPEG with its long edge capped at `maxDimension`, as
 // web's canvas does (the other edge keeps the aspect ratio). Resolves to the result
-// with its real dimensions and its measured byte size.
-async function encodeJpeg(asset, { maxDimension, quality }) {
+// with its real dimensions and its measured byte size. Also used by Lease Check
+// (lib/leaseCheckFiles.js), which follows the same web rules.
+export async function encodeJpeg(asset, { maxDimension, quality }) {
   const longEdge = Math.max(asset.width ?? 0, asset.height ?? 0);
   const actions =
     longEdge > maxDimension

@@ -174,6 +174,49 @@ export const ERROR_MESSAGES = {
     IMAGE_TAP_TRY_AGAIN: "Tap to try again",
   },
 
+  // Lease Check. The same wording as the website
+  // (apps/web/src/components/lease-check/LeaseCheckClient.js and PropertyContext.js).
+  LEASE_CHECK: {
+    FILE_TYPE: "PDF or photos only.",
+    maxFiles: (max) => `Max ${max} files.`,
+    TOO_LARGE: "That's over 32MB even after compressing. Trim it down.",
+    START: "Couldn't start the check.",
+    UPLOAD: "Upload failed. Try again.",
+    ANALYZE: "Something broke. Try again.",
+    heic: (name) => `${name}: we can't read HEIC here. Convert it to JPEG first.`,
+    COPY_FAILED: "Couldn't copy. Select and copy manually.",
+    LOOKUP: "Couldn't look that up. Try again?",
+    ADDRESS_NOT_FOUND: "Couldn't find that address on Proximity yet.",
+    LANDLORD_NOT_FOUND: "No listings under that name on Proximity yet.",
+    // Mobile only: the sources behind "Add your lease".
+    CAMERA_ACCESS_TITLE: "Camera access is off",
+    CAMERA_ACCESS: "Allow Proximity to use your camera in Settings to photograph your lease.",
+    PHOTO_ACCESS_TITLE: "Photo access is off",
+    PHOTO_ACCESS: "Allow Proximity to access your photos in Settings to add your lease.",
+    OPEN_CAMERA: "Couldn't open the camera. Try again.",
+    OPEN_PHOTOS: "Couldn't open your photos. Try again.",
+    OPEN_FILES: "Couldn't open your files. Try again.",
+    // The API's answers that are written for people, shown as web shows them (mapped
+    // below). Its technical ones are left out and fall back to the screen's message.
+    SERVER: [
+      "That's a lot of leases. Try again in an hour.",
+      "Max 25 files",
+      "PDF or photos only",
+      "Files exceed 32MB total",
+      "Couldn't start the check",
+      "This lease is already being checked.",
+      "That format didn't survive the trip. Try a PDF or JPEG.",
+      "That's a big lease. Keep it under 100 pages.",
+      "We couldn't read that one. Try a clearer scan or photos.",
+      "We couldn't read enough of that lease to check it. Try clearer photos or a PDF.",
+      "We're swamped. Try again in a minute.",
+      "Couldn't read that one. Try again?",
+      "Something broke. Try again.",
+      "Give us a street address or a landlord name",
+      "Couldn't look that up. Try again?",
+    ],
+  },
+
   // Find Your Place's matches page. The same wording as the website
   // (apps/web/src/components/findYourPlace/FindYourPlaceClient.js), plus OFFLINE.
   FIND_YOUR_PLACE: {
@@ -277,6 +320,8 @@ export const SERVER_ERRORS = {
   "Review not found": E.LISTINGS.REVIEW_NOT_FOUND,
   "You can't block yourself": E.LISTINGS.BLOCK_SELF,
   "This reviewer can't be blocked": E.LISTINGS.BLOCK_UNAVAILABLE,
+  // Lease Check: shown as they arrive, as web does.
+  ...Object.fromEntries(E.LEASE_CHECK.SERVER.map((text) => [text, text])),
   // Generic answers.
   Forbidden: E.FORBIDDEN,
   Unauthorized: E.AUTH.SESSION_EXPIRED,
