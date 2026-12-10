@@ -84,8 +84,9 @@ export async function screenOutgoingChat({
   // exchanged contact details, so sharing them here is not leaving the
   // platform (Wyatt, 2026-10-26). Abuse and fraud are still blocked.
   unrestricted = false,
-  // An unscreened conversation (lib/chat/unscreened.js): as a tour thread, and
-  // nothing is flagged either.
+  // An unscreened conversation (lib/chat/unscreened.js): the sender still
+  // confirms contact details ("Send anyway?", Wyatt, 2026-12-10), but nothing
+  // is flagged, confirmed or not.
   unscreened = false,
 }) {
   const verdict = screenChatText(body);
@@ -93,7 +94,7 @@ export async function screenOutgoingChat({
   if (verdict.action === "block") {
     const contactOnly = verdict.reasons.every((r) => CONTACT_REASONS.has(r));
     if (contactOnly) {
-      if (unrestricted || unscreened) return { blocked: false, flagged: false, reasons: [] };
+      if (unrestricted) return { blocked: false, flagged: false, reasons: [] };
       if (!confirmed) {
         return {
           blocked: false,
@@ -102,6 +103,7 @@ export async function screenOutgoingChat({
           message: confirmMessage(verdict.reasons, audience),
         };
       }
+      if (unscreened) return { blocked: false, flagged: false, reasons: [] };
       return {
         blocked: false,
         flagged: true,

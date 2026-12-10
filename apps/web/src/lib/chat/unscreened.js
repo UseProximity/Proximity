@@ -1,10 +1,11 @@
 /*
  * Conversations that are not screened for contact details or links (Wyatt,
  * 2026-12-10). Phone numbers, email addresses, outside links, social handles,
- * "let's talk elsewhere" and a landlord's application link all go through as
- * written, in the app and by email, with nothing cut and nothing flagged for an
- * admin. Abuse, threats, deposit-scam payment requests and login requests are
- * still refused, exactly as in a tour conversation (lib/chat/sendGuards.js).
+ * "let's talk elsewhere" and a landlord's application link all go through,
+ * with nothing flagged for an admin. In the app the sender still confirms
+ * contact details first ("Send anyway?"); by email nothing is cut. Abuse,
+ * threats, deposit-scam payment requests and login requests are still refused
+ * in the app and cut by email, as in a tour conversation (lib/chat/sendGuards.js).
  *
  * Decided by the landlord on the conversation, not the listing: a student's own
  * sublet on a partner's building (University Square) has the student as the
