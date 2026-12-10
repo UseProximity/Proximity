@@ -109,11 +109,15 @@ function sourceUnreadSnapshot({ url, listing, why }) {
 
 const EMPTY_READ_NOTE = "empty read";
 
-/* Whether a read by this reader has found units for this monitor in the last 60 days. */
+/*
+ * Whether this reader has itself found units for this monitor in the last
+ * 60 days: units read from their own pages do not count (release 514
+ * review), so the count is the reader's, kept before they are merged in.
+ */
 async function platformHadUnits(monitorId, platform) {
   if (!platform) return false;
-  const { data } = await supabase.from("listing_source_snapshots").select("id").eq("monitor_id", monitorId).eq("ok", true).gt("unit_count", 0)
-    .eq("normalized->>platform", platform).gte("created_at", new Date(Date.now() - 60 * 86400000).toISOString()).limit(1);
+  const { data } = await supabase.from("listing_source_snapshots").select("id").eq("monitor_id", monitorId).eq("ok", true)
+    .eq("normalized->>platform", platform).gt("normalized->readerUnitCount", 0).gte("created_at", new Date(Date.now() - 60 * 86400000).toISOString()).limit(1);
   return !!data?.length;
 }
 
@@ -292,11 +296,16 @@ export async function syncMonitor(m, { force = false, autoApply = null, onStep =
         if (!firstAt || Date.now() - firstAt < GONE_AFTER_MS) {
           const note = `The listing's page answered ${code.replace("http_", "")}. If it still says so on tomorrow's read, the listing's leases are taken down`;
           // The first 404 keeps its time, so the day is counted from it.
-          await supabase.from("listing_source_monitors").update({ ...(firstAt ? {} : { last_checked_at: new Date().toISOString() }), last_status: "not_found", last_error: note, next_check_at: plusDays(interval) }).eq("id", m.id);
           console.log(`[source-sync] ${label}: ${note}`);
-          return { listingId: listing.id, listing: label, status: "not_found", note, error: note, seconds: Math.round((Date.now() - started) / 1000), applied: [], held: [], denied: [], pages: [], unitPages: [] };
-        }
-        snapshot = pageGoneSnapshot({ url: m.source_url, listing });
+          if (unitPageUrls.length) {
+            // Units with pages of their own are still read today; the monitor keeps saying not_found (release 514 review).
+            snapshot = sourceUnreadSnapshot({ url: m.source_url, listing, why: `the page answered ${code.replace("http_", "")}` });
+            snapshot.notFound = { firstAt, note };
+          } else {
+            await supabase.from("listing_source_monitors").update({ ...(firstAt ? {} : { last_checked_at: new Date().toISOString() }), last_status: "not_found", last_error: note, next_check_at: plusDays(interval) }).eq("id", m.id);
+            return { listingId: listing.id, listing: label, status: "not_found", note, error: note, seconds: Math.round((Date.now() - started) / 1000), applied: [], held: [], denied: [], pages: [], unitPages: [] };
+          }
+        } else snapshot = pageGoneSnapshot({ url: m.source_url, listing });
       } else if (unitPageUrls.length) {
         /*
          * The building's page (or the landlord's list) could not be read, but
@@ -343,6 +352,8 @@ export async function syncMonitor(m, { force = false, autoApply = null, onStep =
     }
     // Units with their own page: read those pages alone and trust them for
     // their unit (lib/sourceSync/unitPages.js).
+    // What the website's own reader found, before units' own pages are merged in (platformHadUnits).
+    snapshot.readerUnitCount = (snapshot.units ?? []).length;
     let { pages: unitPages } = await mergeUnitPages({ listing, snapshot, onStep, daily: !goDeep && recipesOn() });
     /*
      * A read that found no units on a listing that shows some (Ben,
@@ -361,6 +372,8 @@ export async function syncMonitor(m, { force = false, autoApply = null, onStep =
     if (!snapshot.pageGone && !(snapshot.units ?? []).length && !(snapshot.unreadUnitIds ?? []).length && (await liveLeaseCount(listing.id)) > 0) {
       const readerKnown = await platformHadUnits(m.id, snapshot.platform);
       const believed = readerKnown && ((snapshot.unitListComplete && snapshot.confidence === "high") || snapshot.listRead);
+      // Believed: the read says nothing is left, so apply.js treats it as a read of lettings (release 514 review).
+      if (believed) snapshot.believedEmpty = true;
       if (!believed) {
         let retried = null;
         const retryAllowed = !goDeep && !snapshot.listRead && Date.now() - started < READ_BUDGET_MS - 90000 && !(await deepRetriedThisWeek(m.id));
@@ -373,7 +386,10 @@ export async function syncMonitor(m, { force = false, autoApply = null, onStep =
           if (retried?.portalPending) retried = null;
           // Noted whatever it found, so the next deep retry waits a week either way.
           await keepSnapshot(m.id, { ok: false, error: `${EMPTY_READ_NOTE} (deep): ${retried ? `${(retried.units ?? []).length} unit(s) on the deep read` : "the deep read failed"}` });
-          if (retried) ({ pages: unitPages } = await mergeUnitPages({ listing, snapshot: retried, onStep, daily: false }));
+          if (retried) {
+            retried.readerUnitCount = (retried.units ?? []).length;
+            ({ pages: unitPages } = await mergeUnitPages({ listing, snapshot: retried, onStep, daily: false }));
+          }
         }
         if (!retried || !(retried.units ?? []).length) {
           const note = snapshot.listRead
@@ -434,16 +450,18 @@ export async function syncMonitor(m, { force = false, autoApply = null, onStep =
       const specials = await syncSpecials({ listingId: listing.id, concessions: snapshot.property?.concessions ?? [], sourceUrl: snapshot.sourceUrl ?? m.source_url, actorId }).catch((e) => ({ url: m.source_url, error: String(e?.message ?? e).slice(0, 300) }));
       if (specials) pages = [specials];
     }
-    const status = unchanged ? "unchanged" : result?.holdReason ? "suppressed" : result?.applied.length ? "changed" : "ok";
+    // A first 404 whose units were still read from their own pages: the monitor says not_found, its day counted from the first one.
+    const nf = snapshot.notFound ?? null;
+    const status = nf ? "not_found" : unchanged ? "unchanged" : result?.holdReason ? "suppressed" : result?.applied.length ? "changed" : "ok";
     await supabase
       .from("listing_source_monitors")
       .update({
-        last_checked_at: new Date().toISOString(),
+        ...(nf?.firstAt ? {} : { last_checked_at: new Date().toISOString() }),
         last_extracted_at: new Date().toISOString(),
         last_status: status,
         // A leasing portal that read nothing is not a failed sync (the
         // listing keeps its prices), but the team should see it.
-        last_error: snapshot.sourceError ? `Website not read today (${snapshot.sourceError}); the units' own pages were` : snapshot.portalUnread ? `Leasing portal not read: ${snapshot.portalUnread}`.slice(0, 500) : null,
+        last_error: nf ? nf.note : snapshot.sourceError ? `Website not read today (${snapshot.sourceError}); the units' own pages were` : snapshot.portalUnread ? `Leasing portal not read: ${snapshot.portalUnread}`.slice(0, 500) : null,
         consecutive_failures: 0,
         last_fingerprint: fp,
         // A listing priced by a leasing portal is refreshed weekly, on

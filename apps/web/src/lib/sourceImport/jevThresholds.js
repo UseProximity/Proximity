@@ -16,12 +16,19 @@ import { JEV_MODEL } from "@/lib/sourceImport/jev";
 const CACHE_MS = 5 * 60000;
 let cache = null;
 
-/* All rows, newest first. */
-async function rows(limit = 500) {
-  const { data, error } = await supabase.from("jev_thresholds").select("id, kind, model, threshold, previous, set_by, set_at, note, undoes")
-    .order("set_at", { ascending: false }).limit(limit);
-  if (error) throw new Error(`jev thresholds: ${error.message}`);
-  return data ?? [];
+const COLS = "id, kind, model, threshold, previous, set_by, set_at, note, undoes";
+
+/*
+ * The newest row of each kind for one model. Asked kind by kind, so a kind
+ * whose last change is old is never pushed out by others' newer rows (the
+ * newest 500 rows of every kind and model once decided; release 514 review).
+ */
+async function rows(model) {
+  const results = await Promise.all(JEV_KINDS.map((kind) =>
+    supabase.from("jev_thresholds").select(COLS).eq("model", model).eq("kind", kind).order("set_at", { ascending: false }).limit(1)));
+  const failed = results.find((r) => r.error);
+  if (failed) throw new Error(`jev thresholds: ${failed.error.message}`);
+  return results.flatMap((r) => r.data ?? []);
 }
 
 /*
@@ -33,8 +40,8 @@ export async function jevThresholdsInForce({ model = JEV_MODEL, fresh = false } 
   if (!fresh && cache && cache.model === model && Date.now() - cache.at < CACHE_MS) return cache.value;
   try {
     const value = {};
-    for (const r of await rows()) {
-      if (r.model !== model || r.kind in value) continue;
+    for (const r of await rows(model)) {
+      if (r.kind in value) continue;
       if (r.threshold != null) value[r.kind] = Number(r.threshold);
       else value[r.kind] = null; // an Undo back to "none set"
     }
@@ -55,8 +62,8 @@ export async function effectiveJevThresholds(opts) {
 /* The latest row per kind, for the admin page's history and Undo. */
 export async function latestJevThresholdRows({ model = JEV_MODEL } = {}) {
   const out = {};
-  for (const r of await rows()) {
-    if (r.model === model && !(r.kind in out)) out[r.kind] = r;
+  for (const r of await rows(model)) {
+    if (!(r.kind in out)) out[r.kind] = r;
   }
   return out;
 }
@@ -79,7 +86,14 @@ export async function applyJevThreshold({ kind, threshold, userId, note = null, 
 
 /* Undo the latest change to a kind's threshold: put its previous value back. */
 export async function undoJevThreshold({ kind, userId, model = JEV_MODEL }) {
-  const latest = (await latestJevThresholdRows({ model }))[kind];
+  let latest;
+  try {
+    latest = (await latestJevThresholdRows({ model }))[kind];
+  } catch (err) {
+    // The table could not be read (release 514 review): said plainly, not a bare 500.
+    console.error(`[source-sync] undo jev threshold: ${err?.message}`);
+    return { error: "Could not read the thresholds to undo that" };
+  }
   if (!latest || latest.undoes) return { error: "There is nothing to undo for this kind" };
   const { error } = await supabase.from("jev_thresholds").insert({ kind, model, threshold: latest.previous, previous: latest.threshold, set_by: userId ?? null, note: "undo", undoes: latest.id });
   cache = null;

@@ -72,12 +72,20 @@ const samePage = (a, b) => {
  * listing every building links every building's floor plans; those stay out.
  *   url    the file          from   the page that links it
  *   text   the link's words  name   the listing's title or address
+ *   shared given pages many buildings share (a company's list page)
  */
-export function offSiteFileAllowed({ url, from, text = "", given = [], name = "" }) {
+export function offSiteFileAllowed({ url, from, text = "", given = [], name = "", shared = [] }) {
   const u = parse(url);
   if (!u || !FILE_HOST_RE.test(u.hostname)) return false;
   if (!from || !onGivenSite(from, given)) return false;
-  if ((given ?? []).some((g) => samePage(g, from))) return true;
+  /*
+   * The very page given for this listing vouches for its files, unless it
+   * is a page shared by many buildings (shared: the monitor's index_url, a
+   * company list; or a landlord's published list): those link every
+   * building's files, so the name must match (release 514 review).
+   */
+  const isShared = (g) => isPublishedDocUrl(g) || (shared ?? []).some((x) => samePage(x, g));
+  if ((given ?? []).some((g) => !isShared(g) && samePage(g, from))) return true;
   const want = nameWords(name);
   if (!want.length) return false;
   let path = u.pathname;
@@ -91,9 +99,11 @@ export function offSiteFileAllowed({ url, from, text = "", given = [], name = ""
 }
 
 /* A predicate for one listing's given URLs. */
-export function givenSiteFilter(given) {
+export function givenSiteFilter(given, { shared = [] } = {}) {
   const list = [...new Set((given ?? []).filter(Boolean))];
   const allow = (url) => onGivenSite(url, list);
   allow.given = list;
+  // Given pages many buildings share (offSiteFileAllowed).
+  allow.shared = (shared ?? []).filter(Boolean);
   return allow;
 }

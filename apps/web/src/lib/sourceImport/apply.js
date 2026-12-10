@@ -649,7 +649,8 @@ export function planChanges({ state, snapshot, mode, ownerIds, withdrawnBySync =
    */
   if (mode === "sync") {
     // A page that still answered 404 a day after the first time (snapshot.pageGone) says every unit it showed is let.
-    const readsLettings = !!snapshot.pageGone || (ordered.length > 0 && !pricesUnknown);
+    // So does a zero-unit read the sync believed (sync.js: a whole, confident list from a reader that has read this listing before).
+    const readsLettings = !!snapshot.pageGone || !!snapshot.believedEmpty || (ordered.length > 0 && !pricesUnknown);
     // Units whose own page could not be read today: no reading, no verdict.
     // A page that keeps failing shows in the sources report instead.
     const unread = new Set(snapshot.unreadUnitIds ?? []);
