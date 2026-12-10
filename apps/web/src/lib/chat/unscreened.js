@@ -28,29 +28,44 @@ export function isUnscreenedLandlord(landlordId) {
   return !!landlordId && UNSCREENED_LANDLORD_IDS.has(landlordId);
 }
 
-/** A chat_threads row (needs landlord_id). */
+/**
+ * A chat_threads row (needs landlord_id). No row is never unscreened, even
+ * with UNSCREENED_FOR_EVERYONE on: a thread that could not be read keeps the
+ * checks that wait for a retry.
+ */
 export function isUnscreenedThread(thread) {
-  return isUnscreenedLandlord(thread?.landlord_id ?? null);
+  if (!thread) return false;
+  return isUnscreenedLandlord(thread.landlord_id ?? null);
 }
 
 /**
- * The first message of a new conversation, before the thread exists. The
- * landlord it will go to is the lease's owner when a lease is named, otherwise
- * the listing's landlords. Every one of them has to be unscreened, and a failed
- * read answers false: the message is then screened as usual.
+ * The first message of a new conversation, before the thread exists. Works out
+ * the landlord the way fn_chat_resolve_landlord will: the named lease's owner
+ * when the lease is live and on this listing, otherwise the listing's primary
+ * landlord (fn_chat_primary_landlord_id). A lease from another listing is
+ * ignored there, so it is ignored here too. Any doubt or failed read answers
+ * false, and the message is screened as usual.
  */
 export async function isUnscreenedNewChat({ listingId, leaseId = null }) {
   if (UNSCREENED_FOR_EVERYONE) return true;
   if (!listingId) return false;
   try {
     if (leaseId) {
-      const { data, error } = await supabase.from("unit_leases").select("owner_id").eq("id", leaseId).maybeSingle();
+      const { data, error } = await supabase
+        .from("unit_leases")
+        .select("owner_id, listing_units!inner(listing_id)")
+        .eq("id", leaseId)
+        .eq("listing_units.listing_id", listingId)
+        .is("deleted_at", null)
+        .maybeSingle();
       if (error) return false;
+      // The thread goes to this owner, or (if the database turns the owner
+      // down) to the primary landlord. Only an unscreened owner can be sure.
       if (data?.owner_id) return isUnscreenedLandlord(data.owner_id);
     }
-    const { data, error } = await supabase.from("listing_landlords").select("user_id").eq("listing_id", listingId);
-    if (error || !data?.length) return false;
-    return data.every((row) => isUnscreenedLandlord(row.user_id));
+    const { data: primaryId, error } = await supabase.rpc("fn_chat_primary_landlord_id", { p_listing_id: listingId });
+    if (error) return false;
+    return isUnscreenedLandlord(primaryId ?? null);
   } catch {
     return false;
   }
