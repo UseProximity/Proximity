@@ -67,7 +67,8 @@ import { emailReplyNote } from "@/lib/chat/replyNote";
 import { hashReplyToken, replyDomain } from "@/lib/chat/replyAddress";
 import { notifyNewChatMessage } from "@/lib/chat/notifyEmail";
 import { alertTeam } from "@/lib/chat/deliveryAlerts";
-import { scanChatAttachments } from "@/lib/chat/scanAttachment";
+import { scanChatAttachments, unscreenedScan } from "@/lib/chat/scanAttachment";
+import { isUnscreenedThread } from "@/lib/chat/unscreened";
 import { recordAttachmentScan } from "@/lib/chat/sendGuards";
 import { findQuestionToken, handleQuestionEmail } from "@/lib/agents/questionEmail";
 import { findAgentReplyToken, handleAgentReplyEmail } from "@/lib/agents/replyEmail";
@@ -500,9 +501,12 @@ async function processOne({ bucket, key, recipients }) {
      */
     const thread = participant.chat_threads ?? {};
     const isLandlord = thread.landlord_id === userId;
-    const unrestricted = thread.unrestricted === true;
+    // A partner's conversation (lib/chat/unscreened.js): contact details and
+    // links, the application link included, are kept, and nothing is flagged.
+    const unscreened = isUnscreenedThread(thread);
+    const unrestricted = thread.unrestricted === true || unscreened;
     const assistant = fromLeasingAssistant({ text: parsed.text, html: typeof parsed.html === "string" ? parsed.html : "" });
-    const appLinks = isLandlord ? findApplicationLinks(extracted) : [];
+    const appLinks = isLandlord && !unscreened ? findApplicationLinks(extracted) : [];
     const screenedText = appLinks.length > 0 ? stripApplicationLinks(extracted) : extracted;
     const verdict = screenChatText(screenedText);
     const reasons = verdict.action === "block"
@@ -532,6 +536,7 @@ async function processOne({ bucket, key, recipients }) {
         attachmentsRemoved,
         applicationLink: appLinks.length > 0,
         unrestricted,
+        unscreened,
       });
     };
     // Nothing was posted: one block record for what was cut, then the note.
@@ -563,7 +568,8 @@ async function processOne({ bucket, key, recipients }) {
     let attachmentsRemoved = false;
     if (files.length > 0) {
       attachments = await storeAttachments(threadId, files);
-      const scan = await scanChatAttachments({ attachments });
+      const fullScan = await scanChatAttachments({ attachments });
+      const scan = unscreened ? unscreenedScan(fullScan) : fullScan;
       if (scan.reasons.length > 0) {
         await recordAttachmentScan({
           userId,
@@ -615,7 +621,7 @@ async function processOne({ bucket, key, recipients }) {
 
     // Flag-tier signals (a scam narrative, an SSN request) are recorded as they
     // are in the app, whether or not something was also removed.
-    const flagReasons = verdict.action === "block" ? verdict.flags ?? [] : verdict.action === "flag" ? verdict.reasons : [];
+    const flagReasons = unscreened ? [] : verdict.action === "block" ? verdict.flags ?? [] : verdict.action === "flag" ? verdict.reasons : [];
     if (removedAny || flagReasons.length > 0) {
       await supabase.rpc("rpc_log_chat_moderation_event", {
         p_user_id: userId,
