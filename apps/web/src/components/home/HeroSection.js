@@ -26,7 +26,25 @@ import { trackEvent, setListingSource } from "@/utils/analytics";
 
 // Most cards a landlord's own deck rotates through.
 const MAX_OWN = 6;
-export default function HeroSection({ sideMargin, initialPopular = null, allListings = null, onBarEngage = null }) {
+
+/*
+ * The given listings from the public feed, in the order asked for. Only these
+ * few are fetched, so the homepage never ships the whole listing set (it used
+ * to, for every visitor, just to look these up). Being the public feed, drafts,
+ * hidden and deleted listings never come back.
+ */
+function fetchCards(ids) {
+  const wanted = ids.map(String);
+  if (!wanted.length) return Promise.resolve([]);
+  return fetch(`/api/listings?ids=${wanted.map(encodeURIComponent).join(",")}`)
+    .then((r) => (r.ok ? r.json() : []))
+    .then((rows) => {
+      const byId = new Map((Array.isArray(rows) ? rows : []).map((l) => [String(l._id), l]));
+      return wanted.map((id) => byId.get(id)).filter(Boolean);
+    });
+}
+
+export default function HeroSection({ sideMargin, initialPopular = null, onBarEngage = null }) {
   // Server-seeded so the ranked cards (and their crawlable /listings/[id]
   // anchors) are in the first HTML; the mount fetch refreshes the ranking.
   const [popular, setPopular] = useState(initialPopular ?? []);
@@ -47,18 +65,20 @@ export default function HeroSection({ sideMargin, initialPopular = null, allList
       return;
     }
     setSuggested(null);
-    const byId = new Map((allListings ?? []).map((l) => [String(l._id), l]));
     // Looked up in the public feed, so drafts, hidden and deleted listings
     // never show; a landlord with nothing live gets Popular.
     const request =
       kind === "mine"
         ? fetch("/api/landlord/listings")
             .then((r) => (r.ok ? r.json() : []))
-            .then((rows) => (Array.isArray(rows) ? rows : []).map((row) => byId.get(String(row.id))).filter(Boolean).slice(0, MAX_OWN))
+            // Every id is looked up (not just the first few), since a draft
+            // among them comes back empty and the deck should still fill.
+            .then((rows) => fetchCards((Array.isArray(rows) ? rows : []).map((row) => row.id)))
+            .then((found) => found.slice(0, MAX_OWN))
         : fetch("/api/listings/suggested")
             .then((r) => (r.ok ? r.json() : { ids: [] }))
-            .then((data) => {
-              const found = (data?.ids ?? []).map((id) => byId.get(String(id))).filter(Boolean);
+            .then((data) => fetchCards(data?.ids ?? []))
+            .then((found) => {
               // Even count only (0, 2 or 4), matching the browse strip.
               return found.slice(0, found.length - (found.length % 2));
             });

@@ -16,6 +16,7 @@ import SuggestedStrip, {
 } from "@/components/listings/SuggestedStrip";
 import FiltersPanel from "@/components/listings/FiltersPanel";
 import ComparePanel from "@/components/listings/ComparePanel";
+import ShowMoreListings, { LISTING_BATCH } from "@/components/listings/ShowMoreListings";
 
 import { setListingSource } from "@/utils/analytics";
 import { encodeLeaseFilters } from "@/lib/listings/browseNarrow";
@@ -524,6 +525,27 @@ export default function AvailableListings({
   // Headline count includes the pinned cards, which are still results.
   const resultCount = visibleListings.length + suggestedIdSet.size;
 
+  /*
+   * How many of visibleListings have cards built (see ShowMoreListings). Back
+   * to one batch whenever the question changes (filters, search, "Browse this
+   * area"); kept while a panel opens and closes, so the reader comes back to
+   * the cards they had. A map pin's card is always built, however far down,
+   * so the list can scroll to it.
+   */
+  const [shownCount, setShownCount] = useState(LISTING_BATCH);
+  const pinIndex = selectedListing
+    ? visibleListings.findIndex((l) => String(l._id) === String(selectedListing._id))
+    : -1;
+  const renderCount = Math.max(shownCount, pinIndex + 1);
+  const shownListings = visibleListings.slice(0, renderCount);
+  const remainingCount = visibleListings.length - shownListings.length;
+  const showMore = () =>
+    setShownCount((n) => Math.max(n, renderCount) + LISTING_BATCH);
+  useEffect(() => {
+    setShownCount(LISTING_BATCH);
+  }, [viewportBounds]);
+  const mobileListRef = useRef(null);
+
   /* ── Mobile UI state ── */
   const [mobileView, setMobileView] = useState(() => {
     if (typeof window === "undefined") return "listings";
@@ -591,6 +613,7 @@ export default function AvailableListings({
       return;
     }
     lastQuery.current = { filters, search };
+    setShownCount(LISTING_BATCH);
     setSelectedListing(null);
     gridScroll.current = null; // a different result set starts at the top
     if (panelRef.current) panelRef.current.scrollTop = 0;
@@ -795,7 +818,7 @@ export default function AvailableListings({
                   wideLayout ? WIDE_GRID_CLASS : "grid grid-cols-1 xl:grid-cols-2 gap-3"
                 }
               >
-                {visibleListings.map((listing) => (
+                {shownListings.map((listing) => (
                   <div key={listing._id} data-listing-id={listing._id}>
                     <ListingCard
                       listing={listing}
@@ -810,6 +833,9 @@ export default function AvailableListings({
                   </div>
                 ))}
               </div>
+            )}
+            {remainingCount > 0 && (
+              <ShowMoreListings rootRef={panelRef} remaining={remainingCount} onMore={showMore} />
             )}
           </motion.div>
         )}
@@ -991,7 +1017,7 @@ export default function AvailableListings({
 
           {/* LISTINGS VIEW */}
           {mobileView === "listings" && (
-            <div className="h-full overflow-y-auto scrollbar-hidden bg-gray-50">
+            <div ref={mobileListRef} className="h-full overflow-y-auto scrollbar-hidden bg-gray-50">
               <div className="px-4 pt-4 pb-2 flex items-center justify-between">
                 {showSuggested && <SuggestedHeading label={suggestedLabel} />}
                 <span className="text-xs font-semibold text-gray-500">
@@ -1146,7 +1172,7 @@ export default function AvailableListings({
                 )}
                 {visibleListings.length === 0 && !showSuggested
                   ? emptyState
-                  : visibleListings.map((listing) => (
+                  : shownListings.map((listing) => (
                       <ListingCard
                         key={listing._id}
                         listing={listing}
@@ -1156,6 +1182,9 @@ export default function AvailableListings({
                         }
                       />
                     ))}
+                {remainingCount > 0 && (
+                  <ShowMoreListings rootRef={mobileListRef} remaining={remainingCount} onMore={showMore} />
+                )}
               </div>
             </div>
           )}

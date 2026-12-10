@@ -444,10 +444,7 @@ function FindYourPlacePopup({ suppressed = false }) {
 
 // ─── Main Page ─────────────────────────────────────────────────────────────────
 
-export default function HomeClient({
-  initialListings = null,
-  initialPopular = null,
-}) {
+export default function HomeClient({ initialPopular = null }) {
   const { data: session, update } = useSession();
   const [barEngaged, setBarEngaged] = useState(false);
 
@@ -488,7 +485,6 @@ export default function HomeClient({
         <HeroSection
           sideMargin={SIDE_MARGIN}
           initialPopular={initialPopular}
-          allListings={initialListings}
           onBarEngage={() => setBarEngaged(true)}
         />
         <HowItWorks sideMargin={SIDE_MARGIN} />
