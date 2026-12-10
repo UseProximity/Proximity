@@ -148,7 +148,10 @@ export function shadowRows({ changes, snapshot, state, learnings, landlordEdits 
   // Nor is a unit the rules only add as a draft, hidden until a person publishes
   // it, the same as the churn guard counts (Coronado Place: another building's
   // apartments drafted daily cut every change of the run to 0.6).
-  const newUnits = (changes ?? []).filter((c) => c.kind === "unit_new" && !c.unnamedPlan && !c.detail?.draft).length;
+  // Nor is a unit whose own address the reader matched to the listing's street:
+  // it cannot be another building (Shepard School Lofts, 12/10: 4 real AppFolio
+  // apartments on a 5 unit listing were scored as a possible other building).
+  const newUnits = (changes ?? []).filter((c) => c.kind === "unit_new" && !c.unnamedPlan && !c.detail?.draft && !(c.unitKey && snapByKey.get(c.unitKey)?.addressConfirmed)).length;
   const runRight = newUnits > MAX_NEW_UNITS || newUnits > Math.max(1, existingUnits * 0.5) ? UNIT_JUMP_RIGHT : 1;
   for (const c of changes ?? []) {
     if (c.kind === "missing_unit") continue; // a note, not a change

@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { shadowRows, onPlatforms, releasesBatch, actionOf, changeKey, saidOtherwiseBefore, sourceOf, streakKey, streaksFrom, RUN_MARKER, PAGE_READ_SOURCES } from "./shadow.js";
 import { TRUST } from "./score.js";
+import { makeSnapshot } from "./snapshot.js";
 
 const NOW = Date.parse("2026-11-24T12:00:00Z");
 const state = {
@@ -223,6 +224,23 @@ test("live new units past the cap still count as a jump", () => {
   const live = ["A", "B", "C", "D", "E"].map((name) => ({ kind: "unit_new", unitKey: `n:${name}`, field: "availability", old: null, new: { name }, detail: { op: "unit_insert", draft: false }, verdict: { apply: true } }));
   const rows = shadowRows({ changes: [rent(), ...live], snapshot, state, learnings, now: NOW });
   assert.ok(rows[0].right_thing < 1);
+});
+
+test("new units the reader confirmed at the listing's address are not a jump", () => {
+  const names = ["G2", "F12", "F13", "S2", "S9"];
+  const live = names.map((name) => ({ kind: "unit_new", unitKey: `n:${name}`, field: "availability", old: null, new: { name }, detail: { op: "unit_insert", draft: false }, verdict: { apply: true } }));
+  const confirmed = { ...snapshot, units: [...(snapshot.units ?? []), ...names.map((name) => ({ key: `n:${name}`, name, offers: [], addressConfirmed: true }))] };
+  const rows = shadowRows({ changes: [rent(), ...live], snapshot: confirmed, state, learnings, now: NOW });
+  assert.equal(rows[0].right_thing, 1);
+  // One unconfirmed unit among them is not enough for a jump on its own.
+  const mixed = { ...confirmed, units: confirmed.units.map((u) => (u.key === "n:S9" ? { ...u, addressConfirmed: undefined } : u)) };
+  assert.equal(shadowRows({ changes: [rent(), ...live], snapshot: mixed, state, learnings, now: NOW })[0].right_thing, 1);
+});
+
+test("an AppFolio unit keeps its address mark through the snapshot", () => {
+  const snap = makeSnapshot({ sourceUrl: "https://x.appfolio.com/listings", units: [{ name: "G2", bedrooms: 1, bathrooms: 1, offers: [], addressConfirmed: true }, { name: "G3", bedrooms: 1, bathrooms: 1, offers: [] }] });
+  assert.equal(snap.units.find((u) => u.name === "G2").addressConfirmed, true);
+  assert.equal(snap.units.find((u) => u.name === "G3").addressConfirmed, undefined);
 });
 
 test("a run is on the approved platforms only when every change is", () => {
