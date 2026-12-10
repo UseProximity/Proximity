@@ -1,7 +1,7 @@
 {
   "_description": "All React components in the Proximity app. Update COMPONENT_DESCRIPTIONS in generate-knowledge.mjs when adding new components.",
-  "_generated": "2026-12-09T22:30:37.918Z",
-  "count": 244,
+  "_generated": "2026-12-10T18:54:17.101Z",
+  "count": 245,
   "components": [
     {
       "name": "ErrorReporter",
