@@ -34,7 +34,7 @@ import { listingUnitFormat, formatConflict } from "@/utils/unitFormat";
 import { nextUnitSortOrder } from "@/lib/listings/unitNames";
 import { copyRemoteImage, copyRemoteImages, addressSlug } from "./assets.js";
 import { judgeChange } from "./model.js";
-import { bareCoveredPlan, churnCheck, decideSyncChange, DENY } from "./syncPolicy.js";
+import { bareCoveredPlan, churnCheck, decideSyncChange, DENY, heldToSettle, seenBy } from "./syncPolicy.js";
 import { loadLearnings, saveLearnings, writtenRows } from "./learn.js";
 import { applyAliases, convertRentBasis, isSyncBlank, learnableSiteName, rentBasisFrom, renamedUnitKey, trimForLandlord } from "./learnRules.js";
 import { summarize } from "./snapshot.js";
@@ -84,7 +84,7 @@ const isMine = (lease, ownerIds) => !lease.owner_id || ownerIds.includes(lease.o
 
 // ---------------------------------------------------------------- matching
 
-import { matchUnits, sameName, nameMatchAliases, norm, nameWithin, genericName, stableJson } from "./match.js";
+import { matchUnits, sameName, nameMatchAliases, norm, nameWithin, genericName, namesAUnit, stableJson } from "./match.js";
 import { saveShadowScores, ledgerDecides } from "./shadowStore.js";
 import { changeKey } from "./shadow.js";
 import { checkStuck } from "./checker.js";
@@ -316,6 +316,8 @@ export function planChanges({ state, snapshot, mode, ownerIds, withdrawnBySync =
     (a, b) => (a.bedrooms ?? 99) - (b.bedrooms ?? 99) || (a.bathrooms ?? 99) - (b.bathrooms ?? 99) || (a.area ?? 0) - (b.area ?? 0) || String(a.name ?? "").localeCompare(String(b.name ?? ""))
   );
   const place = `${state.address ?? ""} ${state.title ?? ""}`;
+  // Whether the listing names its homes ("Apt B", "Tokyo", "302"), not just its layouts.
+  const tracksNamedUnits = state.listing_units.some((u) => namesAUnit(u.name, place));
   const { pairs, unmatched } = matchUnits(ordered, state.listing_units, { place });
   /*
    * A site that prices nothing ("Call For Price" on every plan, LOCAL on
@@ -359,6 +361,23 @@ export function planChanges({ state, snapshot, mode, ownerIds, withdrawnBySync =
     const label = snap.name ?? `${snap.bedrooms ?? "?"} bed / ${snap.bathrooms ?? "?"} bath`;
     if (!db) {
       if (mode === "sync" && bareCoveredPlan(snap, state.listing_units)) continue;
+      /*
+       * A plan the website does not name ("1 bed / 1 bath", "Studio") says
+       * nothing reliable about which home it is, so a sync never adds it as
+       * a new unit to a listing that already has units (Wyatt, 2026-11-28:
+       * University Square's page showing three bare layouts next to Tokyo,
+       * London and Rome). It is kept as a note. A listing with no units yet
+       * still takes it, or a site that never names its plans could never be
+       * listed. Only a listing that tracks named units: one made of layout
+       * plans alone ("Studio", "1 Bedroom", LOCAL on Delmar) still gains a
+       * new layout (PR 508 review).
+       */
+      if (mode === "sync" && tracksNamedUnits && !namesAUnit(snap.name, place)) {
+        push({ kind: "unit_new", unitKey: snap.key, field: "unit", old: null, unnamedPlan: true, note: DENY.unnamedPlan,
+          new: { name: snap.name, bedrooms: snap.bedrooms, bathrooms: snap.bathrooms, area: snap.area, offers: (snap.offers ?? []).length },
+          detail: { op: "none", label, draft: true } });
+        continue;
+      }
       const misshapen = mode === "sync" && formatConflict(listingFormat, snap.name);
       const hiddenNew = listingNoPrice ? cheapestOffer(snap.offers, snap.bedrooms) : null;
       const noPublicPrice = pricesUnknown || listingNoPrice;
@@ -614,7 +633,9 @@ export function planChanges({ state, snapshot, mode, ownerIds, withdrawnBySync =
     };
     for (const l of goneLeases) {
       if (mode === "import") continue;
-      push({ kind: "lease_withdrawn", facts: priceFacts, unitKey: snap.key, unitId: db.id, leaseId: l.id, field: "unavailable", old: false, new: true, detail: { op: "lease_withdraw", leaseId: l.id, label, rent: l.rent } });
+      // A Zillow page that says the apartment is off the market (the listing's own page): stated, like a unit page.
+      const offMarket = !!snapshot.offMarket && !snap.available;
+      push({ kind: "lease_withdrawn", facts: priceFacts, unitKey: snap.key, unitId: db.id, leaseId: l.id, field: "unavailable", old: false, new: true, ...(offMarket ? { note: "the listing's Zillow page says it is off the market, so it is treated as let" } : {}), detail: { op: "lease_withdraw", leaseId: l.id, label, rent: l.rent, ...(offMarket ? { offMarket: true } : {}) } });
     }
   }
   /*
@@ -627,7 +648,9 @@ export function planChanges({ state, snapshot, mode, ownerIds, withdrawnBySync =
    * under a new name.
    */
   if (mode === "sync") {
-    const readsLettings = ordered.length > 0 && !pricesUnknown;
+    // A page that still answered 404 a day after the first time (snapshot.pageGone) says every unit it showed is let.
+    // So does a zero-unit read the sync believed (sync.js: a whole, confident list from a reader that has read this listing before).
+    const readsLettings = !!snapshot.pageGone || !!snapshot.believedEmpty || (ordered.length > 0 && !pricesUnknown);
     // Units whose own page could not be read today: no reading, no verdict.
     // A page that keeps failing shows in the sources report instead.
     const unread = new Set(snapshot.unreadUnitIds ?? []);
@@ -649,8 +672,9 @@ export function planChanges({ state, snapshot, mode, ownerIds, withdrawnBySync =
         push({ kind: "missing_unit", unitId: u.id, field: "unit", old: { name: u.name, bedrooms: u.bedrooms, bathrooms: u.bathrooms }, new: null, auto: false, detail: { op: "none", unitId: u.id, label } });
         continue;
       }
+      // A note about an unnamed plan never becomes a unit, so it is not this one renamed (PR 508 review).
       const lookalike = changes.find(
-        (c) => c.kind === "unit_new" && Number(c.new?.bedrooms) === Number(u.bedrooms) && Number(c.new?.bathrooms) === Number(u.bathrooms)
+        (c) => c.kind === "unit_new" && !c.unnamedPlan && Number(c.new?.bedrooms) === Number(u.bedrooms) && Number(c.new?.bathrooms) === Number(u.bathrooms)
       );
       /*
        * Perhaps the same unit under a new name. Neither side is acted on as if
@@ -697,7 +721,8 @@ export function planChanges({ state, snapshot, mode, ownerIds, withdrawnBySync =
           ...(!lookalike && shadow ? { auto: false, judge: false, lookalike: true, note: `the draft ${shadow} may be this unit renamed; publishing or deleting that draft settles it` } : {}),
           ...(twin ? { note: `a duplicate of ${twin.name}, which the website shows with the same lease` } : {}),
           ...(namedPlans.length ? { note: `the website now names its ${label} plans (${namedPlans.slice(0, 4).join(", ")}${namedPlans.length > 4 ? " and more" : ""})` } : {}),
-          detail: { op: "lease_withdraw", leaseId: l.id, unitId: u.id, label, rent: l.rent, unitGone: true, ...(twin ? { duplicateOf: twin.id, duplicateOfName: twin.name } : {}), ...(namedPlans.length ? { supersededBy: namedPlans } : {}) },
+          ...(snapshot.pageGone ? { note: "the listing's page still answered 404 a day after it first did, so it is treated as let" } : {}),
+          detail: { op: "lease_withdraw", leaseId: l.id, unitId: u.id, label, rent: l.rent, unitGone: true, ...(snapshot.pageGone ? { pageGone: true } : {}), ...(twin ? { duplicateOf: twin.id, duplicateOfName: twin.name } : {}), ...(namedPlans.length ? { supersededBy: namedPlans } : {}) },
         });
       }
     }
@@ -709,8 +734,10 @@ export function planChanges({ state, snapshot, mode, ownerIds, withdrawnBySync =
     for (const c of changes) {
       const u = pinned.get(c.unitId ?? c.detail?.unitId);
       if (!u) continue;
-      c.detail = { ...c.detail, fromUnitPage: u.fromUnitPage, ...(u.unitPageGone ? { unitPageGone: true } : {}) };
-      if (u.unitPageGone && c.kind === "lease_withdrawn") c.note = "the unit's own page is gone, so it is treated as let";
+      c.detail = { ...c.detail, fromUnitPage: u.fromUnitPage, ...(u.unitPageGone ? { unitPageGone: true } : {}), ...(u.offMarket ? { offMarket: true } : {}), ...(u.confirmedGone ? { confirmedGone: true } : {}) };
+      if (u.unitPageGone && c.kind === "lease_withdrawn") {
+        c.note = u.offMarket ? "the unit's own page says it is off the market, so it is treated as let" : u.confirmedGone ? "the unit's own page still answered 404 a day after it first did, so it is treated as let" : "the unit's own page is gone, so it is treated as let";
+      }
     }
   }
   // The listing's units the website showed this time (source_seen_at).
@@ -986,20 +1013,46 @@ const leaseWritten = (row) => Object.fromEntries(LEASE_WRITTEN.filter((k) => k i
  * longer holds: the website moved on, or this run applied them itself. They
  * are cleared, so the team never applies a price the website has dropped.
  * One the run still holds stays as the same open event (recordEvents).
+ *
+ * Only for what this read actually saw (Wyatt, 2026-12-08): a read that
+ * missed a unit says nothing about that unit's held change. Union at the
+ * Grove's ten real $125 drops were cleared twice by reads that never saw
+ * those units (a read finding 0 units on 11/27, a weekday code read on
+ * 12/7 that sees 34 of 60). A held change for a unit the read missed waits
+ * for a read that sees it, or expires (expireHeldChanges).
  */
-async function settleHeldForTeam({ listingId, current }) {
+async function settleHeldForTeam({ listingId, current, seen }) {
   const { data: open } = await supabase.from("listing_source_events").select("id, kind, unit_key, field, new_value, detail")
     .eq("listing_id", listingId).eq("status", "open").contains("detail", { churnHeld: true }).limit(500);
   if (!open?.length) return;
-  const keyOf = (kind, unitKey, leaseId, field, value) => `${kind}|${unitKey ?? ""}|${leaseId ?? ""}|${field ?? ""}|${stableJson(value ?? null)}`;
-  const still = new Set(current.map((c) => keyOf(c.kind, c.unitKey, c.leaseId ?? c.detail?.leaseId, c.field, c.new)));
   const now = new Date().toISOString();
-  for (const e of open) {
-    if (still.has(keyOf(e.kind, e.unit_key, e.detail?.leaseId, e.field, e.new_value))) continue;
+  for (const e of heldToSettle(open, { current, ...seen })) {
     await supabase.from("listing_source_events")
       .update({ status: "rejected", verdict: "rejected", verdict_at: now, detail: { ...e.detail, clearedBy: "superseded" } })
       .eq("id", e.id).eq("status", "open");
   }
+}
+
+/*
+ * A held change nobody decided within HELD_DAYS expires (Wyatt, 2026-11-28:
+ * six changes sat waiting from Nov 24 to 28). Expired is rejected with no
+ * person's verdict and a note, so nothing on the listing moves and the next
+ * read proposes it again if the website still says it. Not marked as the
+ * sync's own denial (autoDenied), or it would come back in Sync decisions
+ * with an Apply now button for a week-old price (PR 508 review).
+ */
+export const HELD_DAYS = 7;
+export async function expireHeldChanges({ now = Date.now() } = {}) {
+  const before = new Date(now - HELD_DAYS * 86400000).toISOString();
+  const { data: old } = await supabase.from("listing_source_events").select("id, detail")
+    .eq("status", "open").eq("applied", false).contains("detail", { churnHeld: true }).lt("created_at", before).limit(500);
+  const at = new Date(now).toISOString();
+  for (const e of old ?? []) {
+    await supabase.from("listing_source_events")
+      .update({ status: "rejected", verdict: "rejected", verdict_at: at, detail: { ...e.detail, clearedBy: "expired", expiredNote: `nobody decided it within ${HELD_DAYS} days` } })
+      .eq("id", e.id).eq("status", "open");
+  }
+  return (old ?? []).length;
 }
 
 async function recordEvents({ monitorId, listingId, changes, applied, status }) {
@@ -1382,7 +1435,11 @@ export async function applySnapshot({ snapshot, listingId, userId = null, mode =
   let churn = null;
   if (mode === "sync" && !holdReason && churnGuard) {
     const existing = state.listing_units.flatMap((u) => u.unit_leases.filter((l) => isMine(l, ownerIds))).length;
-    churn = churnCheck({ changes, existingLeases: existing, existingUnits: state.listing_units.length, policyRun: policyRun || !!takeover, portalPriced });
+    // Read by code alone (a recipe or the building's feed): a same-step
+    // repricing across the building is let through (syncPolicy.uniformRepricing).
+    const codeRead = !!snapshot.trace?.codeOnly;
+    const unitBeds = new Map(state.listing_units.map((u) => [u.id, u.bedrooms]));
+    churn = churnCheck({ changes, existingLeases: existing, existingUnits: state.listing_units.length, policyRun: policyRun || !!takeover, portalPriced, codeRead, unitBeds });
     if (churn) holdReason = "churn_hold";
   }
 
@@ -1401,7 +1458,7 @@ export async function applySnapshot({ snapshot, listingId, userId = null, mode =
      * Nothing is held for a person; a change that misses is scored again on
      * the next read. A run the scores could not be made for keeps the rules.
      */
-    if (ledgerDecides() && scored.length) {
+    if (ledgerDecides(listingId) && scored.length) {
       const byIndex = new Map(scored.map((r) => [r._i, r]));
       changes.forEach((c, i) => {
         const r = byIndex.get(i);
@@ -1421,8 +1478,8 @@ export async function applySnapshot({ snapshot, listingId, userId = null, mode =
       const checked = await checkStuck({ listingId, listingLabel: label, rows: scored, changes });
       for (const [i, v] of checked) {
         const c = changes[i];
-        // Another building's unit, one a person removed, or one that may be renamed: never the checker's to apply.
-        if (!c || c.undoneAt || (c.gated && c.kind !== "unit_new") || c.elsewhere || c.lookalike) continue;
+        // Another building's unit, one a person removed, one that may be renamed or a note: never the checker's to apply.
+        if (!c || c.undoneAt || (c.gated && c.kind !== "unit_new") || c.elsewhere || c.lookalike || c.unnamedPlan) continue;
         c.verdict = { apply: v.verdict === "apply", reason: v.reason };
         if (v.verdict === "apply") c.note = v.reason;
         c.ledger = { ...c.ledger, checker: v.verdict };
@@ -1517,7 +1574,7 @@ export async function applySnapshot({ snapshot, listingId, userId = null, mode =
     }
     await recordEvents({ monitorId, listingId, changes: applied, applied: true, status: "applied" });
     const deniedNew = await recordEvents({ monitorId, listingId, changes: denied, applied: false, status: "rejected" });
-    if (monitorId) await settleHeldForTeam({ listingId, current: held });
+    if (monitorId) await settleHeldForTeam({ listingId, current: held, seen: seenBy(snapshot, changes) });
     await recordEvents({ monitorId, listingId, changes: held, applied: false, status: "open" });
     if (holdReason && monitorId) {
       await recordEvents({ monitorId, listingId, changes: [{ kind: holdReason, field: "run", old: null, new: { changes: changes.length }, auto: false, denyReason: DENY.churn, detail: { op: "none", label } }], applied: false, status: "rejected" });

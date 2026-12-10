@@ -126,7 +126,8 @@ export default function Footer() {
           <p className="text-gray-400 text-sm leading-relaxed max-w-sm mb-6">
             Better apartments. Honest reviews. Zero stress. The first platform
             built entirely for students to find and secure off-campus housing
-            with confidence.
+            with confidence. Proximity is independent and is not affiliated with,
+            endorsed by, or sponsored by Washington University in St. Louis.
           </p>
           <div className="flex justify-evenly w-full">
             {NAV_COLS.map((col) => (
@@ -181,7 +182,8 @@ export default function Footer() {
             <p className="text-gray-400 text-sm leading-relaxed mb-6">
               Better apartments. Honest reviews. Zero stress. The first platform
               built entirely for students to find and secure off-campus housing
-              with confidence.
+              with confidence. Proximity is independent and is not affiliated with,
+              endorsed by, or sponsored by Washington University in St. Louis.
             </p>
           </div>
 

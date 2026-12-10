@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { bareCoveredPlan, churnCheck, decideSyncChange, DENY, smallPriceMove } from "./syncPolicy.js";
+import { bareCoveredPlan, churnCheck, decideSyncChange, DENY, smallPriceMove, uniformRepricing, withoutSingleBedBasis, heldToSettle, seenBy } from "./syncPolicy.js";
 
 const full = { snapshot: { unitListComplete: true } };
 const partial = { snapshot: { unitListComplete: false } };
@@ -173,4 +173,108 @@ test("a new unit only code found waits for the weekly read (PR 483 review)", () 
   assert.deepEqual(v, { apply: false, reason: DENY.recipeAdded });
   // The unit's own page still speaks for it.
   assert.equal(decide({ kind: "unit_new", detail: { recipeAdded: true, fromUnitPage: true } }).apply, true);
+});
+
+test("a building repricing every plan by one step, read by code, is no churn", () => {
+  const apply = { verdict: { apply: true } };
+  const move = (from, to, extra = {}) => ({ kind: "rent_change", field: "rent", old: { rent: from }, new: { rent: to }, ...apply, ...extra });
+  // Union at the Grove, 2026-11-28: sixteen rents each down $125.
+  const union = [[1700, 1575], [1775, 1650], [1520, 1395], [2200, 2075], [2225, 2100], [1535, 1410]].map(([a, b]) => move(a, b));
+  const base = { existingLeases: 60, existingUnits: 60 };
+  assert.ok(churnCheck({ changes: [...union, ...union, ...union], ...base }));
+  assert.equal(churnCheck({ changes: [...union, ...union, ...union], ...base, codeRead: true }), null);
+  // The same share works too (every plan up 8%).
+  assert.equal(uniformRepricing([move(1000, 1080), move(1500, 1620), move(2000, 2160)], { codeRead: true }), true);
+  // A model read, mixed steps, mixed directions or other apartments: held as before.
+  assert.equal(uniformRepricing(union, { codeRead: false }), false);
+  assert.equal(uniformRepricing([move(1000, 875), move(1500, 1400), move(2000, 1990)], { codeRead: true }), false);
+  assert.equal(uniformRepricing([move(1000, 875), move(1500, 1625), move(2000, 1875)], { codeRead: true }), false);
+  const moved = move(1000, 875, { new: { rent: 875, apartments: "Apt 7B" } });
+  assert.equal(uniformRepricing([moved, move(1500, 1375), move(2000, 1875)], { codeRead: true }), false);
+  // Two moves are not a pattern.
+  assert.equal(uniformRepricing([move(1000, 875), move(1500, 1375)], { codeRead: true }), false);
+  // Leases appearing or vanishing still count.
+  const gone = Array.from({ length: 20 }, () => ({ kind: "lease_withdrawn", ...apply }));
+  assert.ok(churnCheck({ changes: [...union, ...gone], ...base, codeRead: true }));
+});
+
+test("an unnamed plan is a note, never a new unit", () => {
+  const d = decide({ kind: "unit_new", unnamedPlan: true, detail: { op: "none", draft: true } });
+  assert.deepEqual(d, { apply: false, reason: DENY.unnamedPlan });
+});
+
+/* 6009 Odell (Wyatt, 2026-12-08): five one-bedroom rooms flipping basis held the listing. */
+const odell = (i, extra = {}) => ({ kind: "rent_change", unitId: `b${i}`, leaseId: `l${i}`, field: "rent,rentIsPerPerson", old: { rent: 900, rentIsPerPerson: false }, new: { rent: 900, rentIsPerPerson: true }, verdict: { apply: true }, ...extra });
+const oneBeds = new Map([0, 1, 2, 3, 4].map((i) => [`b${i}`, 1]));
+
+test("a per person / whole unit switch on a one-bedroom is no churn", () => {
+  const changes = [0, 1, 2, 3].map((i) => odell(i));
+  assert.ok(churnCheck({ changes, existingLeases: 5, existingUnits: 5 }), "counts without unit beds, as before");
+  assert.equal(churnCheck({ changes, existingLeases: 5, existingUnits: 5, unitBeds: oneBeds }), null);
+});
+
+test("the same switch on a two-bedroom still counts", () => {
+  const twoBeds = new Map([0, 1, 2, 3, 4].map((i) => [`b${i}`, 2]));
+  assert.ok(churnCheck({ changes: [0, 1, 2, 3].map((i) => odell(i)), existingLeases: 5, existingUnits: 5, unitBeds: twoBeds }));
+});
+
+test("a one-bedroom switch still counts for what else it moves", () => {
+  const dated = [0, 1, 2, 3].map((i) => odell(i, { field: "rent,rentIsPerPerson,availableFrom", old: { rent: 900, rentIsPerPerson: false, availableFrom: "2027-02-01" }, new: { rent: 900, rentIsPerPerson: true, availableFrom: null } }));
+  assert.ok(churnCheck({ changes: dated, existingLeases: 5, existingUnits: 5, unitBeds: oneBeds }));
+  const repriced = [0, 1, 2, 3].map((i) => odell(i, { old: { rent: 900, rentIsPerPerson: false }, new: { rent: 1200 + i * 37, rentIsPerPerson: true } }));
+  assert.ok(churnCheck({ changes: repriced, existingLeases: 5, existingUnits: 5, unitBeds: oneBeds }));
+  assert.equal(withoutSingleBedBasis(repriced[0], oneBeds).field, "rent");
+});
+
+/* Union at the Grove (Wyatt, 2026-12-08): held drops were cleared by reads that never saw those units. */
+const heldDrop = (name, unitId) => ({ id: name, kind: "rent_change", unit_key: `n:${name}`, field: "rent", new_value: { rent: 1165 }, detail: { churnHeld: true, unitId, leaseId: `l-${name}` } });
+const open = [heldDrop("ivas10", "u10"), heldDrop("blakes3", "u3")];
+
+test("a read that found no units clears no held change", () => {
+  assert.deepEqual(heldToSettle(open, { current: [], ...seenBy({ units: [] }, []) }), []);
+});
+
+test("a read that missed a unit leaves its held change open", () => {
+  const snap = { units: [{ key: "n:ivas10" }] };
+  const cleared = heldToSettle(open, { current: [], ...seenBy(snap, []) });
+  assert.deepEqual(cleared.map((e) => e.id), ["ivas10"]);
+});
+
+test("a read that saw the unit and still holds the same change keeps it open", () => {
+  const snap = { units: [{ key: "n:ivas10" }, { key: "n:blakes3" }] };
+  const current = [{ kind: "rent_change", unitKey: "n:ivas10", leaseId: "l-ivas10", field: "rent", new: { rent: 1165 } }];
+  assert.deepEqual(heldToSettle(open, { current, ...seenBy(snap, current) }).map((e) => e.id), ["blakes3"]);
+});
+
+test("a unit seen under a new key still counts as seen through its listing unit", () => {
+  const snap = { units: [{ key: "n:iva-s10", pinnedUnitId: "u10" }] };
+  assert.deepEqual(heldToSettle(open, { current: [], ...seenBy(snap, []) }).map((e) => e.id), ["ivas10"]);
+});
+
+test("a held change about no one unit clears only on a read that found units", () => {
+  const listingWide = [{ id: "p", kind: "property_updated", unit_key: null, field: "description", new_value: "x", detail: { churnHeld: true } }];
+  assert.equal(heldToSettle(listingWide, { current: [], ...seenBy({ units: [] }, []) }).length, 0);
+  assert.equal(heldToSettle(listingWide, { current: [], ...seenBy({ units: [{ key: "n:a" }] }, []) }).length, 1);
+});
+
+// PR 508 review fixes.
+test("a uniform repricing bigger than 15% goes through the guard", () => {
+  const move = (id, before, after) => ({ kind: "rent_change", leaseId: id, field: "rent", old: { rent: before }, new: { rent: after } });
+  const tenth = [move("a", 1500, 150), move("b", 1800, 180), move("c", 2000, 200), move("d", 1000, 100)];
+  assert.equal(uniformRepricing(tenth, { codeRead: true }), false);
+  assert.notEqual(churnCheck({ changes: tenth, existingLeases: 10, existingUnits: 4, policyRun: false, codeRead: true }), null);
+  const tenPercent = [move("a", 1250, 1125), move("b", 1300, 1175), move("c", 1350, 1225)];
+  assert.equal(uniformRepricing(tenPercent, { codeRead: true }), true);
+});
+
+test("a unit the read paired under another key with nothing to change is seen", () => {
+  const open = [{ id: "e1", kind: "rent_change", unit_key: "n:ivas10", field: "rent", new_value: { rent: 1165 }, detail: { unitId: "u10", leaseId: "l10" } }];
+  const changes = [];
+  changes.seenUnitIds = ["u10"];
+  const seen = seenBy({ units: [{ key: "r:ivas10" }] }, changes);
+  assert.deepEqual(heldToSettle(open, { current: [], ...seen }).map((e) => e.id), ["e1"]);
+});
+
+test("an unnamed plan note is never applied by the sync", () => {
+  assert.equal(decideSyncChange({ kind: "unit_new", unnamedPlan: true, detail: {} }, { snapshot: {} }).apply, false);
 });

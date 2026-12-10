@@ -232,6 +232,8 @@ export function cleanUnit(unit) {
   if (unit.fromModel === true) cleaned.fromModel = true;
   // Which reader: a recipe replayed by code, the pattern parser, or (absent) the model.
   if (unit.readBy === "recipe" || unit.readBy === "pattern") cleaned.readBy = unit.readBy;
+  // Lease lengths or a date read from the landlord's prose (readers/zillow.js): Jev checks them.
+  if (unit.textFacts === true) cleaned.textFacts = true;
   // A name a recipe took for a new unit, unconfirmed by any model read (recipe.js).
   if (unit.recipeAdded === true) cleaned.recipeAdded = true;
   // Other names the plan goes by (two sources' names merged): pairing only.

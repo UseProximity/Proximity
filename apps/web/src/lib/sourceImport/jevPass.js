@@ -5,7 +5,7 @@
 
 import { rescoreWithJev, PAGE_READ_SOURCES } from "./shadow.js";
 import { askJev, jevOn, questionsFor, expectedProbability, JEV_MODEL } from "./jev.js";
-import { textHasAddress, unitWindow } from "./evidence.js";
+import { textHasAddress, unitWindow, priceInOwnBlock } from "./evidence.js";
 
 // At most this many Jev calls per sync run (one per unit with changes).
 export const JEV_CALLS_PER_RUN = 40;
@@ -31,7 +31,7 @@ const PAGE_ASK_CHARS = 24000;
  *                ends at its own budget or this, whichever is first, so the
  *                run keeps time to apply what it decided (PR 483 review)
  */
-export async function jevPass({ rows, snapshot, state, ask = askJev, on = jevOn(), now = Date.now(), runDeadline = null }) {
+export async function jevPass({ rows, snapshot, state, ask = askJev, on = jevOn(), now = Date.now(), runDeadline = null, thresholds = {} }) {
   if (!on) return rows;
   const deadline = Math.min(now + JEV_BUDGET_MS, runDeadline ?? Infinity);
   const ev = snapshot?.evidence ?? null;
@@ -146,7 +146,13 @@ export async function jevPass({ rows, snapshot, state, ask = askJev, on = jevOn(
       const r = await ask(text, asks.map((a) => a.question));
       calls += 1;
       cost += r.costUsd;
-      for (const i of idxs) results.set(i, { status: "ok", model: r.model, parts: [], text: text.slice(0, KEEP_TEXT), url: win?.url ?? null });
+      for (const i of idxs) {
+        // The unit's own block (named, its price after its name): what lets Jev lift a model read's trust.
+        const unitName = units.get(rows[i].unit_key)?.name ?? null;
+        const rent = rows[i].new_value?.rent;
+        const ownBlock = !!(win && win !== ev?.page && unitName && rent != null && priceInOwnBlock(text, unitName, rent));
+        results.set(i, { status: "ok", model: r.model, parts: [], text: text.slice(0, KEEP_TEXT), url: win?.url ?? null, ownBlock });
+      }
       for (const a of asks) {
         const ans = r.answers[a.question.name];
         results.get(a.row).parts.push({ part: a.part, p: expectedProbability(ans, a.expect), choice: ans?.choice ?? null, rough: !!a.expect.rough, invert: !!a.expect.invert, soft: !!a.expect.soft, question: a.question.instructions });
@@ -163,9 +169,16 @@ export async function jevPass({ rows, snapshot, state, ask = askJev, on = jevOn(
     if (!res) return row;
     // A feed, portal or unit page is tied to the listing by its own address or
     // id, not by the page's words: the answer is kept on the row, not scored.
-    const tiedByFeed = ["feed", "portal", "unit_page"].includes(row.source);
-    const parts = buildingPart ? [...res.parts, tiedByFeed ? { ...buildingPart, rightThing: false, soft: true, note: "not scored for a feed" } : buildingPart] : res.parts;
-    const out = rescoreWithJev(row, { ...res, parts });
+    const tiedByFeed = ["feed", "portal", "unit_page", "unit_page_text"].includes(row.source);
+    /*
+     * A unit page's text (and an apartment from the landlord's list, matched
+     * to the listing by its address in code) is tied to its unit already:
+     * Jev's own right-building answer is kept, not scored (Zillow names 6605
+     * Kingsbury "Kingsbury Ave", 63112).
+     */
+    const own = row.source === "unit_page_text" ? res.parts.map((x) => (x.rightThing ? { ...x, rightThing: false, soft: true, note: "not scored for a unit's own page" } : x)) : res.parts;
+    const parts = buildingPart ? [...own, tiedByFeed ? { ...buildingPart, rightThing: false, soft: true, note: "not scored for a feed" } : buildingPart] : own;
+    const out = rescoreWithJev(row, { ...res, parts }, thresholds);
     return { ...out, jev: { ...out.jev, text: res.text ?? null, url: res.url ?? null } };
   });
 }

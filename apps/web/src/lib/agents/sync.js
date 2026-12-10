@@ -73,6 +73,14 @@ export async function runDailyBatch({ limit = 500 } = {}) {
   } catch (err) {
     console.error("[agent-sync] sub-pages:", err?.message ?? err);
   }
+  // Held changes nobody decided within a week expire (sourceImport/apply.js).
+  let expiredHeld = 0;
+  try {
+    const { expireHeldChanges } = await import("@/lib/sourceImport/apply");
+    expiredHeld = await expireHeldChanges();
+  } catch (err) {
+    console.error("[agent-sync] expiring held changes:", err?.message ?? err);
+  }
   const monitors = await dueMonitors({ limit });
   const batchId = randomUUID();
   let queued = 0;
@@ -82,7 +90,7 @@ export async function runDailyBatch({ limit = 500 } = {}) {
     if (r.job && !r.already) queued++;
     else if (r.already) already++;
   }
-  return { due: monitors.length, queued, already, batchId, subpages: subpages ? { sites: subpages.sites, attached: subpages.attached.length } : null };
+  return { due: monitors.length, queued, already, batchId, expiredHeld, subpages: subpages ? { sites: subpages.sites, attached: subpages.attached.length } : null };
 }
 
 /*
@@ -205,6 +213,12 @@ export async function runSyncJob(job, { onStep = () => {} } = {}) {
     knowledge: !target.force,
   });
   if (item.status === "failed") throw new Error(item.error);
+  /*
+   * Nothing was read (a page that answered 404, or no apartments found). A
+   * person who pressed Sync now sees why; the nightly batch records the
+   * status as the run's result, not as a failed sync (release 514 review).
+   */
+  if (target.force && (item.status === "not_found" || item.status === "empty_read")) throw new Error(item.error ?? item.note ?? "Nothing could be read from the website");
   return item;
 }
 

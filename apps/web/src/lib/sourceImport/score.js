@@ -32,7 +32,15 @@ export const TRUST = {
   portalSite: 0.7, // Zillow, Apartments.com
   pattern: 0.6, // the pattern parser
   haiku: 0.6, // Haiku, at import only
+  // A model read of a price Jev confirms at JEV_CONFIRMED or more, taken from
+  // the unit's own block of page text (Wyatt, 2026-12-08; proposed 11/24).
+  jevConfirmed: 0.85,
 };
+
+/* The Jev probability on the exact price that lifts a model read to TRUST.jevConfirmed. */
+export const JEV_CONFIRMED = 0.9;
+/* The lowest a person-set rent threshold can bring that cut-off (jevThresholds.js). */
+export const JEV_CONFIRMED_FLOOR = 0.8;
 
 export const MARGIN = 0.15;
 
@@ -129,7 +137,9 @@ export function currentScore(current, field) {
  * Decide one change.
  *   change   { action, field, claim: { trust, readQuality, rightThing, freshness },
  *              inferred, rentType: "exact" | "starting_at" | "range",
- *              readsInRow }
+ *              readsInRow, stated }
+ *            stated: a withdrawal the page says outright (off the market, or
+ *            still gone a day later), which does not wait for a second read
  *   current  as currentScore, plus { rentType, empty }
  * Returns { apply, score, current, need, bar, borderline, reason, hidden }.
  *   need      what the score had to reach: max(bar, current + MARGIN)
@@ -157,7 +167,7 @@ export function decide(change, current = null) {
   if (rentField && change.rentType && change.rentType !== "exact" && !filling && current?.rentType === "exact") {
     return { ...out, apply: false, borderline: false, reason: "the website shows a starting-at price, which never replaces an exact one" };
   }
-  if (change.action === "withdraw" && (change.readsInRow ?? 1) < WITHDRAW_READS) {
+  if (change.action === "withdraw" && !change.stated && (change.readsInRow ?? 1) < WITHDRAW_READS) {
     return { ...out, apply: false, borderline: Math.abs(score - need) <= BORDERLINE, reason: `seen gone on ${change.readsInRow ?? 1} read; it takes ${WITHDRAW_READS} in a row` };
   }
   const apply = score >= need;
@@ -173,8 +183,11 @@ export function decide(change, current = null) {
 const fmt = (n) => (Math.round(n * 100) / 100).toFixed(2);
 
 /* The part that pulled a claim down, in words. */
-function weakest(claim = {}) {
+export function weakest(claim = {}) {
   const parts = [
+    // Trust is a part too: a model read's 0.6 is often what holds it back (it
+    // once said "read quality at 0.98" while trust was 0.6, 2026-11-29).
+    ["source trust", claim.trust ?? 1],
     ["read quality", claim.readQuality ?? 1],
     ["right-thing check", claim.rightThing ?? 1],
     ["freshness", claim.freshness ?? 1],

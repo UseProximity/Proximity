@@ -28,7 +28,7 @@ import toast from "react-hot-toast";
 import { publishErrorToast } from "@/components/listings/publishErrorToast";
 import { ArrowDownWideNarrow, Plus, Trash2 } from "lucide-react";
 import { availabilityLabel } from "@/utils/availability";
-import { clampCount } from "@/utils/unitCounts";
+import { clampCount, clampWholeCount } from "@/utils/unitCounts";
 import { UnitFloorPlan } from "./EditorImageRows";
 import SubleaseConsentCheckbox from "@/components/listings/SubleaseConsentCheckbox";
 import LeaseTermPicker from "@/components/listings/LeaseTermPicker";
@@ -392,7 +392,23 @@ function UnitPanel({ unit, listing, isPropertyOwner, currentUserEmail, onChanged
   });
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [attempted, setAttempted] = useState(false);
   const set = (p) => { setDraft((d) => ({ ...d, ...p })); setDirty(true); };
+
+  // Every unit has a bedroom and bathroom count (the database requires both),
+  // so a cleared box is caught here, the same way adding a unit catches it.
+  const blank = (key) => String(draft[key] ?? "").trim() === "";
+  const missingCounts = ["bedrooms", "bathrooms"].filter(blank);
+  const bad = (key) =>
+    attempted && missingCounts.includes(key) ? "border-red-400 ring-1 ring-red-200" : "";
+  const saveUnit = () => {
+    if (missingCounts.length) {
+      setAttempted(true);
+      return toast.error("Add the number of bedrooms and bathrooms before saving.");
+    }
+    setAttempted(false);
+    patchUnit(draft, "Unit saved.");
+  };
 
   const myLeases = (unit.leases ?? []).filter((l) => l.mine);
   const myWithdrawn = myLeases.filter((l) => l.unavailable);
@@ -525,7 +541,7 @@ function UnitPanel({ unit, listing, isPropertyOwner, currentUserEmail, onChanged
               disabledReason={unit.draftByOther ? "Another landlord added this unit. It goes live when they publish their listing." : null} />
           )}
           {isPropertyOwner && dirty && (
-            <button onClick={() => patchUnit(draft, "Unit saved.")} disabled={saving}
+            <button onClick={saveUnit} disabled={saving}
               className="rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-700 disabled:opacity-60">
               {saving ? "Saving…" : "Save unit"}
             </button>
@@ -555,12 +571,12 @@ function UnitPanel({ unit, listing, isPropertyOwner, currentUserEmail, onChanged
           </label>
           <label className="block">
             <span className="text-[10px] font-medium uppercase tracking-wide text-gray-400">Beds</span>
-            <input type="number" min="0" className={`mt-1 w-full ${field}`} value={draft.bedrooms}
-              onChange={(e) => set({ bedrooms: clampCount(e.target.value) })} />
+            <input type="number" min="0" className={`mt-1 w-full ${field} ${bad("bedrooms")}`} value={draft.bedrooms}
+              onChange={(e) => set({ bedrooms: clampWholeCount(e.target.value) })} />
           </label>
           <label className="block">
             <span className="text-[10px] font-medium uppercase tracking-wide text-gray-400">Baths</span>
-            <input type="number" min="0" step="0.5" className={`mt-1 w-full ${field}`} value={draft.bathrooms}
+            <input type="number" min="0" step="0.5" className={`mt-1 w-full ${field} ${bad("bathrooms")}`} value={draft.bathrooms}
               onChange={(e) => set({ bathrooms: clampCount(e.target.value) })} />
           </label>
           <label className="block">

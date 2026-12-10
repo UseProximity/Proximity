@@ -1921,7 +1921,7 @@
           "index_url:text",
           "portal:jsonb"
         ],
-        "notes": "status=unreleased; pk id; fk listing_id->listings.id (cascade); unique (listing_id); check source_kind in (own_site,portal) | last_status in (ok,unchanged,changed,fetch_failed,parse_failed,suppressed,skipped,gone,url_stale); rls: service role only (no policies)",
+        "notes": "status=unreleased; pk id; fk listing_id->listings.id (cascade); unique (listing_id); check source_kind in (own_site,portal) | last_status in (ok,unchanged,changed,fetch_failed,parse_failed,suppressed,skipped,gone,url_stale,not_found,empty_read); rls: service role only (no policies)",
         "observed_2026_10_12": {
           "prod_rows": 0,
           "prod_last_write": null
@@ -1948,7 +1948,7 @@
           "created_at:timestamptz",
           "updated_at:timestamptz"
         ],
-        "notes": "status=unreleased; pk id; fk listing_id->listings.id (cascade); unit_id->listing_units.id (cascade); added_by->users.id (set null); unique (unit_id) where deleted_at is null; check source_kind in (own_site,portal) | last_status in (ok,gone,failed); rls: service role only (no policies)"
+        "notes": "status=unreleased; pk id; fk listing_id->listings.id (cascade); unit_id->listing_units.id (cascade); added_by->users.id (set null); unique (unit_id) where deleted_at is null; check source_kind in (own_site,portal) | last_status in (ok,gone,failed,off_market,not_found); rls: service role only (no policies)"
       },
       {
         "table": "listing_source_snapshots",
@@ -3045,6 +3045,23 @@
           "created_at:timestamptz"
         ],
         "notes": "status=unreleased; fk listing_id->listings.id (cascade); monitor_id->listing_source_monitors.id (set null); indexes (listing_id, run_at desc), (run_at desc), partial (run_at desc) where borderline; rls on, no policies, revoked from anon and authenticated: service role only"
+      },
+      {
+        "table": "jev_thresholds",
+        "status": "unreleased",
+        "description": "Jev thresholds a person set (feat/jev-scorecard, Wyatt 2026-12-08, migration 202612080005_jev_thresholds.sql). One row per change, never updated: the newest row per (model, kind) is in force; Undo inserts a row putting the previous value back (undoes = the row it undid, threshold null = back to the code default). kind in rent, date, terms, withdrawal, basis, specs, new_unit. Until a kind has a row the scorecard measures against DEFAULT_JEV_THRESHOLDS (0.9) and the scoring uses Jev's answer as is; once set, a change whose Jev answer to its kind's main question reaches the threshold no longer has its read quality pulled down by Jev (shadow.js rescoreWithJev). Written by lib/sourceImport/jevThresholds.js (applyJevThreshold, undoJevThreshold) from POST /api/admin/agents/jev (super admins); read by jevThresholdsInForce (5 minute cache, a failed read means none set) in shadowStore.saveShadowScores and by jevScorecard.js (admin Agents page, Jev accuracy tab; weekly digest).",
+        "columns": [
+          "id:uuid",
+          "kind:text",
+          "model:text",
+          "threshold:numeric",
+          "previous:numeric",
+          "set_by:uuid",
+          "set_at:timestamptz",
+          "note:text",
+          "undoes:uuid"
+        ],
+        "notes": "status=unreleased; dev applied 2026-12-08, prod NOT applied; fk set_by->users.id (set null), undoes->jev_thresholds.id (set null); check kind list, threshold null or 0.05 to 0.99; index (model, kind, set_at desc); rls on, no policies, revoked from anon and authenticated: service role only"
       },
       {
         "table": "source_recipes",

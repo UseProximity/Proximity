@@ -76,7 +76,7 @@ const REVIEW_FILTERS = { filters: [{ key: "open", label: "To review" }, { key: "
 const reviewState = (r) => ({ filter: r.reviewed_at ? "reviewed" : "open", actions: [r.reviewed_at ? "reopen" : "review"] });
 
 const IMPORT_COLORS = { failed: "red", done: "green", running: "blue", queued: "amber", cancelled: "gray" };
-const SYNC_BAD = new Set(["fetch_failed", "parse_failed", "gone", "url_stale"]);
+const SYNC_BAD = new Set(["fetch_failed", "parse_failed", "gone", "url_stale", "not_found", "empty_read"]);
 
 export const LISTS = {
   // ── Safety ────────────────────────────────────────────────────────────────

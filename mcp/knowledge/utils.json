@@ -1,7 +1,7 @@
 {
   "_description": "All files in src/lib and src/utils: path + first line of their file header comment.",
-  "_generated": "2026-12-04T18:06:02.718Z",
-  "count": 389,
+  "_generated": "2026-12-10T00:30:13.869Z",
+  "count": 397,
   "utils": [
     {
       "file": "src/lib/admin/adminDb.js",
@@ -338,6 +338,10 @@
     {
       "file": "src/lib/auth/roles.js",
       "description": "No description. Add a top-of-file comment."
+    },
+    {
+      "file": "src/lib/auth/sessionUpdates.js",
+      "description": "Runs next-auth session updates one at a time."
     },
     {
       "file": "src/lib/auth/tokenHash.js",
@@ -880,6 +884,10 @@
       "description": "Per-apartment availability and pricing, read from a building's own floor-plan"
     },
     {
+      "file": "src/lib/listingDraft/notFound.js",
+      "description": "Whether a rendered page is a \"not found\" page (lib/listingDraft/fetchSite.js"
+    },
+    {
       "file": "src/lib/listingDraft/sightmap.js",
       "description": "SightMap inventory reader."
     },
@@ -1268,8 +1276,20 @@
       "description": "Jev (TypeSafe AI's decision model) through Vercel AI Gateway: yes/no and"
     },
     {
+      "file": "src/lib/sourceImport/jevAccuracy.js",
+      "description": "How often Jev is right, from what happened after each change (Wyatt,"
+    },
+    {
       "file": "src/lib/sourceImport/jevPass.js",
       "description": "The Jev pass over one run's shadow-scored changes (shadow.js, jev.js)."
+    },
+    {
+      "file": "src/lib/sourceImport/jevScorecard.js",
+      "description": "The Jev scorecard from the database (jevAccuracy.js does the judging):"
+    },
+    {
+      "file": "src/lib/sourceImport/jevThresholds.js",
+      "description": "Jev thresholds a person has set (table jev_thresholds), one per kind of"
     },
     {
       "file": "src/lib/sourceImport/jobs.js",
@@ -1304,6 +1324,10 @@
       "description": "Read a landlord's website into a snapshot."
     },
     {
+      "file": "src/lib/sourceImport/readers/appfolio.js",
+      "description": "AppFolio vacancy pages, read by code (Ben, 2026-12-09)."
+    },
+    {
       "file": "src/lib/sourceImport/readers/document.js",
       "description": "Files a landlord's site links to instead of putting the numbers on the"
     },
@@ -1326,6 +1350,10 @@
     {
       "file": "src/lib/sourceImport/readers/g5.js",
       "description": "G5 (g5marketingcloud.com) inventory reader."
+    },
+    {
+      "file": "src/lib/sourceImport/readers/linkIndex.js",
+      "description": "A landlord's own list of available apartments, one link per apartment"
     },
     {
       "file": "src/lib/sourceImport/readers/portals.js",
@@ -1402,6 +1430,10 @@
     {
       "file": "src/lib/sourceSync/classify.js",
       "description": "Classify a source URL's host as the landlord's own site or a third-party portal."
+    },
+    {
+      "file": "src/lib/sourceSync/givenSiteRules.js",
+      "description": "The pure rules behind givenSites.js: which pages and files a sync may"
     },
     {
       "file": "src/lib/sourceSync/givenSites.js",
