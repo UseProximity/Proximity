@@ -145,7 +145,10 @@ export function shadowRows({ changes, snapshot, state, learnings, landlordEdits 
   const rows = [];
   const existingUnits = (state?.listing_units ?? []).length;
   // A note about a plan the website does not name never becomes a unit, so it is no jump (PR 508 review).
-  const newUnits = (changes ?? []).filter((c) => c.kind === "unit_new" && !c.unnamedPlan).length;
+  // Nor is a unit the rules only add as a draft, hidden until a person publishes
+  // it, the same as the churn guard counts (Coronado Place: another building's
+  // apartments drafted daily cut every change of the run to 0.6).
+  const newUnits = (changes ?? []).filter((c) => c.kind === "unit_new" && !c.unnamedPlan && !c.detail?.draft).length;
   const runRight = newUnits > MAX_NEW_UNITS || newUnits > Math.max(1, existingUnits * 0.5) ? UNIT_JUMP_RIGHT : 1;
   for (const c of changes ?? []) {
     if (c.kind === "missing_unit") continue; // a note, not a change
@@ -476,4 +479,27 @@ export function streaksFrom(data) {
 export function changeKey(c) {
   const lease = c.leaseId ?? c.detail?.leaseId ?? "";
   return `${c.kind}|${c.unitKey ?? ""}|${lease}|${c.field ?? ""}|${JSON.stringify(c.new ?? null)}`;
+}
+
+/*
+ * Whether every change of a run came from a reader platform on the allowed
+ * list (SYNC_LEDGER_PLATFORMS). An empty run or an empty list is never on it.
+ */
+export function onPlatforms(platforms, allowed) {
+  const ok = (allowed ?? []).map((p) => String(p).toLowerCase());
+  const list = [...new Set((platforms ?? []).filter((p) => p && p !== RUN_MARKER).map((p) => String(p).toLowerCase()))];
+  return ok.length > 0 && list.length > 0 && list.every((p) => ok.includes(p));
+}
+
+/*
+ * Whether a run the churn guard held may go ahead under the ledger: every
+ * change came from an approved reader type, or at least half the changes the
+ * ledger would apply were planned on the read before too (Wyatt, 2026-12-10).
+ */
+export function releasesBatch(rows, allowed) {
+  const scored = (rows ?? []).filter((r) => r.platform !== RUN_MARKER);
+  if (onPlatforms(scored.map((r) => r.platform), allowed)) return true;
+  const applying = scored.filter((r) => r.ledger_apply);
+  if (!applying.length) return true;
+  return applying.filter((r) => Number(r.reads_in_row) >= 2).length * 2 >= applying.length;
 }

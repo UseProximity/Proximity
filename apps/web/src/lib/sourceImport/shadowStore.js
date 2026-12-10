@@ -5,7 +5,7 @@
 
 import { randomUUID } from "node:crypto";
 import supabase from "@/lib/supabase";
-import { shadowRows, streaksFrom, runSeen, RUN_MARKER } from "./shadow.js";
+import { shadowRows, streaksFrom, runSeen, onPlatforms, releasesBatch, RUN_MARKER } from "./shadow.js";
 import { jevPass } from "./jevPass.js";
 import { jevThresholdsInForce } from "./jevThresholds.js";
 
@@ -23,7 +23,24 @@ export const ledgerDecidesAll = () => shadowScoresOn() && String(process.env.SYN
  * for everyone else (Roberts Realty's 12 listings to start).
  */
 export const ledgerListingIds = () => (shadowScoresOn() ? String(process.env.SYNC_LEDGER_LISTINGS ?? "").split(",").map((x) => x.trim()).filter(Boolean) : []);
-export const ledgerDecides = (listingId = null) => ledgerDecidesAll() || (!!listingId && ledgerListingIds().includes(String(listingId)));
+/*
+ * Reader type by reader type (Wyatt, 2026-12-10): SYNC_LEDGER_PLATFORMS is a
+ * comma list of reader platforms (as listing_sync_scores.platform names them,
+ * e.g. sightmap, rentcafe-embedded+securecafe) whose runs the ledger decides.
+ * A run counts only when every change in it came from a listed platform; a
+ * run that mixes in any other reader keeps the rules.
+ */
+export const ledgerPlatforms = () => (shadowScoresOn() ? String(process.env.SYNC_LEDGER_PLATFORMS ?? "").split(",").map((x) => x.trim().toLowerCase()).filter(Boolean) : []);
+export const runOnLedgerPlatforms = (platforms) => onPlatforms(platforms, ledgerPlatforms());
+export const ledgerPilotListing = (listingId) => !!listingId && ledgerListingIds().includes(String(listingId));
+/*
+ * Whether the ledger decides this run. Pass the run's platforms when known;
+ * without them only the global switch and the listing list count.
+ */
+export const ledgerDecides = (listingId = null, platforms = null) =>
+  ledgerDecidesAll() || ledgerPilotListing(listingId) || (!!platforms && runOnLedgerPlatforms(platforms));
+
+export const ledgerReleasesBatch = (rows) => releasesBatch(rows, ledgerPlatforms());
 
 /* When the landlord last set each lease, unit and property field, by scope id. */
 async function landlordEditTimes(listingId) {
@@ -110,11 +127,13 @@ async function saveRunMarker(listingId, monitorId, { runId = randomUUID(), runAt
  * stopping at "unchanged", or the second read would never come (PR 483 review).
  */
 export async function awaitingSecondRead(listingId) {
-  if (!ledgerDecides(listingId)) return false;
-  const { data, error } = await supabase.from("listing_sync_scores").select("run_id, action, ledger_apply, reads_in_row, score, need")
+  if (!ledgerDecides(listingId) && !ledgerPlatforms().length) return false;
+  const { data, error } = await supabase.from("listing_sync_scores").select("run_id, action, ledger_apply, reads_in_row, score, need, platform")
     .eq("listing_id", listingId).order("run_at", { ascending: false }).limit(300);
   if (error || !data?.length) return false;
   const latest = data[0].run_id;
+  // A listing the ledger decides only by reader type: its last scored run must have been one the ledger decided.
+  if (!ledgerDecides(listingId) && !runOnLedgerPlatforms(data.filter((r) => r.run_id === latest && r.platform !== RUN_MARKER).map((r) => r.platform))) return false;
   return data.some((r) => r.run_id === latest && r.action === "withdraw" && !r.ledger_apply && Number(r.reads_in_row) < 2 && Number(r.score) >= Number(r.need));
 }
 

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { shadowRows, actionOf, changeKey, saidOtherwiseBefore, sourceOf, streakKey, streaksFrom, RUN_MARKER, PAGE_READ_SOURCES } from "./shadow.js";
+import { shadowRows, onPlatforms, releasesBatch, actionOf, changeKey, saidOtherwiseBefore, sourceOf, streakKey, streaksFrom, RUN_MARKER, PAGE_READ_SOURCES } from "./shadow.js";
 import { TRUST } from "./score.js";
 
 const NOW = Date.parse("2026-11-24T12:00:00Z");
@@ -210,4 +210,38 @@ test("streaks on other changes still count every run", () => {
   const key = "rent_change|n:a|l1|rent|{\"rent\":1225}";
   const data = [{ run_id: "r2", change_key: key }, { run_id: "r2", change_key: RUN_MARKER, new_value: { complete: false, seenUnits: [] } }, { run_id: "r1", change_key: key }];
   assert.equal(streaksFrom(data).priorRuns.get(streakKey(key)), 2);
+});
+
+// Reader-type rollout (2026-12-10).
+test("drafted units are not a unit jump", () => {
+  const drafts = ["CLE-1TA", "CLE-1TB", "CLE-1TC", "CLE-1TD", "CLE-1TE"].map((name) => ({ kind: "unit_new", unitKey: `n:${name}`, field: "availability", old: null, new: { name }, detail: { op: "unit_insert", draft: true }, verdict: { apply: true } }));
+  const rows = shadowRows({ changes: [rent(), ...drafts], snapshot, state, learnings, now: NOW });
+  assert.equal(rows[0].right_thing, 1);
+});
+
+test("live new units past the cap still count as a jump", () => {
+  const live = ["A", "B", "C", "D", "E"].map((name) => ({ kind: "unit_new", unitKey: `n:${name}`, field: "availability", old: null, new: { name }, detail: { op: "unit_insert", draft: false }, verdict: { apply: true } }));
+  const rows = shadowRows({ changes: [rent(), ...live], snapshot, state, learnings, now: NOW });
+  assert.ok(rows[0].right_thing < 1);
+});
+
+test("a run is on the approved platforms only when every change is", () => {
+  const ok = ["sightmap", "rentcafe-embedded+securecafe"];
+  assert.equal(onPlatforms(["sightmap", "sightmap"], ok), true);
+  assert.equal(onPlatforms(["Sightmap"], ok), true);
+  assert.equal(onPlatforms(["sightmap", "realpage-oll"], ok), false);
+  assert.equal(onPlatforms([RUN_MARKER], ok), false);
+  assert.equal(onPlatforms([], ok), false);
+  assert.equal(onPlatforms(["sightmap"], []), false);
+});
+
+test("a held batch goes ahead on an approved reader, or once seen twice", () => {
+  const rows = (platform, rir) => Array.from({ length: 6 }, () => ({ platform, ledger_apply: true, reads_in_row: rir }));
+  assert.equal(releasesBatch(rows("sightmap", 1), ["sightmap"]), true);
+  // Lofts at Forest Park, 12/7: 67 portal rents on their first read stay held.
+  assert.equal(releasesBatch(rows("realpage-oll", 1), ["sightmap"]), false);
+  assert.equal(releasesBatch(rows("realpage-oll", 2), ["sightmap"]), true);
+  const mixed = [...rows("realpage-oll", 1).slice(0, 4), ...rows("realpage-oll", 2).slice(0, 2)];
+  assert.equal(releasesBatch(mixed, []), false);
+  assert.equal(releasesBatch([{ platform: "realpage-oll", ledger_apply: false, reads_in_row: 1 }], []), true);
 });

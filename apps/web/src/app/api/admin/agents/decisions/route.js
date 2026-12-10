@@ -15,7 +15,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { requireDbRole } from "@/lib/userRole";
 import { recentDecisions, undoChange, applyNow, syncHealth } from "@/lib/sourceImport/decisions";
-import { ledgerDecidesAll, ledgerListingIds } from "@/lib/sourceImport/shadowStore";
+import { ledgerDecidesAll, ledgerListingIds, ledgerPlatforms } from "@/lib/sourceImport/shadowStore";
 import supabase from "@/lib/supabase";
 
 // The role is read from the database, not the session, so a demoted admin is out at once.
@@ -35,9 +35,10 @@ export async function GET(req) {
     const [rows, health] = await Promise.all([recentDecisions({ listingId: url.searchParams.get("listingId") || null, days }), syncHealth({ days: Math.max(7, days) })]);
     return NextResponse.json({
       days,
-      // "some": the scores decide for the listings in SYNC_LEDGER_LISTINGS, the rules for the rest.
-      decidedBy: ledgerDecidesAll() ? "scores" : ledgerListingIds().length ? "some" : "rules",
+      // "some": the scores decide for the listings in SYNC_LEDGER_LISTINGS and the reader types in SYNC_LEDGER_PLATFORMS, the rules for the rest.
+      decidedBy: ledgerDecidesAll() ? "scores" : ledgerListingIds().length || ledgerPlatforms().length ? "some" : "rules",
       ledgerListings: ledgerDecidesAll() ? null : ledgerListingIds().length,
+      ledgerPlatforms: ledgerDecidesAll() ? null : ledgerPlatforms(),
       counts: { applied: rows.filter((r) => r.status === "applied").length, notApplied: rows.filter((r) => r.status === "not_applied").length, borderline: rows.filter((r) => r.borderline).length, undone: rows.filter((r) => r.status === "undone").length },
       health,
       // What the rare Claude checker said code should have caught: work for us, newest first.
