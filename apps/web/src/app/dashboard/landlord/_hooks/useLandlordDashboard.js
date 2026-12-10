@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useSession } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { queueSessionUpdate } from "@/lib/auth/sessionUpdates";
 
 export function useLandlordDashboard({ initialViewAsId } = {}) {
   const [activeView, setActiveView] = useState("profile");
@@ -176,7 +177,7 @@ export function useLandlordDashboard({ initialViewAsId } = {}) {
       setIsEditing(false);
       const newRole = (updated?.role ?? form.role ?? "").toLowerCase();
       if (newRole && newRole !== initialRole) {
-        await updateSession({ role: newRole });
+        await queueSessionUpdate(() => updateSession({ role: newRole }));
         if (newRole === "student") {
           router.replace("/dashboard/student");
           return;

@@ -1,7 +1,7 @@
 {
   "_description": "All files in src/lib and src/utils: path + first line of their file header comment.",
-  "_generated": "2026-12-09T22:51:49.341Z",
-  "count": 396,
+  "_generated": "2026-12-10T00:30:13.869Z",
+  "count": 397,
   "utils": [
     {
       "file": "src/lib/admin/adminDb.js",
@@ -882,6 +882,10 @@
     {
       "file": "src/lib/listingDraft/floorPlanUnits.js",
       "description": "Per-apartment availability and pricing, read from a building's own floor-plan"
+    },
+    {
+      "file": "src/lib/listingDraft/notFound.js",
+      "description": "Whether a rendered page is a \"not found\" page (lib/listingDraft/fetchSite.js"
     },
     {
       "file": "src/lib/listingDraft/sightmap.js",

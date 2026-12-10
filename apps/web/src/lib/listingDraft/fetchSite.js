@@ -17,6 +17,7 @@ import net from "node:net";
 import { Agent, fetch } from "undici";
 import { firecrawlConfigured, firecrawlRequest } from "@/lib/firecrawl";
 import { isNeverSourceHost } from "@/lib/sourceSync/classify";
+import { isNotFoundPage } from "./notFound.js";
 
 export const FETCH_UA = "ProximityListingBot/1.0 (+https://useproximity.org)";
 const MAX_BYTES = 2 * 1024 * 1024; // 2MB per page
@@ -707,15 +708,16 @@ const NO_RENDER_CODES = new Set(["bad_url", "unsupported_scheme", "private_addre
  * FrontDoor's 4220 Vista on offer for days after it was let (2026-12-09).
  * But a single-page app on static hosting answers 404 for every deep link
  * and renders fine, and some sites answer bots with 404. So one render is
- * tried: real content is the page; a not-found page, or next to nothing,
- * is the 404 it said it was.
+ * tried, and only a page that says it is a not-found page counts as one:
+ * by its title, or a not-found sentence opening its text. A bare "404" in
+ * the text is not enough ("404 N Euclid" is an address), nor is a short
+ * page. A render that fails says nothing: the page is unreachable today,
+ * not gone (Firecrawl out of credits, 2026-11-11; release 514 review).
  */
 const GONE_CODES = new Set(["http_404", "http_410"]);
-const NOT_FOUND_TEXT_RE = /\b(page (?:was )?not found|404|not be found|no longer (?:available|exists)|doesn'?t exist|does not exist|couldn'?t find|could not find|listing (?:is )?(?:no longer|not) available)\b/i;
 export function looksNotFound(html, pageTitle = null) {
-  const text = htmlToText(html ?? "");
   const title = pageTitle ?? String(html ?? "").match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "";
-  return text.length < 800 || NOT_FOUND_TEXT_RE.test(title) || NOT_FOUND_TEXT_RE.test(text.slice(0, 600));
+  return isNotFoundPage({ title, text: htmlToText(html ?? "") });
 }
 
 // 10-minute page cache so the pick-a-property second request (and background
@@ -803,7 +805,9 @@ async function fetchPageSmartUncached(rawUrl) {
   // A 404 or 410: one render, kept only if it is a real page (looksNotFound).
   if (!page && fetchErr && GONE_CODES.has(fetchErr.code)) {
     const rendered = await RENDER_FALLBACKS[0]?.(rawUrl);
-    if (!rendered || looksNotFound(rendered.html, rendered.title)) throw fetchErr;
+    // No render: unreachable today, never taken as gone.
+    if (!rendered) throw new DraftFetchError("unreachable");
+    if (looksNotFound(rendered.html, rendered.title)) throw fetchErr;
     page = withLinkHtml(rendered, anchorCount(rendered.html) ? rendered : null);
     cachePut(rawUrl, page);
     return page;

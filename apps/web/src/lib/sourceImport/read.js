@@ -203,7 +203,7 @@ class Crawl {
   fileOffSite(url) {
     if (!isDocumentUrl(url)) return false;
     const link = this.links.find((l) => l.url === url && l.kind === "file" && l.from);
-    return !!link && offSiteFileAllowed({ url, from: link.from, text: link.text, given: this.allowUrl?.given ?? [], name: this.name });
+    return !!link && offSiteFileAllowed({ url, from: link.from, text: link.text, given: this.allowUrl?.given ?? [], shared: this.allowUrl?.shared ?? [], name: this.name });
   }
   refuse(url) {
     if (this.refused.length < 50 && !this.refused.includes(url)) this.refused.push(url);
