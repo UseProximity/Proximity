@@ -28,3 +28,23 @@ test("never a file linked from a page off the given sites, or kept on an unknown
   assert.equal(offSiteFileAllowed({ url: "https://randomhost.net/UNIVERSITY_SQUARE.pdf", from: given[0], given, name: "University Square" }), false);
   assert.equal(offSiteFileAllowed({ url: pdf, from: null, given, name: "University Square" }), false);
 });
+
+test("a published Google Doc given as a source allows that doc alone (Roberts Realty, 2026-12-09)", () => {
+  const doc = "https://docs.google.com/document/d/e/2PACX-1vT5Bk2AYouCrfKwqYVDrxN1DihOjUWNOF-y5ALhjKgDkiVAEPhmj9UfzHTQCq8MzOrgrnlECI-UqDIk/pub";
+  assert.equal(onGivenSite(doc, [doc]), true);
+  assert.equal(onGivenSite("https://docs.google.com/document/d/e/2PACX-somebodyelsesdoc0000000000/pub", [doc]), false);
+  assert.equal(onGivenSite("https://www.google.com/url?q=https://www.zillow.com/", [doc]), false);
+});
+
+test("a company's list page given as index_url does not vouch for every building's files (release 514 review)", () => {
+  const index = "https://www.acmeproperties.com/properties/";
+  const own = "https://www.acmeproperties.com/properties/maple-court/";
+  const given = [own, index];
+  const other = "https://cdn.shopify.com/s/files/1/plans/oak-tower-2br.pdf";
+  // Linked from the shared list page and naming another building: out.
+  assert.equal(offSiteFileAllowed({ url: other, from: index, text: "Oak Tower 2BR", given, shared: [index], name: "Maple Court" }), false);
+  // The same list page linking this building's own plan by name: in.
+  assert.equal(offSiteFileAllowed({ url: "https://cdn.shopify.com/s/files/1/plans/maple-court-2br.pdf", from: index, text: "Maple Court 2BR", given, shared: [index], name: "Maple Court" }), true);
+  // The building's own page still vouches for its files.
+  assert.equal(offSiteFileAllowed({ url: other, from: own, text: "Floor plan", given, shared: [index], name: "Maple Court" }), true);
+});

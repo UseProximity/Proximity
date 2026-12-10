@@ -193,3 +193,11 @@ test("per person or whole unit has no threshold to tune", () => {
   assert.equal(basis.tunable, false);
   assert.equal(basis.suggestion.threshold, null);
 });
+
+test("a landlord re-edit counts on a change to two fields (release 514 review)", () => {
+  const two = { ...rentRow("r1", day(0)), field: "rent,availableFrom" };
+  const applied = [{ listing_id: "L", status: "applied", applied: true, created_at: day(0), detail: { changeKey: "K1" } }];
+  const e = labelChanges({ scores: [two], events: applied, edits: [{ scope_id: "l1", field: "rent", at: day(2) }], now: NOW })[0];
+  assert.equal(e.label, "wrong");
+  assert.equal(e.weight, 0.5);
+});

@@ -198,7 +198,9 @@ function labelOne({ f, ordered, event, fix, editsBy, now }) {
   const scope = scopeOf(r);
   if (applied && scope && r.field) {
     const appliedAt = event?.created_at ?? f.at;
-    const later = (editsBy.get(`${scope}|${r.field}`) ?? []).some((t) => t > appliedAt && new Date(t) - new Date(appliedAt) < 14 * DAY);
+    // Each field the change set: a change to "rent,availableFrom" is undone by an edit to either (release 514 review).
+    const fields = String(r.field).split(",").map((x) => x.trim()).filter(Boolean);
+    const later = fields.some((fld) => (editsBy.get(`${scope}|${fld}`) ?? []).some((t) => t > appliedAt && new Date(t) - new Date(appliedAt) < 14 * DAY));
     if (later) return { label: "wrong", weight: WEAK, why: "the landlord edited it again" };
   }
 

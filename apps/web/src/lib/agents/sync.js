@@ -213,6 +213,12 @@ export async function runSyncJob(job, { onStep = () => {} } = {}) {
     knowledge: !target.force,
   });
   if (item.status === "failed") throw new Error(item.error);
+  /*
+   * Nothing was read (a page that answered 404, or no apartments found). A
+   * person who pressed Sync now sees why; the nightly batch records the
+   * status as the run's result, not as a failed sync (release 514 review).
+   */
+  if (target.force && (item.status === "not_found" || item.status === "empty_read")) throw new Error(item.error ?? item.note ?? "Nothing could be read from the website");
   return item;
 }
 

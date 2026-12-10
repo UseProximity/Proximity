@@ -17,6 +17,7 @@ import net from "node:net";
 import { Agent, fetch } from "undici";
 import { firecrawlConfigured, firecrawlRequest } from "@/lib/firecrawl";
 import { isNeverSourceHost } from "@/lib/sourceSync/classify";
+import { isNotFoundPage } from "./notFound.js";
 
 export const FETCH_UA = "ProximityListingBot/1.0 (+https://useproximity.org)";
 const MAX_BYTES = 2 * 1024 * 1024; // 2MB per page
@@ -577,6 +578,8 @@ async function renderPageUncached(rawUrl, { waitMs = 0, raw = false, actions = n
     return {
       html: html.slice(0, MAX_BYTES * 3),
       finalUrl: data?.data?.metadata?.url || rawUrl,
+      // The status the site answered the render with (404 for a deleted Zillow page).
+      status: Number(data?.data?.metadata?.statusCode) || null,
       returns: (data?.data?.actions?.javascriptReturns ?? []).map((r) => r?.value),
       screenshots: data?.data?.actions?.screenshots ?? [],
     };
@@ -613,6 +616,9 @@ async function renderPageViaFirecrawl(rawUrl, waitMs = 0) {
     return {
       html: html.slice(0, MAX_BYTES * 2),
       finalUrl: data?.data?.metadata?.url || rawUrl,
+      // Kept for a 404 check: the cleaned html drops the page's <title>.
+      status: Number(data?.data?.metadata?.statusCode) || null,
+      title: typeof data?.data?.metadata?.title === "string" ? data.data.metadata.title : null,
     };
   } catch {
     return null;
@@ -696,6 +702,24 @@ export async function tryRenderPage(rawUrl) {
 // Codes where a render service can't help (or must not be asked to try).
 const NO_RENDER_CODES = new Set(["bad_url", "unsupported_scheme", "private_address", "dns_failed", "document"]);
 
+/*
+ * A page that answers 404 or 410. Rendered, a gone page comes back as its
+ * "Page not found" page, which a read took for an ordinary page and kept
+ * FrontDoor's 4220 Vista on offer for days after it was let (2026-12-09).
+ * But a single-page app on static hosting answers 404 for every deep link
+ * and renders fine, and some sites answer bots with 404. So one render is
+ * tried, and only a page that says it is a not-found page counts as one:
+ * by its title, or a not-found sentence opening its text. A bare "404" in
+ * the text is not enough ("404 N Euclid" is an address), nor is a short
+ * page. A render that fails says nothing: the page is unreachable today,
+ * not gone (Firecrawl out of credits, 2026-11-11; release 514 review).
+ */
+const GONE_CODES = new Set(["http_404", "http_410"]);
+export function looksNotFound(html, pageTitle = null) {
+  const title = pageTitle ?? String(html ?? "").match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "";
+  return isNotFoundPage({ title, text: htmlToText(html ?? "") });
+}
+
 // 10-minute page cache so the pick-a-property second request (and background
 // queue prefetches) don't re-download pages this instance just fetched.
 // Per-instance and best-effort, like the rate limiter.
@@ -778,6 +802,16 @@ async function fetchPageSmartUncached(rawUrl) {
 
   let bestLen = page ? htmlToText(page.html).length : 0;
   let structured = anchorCount(page?.html) ? page : null;
+  // A 404 or 410: one render, kept only if it is a real page (looksNotFound).
+  if (!page && fetchErr && GONE_CODES.has(fetchErr.code)) {
+    const rendered = await RENDER_FALLBACKS[0]?.(rawUrl);
+    // No render: unreachable today, never taken as gone.
+    if (!rendered) throw new DraftFetchError("unreachable");
+    if (looksNotFound(rendered.html, rendered.title)) throw fetchErr;
+    page = withLinkHtml(rendered, anchorCount(rendered.html) ? rendered : null);
+    cachePut(rawUrl, page);
+    return page;
+  }
   if (bestLen < 800) {
     for (const render of RENDER_FALLBACKS) {
       const rendered = await render(rawUrl);

@@ -1,7 +1,7 @@
 {
   "_description": "All React components in the Proximity app. Update COMPONENT_DESCRIPTIONS in generate-knowledge.mjs when adding new components.",
-  "_generated": "2026-12-09T22:31:48.314Z",
-  "count": 243,
+  "_generated": "2026-12-09T22:30:37.918Z",
+  "count": 244,
   "components": [
     {
       "name": "ErrorReporter",
@@ -404,8 +404,18 @@
       "description": "No description. Run generate after adding a description above."
     },
     {
+      "name": "GoogleSignupTracker",
+      "file": "src/components/auth/GoogleSignupTracker.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
       "name": "ProfileCompletionModal",
       "file": "src/components/auth/ProfileCompletionModal.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
+      "name": "googleSignupTracking",
+      "file": "src/components/auth/googleSignupTracking.js",
       "description": "No description. Run generate after adding a description above."
     },
     {
