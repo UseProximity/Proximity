@@ -745,6 +745,8 @@ const REMOVED_LABELS = {
  * applicationLink: { message, actionLabel, url } when a landlord's application
  *   link was removed; the message is the same tailored copy the app shows.
  * unrestricted: a tour conversation, where contact details are allowed.
+ * unscreened: a partner's conversation (lib/chat/unscreened.js), where contact
+ *   details and application links are allowed, with no tour to explain it.
  */
 export function buildReplyNoteEmail({
   audience = "student",
@@ -754,6 +756,7 @@ export function buildReplyNoteEmail({
   attachmentsRemoved = false,
   applicationLink = null,
   unrestricted = false,
+  unscreened = false,
   conversationUrl,
 }) {
   const landlord = audience === "landlord";
@@ -768,15 +771,15 @@ export function buildReplyNoteEmail({
   if (attachmentsRemoved) items.push("An attached file that shares contact details or asks for payment");
 
   const always = [
-    ...(landlord ? ["application links"] : []),
-    ...(unrestricted ? [] : ["phone numbers, email addresses, outside links and social media handles", "requests to continue outside Proximity"]),
+    ...(landlord && !unscreened ? ["application links"] : []),
+    ...(unrestricted || unscreened ? [] : ["phone numbers, email addresses, outside links and social media handles", "requests to continue outside Proximity"]),
     "requests for payment through gift cards, wire, cryptocurrency or apps Proximity cannot protect",
     "requests for login details",
     "abusive language and threats",
     "attachments that do any of these",
   ];
   const standing = `Proximity always removes ${always.slice(0, -1).join("; ")}; and ${always[always.length - 1]}.`;
-  const tourNote = unrestricted ? " Contact details are fine in this conversation, since your tour is booked." : "";
+  const tourNote = unrestricted && !unscreened ? " Contact details are fine in this conversation, since your tour is booked." : "";
   const why = stayOnProximityNote(audience, "email");
   const how = `Reply to Proximity's emails the way you would reply to ${who} directly, and your words land in the conversation.`;
 

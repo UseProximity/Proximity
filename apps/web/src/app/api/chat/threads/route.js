@@ -21,6 +21,7 @@ import {
   assertListingContactNotBlocked,
 } from "@/lib/chat/safety";
 import { annotateNoReply } from "@/lib/chat/followups";
+import { isUnscreenedNewChat } from "@/lib/chat/unscreened";
 import { allSandboxUserIds } from "@/lib/reviewSandbox";
 import { listProxyInbox, claimThreadsByEmail } from "@/lib/agents/threads";
 import { landlordProxyOverview } from "@/lib/agents/landlordChat";
@@ -215,6 +216,7 @@ export async function POST(req) {
       listingId: listingId.trim(),
       confirmed: payload?.confirmed === true,
       audience: authUser.role === "landlord" ? "landlord" : "student",
+      unscreened: await isUnscreenedNewChat({ listingId: listingId.trim(), leaseId: leaseIdArg }),
     });
     if (screen.blocked) {
       return NextResponse.json({ error: screen.message }, { status: 422 });

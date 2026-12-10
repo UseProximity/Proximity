@@ -209,6 +209,17 @@ export async function scanChatAttachments({ attachments }) {
   };
 }
 
+/**
+ * The same scan for an unscreened conversation (lib/chat/unscreened.js):
+ * contact details, QR codes and screenshots go through, and only a file asking
+ * for payment is still refused. Nothing else is left to record.
+ */
+export function unscreenedScan(scan) {
+  const reasons = scan.reasons.filter((r) => r === "attachment_payment_solicitation");
+  const blocked = reasons.length > 0;
+  return { blocked, message: blocked ? blockMessageFor(reasons) : null, reasons };
+}
+
 function blockMessageFor(reasons) {
   if (reasons.includes("attachment_payment_solicitation")) {
     return "This file cannot be sent because it asks for payment. Never send a deposit before signing a lease and seeing the unit.";

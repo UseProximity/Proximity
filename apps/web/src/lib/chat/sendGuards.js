@@ -84,13 +84,16 @@ export async function screenOutgoingChat({
   // exchanged contact details, so sharing them here is not leaving the
   // platform (Wyatt, 2026-10-26). Abuse and fraud are still blocked.
   unrestricted = false,
+  // An unscreened conversation (lib/chat/unscreened.js): as a tour thread, and
+  // nothing is flagged either.
+  unscreened = false,
 }) {
   const verdict = screenChatText(body);
 
   if (verdict.action === "block") {
     const contactOnly = verdict.reasons.every((r) => CONTACT_REASONS.has(r));
     if (contactOnly) {
-      if (unrestricted) return { blocked: false, flagged: false, reasons: [] };
+      if (unrestricted || unscreened) return { blocked: false, flagged: false, reasons: [] };
       if (!confirmed) {
         return {
           blocked: false,
@@ -116,7 +119,7 @@ export async function screenOutgoingChat({
     return { blocked: true, message: verdict.message };
   }
 
-  if (verdict.action === "flag") {
+  if (verdict.action === "flag" && !unscreened) {
     return { blocked: false, flagged: true, reasons: verdict.reasons };
   }
 
