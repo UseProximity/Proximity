@@ -47,6 +47,9 @@
  *                    scrubbed from the row either way.
  *   - profile photo  every object under profiles/{userId}/ removed from R2.
  *   - action_log     PII payloads redacted, audit skeleton retained (see below).
+ *                    The scrub of the users row is itself audited, so it runs
+ *                    in two steps with a second redaction between them (see
+ *                    purgeUser), or the log would get the details back.
  *   - agents         saved tour availability deleted and the contact copies on
  *                    tour requests cleared; Proxy conversations, tours and
  *                    questions are kept for three years like other messages
@@ -81,6 +84,9 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const GRACE_PERIOD_MS = ACCOUNT_GRACE_PERIOD_MS;
 const RETENTION_MS = 3 * 365 * DAY_MS;
 const TOMBSTONE_EMAIL = "deleted+%@deleted.invalid";
+// What the row carries between its scrub and its tombstone (see purgeUser). It
+// does not match TOMBSTONE_EMAIL, so a run that stops there is picked up again.
+const purgingEmail = (userId) => `purging+${userId}@deleted.invalid`;
 
 // Surface a failed step instead of letting it pass as a no-op. See the header:
 // a swallowed error plus the tombstone filter equals data that is never purged.
@@ -224,8 +230,12 @@ async function eraseRetainedRecords(userId) {
   }
 }
 
-async function purgeUser(user) {
-  const userId = user.id;
+async function purgeUser(account) {
+  const userId = account.id;
+  // A run that stopped between the scrub and the tombstone left placeholders on
+  // the row. They are not this person's details, so nothing is matched by them.
+  const midPurge = account.email === purgingEmail(userId);
+  const user = midPurge ? { ...account, email: null, phone: null } : account;
 
   // Reviews: keep the content, sever the author. reviewer_email is the author's
   // own address captured by the referral flow, so it goes with the name.
@@ -358,11 +368,18 @@ async function purgeUser(user) {
   // Finally the row itself. Placeholders (not NULL) for the columns that are
   // never null in practice; the email is uniqueness-constrained, so it gets a
   // per-user sentinel that frees the real address for future signup.
+  //
+  // In two steps, because the audit trigger copies the row as it was into
+  // action_log on every update. Scrubbing straight to the tombstone would put
+  // the real name, email and phone back in the log after the redaction above,
+  // on an account this job never selects again. So: scrub under a holding
+  // address that still counts as due, redact the entry that scrub just wrote,
+  // and only then set the tombstone, whose own entry holds placeholders alone.
   const { error } = await supabase
     .from("users")
     .update({
       name: "Deleted user",
-      email: `deleted+${userId}@deleted.invalid`,
+      email: purgingEmail(userId),
       description: "",
       gender: "unspecified",
       phone: "N/A",
@@ -399,6 +416,16 @@ async function purgeUser(user) {
     .eq("id", userId);
 
   if (error) throw error;
+
+  await must(
+    "action_log users scrub",
+    supabase.from("action_log").update(REDACTED).eq("table_name", "users").eq("record_id", userId)
+  );
+  await must(
+    "users tombstone",
+    supabase.from("users").update({ email: `deleted+${userId}@deleted.invalid` }).eq("id", userId)
+  );
+
   return { userId, photosDeleted, listingsScrubbed };
 }
 

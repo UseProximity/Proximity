@@ -126,7 +126,7 @@
           "changed_fields:jsonb",
           "changed_at:timestamptz"
         ],
-        "notes": "status=active; pk id; fk changed_by_id->users.id (set null); check changed_by_source in (user,system,migration,trigger) | event_type in (INSERT,UPDATE,DELETE); rls: service role only (no policies), anon/authenticated grants revoked (202610230003); fn_action_log drops password hash, token and cred_* columns before writing",
+        "notes": "status=active; pk id; fk changed_by_id->users.id (set null); check changed_by_source in (user,system,migration,trigger) | event_type in (INSERT,UPDATE,DELETE); rls: service role only (no policies), anon/authenticated grants revoked (202610230003); fn_action_log drops password hash, token and cred_* columns before writing; partial expression indexes on old_data/new_data ->> user_id and reviewer_email for the purge redaction (202612100001)",
         "observed_2026_10_12": {
           "prod_rows": 64269,
           "prod_last_write": null
