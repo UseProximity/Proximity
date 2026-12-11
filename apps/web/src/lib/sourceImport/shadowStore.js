@@ -5,7 +5,7 @@
 
 import { randomUUID } from "node:crypto";
 import supabase from "@/lib/supabase";
-import { shadowRows, streaksFrom, runSeen, onPlatforms, releasesBatch, RUN_MARKER } from "./shadow.js";
+import { shadowRows, streaksFrom, runSeen, onPlatforms, releasesBatch, heldForSecondRead, RUN_MARKER } from "./shadow.js";
 import { jevPass } from "./jevPass.js";
 import { jevThresholdsInForce } from "./jevThresholds.js";
 
@@ -122,19 +122,23 @@ async function saveRunMarker(listingId, monitorId, { runId = randomUUID(), runAt
 }
 
 /*
- * Whether the listing's latest scored run left a withdrawal waiting for its
- * second read. The sync then scores an unchanged page again rather than
- * stopping at "unchanged", or the second read would never come (PR 483 review).
+ * Whether the listing's latest scored run left something waiting for its
+ * second read: a withdrawal, or a batch the churn guard held. The sync then
+ * scores an unchanged page again rather than stopping at "unchanged", or the
+ * second read would never come and a held batch would wait until the website
+ * changed something else (PR 483 review, PR 520 review).
  */
 export async function awaitingSecondRead(listingId) {
   if (!ledgerDecides(listingId) && !ledgerPlatforms().length) return false;
-  const { data, error } = await supabase.from("listing_sync_scores").select("run_id, action, ledger_apply, reads_in_row, score, need, platform")
+  const { data, error } = await supabase.from("listing_sync_scores").select("run_id, action, ledger_apply, reads_in_row, score, need, platform, policy_reason")
     .eq("listing_id", listingId).order("run_at", { ascending: false }).limit(300);
   if (error || !data?.length) return false;
   const latest = data[0].run_id;
   // A listing the ledger decides only by reader type: its last scored run must have been one the ledger decided.
   if (!ledgerDecides(listingId) && !runOnLedgerPlatforms(data.filter((r) => r.run_id === latest && r.platform !== RUN_MARKER).map((r) => r.platform))) return false;
-  return data.some((r) => r.run_id === latest && r.action === "withdraw" && !r.ledger_apply && Number(r.reads_in_row) < 2 && Number(r.score) >= Number(r.need));
+  const run = data.filter((r) => r.run_id === latest && r.platform !== RUN_MARKER);
+  if (run.some((r) => r.action === "withdraw" && !r.ledger_apply && Number(r.reads_in_row) < 2 && Number(r.score) >= Number(r.need))) return true;
+  return heldForSecondRead(run);
 }
 
 export async function saveShadowScores({ listingId, monitorId, changes, snapshot, state, learnings, syncBlanks, holdReason, save = true, jevDeadline = null }) {

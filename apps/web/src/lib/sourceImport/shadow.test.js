@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { shadowRows, onPlatforms, releasesBatch, actionOf, changeKey, saidOtherwiseBefore, sourceOf, streakKey, streaksFrom, RUN_MARKER, PAGE_READ_SOURCES } from "./shadow.js";
+import { shadowRows, onPlatforms, releasesBatch, heldForSecondRead, actionOf, changeKey, saidOtherwiseBefore, sourceOf, streakKey, streaksFrom, RUN_MARKER, PAGE_READ_SOURCES } from "./shadow.js";
 import { TRUST } from "./score.js";
 import { makeSnapshot } from "./snapshot.js";
 
@@ -261,5 +261,21 @@ test("a held batch goes ahead on an approved reader, or once seen twice", () => 
   assert.equal(releasesBatch(rows("realpage-oll", 2), ["sightmap"]), true);
   const mixed = [...rows("realpage-oll", 1).slice(0, 4), ...rows("realpage-oll", 2).slice(0, 2)];
   assert.equal(releasesBatch(mixed, []), false);
-  assert.equal(releasesBatch([{ platform: "realpage-oll", ledger_apply: false, reads_in_row: 1 }], []), true);
+  // Nothing the ledger would apply: the hold stays, so its protections stay on.
+  assert.equal(releasesBatch([{ platform: "realpage-oll", ledger_apply: false, reads_in_row: 1 }], []), false);
+});
+
+test("a held batch on its first read asks for a second read of an unchanged page", () => {
+  const held = "run held: churn_hold";
+  const row = (o) => ({ platform: "realpage-oll", ledger_apply: true, reads_in_row: 1, score: 0.9, need: 0.8, policy_reason: held, ...o });
+  assert.equal(heldForSecondRead([row({})]), true);
+  // Scored enough but waiting on its second read.
+  assert.equal(heldForSecondRead([row({ ledger_apply: false })]), true);
+  // Already read twice, or never close: nothing a second read would change.
+  assert.equal(heldForSecondRead([row({ reads_in_row: 2 })]), false);
+  assert.equal(heldForSecondRead([row({ ledger_apply: false, score: 0.2 })]), false);
+  // Not held, or only a run marker.
+  assert.equal(heldForSecondRead([row({ policy_reason: null })]), false);
+  assert.equal(heldForSecondRead([row({ policy_reason: "run held: low_confidence" })]), false);
+  assert.equal(heldForSecondRead([{ platform: RUN_MARKER, policy_reason: held, reads_in_row: 0, score: 0, need: 0 }]), false);
 });

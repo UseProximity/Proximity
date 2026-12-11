@@ -499,10 +499,25 @@ export function onPlatforms(platforms, allowed) {
  * change came from an approved reader type, or at least half the changes the
  * ledger would apply were planned on the read before too (Wyatt, 2026-12-10).
  */
+/*
+ * Whether a scored run was held by the churn guard with a change the ledger
+ * would apply (or scored enough for) still on its first read. Such a run needs
+ * one more read to be released, even when the page has not changed since.
+ * A held run that was released is re-scored at most once: the next read finds
+ * nothing left to hold.
+ */
+export function heldForSecondRead(rows) {
+  const run = (rows ?? []).filter((r) => r.platform !== RUN_MARKER);
+  if (!run.some((r) => String(r.policy_reason ?? "").startsWith("run held: churn_hold"))) return false;
+  return run.some((r) => Number(r.reads_in_row) < 2 && (r.ledger_apply || Number(r.score) >= Number(r.need)));
+}
+
 export function releasesBatch(rows, allowed) {
   const scored = (rows ?? []).filter((r) => r.platform !== RUN_MARKER);
   if (onPlatforms(scored.map((r) => r.platform), allowed)) return true;
   const applying = scored.filter((r) => r.ledger_apply);
-  if (!applying.length) return true;
+  // Nothing the ledger would apply: releasing gains nothing and would switch the
+  // hold's other protections off (hidden prices, learned names, Undo expiry).
+  if (!applying.length) return false;
   return applying.filter((r) => Number(r.reads_in_row) >= 2).length * 2 >= applying.length;
 }
