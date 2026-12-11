@@ -85,7 +85,7 @@ const isMine = (lease, ownerIds) => !lease.owner_id || ownerIds.includes(lease.o
 // ---------------------------------------------------------------- matching
 
 import { matchUnits, sameName, nameMatchAliases, norm, nameWithin, genericName, namesAUnit, stableJson } from "./match.js";
-import { saveShadowScores, ledgerDecides } from "./shadowStore.js";
+import { saveShadowScores, ledgerDecides, ledgerReleasesBatch } from "./shadowStore.js";
 import { changeKey } from "./shadow.js";
 import { checkStuck } from "./checker.js";
 import { markLandlordSet, relistBlocked, restoreCoreProvenance } from "@/lib/agents/coreWrites";
@@ -1458,7 +1458,8 @@ export async function applySnapshot({ snapshot, listingId, userId = null, mode =
      * Nothing is held for a person; a change that misses is scored again on
      * the next read. A run the scores could not be made for keeps the rules.
      */
-    if (ledgerDecides(listingId) && scored.length) {
+    const runPlatforms = scored.map((r) => r.platform);
+    if (ledgerDecides(listingId, runPlatforms) && scored.length) {
       const byIndex = new Map(scored.map((r) => [r._i, r]));
       changes.forEach((c, i) => {
         const r = byIndex.get(i);
@@ -1470,7 +1471,15 @@ export async function applySnapshot({ snapshot, listingId, userId = null, mode =
         if (c.undoneAt) c.verdict = { apply: false, reason: `undone on ${c.undoneAt.slice(0, 10)}, and the website still says the same` };
         if (c.kind === "unit_new" && c.detail?.recipeAdded && !c.detail?.fromUnitPage) c.verdict = { apply: false, reason: DENY.recipeAdded };
       });
-      if (holdReason === "churn_hold") {
+      /*
+       * The churn guard stops a batch of changes that looks like a misread
+       * (Lofts at Forest Park, 12/7: 67 out-of-date portal rents the ledger
+       * scored 0.90). It is dropped only for reader types the team has
+       * approved (SYNC_LEDGER_PLATFORMS), or when most of the batch is the
+       * same as the last read planned, so a real repricing waits one read
+       * rather than forever (Wyatt, 2026-12-10).
+       */
+      if (holdReason === "churn_hold" && ledgerReleasesBatch(scored)) {
         holdReason = null;
         churn = null;
       }
