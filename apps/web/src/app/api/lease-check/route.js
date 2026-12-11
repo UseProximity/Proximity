@@ -25,15 +25,18 @@ import { recordOutcome } from "@/lib/marketing/record";
 export const maxDuration = 300;
 export const dynamic = "force-dynamic";
 
-const ALLOWED_TYPES = new Set([
-  "application/pdf",
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-  "image/heic",
-]);
-// image/heic is accepted at presign so iPhone photos can be selected, but the client
-// always canvas-converts images to JPEG before upload — Anthropic doesn't take HEIC.
+// The declared type decides the stored key's extension, which is what the analyze step
+// reads back. HEIC is not accepted: Anthropic doesn't take it, and the web client
+// canvas-converts iPhone photos to JPEG before asking for an upload URL. A client that
+// skips that step (the mobile app, a script) gets a clear 400 here instead of a 415
+// after the upload.
+const EXTENSION_FOR_TYPE = {
+  "application/pdf": "pdf",
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+};
+const ALLOWED_TYPES = new Set(Object.keys(EXTENSION_FOR_TYPE));
 const ANALYZABLE_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const MAX_TOTAL_BYTES = 32 * 1024 * 1024; // Anthropic's request cap
 const MAX_FILES = 25;
@@ -88,6 +91,9 @@ export async function POST(req) {
       return Response.json({ error: `Max ${MAX_FILES} files` }, { status: 400 });
     }
     for (const f of files) {
+      if (f?.type === "image/heic" || f?.type === "image/heif") {
+        return Response.json({ error: "Convert HEIC photos to JPEG first" }, { status: 400 });
+      }
       if (!f || typeof f.name !== "string" || !ALLOWED_TYPES.has(f.type)) {
         return Response.json({ error: "PDF or photos only" }, { status: 400 });
       }
@@ -124,8 +130,14 @@ export async function POST(req) {
     const bucket = getBucket();
     const presigned = await Promise.all(
       files.map(async ({ name, type, size }) => {
-        const safeName = (name || "upload").replace(/[^a-zA-Z0-9._-]/g, "-").slice(0, 100);
-        const key = `lease-checks/tmp/${row.id}/${crypto.randomUUID()}-${safeName}`;
+        // The extension comes from the declared type, not the file name: phone pickers
+        // hand over names like IMG_0001.HEIC for an already-converted JPEG, or no
+        // extension at all, and the analyze step reads the media type off the key.
+        const baseName = (name || "upload")
+          .replace(/\.[^.]*$/, "")
+          .replace(/[^a-zA-Z0-9._-]/g, "-")
+          .slice(0, 100) || "upload";
+        const key = `lease-checks/tmp/${row.id}/${crypto.randomUUID()}-${baseName}.${EXTENSION_FOR_TYPE[type]}`;
         // ContentLength is signed into the URL, so R2 rejects (403) any upload that is
         // not exactly the size declared and checked above. Without it the 32MB cap
         // only applied to what the browser claimed, not to what it sent.
