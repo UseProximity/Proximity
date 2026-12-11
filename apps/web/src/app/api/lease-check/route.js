@@ -13,7 +13,7 @@ import { PutObjectCommand, GetObjectCommand, DeleteObjectCommand } from "@aws-sd
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { r2 } from "@/lib/r2";
 import supabase from "@/lib/supabase";
-import { auth } from "@/auth";
+import { getRequestUser } from "@/lib/getRequestUser";
 import { isProdData } from "@/lib/appEnv";
 import { analyzeLease, Anthropic, LEASE_MODEL } from "@/lib/leaseCheck/analyzeLease";
 import { buildPropertyContext } from "@/lib/leaseCheck/propertyContext";
@@ -25,15 +25,18 @@ import { recordOutcome } from "@/lib/marketing/record";
 export const maxDuration = 300;
 export const dynamic = "force-dynamic";
 
-const ALLOWED_TYPES = new Set([
-  "application/pdf",
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-  "image/heic",
-]);
-// image/heic is accepted at presign so iPhone photos can be selected, but the client
-// always canvas-converts images to JPEG before upload — Anthropic doesn't take HEIC.
+// The declared type decides the stored key's extension, which is what the analyze step
+// reads back. HEIC is not accepted: Anthropic doesn't take it, and the web client
+// canvas-converts iPhone photos to JPEG before asking for an upload URL. A client that
+// skips that step (the mobile app, a script) gets a clear 400 here instead of a 415
+// after the upload.
+const EXTENSION_FOR_TYPE = {
+  "application/pdf": "pdf",
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+};
+const ALLOWED_TYPES = new Set(Object.keys(EXTENSION_FOR_TYPE));
 const ANALYZABLE_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const MAX_TOTAL_BYTES = 32 * 1024 * 1024; // Anthropic's request cap
 const MAX_FILES = 25;
@@ -68,12 +71,12 @@ function countPdfPages(buffer) {
 // POST /api/lease-check — body { files: [{ name, type, size }] }
 export async function POST(req) {
   try {
-    const session = await auth();
-    if (!session?.user?.id) {
+    const user = await getRequestUser(req);
+    if (!user?.id) {
       return Response.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    if (leaseCheckRateLimited(session.user.id)) {
+    if (leaseCheckRateLimited(user.id)) {
       return Response.json(
         { error: "That's a lot of leases. Try again in an hour." },
         { status: 429 }
@@ -88,6 +91,9 @@ export async function POST(req) {
       return Response.json({ error: `Max ${MAX_FILES} files` }, { status: 400 });
     }
     for (const f of files) {
+      if (f?.type === "image/heic" || f?.type === "image/heif") {
+        return Response.json({ error: "Convert HEIC photos to JPEG first" }, { status: 400 });
+      }
       if (!f || typeof f.name !== "string" || !ALLOWED_TYPES.has(f.type)) {
         return Response.json({ error: "PDF or photos only" }, { status: 400 });
       }
@@ -107,7 +113,7 @@ export async function POST(req) {
     const { data: row, error: insertError } = await supabase
       .from("lease_checks")
       .insert({
-        user_id: session.user.id,
+        user_id: user.id,
         file_name:
           files.length === 1
             ? files[0].name.slice(0, 200)
@@ -124,8 +130,14 @@ export async function POST(req) {
     const bucket = getBucket();
     const presigned = await Promise.all(
       files.map(async ({ name, type, size }) => {
-        const safeName = (name || "upload").replace(/[^a-zA-Z0-9._-]/g, "-").slice(0, 100);
-        const key = `lease-checks/tmp/${row.id}/${crypto.randomUUID()}-${safeName}`;
+        // The extension comes from the declared type, not the file name: phone pickers
+        // hand over names like IMG_0001.HEIC for an already-converted JPEG, or no
+        // extension at all, and the analyze step reads the media type off the key.
+        const baseName = (name || "upload")
+          .replace(/\.[^.]*$/, "")
+          .replace(/[^a-zA-Z0-9._-]/g, "-")
+          .slice(0, 100) || "upload";
+        const key = `lease-checks/tmp/${row.id}/${crypto.randomUUID()}-${baseName}.${EXTENSION_FOR_TYPE[type]}`;
         // ContentLength is signed into the URL, so R2 rejects (403) any upload that is
         // not exactly the size declared and checked above. Without it the 32MB cap
         // only applied to what the browser claimed, not to what it sent.
@@ -141,7 +153,7 @@ export async function POST(req) {
     );
 
     // Started is recorded for drop-off only; completed is the headline outcome.
-    await recordOutcome(req, { outcome: "lease_check_started", userId: session.user.id, userRole: session.user.role ?? null, subjectId: row.id });
+    await recordOutcome(req, { outcome: "lease_check_started", userId: user.id, userRole: user.role ?? null, subjectId: row.id });
     return Response.json({ leaseCheckId: row.id, presigned });
   } catch (error) {
     console.error("[lease-check] presign error:", error);
@@ -157,8 +169,8 @@ export async function PUT(req) {
   let claimedCheckId = null;
   let analysisSaved = false;
   try {
-    const session = await auth();
-    if (!session?.user?.id) {
+    const user = await getRequestUser(req);
+    if (!user?.id) {
       return Response.json({ error: "Unauthorized" }, { status: 401 });
     }
 
@@ -175,7 +187,7 @@ export async function PUT(req) {
       .from("lease_checks")
       .select("id, summary")
       .eq("id", leaseCheckId)
-      .eq("user_id", session.user.id)
+      .eq("user_id", user.id)
       .is("deleted_at", null)
       .maybeSingle();
     if (!check) {
@@ -205,7 +217,7 @@ export async function PUT(req) {
       .from("lease_checks")
       .update({ analysis_started_at: new Date().toISOString() })
       .eq("id", leaseCheckId)
-      .eq("user_id", session.user.id)
+      .eq("user_id", user.id)
       .is("summary", null)
       .or(`analysis_started_at.is.null,analysis_started_at.lt.${staleBefore}`)
       .select("id")
@@ -287,13 +299,13 @@ export async function PUT(req) {
         match_confidence: context.matchConfidence,
       })
       .eq("id", leaseCheckId)
-      .eq("user_id", session.user.id);
+      .eq("user_id", user.id);
     if (updateError) {
       console.error("[lease-check] persist failed:", updateError);
     }
 
     analysisSaved = !updateError;
-    await recordOutcome(req, { outcome: "lease_check_completed", userId: session.user.id, userRole: session.user.role ?? null, subjectId: leaseCheckId });
+    await recordOutcome(req, { outcome: "lease_check_completed", userId: user.id, userRole: user.role ?? null, subjectId: leaseCheckId });
     return Response.json({
       leaseCheckId,
       summary: analysis.summary,
@@ -339,17 +351,17 @@ export async function PUT(req) {
 }
 
 // GET /api/lease-check — the user's past completed checks
-export async function GET() {
+export async function GET(req) {
   try {
-    const session = await auth();
-    if (!session?.user?.id) {
+    const user = await getRequestUser(req);
+    if (!user?.id) {
       return Response.json({ error: "Unauthorized" }, { status: 401 });
     }
 
     const { data, error } = await supabase
       .from("lease_checks")
       .select("id, file_name, summary, flags, unreadable_pages, created_at")
-      .eq("user_id", session.user.id)
+      .eq("user_id", user.id)
       .is("deleted_at", null)
       .not("summary", "is", null)
       .order("created_at", { ascending: false })
