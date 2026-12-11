@@ -1,3 +1,10 @@
+-- APPLY ORDER: do not apply to prod until the two-step scrub in
+-- api/cron/purge-accounts (same PR) is on main. With these indexes and the old
+-- route, the purge completes and its own scrub of the users row leaves the real
+-- name, email and phone in action_log, on an account the job never selects
+-- again. Without them the old route only times out, which is safe.
+-- Dev: applied 2026-12-10. Prod: after the code is on main.
+--
 -- Indexes for the account purge's audit-log redaction (api/cron/purge-accounts).
 --
 -- redactActionLog matches action_log rows by a key inside the old_data and
