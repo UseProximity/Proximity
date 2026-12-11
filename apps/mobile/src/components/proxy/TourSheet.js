@@ -7,8 +7,15 @@
 //
 // When this phone cannot work out St. Louis time (lib/proxy.js chicagoTimeWorks),
 // the grid is not shown at all: its times would be wrong without anyone knowing.
+//
+// The KeyboardAvoidingView fills the screen and the middle of the sheet scrolls.
+// A KeyboardAvoidingView only as tall as its content recomputes its padding each
+// time its height changes, so once the sheet and the keyboard did not fit together
+// it grew without end and the screen froze. The note and the error sit outside
+// the ScrollView, right above the footer, so the keyboard can never hide the note:
+// scrolling to it would race the keyboard's animation.
 import { useEffect, useState } from "react";
-import { Image, KeyboardAvoidingView, Modal, Platform, Pressable, Text, TextInput, View } from "react-native";
+import { Image, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Pencil, X } from "lucide-react-native";
 import apiClient from "../../lib/apiClient";
@@ -48,6 +55,8 @@ export function TourSheet({ visible, listing, tour, user, onSubmit, onClose }) {
   const [note, setNote] = useState("");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState(null);
+  // A drag on the grid paints cells; the sheet must not scroll under it.
+  const [dragging, setDragging] = useState(false);
   const open = tour && ["requested", "proposed", "messaging"].includes(tour.status);
   const confirmed = tour?.status === "confirmed";
   const timesWork = chicagoTimeWorks();
@@ -103,9 +112,14 @@ export function TourSheet({ visible, listing, tour, user, onSubmit, onClose }) {
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <Pressable className="flex-1 bg-black/40" onPress={onClose} accessibilityLabel="Close" />
-      <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined}>
-        <View className="rounded-t-2xl bg-white">
+      <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === "ios" ? "padding" : undefined}>
+        <Pressable
+          className="flex-1 bg-black/40"
+          style={{ minHeight: insets.top + 16 }}
+          onPress={onClose}
+          accessibilityLabel="Close"
+        />
+        <View className="shrink rounded-t-2xl bg-white">
           <Pressable
             onPress={onClose}
             hitSlop={8}
@@ -116,7 +130,13 @@ export function TourSheet({ visible, listing, tour, user, onSubmit, onClose }) {
             <X size={20} color={colors.textMuted} strokeWidth={2} />
           </Pressable>
 
-          <View className="px-5 pb-3 pt-4">
+          <ScrollView
+            className="grow-0"
+            contentContainerClassName="px-5 pt-4"
+            scrollEnabled={!dragging}
+            keyboardShouldPersistTaps="handled"
+            keyboardDismissMode="on-drag"
+          >
             <Text className="text-[11px] font-semibold uppercase tracking-[1.5px] text-gray-500">
               {open ? "Change your tour times" : confirmed ? "Request another time" : "Request a tour"}
             </Text>
@@ -153,7 +173,13 @@ export function TourSheet({ visible, listing, tour, user, onSubmit, onClose }) {
                   <View className="h-[290px] rounded-lg bg-gray-100" />
                 ) : (
                   <>
-                    <AvailabilityGrid selected={selected} onChange={setSelected} days={GRID_DAYS} booked={booked} />
+                    <AvailabilityGrid
+                      selected={selected}
+                      onChange={setSelected}
+                      days={GRID_DAYS}
+                      booked={booked}
+                      onDragging={setDragging}
+                    />
                     <Text className="mt-1 text-[11px] text-gray-500">
                       Drag across the hours you can make it.{booked.size > 0 ? " Grey hours are tours you already have booked." : ""}
                     </Text>
@@ -163,7 +189,9 @@ export function TourSheet({ visible, listing, tour, user, onSubmit, onClose }) {
             ) : (
               <ErrorMessage className="mt-3">{E.TIME_ZONE}</ErrorMessage>
             )}
+          </ScrollView>
 
+          <View className="px-5 pb-3">
             {timesWork ? (
               <View className="mt-3">
                 {noteOpen ? (
@@ -175,7 +203,7 @@ export function TourSheet({ visible, listing, tour, user, onSubmit, onClose }) {
                       onChangeText={(value) => setNote(value.slice(0, 2000))}
                       multiline
                       placeholder="Anything to know before the tour, or a question about the place"
-                      className="mt-1.5 min-h-[56px] rounded-lg border border-gray-300 px-3 py-2 text-sm"
+                      className="mt-1.5 max-h-[96px] min-h-[56px] rounded-lg border border-gray-300 px-3 py-2 text-sm"
                     />
                   </View>
                 ) : (

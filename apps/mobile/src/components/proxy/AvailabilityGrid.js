@@ -7,7 +7,8 @@
 // `selected` is a Set of ISO strings; onChange gets the next Set. The drag is a
 // PanResponder over the whole grid and the cell under the finger is worked out
 // from the grid's fixed geometry, so it never depends on which view the touch
-// started in.
+// started in. `onDragging(true/false)` lets a ScrollView around the grid stop
+// scrolling while a drag is painting (as FilterSheet does for its sliders).
 import { useMemo, useRef } from "react";
 import { PanResponder, Text, View } from "react-native";
 import { HOURS, HOUR_MAX, hourLabel, upcomingDays, chicagoToUtc } from "../../lib/tourTime";
@@ -15,7 +16,7 @@ import { HOURS, HOUR_MAX, hourLabel, upcomingDays, chicagoToUtc } from "../../li
 // Kept in step with the h-[22px] cells below: the drag works out rows from it.
 const CELL_HEIGHT = 22;
 
-export function AvailabilityGrid({ selected, onChange, days = 7, booked = null }) {
+export function AvailabilityGrid({ selected, onChange, days = 7, booked = null, onDragging = null }) {
   const list = useMemo(() => upcomingDays({ days }), [days]);
   const cells = useMemo(
     () => list.map((day) => HOURS.map((h) => chicagoToUtc(day.y, day.m, day.d, h).toISOString())),
@@ -57,6 +58,7 @@ export function AvailabilityGrid({ selected, onChange, days = 7, booked = null }
         onPanResponderTerminationRequest: () => false,
         onPanResponderGrant: (e) => {
           const { pageX, pageY } = e.nativeEvent;
+          onDragging?.(true);
           // Measured at the start of every drag: the sheet may have moved.
           body.current?.measureInWindow((x, y, width) => {
             box.current = { x, y, width };
@@ -69,12 +71,14 @@ export function AvailabilityGrid({ selected, onChange, days = 7, booked = null }
         onPanResponderMove: (e) => paint(cellAt(e.nativeEvent.pageX, e.nativeEvent.pageY)),
         onPanResponderRelease: () => {
           drag.current = null;
+          onDragging?.(false);
         },
         onPanResponderTerminate: () => {
           drag.current = null;
+          onDragging?.(false);
         },
       }),
-    [cells] // eslint-disable-line react-hooks/exhaustive-deps
+    [cells, onDragging] // eslint-disable-line react-hooks/exhaustive-deps
   );
 
   // VoiceOver: a double tap toggles the one cell.
