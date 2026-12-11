@@ -217,6 +217,54 @@ export const ERROR_MESSAGES = {
     ],
   },
 
+  // Proxy and tour requests. The same wording as the website
+  // (apps/web/src/components/proxy/ProxyPanel.js and TourDialog.js), plus the
+  // mobile-only texts marked below.
+  PROXY: {
+    LOAD: "Proxy could not load just now.",
+    LISTING_GONE: "This listing is no longer available.",
+    ANSWER: "Proxy could not answer just now. Please try again.",
+    REPORT: "Could not send the report.",
+    REPORTED: "Thanks, we'll take a look at that answer.",
+    TOUR_SEND: "Could not send your times.",
+    TOUR_CANCEL: "Could not cancel.",
+    TOUR_CONFIRMED: "Your tour is already confirmed. Cancel it first to pick new times.",
+    TOUR_CANCELED: "Tour request canceled.",
+    NOTE_KEPT: "Your note is in the message box. Send it once Proxy finishes.",
+    // Mobile only: a send that did not finish (the connection dropped).
+    DROPPED: "The connection dropped. Proxy's answer will show up here when it's ready.",
+    NOT_SENT: "Your message didn't send. Check your connection and try again.",
+    UNCONFIRMED: "The connection dropped. If your message doesn't show up here once you're back online, send it again.",
+    // Mobile only: this phone cannot work out St. Louis time (lib/proxy.js chicagoTimeWorks).
+    TIME_ZONE: "Tour times can't be shown correctly on this phone. You can book this tour on useproximity.org.",
+    // Mobile only.
+    TOURS_LOAD: "Couldn't load your tours. Please try again.",
+    APPLY_OPEN: "Couldn't open the application. Please try again.",
+    LEASE: "Couldn't change the lease. Please try again.",
+    // The API's answers that are written for people, shown as web shows them
+    // (mapped below): apps/web/src/lib/agents/access.js, limits.js, proxy.js,
+    // tours.js and the Proxy and tour routes.
+    SERVER: [
+      "Proxy is not available yet.",
+      "Proxy is not available on this listing yet.",
+      "Listing not found.",
+      "This listing is no longer available.",
+      "Say something first.",
+      "You've reached today's limit for questions. Please try again tomorrow.",
+      "Proxy could not answer just now. Please try again.",
+      "You've reported several answers today. Thanks; we're looking at them.",
+      "That lease is not on this listing",
+      "That lease is not on this listing.",
+      "Tour booking is not available yet.",
+      "Pick at least one time that works for you.",
+      "You cannot book a tour of your own listing.",
+      "This listing has nobody to book a tour with yet.",
+      "You already have an open tour request here. Use the calendar button to change your times.",
+      "This request can no longer be changed",
+      "This request is already closed",
+    ],
+  },
+
   // Find Your Place's matches page. The same wording as the website
   // (apps/web/src/components/findYourPlace/FindYourPlaceClient.js), plus OFFLINE.
   FIND_YOUR_PLACE: {
@@ -322,6 +370,8 @@ export const SERVER_ERRORS = {
   "This reviewer can't be blocked": E.LISTINGS.BLOCK_UNAVAILABLE,
   // Lease Check: shown as they arrive, as web does.
   ...Object.fromEntries(E.LEASE_CHECK.SERVER.map((text) => [text, text])),
+  // Proxy and tours: shown as they arrive, as web does.
+  ...Object.fromEntries(E.PROXY.SERVER.map((text) => [text, text])),
   // Generic answers.
   Forbidden: E.FORBIDDEN,
   Unauthorized: E.AUTH.SESSION_EXPIRED,
