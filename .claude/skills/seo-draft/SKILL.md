@@ -11,9 +11,8 @@ locally before anything is pushed. Follow this workflow exactly.
 ## Workflow
 
 1. **Get the flags.** Fetch `https://useproximity.org/api/seo/opportunities`
-   with `Authorization: Bearer $CRON_SECRET` (env var or Vercel), or read the
-   newest open `SEO weekly report` issue (`gh issue list --label seo-engine`).
-   If neither is reachable, stop and tell Ben what is missing.
+   with `Authorization: Bearer $CRON_SECRET` (env var or Vercel). If it is
+   not reachable, stop and tell Ben what is missing.
 2. **Pick at most 2 flagged pages.** Prioritize: position_drop on a /washu
    page > low_ctr > impressions_drop > stale. `zero_impressions` is an
    indexation problem, not a copy problem: report it, do not draft for it.

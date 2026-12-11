@@ -113,18 +113,3 @@ export function computeFlags({ current, previous }, now = new Date()) {
 
   return flags;
 }
-
-export function flagsToMarkdown(flags, ranges) {
-  if (!flags.length) return null;
-  const lines = [
-    `Windows compared: ${ranges.previousRange.start}..${ranges.previousRange.end} vs ${ranges.currentRange.start}..${ranges.currentRange.end}`,
-    "",
-    "| Type | Query | Page | Detail | Recommended action |",
-    "|---|---|---|---|---|",
-    ...flags.map(
-      (f) =>
-        `| ${f.type} | ${f.query ?? ""} | ${f.page} | ${f.detail} | ${f.recommendation} |`
-    ),
-  ];
-  return lines.join("\n");
-}

@@ -1,7 +1,7 @@
 {
   "_description": "Environment variables referenced via process.env in src/. `public` = exposed to the browser (NEXT_PUBLIC_ prefix).",
-  "_generated": "2026-12-09T22:31:59.074Z",
-  "count": 116,
+  "_generated": "2026-12-10T23:26:36.068Z",
+  "count": 114,
   "envVars": [
     {
       "name": "AGENT_LISTING_CAP_USD",
@@ -193,14 +193,6 @@
     },
     {
       "name": "GA4_PROPERTY_ID",
-      "public": false
-    },
-    {
-      "name": "GITHUB_REPO",
-      "public": false
-    },
-    {
-      "name": "GITHUB_TOKEN",
       "public": false
     },
     {
