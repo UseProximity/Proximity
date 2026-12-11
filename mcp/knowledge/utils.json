@@ -1,7 +1,7 @@
 {
   "_description": "All files in src/lib and src/utils: path + first line of their file header comment.",
-  "_generated": "2026-12-10T00:30:13.869Z",
-  "count": 397,
+  "_generated": "2026-12-10T18:04:33.893Z",
+  "count": 398,
   "utils": [
     {
       "file": "src/lib/admin/adminDb.js",
@@ -742,6 +742,10 @@
     {
       "file": "src/lib/chat/sendGuards.js",
       "description": "The two checks every chat send path runs before and around the RPC:"
+    },
+    {
+      "file": "src/lib/chat/unscreened.js",
+      "description": "Conversations that are not screened for contact details or links (Wyatt,"
     },
     {
       "file": "src/lib/contactTracking.js",

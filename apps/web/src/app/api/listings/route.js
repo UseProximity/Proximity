@@ -372,14 +372,34 @@ export async function fetchListings(listingIds = null, { includeSandbox = false 
   });
 }
 
+// Most ids one ?ids= request may ask for. The homepage hero asks for 6 at most.
+const MAX_IDS = 24;
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/*
+ * ?ids=a,b,c returns just those listings from the same public feed, so a page
+ * that needs a few cards (the homepage's "Suggested for you" and "Your
+ * listings") does not download every listing to look them up. Drafts, hidden
+ * and deleted listings are still left out. Order follows the feed, not ?ids=;
+ * callers put them back in their own order. A malformed id is dropped, and an
+ * ?ids= with no valid id returns [] rather than the whole feed.
+ */
+function requestedIds(req) {
+  const raw = new URL(req.url).searchParams.get("ids");
+  if (raw === null) return null;
+  return [...new Set(raw.split(",").map((s) => s.trim()).filter((s) => UUID_RE.test(s)))].slice(0, MAX_IDS);
+}
+
 export async function GET(req) {
   try {
+    const ids = requestedIds(req);
+    if (ids && ids.length === 0) return Response.json([]);
     // A review sandbox account in the app also sees the sandbox listings. That answer
     // is theirs alone, so it is never cached.
     if (await isSandboxViewer(req)) {
-      return Response.json(await fetchListings(null, { includeSandbox: true }), { headers: SANDBOX_FEED_HEADERS });
+      return Response.json(await fetchListings(ids, { includeSandbox: true }), { headers: SANDBOX_FEED_HEADERS });
     }
-    return Response.json(await fetchListings());
+    return Response.json(await fetchListings(ids));
   } catch (err) {
     console.error("[listings GET] unexpected error:", err);
     return Response.json({ error: "Failed to fetch listings" }, { status: 500 });
