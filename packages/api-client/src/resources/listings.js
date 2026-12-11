@@ -44,6 +44,14 @@ export function createListingsResource(client) {
         method: "POST",
         body: JSON.stringify({ reviewId }),
       }),
+    // POST /api/applications (needs a bearer token): records that the student
+    // opened a landlord's application from Apply. `leaseId` is the lease whose
+    // link was opened.
+    recordApplication: ({ listingId, leaseId }) =>
+      client.request("/api/applications", {
+        method: "POST",
+        body: JSON.stringify({ listingId, leaseId }),
+      }),
     createListing: (payload) =>
       client.request("/api/addListing", {
         method: "POST",
