@@ -1,5 +1,5 @@
 // Profile tab - Enhanced with full user management
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
   Alert,
@@ -12,6 +12,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import Constants from "expo-constants";
 import {
+  CalendarDays,
   ChevronRight,
   FileSearch,
   FileText,
@@ -94,6 +95,22 @@ export default function ProfileScreen() {
   const { user, isHydrated, logout } = useAuth();
   const savedListings = useFavoritesStore((state) => state.savedListings);
   const [deleting, setDeleting] = useState(false);
+  // Tours belong to Proxy: the item shows only while Proxy is switched on.
+  const [toursOn, setToursOn] = useState(false);
+  const studentId = user && !isLandlord(user.role) ? user.id : null;
+  useEffect(() => {
+    if (!studentId) return undefined;
+    let cancelled = false;
+    apiClient.proxy
+      .enabled()
+      .then((data) => {
+        if (!cancelled) setToursOn(data?.enabled === true);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [studentId]);
 
   const handleLogout = () => {
     Alert.alert("Log out", "Are you sure you want to log out?", [
@@ -223,7 +240,7 @@ export default function ProfileScreen() {
           </View>
         </Pressable>
 
-        {/* Tools: Lease Check, for students. Hidden from landlords by the same rule
+        {/* Tools: Lease Check, and Tours while Proxy is on, for students. Hidden from landlords by the same rule
             that hides the Find Your Place tab from them ((tabs)/_layout.js). */}
         {!isLandlord(user.role) && (
           <ProfileSection title="Tools">
@@ -231,8 +248,11 @@ export default function ProfileScreen() {
               label="Lease Check"
               icon={FileSearch}
               onPress={() => router.push("/lease-check")}
-              showBorder={false}
+              showBorder={toursOn}
             />
+            {toursOn ? (
+              <MenuItem label="Tours" icon={CalendarDays} onPress={() => router.push("/tours")} showBorder={false} />
+            ) : null}
           </ProfileSection>
         )}
 

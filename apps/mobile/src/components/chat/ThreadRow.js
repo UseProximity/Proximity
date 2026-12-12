@@ -1,17 +1,29 @@
 import { Pressable, Text, View } from "react-native";
+import { CalendarDays, Check } from "lucide-react-native";
 import { ChatAvatar } from "./ChatAvatar";
+import { colors } from "../../theme/tokens";
 import { formatThreadTime, threadListingLabel, threadPreview } from "../../lib/chatFormat";
 
 // One conversation in the inbox. Unread threads get a bold name and preview
-// plus a red count badge.
+// plus a red count badge. A Proxy conversation (kind "proxy") shows its
+// listing's photo, and a conversation with a tour gets web's green tour mark
+// (apps/web/src/components/chat/ChatThreadList.js).
 export function ThreadRow({ thread, onPress }) {
   const unread = !!thread.hasUnread;
   const listingLabel = threadListingLabel(thread);
   const name = thread.otherUserName || "Proximity user";
+  const image = thread.kind === "proxy" ? thread.listingImage : thread.otherUserImage;
+  const tourTitle = thread.tour
+    ? thread.tour.status === "confirmed"
+      ? "Tour confirmed"
+      : thread.tour.status === "proposed"
+        ? "Pick a tour time"
+        : "Tour requested"
+    : null;
 
   return (
     <Pressable onPress={onPress} className="flex-row items-center px-4 py-3 active:bg-gray-50">
-      <ChatAvatar name={name} image={thread.otherUserImage} />
+      <ChatAvatar name={name} image={image} />
       <View className="flex-1 ml-3">
         <View className="flex-row items-center justify-between">
           <Text
@@ -20,6 +32,19 @@ export function ThreadRow({ thread, onPress }) {
           >
             {name}
           </Text>
+          {tourTitle ? (
+            <View
+              accessible
+              accessibilityLabel={tourTitle}
+              className="mr-1.5 h-5 w-5 items-center justify-center rounded-full bg-emerald-100"
+            >
+              {thread.tour.status === "confirmed" ? (
+                <Check size={12} color={colors.tourMark} strokeWidth={2.5} />
+              ) : (
+                <CalendarDays size={12} color={colors.tourMark} strokeWidth={2.5} />
+              )}
+            </View>
+          ) : null}
           <Text className={`text-xs ${unread ? "text-red-600 font-semibold" : "text-gray-400"}`}>
             {formatThreadTime(thread.lastMessageAt ?? thread.updatedAt)}
           </Text>
