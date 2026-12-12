@@ -12,8 +12,8 @@ export class ChatResource {
 
   // Inbox for the signed-in user. Returns an array of threads. With
   // includeProxy the server adds the student's Proxy conversations
-  // (kind: "proxy", only while Proxy is switched on) and each direct thread's
-  // tour; without it the request is the same as it has always been.
+  // (kind: "proxy", only while Proxy is switched on); without it the request
+  // is the same as it has always been.
   listThreads({ includeProxy = false } = {}) {
     return this.client.request(includeProxy ? "/api/chat/threads?include=proxy" : "/api/chat/threads");
   }

@@ -74,7 +74,12 @@ export default function ProxyScreen() {
 
   const proxy = useProxyThread({ listingId, initialLeaseId: leaseParam || null, enabled: signedIn });
   const [listing, setListing] = useState(null);
-  const [listingFailed, setListingFailed] = useState(false);
+  // Only a 404 means the listing is gone. Any other failure keeps the
+  // conversation usable without the listing's details (no lease line, Tour or
+  // Apply), with a "Try again" that loads it again (listingTry).
+  const [listingGone, setListingGone] = useState(false);
+  const [listingError, setListingError] = useState(false);
+  const [listingTry, setListingTry] = useState(0);
   const [tour, setTour] = useState(null);
   const [tourSheet, setTourSheet] = useState(false);
   const [tourBusy, setTourBusy] = useState(false);
@@ -85,18 +90,21 @@ export default function ProxyScreen() {
   useEffect(() => {
     if (!listingId) return;
     let cancelled = false;
+    setListingError(false);
     apiClient.listings
       .getListing(listingId)
       .then((data) => {
         if (!cancelled) setListing(data);
       })
-      .catch(() => {
-        if (!cancelled) setListingFailed(true);
+      .catch((err) => {
+        if (cancelled) return;
+        if (err?.status === 404) setListingGone(true);
+        else setListingError(true);
       });
     return () => {
       cancelled = true;
     };
-  }, [listingId]);
+  }, [listingId, listingTry]);
 
   // The open tour here. Reloaded whenever Proxy says something new (the landlord
   // confirmed it, or wrote about it), as web's useTour does.
@@ -279,7 +287,7 @@ export default function ProxyScreen() {
 
   const title = listing?.title?.trim() || listing?.address?.trim() || "Proxy";
   const address = listing?.title?.trim() && listing?.address?.trim() !== listing?.title?.trim() ? listing?.address : "";
-  const blocked = proxy.unavailable || (listingFailed ? E.LISTING_GONE : null);
+  const blocked = proxy.unavailable || (listingGone ? E.LISTING_GONE : null);
 
   return (
     <SafeAreaView className="flex-1 bg-white" edges={["top", "bottom"]}>
@@ -303,7 +311,14 @@ export default function ProxyScreen() {
           {address ? <Text numberOfLines={1} className="text-xs text-gray-400">{address}</Text> : null}
         </Pressable>
       </View>
-      {answering ? (
+      {listingError ? (
+        <View className="flex-row flex-wrap items-center border-b border-gray-100 px-4 py-1.5">
+          <Text className="text-[11px] leading-snug text-gray-500">{E.LISTING_LOAD} </Text>
+          <Pressable onPress={() => setListingTry((n) => n + 1)} hitSlop={8} accessibilityRole="button">
+            <Text className="text-[11px] text-gray-400 underline">Try again</Text>
+          </Pressable>
+        </View>
+      ) : answering ? (
         <View className="flex-row flex-wrap items-center border-b border-gray-100 px-4 py-1.5">
           <Text className="text-[11px] leading-snug text-gray-500">{answering} </Text>
           {choices.length > 1 && !proxy.loading ? (

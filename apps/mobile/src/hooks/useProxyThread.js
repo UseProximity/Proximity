@@ -2,12 +2,11 @@
 // The same calls and rules as web's ProxyPanel (apps/web/src/components/proxy/
 // ProxyPanel.js), with what a phone adds:
 //
-//   Live updates   web's way: the thread is reloaded every 4 seconds while the
-//                  screen is open and the app is in the foreground (DELIVERY).
-//                  Realtime is kept behind the same switch: Proxy messages are
-//                  chat_messages rows the student can read, so the chat
-//                  subscription sees them, but it does not reach the phone on the
-//                  dev database yet.
+//   Live updates   web's way: the thread is reloaded every 4 seconds, only while
+//                  this screen is the one in front and the app is in the
+//                  foreground (a copy hidden under another screen stays quiet, so
+//                  it never marks the thread read unseen). The unread badge is
+//                  refreshed when a reload brings something new.
 //   During a send  no reload starts, and one that was already under way is
 //                  dropped; the thread is reloaded once the send settles, so an
 //                  answer that lands mid-send is never missed or overwritten.
@@ -19,22 +18,20 @@
 //                  reload itself failed: the question waits as unconfirmed until
 //                  the next successful reload settles it.
 //   Leaving        the stream is stopped when the screen closes or the app goes
-//                  to the background; the server finishes the answer on its own,
-//                  and coming back reloads the thread.
+//                  to the background (not for a brief interruption such as
+//                  Notification Center); the server finishes the answer on its
+//                  own, and coming back reloads the thread.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AppState } from "react-native";
+import { useFocusEffect } from "expo-router";
 import apiClient from "../lib/apiClient";
 import { getErrorMessage, isNetworkError } from "../lib/apiError";
 import { ERROR_MESSAGES } from "../lib/errorMessages";
-import { subscribeThread } from "../lib/chatRealtime";
 import { isSameQuestion, refreshTokenIfDue } from "../lib/proxy";
 import { useChatUnreadStore } from "../store/chatUnreadStore";
 
 const E = ERROR_MESSAGES.PROXY;
-// "realtime", or "poll" (web's way: every 4 seconds while the screen is open).
-const DELIVERY = "poll";
 const POLL_MS = 4000;
-const REFETCH_DEBOUNCE_MS = 300;
 
 // Whether Proxy has said anything after the message with this id.
 function answeredAfter(messages, id) {
@@ -67,7 +64,8 @@ export function useProxyThread({ listingId, initialLeaseId = null, enabled = tru
   const threadRef = useRef(null);
   const messagesRef = useRef([]);
   const sendingRef = useRef(false);
-  const refetchWanted = useRef(false);
+  // Whether this screen is the one in front (expo-router focus).
+  const focused = useRef(false);
   const abortRef = useRef(null);
   const pendingRef = useRef(null);
   // The ids on screen when the last send started, and the saved question that is
@@ -126,22 +124,22 @@ export function useProxyThread({ listingId, initialLeaseId = null, enabled = tru
     }
   }, []);
 
-  const refetch = useCallback(async () => {
-    if (!threadRef.current) return;
-    if (sendingRef.current) {
-      refetchWanted.current = true;
-      return;
-    }
-    const data = await fetchThread();
-    if (!data || !mounted.current) return;
-    // A send started while this was loading: the reload after it covers this one.
-    if (sendingRef.current) {
-      refetchWanted.current = true;
-      return;
-    }
-    applyMessages(data.messages);
-    useChatUnreadStore.getState().refresh();
-  }, [fetchThread, applyMessages]);
+  // Reloads the thread; skipped during a send, which reloads once it settles.
+  // The unread badge is refreshed only when something new came in, or when
+  // `badge` asks for it (after a send).
+  const refetch = useCallback(
+    async ({ badge = false } = {}) => {
+      if (!threadRef.current || sendingRef.current) return;
+      const data = await fetchThread();
+      // A send started while this was loading: the reload after it covers this one.
+      if (!data || !mounted.current || sendingRef.current) return;
+      const before = new Set(messagesRef.current.map((m) => m.id));
+      const list = Array.isArray(data.messages) ? data.messages : [];
+      applyMessages(list);
+      if (badge || list.some((m) => !before.has(m.id))) useChatUnreadStore.getState().refresh();
+    },
+    [fetchThread, applyMessages]
+  );
 
   // Open (or start) the conversation.
   useEffect(() => {
@@ -183,32 +181,28 @@ export function useProxyThread({ listingId, initialLeaseId = null, enabled = tru
     return () => useChatUnreadStore.getState().setActiveThreadId(null);
   }, [thread?.id]);
 
-  // Live updates.
-  useEffect(() => {
-    if (!thread?.id) return undefined;
-    if (DELIVERY === "poll") {
-      const timer = setInterval(() => {
-        if (AppState.currentState === "active") refetch();
-      }, POLL_MS);
-      return () => clearInterval(timer);
-    }
-    let timer = null;
-    const soon = () => {
-      clearTimeout(timer);
-      timer = setTimeout(refetch, REFETCH_DEBOUNCE_MS);
-    };
-    const unsubscribe = subscribeThread(thread.id, { onInsert: soon, onSubscribed: soon });
-    return () => {
-      clearTimeout(timer);
-      unsubscribe();
-    };
-  }, [thread?.id, refetch]);
+  // Live updates: only while this screen is in front, and the app is active.
+  useFocusEffect(
+    useCallback(() => {
+      focused.current = true;
+      const timer = thread?.id
+        ? setInterval(() => {
+            if (AppState.currentState === "active") refetch();
+          }, POLL_MS)
+        : null;
+      return () => {
+        focused.current = false;
+        if (timer) clearInterval(timer);
+      };
+    }, [thread?.id, refetch])
+  );
 
-  // Background: stop a stream in flight. Back to the foreground: reload.
+  // Background: stop a stream in flight ("inactive", such as Notification
+  // Center, is left alone). Back to the foreground: reload, when in front.
   useEffect(() => {
     const sub = AppState.addEventListener("change", (state) => {
-      if (state === "active") refetch();
-      else abortRef.current?.abort();
+      if (state === "background") abortRef.current?.abort();
+      else if (state === "active" && focused.current) refetch();
     });
     return () => sub.remove();
   }, [refetch]);
@@ -265,9 +259,9 @@ export function useProxyThread({ listingId, initialLeaseId = null, enabled = tru
         setDraft("");
         sendingRef.current = false;
         setSending(false);
-        // Always once after a send: anything that arrived meanwhile, and the read mark.
-        refetchWanted.current = false;
-        await refetch();
+        // Always once after a send: anything that arrived meanwhile, the read mark
+        // and the unread badge.
+        await refetch({ badge: true });
         return result;
       }
 
@@ -282,7 +276,6 @@ export function useProxyThread({ listingId, initialLeaseId = null, enabled = tru
       // Whether the question was saved decides what to show; look before anything else.
       const data = await fetchThread();
       sendingRef.current = false;
-      refetchWanted.current = false;
       if (!mounted.current) return null;
       setSending(false);
       if (!data) {

@@ -9,11 +9,12 @@ import { zoneAbbrev } from "./proxyShared.js";
 
 /*
  * Refreshes the access token first when it is about to expire. The Proxy routes
- * answer an expired token as a signed-out visitor (404 "Not found") rather than
- * a 401, so the api client's refresh-on-401 never runs for them. The same inline
- * refresh as the home screen's suggestions (app/(tabs)/index.js), for the same
- * reason. Never signs anyone out: a failed refresh leaves the call to fail on
- * its own.
+ * in production still answer an expired token as a signed-out visitor (404 "Not
+ * found") rather than a 401, so the api client's refresh-on-401 never runs for
+ * them. Keep this until the server returns 401 for an expired token on those
+ * routes in production (the separate server fix); after that it is optional.
+ * The same inline refresh as the home screen's suggestions (app/(tabs)/index.js).
+ * Never signs anyone out: a failed refresh leaves the call to fail on its own.
  */
 export async function refreshTokenIfDue() {
   const { accessToken, refreshToken, user } = useAuthStore.getState();

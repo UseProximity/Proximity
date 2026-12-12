@@ -241,6 +241,7 @@ export const ERROR_MESSAGES = {
     TOURS_LOAD: "Couldn't load your tours. Please try again.",
     APPLY_OPEN: "Couldn't open the application. Please try again.",
     LEASE: "Couldn't change the lease. Please try again.",
+    LISTING_LOAD: "Couldn't load this listing's details.",
     // The API's answers that are written for people, shown as web shows them
     // (mapped below): apps/web/src/lib/agents/access.js, limits.js, proxy.js,
     // tours.js and the Proxy and tour routes.
