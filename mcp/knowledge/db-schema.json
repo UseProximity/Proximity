@@ -2596,7 +2596,7 @@
       {
         "table": "seo_query_metrics",
         "status": "active",
-        "description": "Weekly Search Console snapshots written by the seo-report cron (service role only; RLS enabled, no policies). One row per (captured_on, page, query).",
+        "description": "Weekly Search Console snapshots, one row per (captured_on, page, query). Its only writer, the seo-report cron, was removed 2026-12-10, so nothing reads or writes it now (service role only; RLS enabled, no policies).",
         "columns": [
           "id:int8",
           "captured_on:date",
