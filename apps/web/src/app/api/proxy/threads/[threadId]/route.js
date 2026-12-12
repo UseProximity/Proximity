@@ -28,6 +28,7 @@ export async function GET(req, { params }) {
       actor = { userId: viewAsId };
     } else {
       actor = await proxyActor(req);
+      if (actor.bearerRejected) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
       if (!canAccessThread(thread, actor)) return NextResponse.json({ error: "Not found" }, { status: 404 });
     }
     const messages = await listMessages(thread.id);

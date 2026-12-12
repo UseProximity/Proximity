@@ -45,6 +45,7 @@ export async function POST(req, { params }) {
   try {
     const { threadId } = await params;
     const actor = await proxyActor(req);
+    if (actor.bearerRejected) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     const thread = await getThread(threadId);
     if (!canAccessThread(thread, actor)) return NextResponse.json({ error: "Not found" }, { status: 404 });
 
