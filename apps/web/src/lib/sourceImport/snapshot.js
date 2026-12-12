@@ -236,6 +236,8 @@ export function cleanUnit(unit) {
   if (unit.textFacts === true) cleaned.textFacts = true;
   // A name a recipe took for a new unit, unconfirmed by any model read (recipe.js).
   if (unit.recipeAdded === true) cleaned.recipeAdded = true;
+  // The reader saw this unit's own address at the listing's street (readers/appfolio.js).
+  if (unit.addressConfirmed === true) cleaned.addressConfirmed = true;
   // Other names the plan goes by (two sources' names merged): pairing only.
   const aka = (unit.aka ?? []).filter((n) => typeof n === "string" && n.trim()).map((n) => n.trim().slice(0, 80));
   if (aka.length) cleaned.aka = [...new Set(aka)];
@@ -276,6 +278,7 @@ export function makeSnapshot({
     if (!u.fromModel) delete existing.fromModel;
     if (!u.readBy) delete existing.readBy;
     if (!u.recipeAdded) delete existing.recipeAdded;
+    if (u.addressConfirmed) existing.addressConfirmed = true;
     existing.photos = [...new Set([...existing.photos, ...u.photos])];
     existing.offers = consolidateOffers([...existing.offers, ...u.offers]);
   }

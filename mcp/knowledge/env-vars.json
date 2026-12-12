@@ -1,7 +1,7 @@
 {
   "_description": "Environment variables referenced via process.env in src/. `public` = exposed to the browser (NEXT_PUBLIC_ prefix).",
-  "_generated": "2026-12-10T23:26:36.068Z",
-  "count": 114,
+  "_generated": "2026-12-12T23:50:16.649Z",
+  "count": 115,
   "envVars": [
     {
       "name": "AGENT_LISTING_CAP_USD",
@@ -433,6 +433,10 @@
     },
     {
       "name": "SYNC_LEDGER_LISTINGS",
+      "public": false
+    },
+    {
+      "name": "SYNC_LEDGER_PLATFORMS",
       "public": false
     },
     {
