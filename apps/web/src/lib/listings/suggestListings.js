@@ -24,10 +24,14 @@
  * saved filter set is one. A signal that has decayed below STALE_WEIGHT no
  * longer counts as a point.
  *
- * Never suggested: unavailable listings, subleases, anything the student has
- * already contacted, a gender-restricted listing they can't take, and a
+ * Never suggested: listings without photos, unavailable listings, subleases,
+ * anything the student has already contacted, a gender-restricted listing they can't take, and a
  * room-share when matchmaking says they are searching as a group. Saved
  * listings CAN be suggested.
+ *
+ * Marketing agreement (Wyatt, 2026-12-13): when at least two of the places that
+ * could be suggested are covered by a signed marketing agreement, only covered
+ * ones are; otherwise the photo rule alone applies. See promotable.js.
  *
  * Unknown rent is neutral (0.5) on every price dimension: neither a match nor a
  * miss. Rent always goes through rentBasis.js.
@@ -45,6 +49,7 @@ import { minPerPersonRent } from "@/lib/listings/rentBasis";
 import { stLouisDay } from "@/utils/calendarDate";
 import { DEFAULT_FILTERS, matchListing, moveInDeadline } from "@proximity/shared";
 import { neighborhoodScore } from "@/lib/geo/neighborhoods";
+import { hasPhotos, preferCovered } from "@/lib/listings/promotable";
 import {
   isListingExcludedForViewer,
   isRoomShareListing,
@@ -342,6 +347,7 @@ export function buildTasteProfile(signals, listingsById, campusMinutes, now = Da
 }
 
 function isSuggestable(listing, profile) {
+  if (!hasPhotos(listing)) return false;
   if (listing.unavailable) return false;
   if (listing.leaseType === "Sublease") return false;
   if (profile.contactedIds.has(String(listing._id))) return false;
@@ -366,9 +372,12 @@ function nearAnchorBeds(f, anchorFeatures) {
  * `anchor` ({ listing, ownerIds }) switches to "similar to" mode, see the top
  * of this file. `listing` is the anchor in the built shape; its features
  * should be read regardless of availability (loadAnchorListing does that).
+ *
+ * `covered` is the Set of listing ids under a signed marketing agreement, or
+ * null when unknown (then only the photo rule applies).
  */
-export function suggestListings({ listings, profile, campusMinutes, saturation = {}, anchor = null }) {
-  if (anchor) return suggestSimilar({ listings, profile, campusMinutes, saturation, anchor });
+export function suggestListings({ listings, profile, campusMinutes, saturation = {}, anchor = null, covered = null }) {
+  if (anchor) return suggestSimilar({ listings, profile, campusMinutes, saturation, anchor, covered });
   if (profile.dataPoints < MIN_DATA_POINTS) return [];
 
   const sources = profileSources(profile, campusMinutes);
@@ -389,11 +398,16 @@ export function suggestListings({ listings, profile, campusMinutes, saturation =
       return b.score - a.score;
     });
 
+  return topEven(preferCovered(ranked, covered, (r) => r.id));
+}
+
+// The first MAX_SUGGESTIONS ids, always an even count.
+function topEven(ranked) {
   const count = Math.min(MAX_SUGGESTIONS, ranked.length);
   return ranked.slice(0, count - (count % 2)).map((r) => r.id);
 }
 
-function suggestSimilar({ listings, profile, campusMinutes, saturation, anchor }) {
+function suggestSimilar({ listings, profile, campusMinutes, saturation, anchor, covered }) {
   const anchorId = String(anchor.listing._id);
   const anchorFeatures = featuresOf(anchor.listing, campusMinutes);
   const ownerIds = anchor.ownerIds ?? new Set();
@@ -421,8 +435,7 @@ function suggestSimilar({ listings, profile, campusMinutes, saturation, anchor }
       return b.score - a.score;
     });
 
-  const count = Math.min(MAX_SUGGESTIONS, ranked.length);
-  return ranked.slice(0, count - (count % 2)).map((r) => r.id);
+  return topEven(preferCovered(ranked, covered, (r) => r.id));
 }
 
 // The profile's weighted scorers, one per signal present.
