@@ -1,7 +1,7 @@
 // Listing Detail. Single scrolling screen (not web's 5-tab sticky layout;
 // scoped down for mobile v1). Reviews shown to everyone per the plan's
-// decision (API is public/soft-auth); review voting/submission and driving
-// times are deferred (auth / large separate feature).
+// decision (API is public/soft-auth); signed-in users vote on them as on web.
+// Review submission and driving times are deferred (large separate features).
 //
 // Visual-polish pass (design-system Stage I): back/heart moved from a
 // separate white header bar into floating circular overlays on the hero
@@ -856,6 +856,7 @@ export default function ListingDetailScreen() {
                     ownerName={listing.owner?.name}
                     onReport={user ? handleReportReview : undefined}
                     onBlock={user ? handleBlockReviewAuthor : undefined}
+                    onVote={user ? apiClient.listings.voteReview : undefined}
                   />
                 ))
               )}

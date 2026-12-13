@@ -26,6 +26,7 @@ export const colors = {
   // close enough to read as "the same family," different enough that an
   // error message is never visually confusable with a call-to-action.
   success: "#15803d", // green-700
+  voteUp: "#22c55e", // green-500: a review thumb the viewer chose, as on web
   warningBg: "#fef3c7", // amber-100
   warningBorder: "#fbbf24", // amber-400
   warningText: "#92400e", // amber-800
