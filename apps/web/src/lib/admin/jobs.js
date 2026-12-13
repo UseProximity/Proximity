@@ -19,7 +19,6 @@ const DAY = 86400000;
 const JOBS = {
   "landlord-nudge": { does: "Emails new landlords who have not added a listing yet.", trace: ["sent_emails", "created_at", "last nudge email", (q) => q.eq("kind", "landlord_nudge")], every: null },
   "pms-sync": { does: "Syncs every connected property management system and emails a digest.", trace: ["pms_connections", "last_sync_at", "last PMS sync"], every: null },
-  "seo-report": { does: "Pulls search data each Monday and opens a GitHub issue with opportunities.", trace: null, every: null },
   "purge-accounts": { does: "Removes accounts deleted more than 30 days ago and expires old visitor chats.", trace: null, every: null },
   "review-confirmations": { does: "Sends the confirmation email after someone leaves a review.", trace: ["listing_reviews", "confirmation_sent_at", "last confirmation sent"], every: null },
   "waitlist-nudge": { does: "Nudges people on a waitlist whose account cannot be used yet.", trace: ["waitlist_clicks", "nudge_sent_at", "last nudge sent"], every: null },

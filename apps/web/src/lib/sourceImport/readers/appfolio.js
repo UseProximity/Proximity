@@ -100,6 +100,8 @@ export function appfolioUnitsAt(items, listingAddress, today = new Date()) {
       floorPlanImageUrl: null,
       available: true,
       photos: [],
+      // Its own address line names the listing's street: not another building (shadow.js unit jump).
+      addressConfirmed: true,
       offers: i.rent
         ? [{ rent: i.rent, rentIsPerPerson: false, rentIsExact: true, leaseTermMonths: [], availableFrom: i.availableFrom && i.availableFrom > todayIso ? i.availableFrom : null, dateStated: true, apartments: [] }]
         : [],

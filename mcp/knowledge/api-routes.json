@@ -1,7 +1,7 @@
 {
   "_description": "All Next.js API routes. auth (route-level = strongest across methods; methodAuth = per HTTP method): public=no auth, optional=personalizes for a session but serves anonymous a safe response, any=any signed-in user, landlord+=landlord or super, super=super admin only.",
-  "_generated": "2026-12-09T22:02:56.855Z",
-  "count": 293,
+  "_generated": "2026-12-10T23:26:35.968Z",
+  "count": 292,
   "routes": [
     {
       "path": "/api/account",
@@ -2391,20 +2391,6 @@
       },
       "tables": [],
       "file": "src/app/api/cron/review-confirmations/route.js"
-    },
-    {
-      "path": "/api/cron/seo-report",
-      "methods": [
-        "GET"
-      ],
-      "auth": "public",
-      "methodAuth": {
-        "GET": "public"
-      },
-      "tables": [
-        "seo_query_metrics"
-      ],
-      "file": "src/app/api/cron/seo-report/route.js"
     },
     {
       "path": "/api/cron/source-sync",
