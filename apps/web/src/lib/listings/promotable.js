@@ -24,19 +24,42 @@ export const hasPhotos = (listing) => Array.isArray(listing?.images) && listing.
 
 // Landlords coverageFor is run for at once.
 const BATCH = 5;
+// Supabase answers at most 1,000 rows a request (same paging as coverage.js).
+const PAGE = 1000;
 
+async function coveredLandlordIds(db) {
+  const ids = new Set();
+  for (let from = 0; ; from += PAGE) {
+    const { data, error } = await db
+      .from("agreement_coverage")
+      .select("id, user_id")
+      .eq("status", "covered")
+      .is("released_at", null)
+      .order("id")
+      .range(from, from + PAGE - 1);
+    if (error) throw error;
+    for (const r of data ?? []) if (r.user_id) ids.add(r.user_id);
+    if (!data || data.length < PAGE) return [...ids];
+  }
+}
+
+/*
+ * A landlord whose coverage cannot be read is skipped and logged: their
+ * listings count as uncovered while everyone else's still count.
+ */
 export async function loadCoveredListingIds(db = supabase, now = new Date()) {
-  const { data, error } = await db
-    .from("agreement_coverage")
-    .select("user_id")
-    .eq("status", "covered")
-    .is("released_at", null);
-  if (error) throw error;
-  const landlords = [...new Set((data ?? []).map((r) => r.user_id).filter(Boolean))];
+  const landlords = await coveredLandlordIds(db);
   const ids = new Set();
   for (let i = 0; i < landlords.length; i += BATCH) {
-    const results = await Promise.all(landlords.slice(i, i + BATCH).map((id) => coverageFor(db, id, now)));
-    for (const { covered } of results) for (const listingId of covered.keys()) ids.add(String(listingId));
+    const batch = landlords.slice(i, i + BATCH);
+    const results = await Promise.allSettled(batch.map((id) => coverageFor(db, id, now)));
+    results.forEach((r, j) => {
+      if (r.status === "rejected") {
+        console.error(`[promotable] coverage failed for landlord ${batch[j]}:`, r.reason?.message ?? r.reason);
+        return;
+      }
+      for (const listingId of r.value.covered.keys()) ids.add(String(listingId));
+    });
   }
   return [...ids];
 }

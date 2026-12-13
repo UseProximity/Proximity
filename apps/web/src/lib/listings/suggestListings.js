@@ -435,7 +435,14 @@ function suggestSimilar({ listings, profile, campusMinutes, saturation, anchor, 
       return b.score - a.score;
     });
 
-  return topEven(preferCovered(ranked, covered, (r) => r.id));
+  // The anchor landlord's listings never count toward the covered minimum and
+  // always come after everyone else's, so the note never leads with the
+  // landlord who did not reply. They follow the same covered rule as the rest.
+  const others = ranked.filter((r) => !r.sameLandlord);
+  const narrowed = preferCovered(others, covered, (r) => r.id);
+  const coveredOnly = narrowed !== others;
+  const sameLandlord = ranked.filter((r) => r.sameLandlord && (!coveredOnly || covered.has(r.id)));
+  return topEven([...narrowed, ...sameLandlord]);
 }
 
 // The profile's weighted scorers, one per signal present.
