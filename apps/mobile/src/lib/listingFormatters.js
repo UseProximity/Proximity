@@ -1,5 +1,6 @@
-// Copied unchanged from apps/web/src/utils/listingFormatters.js (that file uses
-// the web's `@/` alias and cannot be imported here). Keep the two in step.
+// Copied from apps/web/src/utils/listingFormatters.js (that file uses the web's
+// `@/` alias and cannot be imported here). The code is unchanged; one comment
+// is reworded without the em dash. Keep the two in step.
 
 // ─── Availability dates ──────────────────────────────────────────────────────
 
@@ -10,7 +11,7 @@
 export const SITE_TIME_ZONE = "America/Chicago";
 
 // "Available Aug 1" label for a future move-in date (listing.availableFrom /
-// unitType.availableFrom). Returns null for past/today/absent dates — those
+// unitType.availableFrom). Returns null for past/today/absent dates: those
 // mean "available now" and get no label. Adds the year when it isn't this year.
 export function formatAvailableFrom(dateStr) {
   if (!dateStr) return null;
