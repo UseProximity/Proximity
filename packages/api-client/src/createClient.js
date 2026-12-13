@@ -101,7 +101,8 @@ class ApiClient {
   // arrives when the app gave a streamFetch: onLine gets each object in order.
   // Without one, the answer is read whole once it has finished and its lines
   // are handed over then. Same bearer and refresh-and-retry as request(); an
-  // error status is thrown like request() does, before any line is read.
+  // error status is thrown like request() does, before any line is read; a
+  // read that fails after that throws with `.cutOff`.
   async requestNdjson(path, options = {}, onLine) {
     const res = await this.fetchWithAuth(
       path,
@@ -123,15 +124,26 @@ class ApiClient {
       }
       onLine(parsed);
     };
+    // The answer has started, so a read that fails from here on is the
+    // connection dropping mid-answer: thrown with `.cutOff`, whatever wording
+    // the platform's network error uses ("The network connection was lost.").
+    const read = async (next) => {
+      try {
+        return await next();
+      } catch (err) {
+        if (err && typeof err === "object") err.cutOff = true;
+        throw err;
+      }
+    };
     const reader = res.body?.getReader?.();
     if (!reader) {
-      (await res.text()).split("\n").forEach(emit);
+      (await read(() => res.text())).split("\n").forEach(emit);
       return;
     }
     const decoder = new TextDecoder();
     let buffer = "";
     for (;;) {
-      const { done, value } = await reader.read();
+      const { done, value } = await read(() => reader.read());
       if (done) break;
       buffer += decoder.decode(value, { stream: true });
       const lines = buffer.split("\n");

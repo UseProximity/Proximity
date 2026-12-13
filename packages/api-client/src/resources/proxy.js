@@ -44,8 +44,8 @@ export function createProxyResource(client) {
      *
      * Throws like request() for a refusal before Proxy starts (404, 429, ...).
      * A failure Proxy reports in the stream throws with `.body` = { error, code }
-     * and `.proxyError`. A stream that ends with neither "done" nor "error" (the
-     * connection dropped) throws with `.cutOff`. The question may already be
+     * and `.proxyError`. A stream that ends with neither "done" nor "error", or
+     * whose read fails part way (the connection dropped), throws with `.cutOff`. The question may already be
      * saved in any of these cases: the caller looks before offering a resend.
      */
     async sendMessage(threadId, { body, leaseId = null }, { onDelta, signal } = {}) {
