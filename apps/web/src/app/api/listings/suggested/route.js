@@ -4,6 +4,7 @@ import { getCachedListings, campusWalkMinutes } from "@/lib/listings/queryListin
 import { loadSuggestionSignals, loadAnchorListing } from "@/lib/listings/suggestionSignals";
 import { buildTasteProfile, suggestListings } from "@/lib/listings/suggestListings";
 import { fetchSaturation } from "@/lib/matchmaking/saturation";
+import { getCoveredListingIds } from "@/lib/listings/promotable";
 
 /**
  * @auth optional
@@ -20,6 +21,9 @@ import { fetchSaturation } from "@/lib/matchmaking/saturation";
  * is gone or fewer than two places fit, it falls back to the normal
  * suggestions. The response says which it gave:
  *   { ids, mode: "similar" | "suggested", anchorLabel }
+ *
+ * Only listings with photos are suggested, and only covered ones (signed
+ * marketing agreement) when at least two are: lib/listings/promotable.js.
  *
  * Per-user, so never cached. The shared listing feed it ranks is the same
  * 5-minute server cache the pages render from.
@@ -44,14 +48,15 @@ export async function GET(req) {
     const similar = similarParam && UUID_RE.test(similarParam) ? similarParam : null;
     if (!user?.id && !similar) return NextResponse.json({ ids: [], mode: "suggested" }, { headers: NO_STORE });
 
-    const [listings, signals, saturation] = await Promise.all([
+    const [listings, signals, saturation, covered] = await Promise.all([
       getCachedListings(),
       user?.id ? loadSuggestionSignals(user.id) : EMPTY_SIGNALS,
       fetchSaturation(),
+      getCoveredListingIds(),
     ]);
     const listingsById = new Map(listings.map((l) => [String(l._id), l]));
     const profile = buildTasteProfile(signals, listingsById, campusWalkMinutes);
-    const base = { listings, profile, campusMinutes: campusWalkMinutes, saturation };
+    const base = { listings, profile, campusMinutes: campusWalkMinutes, saturation, covered };
 
     if (similar) {
       const anchor = await loadAnchorListing(similar, listings);
