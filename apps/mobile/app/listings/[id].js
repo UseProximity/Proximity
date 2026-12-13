@@ -65,6 +65,7 @@ import {
   Flag,
   Heart,
   Share as ShareIcon,
+  Sparkles,
 } from "lucide-react-native";
 import {
   getRentRangeLabel,
@@ -83,6 +84,7 @@ import { Button } from "../../src/components/ui/Button";
 import { ChatAvatar } from "../../src/components/chat/ChatAvatar";
 import { CHAT_MAX_BODY, defaultListingInquiry, isConfirmSend, leaseForChat } from "../../src/lib/chatFormat";
 import { confirmSendAnyway } from "../../src/lib/chatConfirm";
+import { GREETING } from "../../src/lib/proxyShared";
 import { StarRating } from "../../src/components/ui/StarRating";
 import { BackToTopButton } from "../../src/components/ui/BackToTopButton";
 import { SectionHeader } from "../../src/components/ui/SectionHeader";
@@ -383,6 +385,19 @@ export default function ListingDetailScreen() {
     }
   }
 
+  // Proxy's conversation on this listing, about the lease picked here. Signed in
+  // only, like the direct chat.
+  function handleAskProxy() {
+    if (!user) {
+      Alert.alert("Sign in required", "Sign in to ask Proxy about this listing.", [
+        { text: "Cancel", style: "cancel" },
+        { text: "Sign In", onPress: () => router.push("/(auth)/login") },
+      ]);
+      return;
+    }
+    router.push({ pathname: "/proxy/[listingId]", params: { listingId: listing._id, leaseId: selectedLease?.id ?? "" } });
+  }
+
   const handleHeartPress = async () => {
     if (!user) {
       Alert.alert(
@@ -519,6 +534,11 @@ export default function ListingDetailScreen() {
     !!user?.id &&
     (listing.owner?._id === user.id ||
       (listing.unitTypes ?? []).some((unit) => (unit.leases ?? []).some((lease) => lease.ownerId === user.id)));
+  // Proxy answers on this listing (both switches on, server-computed): as on web,
+  // its card takes the place of "Message the landlord". Not for anyone with a
+  // stake in the listing, who would only get Proxy's test mode.
+  const proxyLive = listing.agent?.live === true && !hasStake;
+  const showContact = proxyLive || canMessage;
   const hasAmenities = listing.amenities?.length > 0 || listing.utilitiesIncluded?.length > 0;
   // One chip per card that actually renders, in page order.
   const navSections = [
@@ -527,7 +547,7 @@ export default function ListingDetailScreen() {
     hasAmenities ? { key: "amenities", label: "Amenities & Utilities" } : null,
     { key: "location", label: "Location" },
     { key: "reviews", label: "Reviews" },
-    canMessage ? { key: "message", label: "Contact" } : null,
+    showContact ? { key: "message", label: "Contact" } : null,
   ].filter(Boolean);
   visibleKeys.current = navSections.map((section) => section.key);
 
@@ -682,7 +702,7 @@ export default function ListingDetailScreen() {
             </View>
           </View>
 
-          {canMessage ? (
+          {showContact ? (
             <View className="px-4 pb-2">
               <Button size="md" onPress={() => scrollToSection("message")}>
                 Contact
@@ -724,7 +744,7 @@ export default function ListingDetailScreen() {
                   tabs={unitTabs}
                   selectedIdx={unitIdx}
                   onSelectIdx={setSelectedUnitIdx}
-                  onContact={canMessage ? handleContactLease : undefined}
+                  onContact={showContact ? handleContactLease : undefined}
                 />
               </View>
             ) : null}
@@ -816,7 +836,17 @@ export default function ListingDetailScreen() {
             </DetailCard>
             </View>
 
-            {canMessage ? (
+            {proxyLive ? (
+              <View onLayout={measureSection("message")}>
+              <DetailCard>
+                <SectionHeader icon={Sparkles} title="Ask Proxy" />
+                <View className="gap-3">
+                  <Text className="text-sm leading-relaxed text-gray-700">{GREETING}</Text>
+                  <Button onPress={handleAskProxy}>Ask Proxy</Button>
+                </View>
+              </DetailCard>
+              </View>
+            ) : canMessage ? (
               <View onLayout={measureSection("message")}>
               <DetailCard>
                 <SectionHeader icon={Mail} title="Message the landlord" />

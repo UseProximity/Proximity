@@ -1,4 +1,7 @@
 import { createApiClient } from "@proximity/api-client";
+// Expo's fetch can read a response as it arrives (React Native's own cannot), so
+// Proxy's replies show as they are written. Used only for those streamed answers.
+import { fetch as streamFetch } from "expo/fetch";
 import { useAuthStore } from "../store/authStore";
 import { assertDistributableApiUrl } from "./envGuard";
 import { getStagingEmail, isNonProductionApi, loadStagingEmail } from "./stagingEmail";
@@ -30,6 +33,7 @@ const apiClient = createApiClient({
   // Staging only: the destination chosen in Profile > Test email destination, read
   // at request time so a change applies at once. Never sent to the real site.
   getTestEmailTo: () => (isNonProductionApi(API_URL) ? getStagingEmail() : null),
+  streamFetch,
 });
 
 if (isNonProductionApi(API_URL)) loadStagingEmail();

@@ -34,6 +34,7 @@ export const colors = {
   infoText: "#1e3a8a", // blue-900
   flagYellowText: "#78350f", // amber-900: Lease Check's "Worth asking about" card
   flagGreenText: "#065f46", // emerald-800: Lease Check's "Worth noting" card
+  tourMark: "#047857", // emerald-700: the tour mark on inbox rows, as on web
   suggestedBadge: "#F5B301", // the gold "Suggested for you" badge, as on web and the map pins
 };
 

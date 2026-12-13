@@ -14,7 +14,20 @@
 //                               messages are marked read by that screen, so the
 //                               badge does not blip up and back down.
 import { create } from "zustand";
+import { isLandlord } from "@proximity/auth-core";
 import apiClient from "../lib/apiClient";
+import { useAuthStore } from "./authStore";
+
+// The inbox's threads, for the inbox and this badge alike. A student's list also
+// holds their Proxy conversations (kind "proxy"), asked for the way web asks
+// (MessagesContext.js); the server adds them only while Proxy is on, so with
+// none the list is exactly what it was. Landlord inboxes are asked for as
+// before, and landlord-side Proxy rows are never shown in the app.
+export async function fetchInboxThreads() {
+  const role = useAuthStore.getState().user?.role;
+  const list = await apiClient.chat.listThreads({ includeProxy: !isLandlord(role) });
+  return (Array.isArray(list) ? list : []).filter((thread) => thread.kind !== "proxy_landlord");
+}
 
 export function countUnread(threads) {
   return (Array.isArray(threads) ? threads : []).reduce((sum, thread) => {
@@ -34,7 +47,7 @@ export const useChatUnreadStore = create((set, get) => ({
 
   refresh: async () => {
     try {
-      const threads = await apiClient.chat.listThreads();
+      const threads = await fetchInboxThreads();
       set({ unreadCount: countUnread(threads) });
     } catch {
       // Keep the last known count: a failed refresh should not make unread mail vanish.
