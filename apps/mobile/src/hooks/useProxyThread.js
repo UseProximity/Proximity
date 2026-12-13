@@ -16,7 +16,11 @@
 //                  looked for. Saved: it stays, and the answer comes in when
 //                  ready. Not saved: the text goes back in the message box. The
 //                  reload itself failed: the question waits as unconfirmed until
-//                  the next successful reload settles it.
+//                  the next successful reload settles it. A new question sent
+//                  while one is unconfirmed carries the old one along: once the
+//                  new send settles, the old one is looked for too, and goes back
+//                  in the message box unless it was saved (or when that cannot
+//                  be told), so it is never dropped unseen.
 //   Leaving        the stream is stopped when the screen closes or the app goes
 //                  to the background (not for a brief interruption such as
 //                  Notification Center); the server finishes the answer on its
@@ -72,6 +76,9 @@ export function useProxyThread({ listingId, initialLeaseId = null, enabled = tru
   // still waiting for an answer (its note clears when one arrives).
   const knownIds = useRef(new Set());
   const waitingFor = useRef(null);
+  // An unconfirmed question the student sent another question over: { text,
+  // known }, known being the ids on screen when it was sent (see send).
+  const carried = useRef(null);
   messagesRef.current = messages;
   pendingRef.current = pending;
 
@@ -112,6 +119,22 @@ export function useProxyThread({ listingId, initialLeaseId = null, enabled = tru
     }
   }, []);
 
+  // Settles a carried question against the server's list (null: it could not
+  // be read). Saved: nothing to do. Otherwise its text goes back in the message
+  // box, ahead of anything already there.
+  const settleCarried = useCallback((list) => {
+    const c = carried.current;
+    if (!c) return;
+    carried.current = null;
+    if (list && list.some((m) => !c.known.has(m.id) && isSameQuestion(m, c.text))) return;
+    setInput((current) => {
+      const now = current.trim();
+      if (!now) return c.text;
+      return now.includes(c.text) ? current : `${c.text}\n\n${current}`;
+    });
+    setNote((current) => current ?? (list ? E.NOT_SENT : E.UNCONFIRMED));
+  }, []);
+
   // GET the thread (which also marks it read), or null when it could not be read.
   const fetchThread = useCallback(async () => {
     const current = threadRef.current;
@@ -126,17 +149,19 @@ export function useProxyThread({ listingId, initialLeaseId = null, enabled = tru
 
   // Reloads the thread; skipped during a send, which reloads once it settles.
   // The unread badge is refreshed only when something new came in, or when
-  // `badge` asks for it (after a send).
+  // `badge` asks for it (after a send). Resolves with the server's list, or
+  // null when there was no reload.
   const refetch = useCallback(
     async ({ badge = false } = {}) => {
-      if (!threadRef.current || sendingRef.current) return;
+      if (!threadRef.current || sendingRef.current) return null;
       const data = await fetchThread();
       // A send started while this was loading: the reload after it covers this one.
-      if (!data || !mounted.current || sendingRef.current) return;
+      if (!data || !mounted.current || sendingRef.current) return null;
       const before = new Set(messagesRef.current.map((m) => m.id));
       const list = Array.isArray(data.messages) ? data.messages : [];
       applyMessages(list);
       if (badge || list.some((m) => !before.has(m.id))) useChatUnreadStore.getState().refresh();
+      return list;
     },
     [fetchThread, applyMessages]
   );
@@ -223,8 +248,16 @@ export function useProxyThread({ listingId, initialLeaseId = null, enabled = tru
       setNote(null);
       waitingFor.current = null;
       if (fromInput) setInput("");
+      // A question still unconfirmed is carried along, with the ids it was
+      // judged against, before this send replaces it (settled below).
+      const unsettled = pendingRef.current;
+      if (unsettled?.status === "unconfirmed" && !isSameQuestion({ isMine: true, body }, unsettled.text)) {
+        carried.current = { text: unsettled.text, known: knownIds.current };
+      }
       knownIds.current = new Set(messagesRef.current.map((m) => m.id));
-      setPending({ text: body, status: "sending" });
+      const sendingNow = { text: body, status: "sending" };
+      pendingRef.current = sendingNow;
+      setPending(sendingNow);
 
       const controller = new AbortController();
       abortRef.current = controller;
@@ -249,7 +282,10 @@ export function useProxyThread({ listingId, initialLeaseId = null, enabled = tru
       }
       abortRef.current = null;
       // Left the screen: the server carries on, and reopening shows the answer.
-      if (!mounted.current) return null;
+      if (!mounted.current) {
+        carried.current = null;
+        return null;
+      }
 
       if (result) {
         const incoming = Array.isArray(result.messages) ? result.messages : [];
@@ -261,13 +297,15 @@ export function useProxyThread({ listingId, initialLeaseId = null, enabled = tru
         setSending(false);
         // Always once after a send: anything that arrived meanwhile, the read mark
         // and the unread badge.
-        await refetch({ badge: true });
+        const list = await refetch({ badge: true });
+        if (mounted.current) settleCarried(list);
         return result;
       }
 
       setDraft("");
       if (failure?.status === 401) {
         // The session ended: the api client already signed the user out.
+        carried.current = null;
         setPending(null);
         sendingRef.current = false;
         setSending(false);
@@ -276,7 +314,10 @@ export function useProxyThread({ listingId, initialLeaseId = null, enabled = tru
       // Whether the question was saved decides what to show; look before anything else.
       const data = await fetchThread();
       sendingRef.current = false;
-      if (!mounted.current) return null;
+      if (!mounted.current) {
+        carried.current = null;
+        return null;
+      }
       setSending(false);
       if (!data) {
         // Not known yet: the next reload that works settles it (applyMessages).
@@ -284,6 +325,7 @@ export function useProxyThread({ listingId, initialLeaseId = null, enabled = tru
         pendingRef.current = unconfirmed;
         setPending(unconfirmed);
         setNote(E.UNCONFIRMED);
+        settleCarried(null);
         return null;
       }
       const list = Array.isArray(data.messages) ? data.messages : [];
@@ -302,9 +344,10 @@ export function useProxyThread({ listingId, initialLeaseId = null, enabled = tru
         setInput((current) => (current.trim() ? current : body));
         setNote(droppedOff ? E.NOT_SENT : getErrorMessage(failure, E.ANSWER));
       }
+      settleCarried(list);
       return null;
     },
-    [input, leaseId, applyMessages, fetchThread, refetch]
+    [input, leaseId, applyMessages, fetchThread, refetch, settleCarried]
   );
 
   // Moves the conversation onto another lease; the server's "Now answering

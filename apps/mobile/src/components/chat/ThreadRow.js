@@ -7,16 +7,21 @@ import { formatThreadTime, threadListingLabel, threadPreview } from "../../lib/c
 // One conversation in the inbox. Unread threads get a bold name and preview
 // plus a red count badge. A Proxy conversation (kind "proxy") shows its
 // listing's photo, and a conversation with a tour gets web's green tour mark
-// (apps/web/src/components/chat/ChatThreadList.js).
+// (apps/web/src/components/chat/ChatThreadList.js). The threads route sends the
+// thread's latest tour whatever its status, so a cancelled or expired one gets
+// no mark (the same live statuses as the Proxy screen's LIVE_TOUR).
+const LIVE_TOUR = new Set(["requested", "proposed", "messaging", "confirmed"]);
+
 export function ThreadRow({ thread, onPress }) {
   const unread = !!thread.hasUnread;
   const listingLabel = threadListingLabel(thread);
   const name = thread.otherUserName || "Proximity user";
   const image = thread.kind === "proxy" ? thread.listingImage : thread.otherUserImage;
-  const tourTitle = thread.tour
-    ? thread.tour.status === "confirmed"
+  const tour = thread.tour && LIVE_TOUR.has(thread.tour.status) ? thread.tour : null;
+  const tourTitle = tour
+    ? tour.status === "confirmed"
       ? "Tour confirmed"
-      : thread.tour.status === "proposed"
+      : tour.status === "proposed"
         ? "Pick a tour time"
         : "Tour requested"
     : null;
@@ -38,7 +43,7 @@ export function ThreadRow({ thread, onPress }) {
               accessibilityLabel={tourTitle}
               className="mr-1.5 h-5 w-5 items-center justify-center rounded-full bg-emerald-100"
             >
-              {thread.tour.status === "confirmed" ? (
+              {tour.status === "confirmed" ? (
                 <Check size={12} color={colors.tourMark} strokeWidth={2.5} />
               ) : (
                 <CalendarDays size={12} color={colors.tourMark} strokeWidth={2.5} />
