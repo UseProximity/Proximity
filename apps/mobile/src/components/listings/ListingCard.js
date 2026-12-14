@@ -3,6 +3,7 @@ import { useRouter } from "expo-router";
 import { Star } from "lucide-react-native";
 import { getRentRangeLabel, getCampusWalkMinutes } from "@proximity/shared";
 import { HeartIcon } from "../ui/HeartIcon";
+import { AvailabilityTags } from "./AvailabilityTags";
 import { useFavoritesStore } from "../../store/favoritesStore";
 import { useAuthStore } from "../../store/authStore";
 import { getErrorMessage } from "../../lib/apiError";
@@ -121,11 +122,7 @@ export function ListingCard({ listing }) {
             <Text className="text-gray-400">No image</Text>
           </View>
         )}
-        {listing.unavailable && (
-          <View className="absolute top-3 left-3 bg-gray-800/80 rounded-full px-2.5 py-1">
-            <Text className="text-white text-xs font-semibold">Unavailable</Text>
-          </View>
-        )}
+        <AvailabilityTags listing={listing} className="absolute top-3 left-3 items-start gap-1.5" />
         {/* Heart icon in top-right corner with no background circle (design-
             system polish pass): a thick white outline reads clearly against
             any photo on its own, with fill (solid red vs. semi-transparent

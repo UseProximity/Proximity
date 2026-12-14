@@ -1,7 +1,7 @@
 // Listing Detail. Single scrolling screen (not web's 5-tab sticky layout;
 // scoped down for mobile v1). Reviews shown to everyone per the plan's
-// decision (API is public/soft-auth); review voting/submission and driving
-// times are deferred (auth / large separate feature).
+// decision (API is public/soft-auth); signed-in users vote on them as on web.
+// Review submission and driving times are deferred (large separate features).
 //
 // Visual-polish pass (design-system Stage I): back/heart moved from a
 // separate white header bar into floating circular overlays on the hero
@@ -95,6 +95,8 @@ import { ERROR_MESSAGES } from "../../src/lib/errorMessages";
 import { showError } from "../../src/lib/showError";
 import { buildShareUrl, shareMessage, shareOriginFor } from "../../src/lib/shareLink";
 import { ReviewCard } from "../../src/components/listings/ReviewCard";
+import { LivePill, Ping } from "../../src/components/listings/AvailabilityTags";
+import { SITE_TIME_ZONE } from "../../src/lib/listingFormatters";
 import { SectionNav } from "../../src/components/listings/SectionNav";
 import { UnitLeases } from "../../src/components/listings/UnitLeases";
 import { ListingDetailMap } from "../../src/components/listings/ListingDetailMap";
@@ -674,6 +676,13 @@ export default function ListingDetailScreen() {
               </View>
             )}
 
+            {/* Live PMS-verified availability, as on web's cover. Below the floating back button. */}
+            {listing.verifiedLive && !listing.unavailable && (
+              <View className="absolute left-3 top-14">
+                <LivePill label="Live availability" large />
+              </View>
+            )}
+
             {listing.images?.length > 1 && (
               <View className="absolute bottom-3 right-3 bg-black/50 rounded-full px-2.5 py-1">
                 <Text className="text-white text-xs font-semibold">
@@ -685,6 +694,23 @@ export default function ListingDetailScreen() {
 
           {/* Headline: not a card, sits directly on the page background as the screen's own title */}
           <View className="px-4 pt-4 pb-2">
+            {/* PMS-synced listings: wording and rule from web's ListingModalInfo. */}
+            {listing.verifiedLive && (
+              <View className="bg-white border border-gray-200 border-l-4 border-l-red-600 rounded-xl px-6 py-3 mb-4 flex-row items-center gap-2.5 shadow-sm">
+                <Ping size="h-2 w-2" ring="bg-red-500" dot="bg-red-600" peak={0.6} />
+                <Text className="flex-1 text-sm text-gray-900">
+                  Availability comes straight from the landlord's own system
+                  {listing.verifiedAt
+                    ? `, last synced ${new Date(listing.verifiedAt).toLocaleDateString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                        timeZone: SITE_TIME_ZONE,
+                      })}`
+                    : ""}
+                  . <Text className="text-gray-500">What you see is what's actually open.</Text>
+                </Text>
+              </View>
+            )}
             <Text className="text-xl font-bold text-gray-900">{listing.title || listing.address}</Text>
             <Text className="text-sm text-gray-500 mt-1">{listing.address}</Text>
 
@@ -830,6 +856,7 @@ export default function ListingDetailScreen() {
                     ownerName={listing.owner?.name}
                     onReport={user ? handleReportReview : undefined}
                     onBlock={user ? handleBlockReviewAuthor : undefined}
+                    onVote={user ? apiClient.listings.voteReview : undefined}
                   />
                 ))
               )}

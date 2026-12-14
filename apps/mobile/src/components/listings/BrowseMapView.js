@@ -34,6 +34,7 @@ import {
 import { PIN_ICON_IMAGES, PIN_LAYER_STYLE, clusterIconId, pinFeature, pinIconId } from "./pinIcons";
 import { PinMotionLayer, pinTransition } from "./PinMotionLayer";
 import { ShuttleStopsLayer } from "./ShuttleStopsLayer";
+import { AvailabilityTags } from "./AvailabilityTags";
 import { colors, shadows } from "../../theme/tokens";
 
 // The one shadow tier design-system/MASTER.md §5 allows, reserved for
@@ -42,9 +43,10 @@ import { colors, shadows } from "../../theme/tokens";
 const FLOATING_SHADOW = shadows.floating;
 
 // Mapbox logo and attribution "i" offsets. The clearance is the selected-listing
-// card's height (about 62) plus its 16 bottom offset, with a little breathing room.
+// card's height (about 62, more with availability tags) plus its 16 bottom
+// offset, with a little breathing room.
 const ORNAMENT_MARGIN = 8;
-const SELECTED_CARD_CLEARANCE = 88;
+const SELECTED_CARD_GAP = 26;
 
 const INITIAL_ZOOM = 12;
 const DEFAULT_CAMERA = {
@@ -129,7 +131,8 @@ export function BrowseMapView({ listings, suggestedIds }) {
   // Mapbox's logo and attribution "i" (the telemetry opt-in) sit at the bottom
   // corners. Lift them clear of the selected-listing card so they stay visible
   // and tappable while it is open.
-  const ornamentBottom = selected ? SELECTED_CARD_CLEARANCE : ORNAMENT_MARGIN;
+  const [cardHeight, setCardHeight] = useState(62);
+  const ornamentBottom = selected ? cardHeight + SELECTED_CARD_GAP : ORNAMENT_MARGIN;
 
   // Fit when the SET of listings changes, as web does: keyed on the ids, so a
   // new array holding the same listings leaves the camera where it is.
@@ -311,6 +314,7 @@ export function BrowseMapView({ listings, suggestedIds }) {
       {selected && (
         <Pressable
           onPress={() => router.push(`/listings/${selected._id}`)}
+          onLayout={(e) => setCardHeight(e.nativeEvent.layout.height)}
           className="absolute bottom-4 left-4 right-4 bg-white rounded-2xl border border-gray-100 p-3 flex-row items-center justify-between"
           style={FLOATING_SHADOW}
         >
@@ -321,6 +325,7 @@ export function BrowseMapView({ listings, suggestedIds }) {
             <Text numberOfLines={1} className="text-xs text-gray-500 mt-0.5">
               {selected.address}
             </Text>
+            <AvailabilityTags listing={selected} className="flex-row gap-1.5 mt-1.5" />
           </View>
           <View className="flex-row items-center">
             <Text className="text-red-600 text-xs font-semibold">View</Text>

@@ -1,18 +1,38 @@
+import { useState } from "react";
 import { View, Text, Image, Pressable } from "react-native";
 import { ThumbsDown, ThumbsUp } from "lucide-react-native";
 import { formatDate } from "@proximity/shared";
 import { StarRating } from "../ui/StarRating";
 import { colors } from "../../theme/tokens";
 
-// Read-only port of the review card in apps/web/src/components/listings/
-// ListingModalInfo.js's ReviewsTab. Voting and submitting reviews both
-// require auth (Phase 6), so this only displays, plus Report / Block links.
+// Port of the review card in apps/web/src/components/listings/
+// ListingModalInfo.js's ReviewsTab: display, voting, plus Report / Block links.
+// Submitting reviews is not ported.
 //
+// Voting works as on web. `onVote(reviewId, "up" | "down")` is passed only for a
+// signed-in viewer; without it a tap does nothing. The server's answer
+// ({ upvotes, downvotes, userVote }) replaces the counts and highlights the
+// viewer's vote; tapping it again removes it, the other thumb switches it.
+// Errors are ignored, leaving the counts as they were.
 // `onReport` / `onBlock` are passed only for a signed-in viewer. Never offered on
 // the viewer's own review (`isMine`, set by the server even for anonymous ones).
 // Block additionally needs a public author: anonymous reviews can be reported but
 // not blocked, and the server refuses a block on them anyway.
-export function ReviewCard({ review, ownerName, onReport, onBlock }) {
+export function ReviewCard({ review, ownerName, onReport, onBlock, onVote }) {
+  const [override, setOverride] = useState(null);
+  const upCount = override ? override.upvotes : review.upvotes ?? 0;
+  const downCount = override ? override.downvotes : review.downvotes ?? 0;
+  const userVote = override ? override.userVote : review.userVote ?? null;
+
+  async function handleVote(vote) {
+    if (!onVote) return;
+    try {
+      setOverride(await onVote(review._id, vote));
+    } catch {
+      /* ignore */
+    }
+  }
+
   const canReport = !!onReport && !review.isMine;
   const canBlock = !!onBlock && !review.isMine && !!review.reviewer?._id;
   const reviewerImage = review.reviewer?.image?.trim() ? review.reviewer.image : null;
@@ -49,14 +69,28 @@ export function ReviewCard({ review, ownerName, onReport, onBlock }) {
       )}
 
       <View className="flex-row items-center gap-4 mt-2">
-        <View className="flex-row items-center gap-1">
-          <ThumbsUp size={13} color={colors.textMuted} strokeWidth={2} />
-          <Text className="text-xs text-gray-400">{review.upvotes ?? 0}</Text>
-        </View>
-        <View className="flex-row items-center gap-1">
-          <ThumbsDown size={13} color={colors.textMuted} strokeWidth={2} />
-          <Text className="text-xs text-gray-400">{review.downvotes ?? 0}</Text>
-        </View>
+        <Pressable
+          onPress={() => handleVote("up")}
+          hitSlop={8}
+          accessibilityRole="button"
+          accessibilityLabel={`Helpful, ${upCount}`}
+          accessibilityState={{ selected: userVote === "up" }}
+          className="flex-row items-center gap-1"
+        >
+          <ThumbsUp size={13} color={userVote === "up" ? colors.voteUp : colors.textMuted} strokeWidth={2} />
+          <Text className={`text-xs ${userVote === "up" ? "text-green-500" : "text-gray-400"}`}>{upCount}</Text>
+        </Pressable>
+        <Pressable
+          onPress={() => handleVote("down")}
+          hitSlop={8}
+          accessibilityRole="button"
+          accessibilityLabel={`Not helpful, ${downCount}`}
+          accessibilityState={{ selected: userVote === "down" }}
+          className="flex-row items-center gap-1"
+        >
+          <ThumbsDown size={13} color={userVote === "down" ? colors.error : colors.textMuted} strokeWidth={2} />
+          <Text className={`text-xs ${userVote === "down" ? "text-red-500" : "text-gray-400"}`}>{downCount}</Text>
+        </Pressable>
         {canReport && (
           <View className="flex-row items-center gap-4 ml-auto">
             <Pressable onPress={() => onReport(review)} hitSlop={8}>

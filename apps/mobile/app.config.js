@@ -79,6 +79,9 @@ module.exports = {
       ],
     ],
     ios: {
+      // The logo is drawn larger here (about 74% of the width) than in the
+      // top-level icon, which Android's legacy launcher icon still uses.
+      icon: "./assets/ios-icon.png",
       supportsTablet: false,
       bundleIdentifier: "com.proximityllc.proximity",
       // Universal Links: which paths open the app is decided by the site's

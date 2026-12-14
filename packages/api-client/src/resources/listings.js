@@ -39,6 +39,14 @@ export function createListingsResource(client) {
         method: "POST",
         body: JSON.stringify({ listingId, reason, details: details || undefined }),
       }),
+    // POST /api/reviewVote (needs a bearer token): `vote` is "up" or "down".
+    // The same vote again removes it, the other one switches it. Answers
+    // { upvotes, downvotes, userVote } for the review.
+    voteReview: (reviewId, vote) =>
+      client.request("/api/reviewVote", {
+        method: "POST",
+        body: JSON.stringify({ reviewId, vote }),
+      }),
     blockReviewAuthor: (reviewId) =>
       client.request("/api/userBlock", {
         method: "POST",
