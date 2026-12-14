@@ -94,7 +94,17 @@ export function isNeverSourceHost(host) {
   return NEVER_SOURCE_DOMAINS.includes(registrableDomain(h));
 }
 
+/*
+ * A published Google Doc (docs.google.com/document/d/e/<id>/pub) is a page a
+ * landlord keeps for renters: Roberts Realty's list of open apartments, one
+ * link per apartment (2026-12-09). It is a source, though google.com is not,
+ * and a sync given one reads that doc alone (givenSites.js).
+ */
+export const PUBLISHED_DOC_RE = /^https?:\/\/docs\.google\.com\/document\/d\/e\/[A-Za-z0-9_-]{20,}\/pub(?:[?#].*)?$/i;
+export const isPublishedDocUrl = (url) => PUBLISHED_DOC_RE.test(String(url ?? "").trim());
+
 export function isNeverSourceUrl(url) {
+  if (isPublishedDocUrl(url)) return false;
   try {
     return isNeverSourceHost(new URL(url).hostname);
   } catch {

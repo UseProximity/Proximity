@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { signOut, useSession } from "next-auth/react";
 import { submitProfile } from "@/lib/auth/profileSave";
+import { queueSessionUpdate } from "@/lib/auth/sessionUpdates";
 import {
   ROLES,
   GENDERS,
@@ -179,7 +180,8 @@ export default function ProfileCompletionModal({ session }) {
       // Pushes the new role into the JWT so the header + dashboard redirects
       // reflect it immediately instead of waiting for the 60s auto-heal. The
       // server ignores the payload and re-reads the database. It never throws.
-      const refreshSession = () => update({ profileComplete: true, role: newRole });
+      // Queued with the other session updates (lib/auth/sessionUpdates.js), so none undoes another.
+      const refreshSession = () => queueSessionUpdate(() => update({ profileComplete: true, role: newRole }));
       const saved = await submitProfile(payload, refreshSession);
       if (!saved) {
         setError("We couldn't save your profile. Please try again.");

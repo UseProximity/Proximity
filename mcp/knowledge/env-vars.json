@@ -1,6 +1,6 @@
 {
   "_description": "Environment variables referenced via process.env in src/. `public` = exposed to the browser (NEXT_PUBLIC_ prefix).",
-  "_generated": "2026-12-03T20:55:35.708Z",
+  "_generated": "2026-12-12T23:50:16.649Z",
   "count": 115,
   "envVars": [
     {
@@ -193,14 +193,6 @@
     },
     {
       "name": "GA4_PROPERTY_ID",
-      "public": false
-    },
-    {
-      "name": "GITHUB_REPO",
-      "public": false
-    },
-    {
-      "name": "GITHUB_TOKEN",
       "public": false
     },
     {
@@ -437,6 +429,14 @@
     },
     {
       "name": "SYNC_LEDGER_DECIDES",
+      "public": false
+    },
+    {
+      "name": "SYNC_LEDGER_LISTINGS",
+      "public": false
+    },
+    {
+      "name": "SYNC_LEDGER_PLATFORMS",
       "public": false
     },
     {

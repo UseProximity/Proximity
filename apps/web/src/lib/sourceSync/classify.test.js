@@ -32,3 +32,9 @@ test("a landlord's own Google Sites page can be a source; the rest of Google can
   assert.equal(sharedSiteRoot("/view/3015-Tamm-Apartments/home"), "/view/3015-tamm-apartments");
   assert.equal(sharedSiteRoot("/view"), null);
 });
+
+test("a landlord's published Google Doc can be a source; other Google Docs cannot (2026-12-09)", () => {
+  const doc = "https://docs.google.com/document/d/e/2PACX-1vT5Bk2AYouCrfKwqYVDrxN1DihOjUWNOF-y5ALhjKgDkiVAEPhmj9UfzHTQCq8MzOrgrnlECI-UqDIk/pub";
+  assert.equal(isNeverSourceUrl(doc), false);
+  assert.equal(isNeverSourceUrl("https://docs.google.com/document/d/1abcdefghijklmnopqrstuvwxyz0123/edit"), true);
+});

@@ -25,7 +25,8 @@ import {
   recordFlaggedSend,
   screenApplicationLinks,
 } from "@/lib/chat/sendGuards";
-import { scanChatAttachments } from "@/lib/chat/scanAttachment";
+import { scanChatAttachments, unscreenedScan } from "@/lib/chat/scanAttachment";
+import { isUnscreenedThread } from "@/lib/chat/unscreened";
 import { assertThreadNotBlocked } from "@/lib/chat/safety";
 import { hasApplicationLink } from "@/lib/chat/applicationLinks";
 
@@ -203,10 +204,14 @@ export async function POST(req, { params }) {
     // A tour thread: contact details and links are allowed (see sendGuards).
     const { data: threadRow, error: threadError } = await supabase.from("chat_threads").select("unrestricted, landlord_id, listing_id").eq("id", threadId).maybeSingle();
     const unrestricted = threadRow?.unrestricted === true;
+    // A partner's conversation: nothing screened for contact details or links,
+    // the application link included, and nothing flagged (lib/chat/unscreened.js).
+    const unscreened = !threadError && isUnscreenedThread(threadRow);
 
     // A landlord's application link is refused in every thread, tour threads
     // included, and pointed at the dashboard field instead (Wyatt, 2026-11-20).
     const refuseApplicationLink = async (body) => {
+      if (unscreened) return null;
       // Without the thread we cannot tell whether this is the landlord, so a
       // message that looks like it carries an application link waits for a
       // retry rather than going through unchecked (Wyatt, 2026-11-23). Other
@@ -271,6 +276,7 @@ export async function POST(req, { params }) {
         confirmed,
         audience,
         unrestricted,
+        unscreened,
       });
       if (screen.blocked) {
         return NextResponse.json({ error: screen.message }, { status: 422 });
@@ -345,6 +351,7 @@ export async function POST(req, { params }) {
         confirmed,
         audience,
         unrestricted,
+        unscreened,
       });
       if (screen.blocked) {
         return NextResponse.json({ error: screen.message }, { status: 422 });
@@ -363,7 +370,8 @@ export async function POST(req, { params }) {
      * is what keeps a blocked attachment from ever reaching the recipient.
      * Orphaned objects from a blocked send are the accepted cost.
      */
-    const scan = await scanChatAttachments({ attachments: normalized.attachments });
+    const fullScan = await scanChatAttachments({ attachments: normalized.attachments });
+    const scan = unscreened ? unscreenedScan(fullScan) : fullScan;
     if (scan.reasons.length > 0) {
       await recordAttachmentScan({
         userId: authUser.id,

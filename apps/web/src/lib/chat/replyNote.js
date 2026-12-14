@@ -22,6 +22,7 @@ export async function emailReplyNote({
   attachmentsRemoved = false,
   applicationLink = false,
   unrestricted = false,
+  unscreened = false,
 }) {
   try {
     const baseUrl = getBaseUrl();
@@ -42,6 +43,7 @@ export async function emailReplyNote({
       attachmentsRemoved,
       applicationLink: link,
       unrestricted,
+      unscreened,
       conversationUrl: threadId ? `${baseUrl}/messages?thread=${encodeURIComponent(threadId)}` : `${baseUrl}/messages`,
     });
   } catch (err) {

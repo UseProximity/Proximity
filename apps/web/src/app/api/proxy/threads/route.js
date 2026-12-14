@@ -25,6 +25,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export async function POST(req) {
   try {
     const actor = await proxyActor(req);
+    if (actor.bearerRejected) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     let body;
     try { body = await req.json(); } catch { body = {}; }
     const listingId = String(body?.listingId ?? "");

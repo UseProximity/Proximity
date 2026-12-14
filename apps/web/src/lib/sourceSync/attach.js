@@ -9,7 +9,7 @@
  * listing_source_monitors can never disagree about what is being monitored.
  */
 import supabase from "@/lib/supabase";
-import { classifySourceUrl, isNeverSourceHost } from "./classify.js";
+import { classifySourceUrl, isNeverSourceUrl } from "./classify.js";
 
 /*
  * Returns { ok: true, kind, url } or { ok: false, reason }.
@@ -22,7 +22,7 @@ export async function attachSourceUrl({ listingId, rawUrl, indexUrl = null, user
   if (!classified) return { ok: false, reason: "bad_url" };
   // A Wikipedia article or a news story is never what a listing is synced
   // against, whichever path tried to attach it.
-  if (isNeverSourceHost(classified.host)) {
+  if (isNeverSourceUrl(classified.url)) {
     console.warn(`[source-sync] refused ${classified.host} as the source of listing ${listingId}`);
     return { ok: false, reason: "not_a_property_site" };
   }
@@ -39,7 +39,7 @@ export async function attachSourceUrl({ listingId, rawUrl, indexUrl = null, user
    * without that check.
    */
   const index = indexUrl ? classifySourceUrl(indexUrl) : null;
-  const classifiedIndex = index && !isNeverSourceHost(index.host) ? index : null;
+  const classifiedIndex = index && !isNeverSourceUrl(index.url) ? index : null;
 
   // Refuse subleases outright rather than creating a monitor the cron will skip. The
   // only page that exists for a sublet room is the building's, and it is authoritative

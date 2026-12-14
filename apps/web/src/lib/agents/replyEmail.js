@@ -28,6 +28,7 @@ import { sign, uuid, proxyReplyAddress } from "./replyTokens";
 import { extractReplyText, fromLeasingAssistant } from "@/lib/chat/emailReplyText";
 import { SHARED_DOMAINS, senderDecision } from "@/lib/chat/replySenders";
 import { domainOf } from "@/lib/chat/inboundAuth";
+import { isUnscreenedLandlord } from "@/lib/chat/unscreened";
 import { getBaseUrl, sendProxyStudentEmail } from "@/lib/email";
 import { isSandboxUser } from "./sandbox";
 import { landlordAct } from "./tours";
@@ -101,7 +102,8 @@ async function tourReply({ parsed, fromEmail, token, logId, finish }) {
    * An application link is cut out and the landlord is emailed where it goes
    * instead (Wyatt, 2026-11-20); the rest of the reply still reaches the student.
    */
-  const appLinks = findApplicationLinks(written);
+  // Not for an unscreened landlord (lib/chat/unscreened.js): their link goes through.
+  const appLinks = isUnscreenedLandlord(t.landlord_id) ? [] : findApplicationLinks(written);
   const text = appLinks.length > 0 ? stripApplicationLinks(written).trim() : written;
   // Recorded against the conversation and message, so the admin view labels
   // it (a reply that was only the link has neither yet).

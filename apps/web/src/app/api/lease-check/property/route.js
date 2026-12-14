@@ -4,7 +4,7 @@
  * address correction is treated as high confidence — the student told us where they live.
  */
 import supabase from "@/lib/supabase";
-import { auth } from "@/auth";
+import { getRequestUser } from "@/lib/getRequestUser";
 import {
   matchListing,
   getReviews,
@@ -15,8 +15,8 @@ export const dynamic = "force-dynamic";
 
 export async function POST(req) {
   try {
-    const session = await auth();
-    if (!session?.user?.id) {
+    const user = await getRequestUser(req);
+    if (!user?.id) {
       return Response.json({ error: "Unauthorized" }, { status: 401 });
     }
 
@@ -35,7 +35,7 @@ export async function POST(req) {
       .from("lease_checks")
       .select("id")
       .eq("id", leaseCheckId)
-      .eq("user_id", session.user.id)
+      .eq("user_id", user.id)
       .is("deleted_at", null)
       .maybeSingle();
     if (!check) {
@@ -56,7 +56,7 @@ export async function POST(req) {
       .from("lease_checks")
       .update({ matched_listing_id: listing?.id ?? null, match_confidence: confidence })
       .eq("id", leaseCheckId)
-      .eq("user_id", session.user.id);
+      .eq("user_id", user.id);
 
     if (!listing || !geo) {
       return Response.json({

@@ -15,6 +15,7 @@ import { ListingCard as BrowseCard } from "@/components/listings/MapPopupCard";
 import { listingHref, openListingPageOnPhone } from "@/lib/listings/listingLink";
 import LeasePrefsControls from "@/components/listings/LeasePrefsControls";
 import { useLeasePreferences } from "@/context/LeasePreferencesContext";
+import { queueSessionUpdate } from "@/lib/auth/sessionUpdates";
 
 function SubleaseCard({ listing, onEdit, onDelete, onRemove, deleting }) {
   const router = useRouter();
@@ -204,7 +205,7 @@ function EditProfileModal({ user, onClose, onSaved }) {
       // a student and Header + dashboard layout redirects break.
       const newRole = (updated?.role ?? form.role ?? "").toLowerCase();
       if (newRole && newRole !== initialRole) {
-        await updateSession({ role: newRole });
+        await queueSessionUpdate(() => updateSession({ role: newRole }));
         if (newRole === "landlord") {
           router.replace("/dashboard/landlord");
           return;

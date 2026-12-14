@@ -1,12 +1,14 @@
 import { NextResponse } from "next/server";
-import { auth } from "@/auth";
+import { getRequestUser } from "@/lib/getRequestUser";
 import supabase from "@/lib/supabase";
 import { insertAsUser, updateAsUser, deleteAsUser } from "@/lib/supabaseWithUser";
 
 export async function POST(req) {
   try {
-    const session = await auth();
-    if (!session?.user?.id) {
+    // Web session or mobile Bearer token. A failed user lookup throws and is
+    // answered 500 by the catch below, never 401.
+    const user = await getRequestUser(req);
+    if (!user?.id) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
@@ -15,7 +17,7 @@ export async function POST(req) {
       return NextResponse.json({ error: "Invalid request" }, { status: 400 });
     }
 
-    const userId = session.user.id;
+    const userId = user.id;
 
     // Validate review exists
     const { data: review, error: fetchError } = await supabase

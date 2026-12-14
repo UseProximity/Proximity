@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { shadowRows, actionOf, changeKey, saidOtherwiseBefore, sourceOf } from "./shadow.js";
+import { shadowRows, onPlatforms, releasesBatch, heldForSecondRead, actionOf, changeKey, saidOtherwiseBefore, sourceOf, streakKey, streaksFrom, RUN_MARKER, PAGE_READ_SOURCES } from "./shadow.js";
 import { TRUST } from "./score.js";
+import { makeSnapshot } from "./snapshot.js";
 
 const NOW = Date.parse("2026-11-24T12:00:00Z");
 const state = {
@@ -46,9 +47,9 @@ test("a withdrawal needs the second read in a row", () => {
   const full = { ...snapshot, unitListComplete: true };
   const [first] = shadowRows({ changes: [w], snapshot: full, state, learnings, now: NOW });
   assert.equal(first.ledger_apply, false);
-  const [partial] = shadowRows({ changes: [w], snapshot, state, learnings, priorRuns: new Map([[changeKey(w), 1]]), now: NOW });
+  const [partial] = shadowRows({ changes: [w], snapshot, state, learnings, priorRuns: new Map([[streakKey(changeKey(w)), 1]]), now: NOW });
   assert.equal(partial.ledger_apply, false); // the read did not see the whole list
-  const [second] = shadowRows({ changes: [w], snapshot: full, state, learnings, priorRuns: new Map([[changeKey(w), 1]]), now: NOW });
+  const [second] = shadowRows({ changes: [w], snapshot: full, state, learnings, priorRuns: new Map([[streakKey(changeKey(w)), 1]]), now: NOW });
   assert.equal(second.ledger_apply, true);
 });
 
@@ -114,7 +115,7 @@ test("a duplicate unit's lease is withdrawn on the second read, whatever the rea
   const w = { kind: "lease_withdrawn", unitId: "u1", leaseId: "l1", field: "unavailable", old: null, new: { unavailable: true }, verdict: { apply: false }, note: "a duplicate of 7350 Lindell Blvd. -302", detail: { duplicateOf: "u9" } };
   const [first] = shadowRows({ changes: [w], snapshot, state, learnings, now: NOW });
   assert.equal(first.ledger_apply, false);
-  const [second] = shadowRows({ changes: [w], snapshot, state, learnings, priorRuns: new Map([[changeKey(w), 1]]), now: NOW });
+  const [second] = shadowRows({ changes: [w], snapshot, state, learnings, priorRuns: new Map([[streakKey(changeKey(w)), 1]]), now: NOW });
   assert.equal(second.ledger_apply, true);
   assert.equal(second.trust, 0.9);
 });
@@ -151,4 +152,130 @@ test("Zillow and Apartments.com reads carry the listing-site trust (PR 483 revie
   assert.equal(s.source, "portalSite");
   assert.equal(s.trust, TRUST.portalSite);
   assert.equal(sourceOf({ detail: {} }, { fromModel: true }, { sourceUrl: "https://example.com", platform: "generic" }).source, "model");
+});
+
+test("a unit page's lease lengths read from the landlord's prose go to Jev; its page-data facts do not (2026-12-09)", () => {
+  const c = (field, kind = "lease_updated") => ({ kind, field, detail: { fromUnitPage: "https://www.zillow.com/homedetails/x/1_zpid/" } });
+  const textUnit = { key: "unit-page:u1", textFacts: true };
+  assert.equal(sourceOf(c("leaseTermMonths"), textUnit, {}).source, "unit_page_text");
+  assert.equal(sourceOf(c("availableFrom"), textUnit, {}).source, "unit_page_text");
+  assert.ok(PAGE_READ_SOURCES.has("unit_page_text"));
+  // A price on the same page is page data: no Jev.
+  assert.equal(sourceOf(c("rent", "rent_change"), textUnit, {}).source, "unit_page");
+  // A rent change carrying lengths read from the text, a new lease and a new unit: Jev (PR 512 review).
+  assert.equal(sourceOf(c("rent, leaseTermMonths", "rent_change"), textUnit, {}).source, "unit_page_text");
+  assert.equal(sourceOf(c("lease", "lease_new"), textUnit, {}).source, "unit_page_text");
+  // From the landlord's list rather than a unit's own page: still Jev, at structured trust.
+  const fromList = sourceOf({ kind: "unit_new", field: "unit", detail: {} }, textUnit, { platform: "link-index" });
+  assert.equal(fromList.source, "unit_page_text");
+  assert.equal(fromList.trust, TRUST.structured);
+  // Lengths from Zillow's own field: no Jev.
+  assert.equal(sourceOf(c("leaseTermMonths"), { key: "unit-page:u1" }, {}).source, "unit_page");
+});
+
+test("a lease's change keeps its streak whichever unit key a read gave it (Union, 2026-12-08)", () => {
+  const sunday = changeKey({ kind: "lease_withdrawn", unitKey: "n:ivas1", leaseId: "l9", field: "unavailable", new: true });
+  const weekday = changeKey({ kind: "lease_withdrawn", unitKey: null, leaseId: "l9", field: "unavailable", new: true });
+  assert.notEqual(sunday, weekday);
+  assert.equal(streakKey(sunday), streakKey(weekday));
+  // No lease: the unit key is the change's identity and stays.
+  const unit = changeKey({ kind: "unit_new", unitKey: "n:tokyo", field: "unit", new: { name: "Tokyo|x" } });
+  assert.equal(streakKey(unit), unit);
+  // A new value holding "|" survives.
+  assert.ok(streakKey(changeKey({ kind: "lease_updated", unitKey: "n:a", leaseId: "l1", field: "apartments", new: { apartments: "A|B" } })).endsWith('"A|B"}'));
+});
+
+// PR 508 review fixes.
+test("unnamed plan notes are not a unit jump", () => {
+  const notes = ["Floor Plan C", "Floor Plan F"].map((name) => ({ kind: "unit_new", unitKey: `n:${name}`, field: "unit", unnamedPlan: true, old: null, new: { name }, detail: { op: "none", draft: true } }));
+  const rent = { kind: "rent_change", unitKey: "n:pershing", unitId: "u1", leaseId: "l1", field: "rent", old: { rent: 1500 }, new: { rent: 1450 }, facts: { rentExact: true }, verdict: { apply: true } };
+  const rows = shadowRows({ changes: [rent, ...notes], snapshot, state, learnings: { synced: new Map([["lease:l1", { rent: 1500 }]]) }, now: NOW });
+  assert.equal(rows[0].right_thing, 1);
+});
+
+test("a partial read that missed the unit neither counts nor breaks a withdrawal streak", () => {
+  const gone = "lease_withdrawn|||l9|unavailable|true".replace("|||", "||");
+  const row = (run, extra = {}) => ({ run_id: run, change_key: gone, unit_key: null, unit_id: "u9", ...extra });
+  const marker = (run, complete, seenUnits = []) => ({ run_id: run, change_key: RUN_MARKER, new_value: { complete, seenUnits } });
+  // Newest first: three partial weekday reads that missed u9, then a full Sunday read.
+  const data = [row("r3"), marker("r3", false), row("r2"), marker("r2", false), row("r1"), marker("r1", false), row("r0"), marker("r0", true)];
+  assert.equal(streaksFrom(data).priorRuns.get(streakKey(gone)), 1);
+  // A partial read that saw u9 priced breaks it.
+  const seen = [row("r1"), marker("r1", false), marker("r2", false, ["u9"]), row("r0"), marker("r0", true)];
+  assert.equal(streaksFrom([...seen.slice(2)]).priorRuns.get(streakKey(gone)), undefined);
+  // A read that saw the unit with its price gone counts whatever its list.
+  assert.equal(streaksFrom([row("r1", { unit_key: "n:u9" }), marker("r1", false), row("r0"), marker("r0", true)]).priorRuns.get(streakKey(gone)), 2);
+});
+
+test("streaks on other changes still count every run", () => {
+  const key = "rent_change|n:a|l1|rent|{\"rent\":1225}";
+  const data = [{ run_id: "r2", change_key: key }, { run_id: "r2", change_key: RUN_MARKER, new_value: { complete: false, seenUnits: [] } }, { run_id: "r1", change_key: key }];
+  assert.equal(streaksFrom(data).priorRuns.get(streakKey(key)), 2);
+});
+
+// Reader-type rollout (2026-12-10).
+test("drafted units are not a unit jump", () => {
+  const drafts = ["CLE-1TA", "CLE-1TB", "CLE-1TC", "CLE-1TD", "CLE-1TE"].map((name) => ({ kind: "unit_new", unitKey: `n:${name}`, field: "availability", old: null, new: { name }, detail: { op: "unit_insert", draft: true }, verdict: { apply: true } }));
+  const rows = shadowRows({ changes: [rent(), ...drafts], snapshot, state, learnings, now: NOW });
+  assert.equal(rows[0].right_thing, 1);
+});
+
+test("live new units past the cap still count as a jump", () => {
+  const live = ["A", "B", "C", "D", "E"].map((name) => ({ kind: "unit_new", unitKey: `n:${name}`, field: "availability", old: null, new: { name }, detail: { op: "unit_insert", draft: false }, verdict: { apply: true } }));
+  const rows = shadowRows({ changes: [rent(), ...live], snapshot, state, learnings, now: NOW });
+  assert.ok(rows[0].right_thing < 1);
+});
+
+test("new units the reader confirmed at the listing's address are not a jump", () => {
+  const names = ["G2", "F12", "F13", "S2", "S9"];
+  const live = names.map((name) => ({ kind: "unit_new", unitKey: `n:${name}`, field: "availability", old: null, new: { name }, detail: { op: "unit_insert", draft: false }, verdict: { apply: true } }));
+  const confirmed = { ...snapshot, units: [...(snapshot.units ?? []), ...names.map((name) => ({ key: `n:${name}`, name, offers: [], addressConfirmed: true }))] };
+  const rows = shadowRows({ changes: [rent(), ...live], snapshot: confirmed, state, learnings, now: NOW });
+  assert.equal(rows[0].right_thing, 1);
+  // One unconfirmed unit among them is not enough for a jump on its own.
+  const mixed = { ...confirmed, units: confirmed.units.map((u) => (u.key === "n:S9" ? { ...u, addressConfirmed: undefined } : u)) };
+  assert.equal(shadowRows({ changes: [rent(), ...live], snapshot: mixed, state, learnings, now: NOW })[0].right_thing, 1);
+});
+
+test("an AppFolio unit keeps its address mark through the snapshot", () => {
+  const snap = makeSnapshot({ sourceUrl: "https://x.appfolio.com/listings", units: [{ name: "G2", bedrooms: 1, bathrooms: 1, offers: [], addressConfirmed: true }, { name: "G3", bedrooms: 1, bathrooms: 1, offers: [] }] });
+  assert.equal(snap.units.find((u) => u.name === "G2").addressConfirmed, true);
+  assert.equal(snap.units.find((u) => u.name === "G3").addressConfirmed, undefined);
+});
+
+test("a run is on the approved platforms only when every change is", () => {
+  const ok = ["sightmap", "rentcafe-embedded+securecafe"];
+  assert.equal(onPlatforms(["sightmap", "sightmap"], ok), true);
+  assert.equal(onPlatforms(["Sightmap"], ok), true);
+  assert.equal(onPlatforms(["sightmap", "realpage-oll"], ok), false);
+  assert.equal(onPlatforms([RUN_MARKER], ok), false);
+  assert.equal(onPlatforms([], ok), false);
+  assert.equal(onPlatforms(["sightmap"], []), false);
+});
+
+test("a held batch goes ahead on an approved reader, or once seen twice", () => {
+  const rows = (platform, rir) => Array.from({ length: 6 }, () => ({ platform, ledger_apply: true, reads_in_row: rir }));
+  assert.equal(releasesBatch(rows("sightmap", 1), ["sightmap"]), true);
+  // Lofts at Forest Park, 12/7: 67 portal rents on their first read stay held.
+  assert.equal(releasesBatch(rows("realpage-oll", 1), ["sightmap"]), false);
+  assert.equal(releasesBatch(rows("realpage-oll", 2), ["sightmap"]), true);
+  const mixed = [...rows("realpage-oll", 1).slice(0, 4), ...rows("realpage-oll", 2).slice(0, 2)];
+  assert.equal(releasesBatch(mixed, []), false);
+  // Nothing the ledger would apply: the hold stays, so its protections stay on.
+  assert.equal(releasesBatch([{ platform: "realpage-oll", ledger_apply: false, reads_in_row: 1 }], []), false);
+});
+
+test("a held batch on its first read asks for a second read of an unchanged page", () => {
+  const held = "run held: churn_hold";
+  const row = (o) => ({ platform: "realpage-oll", ledger_apply: true, reads_in_row: 1, score: 0.9, need: 0.8, policy_reason: held, ...o });
+  assert.equal(heldForSecondRead([row({})]), true);
+  // Scored enough but waiting on its second read.
+  assert.equal(heldForSecondRead([row({ ledger_apply: false })]), true);
+  // Already read twice, or never close: nothing a second read would change.
+  assert.equal(heldForSecondRead([row({ reads_in_row: 2 })]), false);
+  assert.equal(heldForSecondRead([row({ ledger_apply: false, score: 0.2 })]), false);
+  // Not held, or only a run marker.
+  assert.equal(heldForSecondRead([row({ policy_reason: null })]), false);
+  assert.equal(heldForSecondRead([row({ policy_reason: "run held: low_confidence" })]), false);
+  assert.equal(heldForSecondRead([{ platform: RUN_MARKER, policy_reason: held, reads_in_row: 0, score: 0, need: 0 }]), false);
 });

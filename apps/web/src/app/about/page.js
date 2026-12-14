@@ -97,6 +97,10 @@ export default function AboutPage() {
           reviews, relevant filters, and a search that makes finding your next
           home effortless.
         </p>
+        <p className="text-red-100 max-w-2xl mx-auto text-sm mt-4">
+          Proximity is independent and is not affiliated with, endorsed by, or
+          sponsored by Washington University in St. Louis.
+        </p>
         <Link
           href="/browse"
           className="mt-8 inline-block px-7 py-3 bg-white text-red-500 font-semibold rounded-xl hover:bg-red-50 transition-all"

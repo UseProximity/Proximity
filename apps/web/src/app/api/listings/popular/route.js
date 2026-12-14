@@ -1,6 +1,7 @@
 import supabase from "@/lib/supabase";
 import { fetchListings } from "../route";
 import { isSandboxViewer, SANDBOX_FEED_HEADERS, allSandboxUserIds } from "@/lib/reviewSandbox";
+import { getCoveredListingIds, hasPhotos, preferCovered } from "@/lib/listings/promotable";
 
 // GET /api/listings/popular
 // Ranks available listings by engagement (saves + contacts, each worth 1 point)
@@ -10,6 +11,9 @@ import { isSandboxViewer, SANDBOX_FEED_HEADERS, allSandboxUserIds } from "@/lib/
 //   2) tiebreak — last 30 days               (desc)
 //   3) tiebreak — all time                   (desc)
 //   4) tiebreak — newest listing             (keeps the row full + deterministic)
+// Only listings with photos are shown, and only covered ones (signed marketing
+// agreement) when at least two are (Wyatt, 2026-12-13; lib/listings/promotable.js),
+// so the row can hold fewer than 6. Review sandbox listings are exempt.
 // Returns the top 6 listings, fully built (same shape as /api/listings).
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
@@ -22,7 +26,8 @@ const RESULT_COUNT = 6;
 // sandbox listings (which have no real saves or contacts, so would otherwise
 // never rank), then the real ranking fills the rest.
 export async function getPopularListings({ includeSandbox = false } = {}) {
-  const listings = (await fetchListings(null, { includeSandbox })).filter((l) => !l.unavailable);
+  const [all, covered] = await Promise.all([fetchListings(null, { includeSandbox }), getCoveredListingIds()]);
+  const listings = all.filter((l) => !l.unavailable);
   let sandboxIds = new Set();
   if (includeSandbox) {
     const { data: sandboxRows, error: sandboxErr } = await supabase
@@ -82,7 +87,9 @@ export async function getPopularListings({ includeSandbox = false } = {}) {
       return new Date(b.createdAt ?? 0) - new Date(a.createdAt ?? 0);
     });
 
-    return ranked.slice(0, RESULT_COUNT);
+    const sandbox = ranked.filter((l) => sandboxIds.has(l._id));
+    const real = ranked.filter((l) => !sandboxIds.has(l._id) && hasPhotos(l));
+    return [...sandbox, ...preferCovered(real, covered, (l) => l._id)].slice(0, RESULT_COUNT);
 }
 
 export async function GET(req) {

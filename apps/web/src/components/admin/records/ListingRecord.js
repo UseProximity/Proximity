@@ -14,7 +14,7 @@ import NotesPanel from "@/components/admin/records/NotesPanel";
 import { ActivityList, Card, day, dayTime, Empty, Fact, ListingStateBadge, personName, ThreadList, TourList } from "@/components/admin/records/shared";
 
 const AGENT = { on: ["green", "Agent on"], pilot: ["blue", "Agent in pilot"], off: ["gray", "Agent off"] };
-const SYNC_BAD = new Set(["fetch_failed", "parse_failed", "gone", "url_stale"]);
+const SYNC_BAD = new Set(["fetch_failed", "parse_failed", "gone", "url_stale", "not_found", "empty_read"]);
 const COVERAGE = { covered: "green", proposed: "amber", released: "gray" };
 
 export default function ListingRecord({ id, dbTarget, isProd, isReadOnly, refreshKey, onOpenGear, onOpenImages, onRefresh }) {

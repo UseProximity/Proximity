@@ -103,7 +103,7 @@ export default async function RootLayout({ children }) {
         <div>
           <Toaster />
         </div>
-        <Providers session={session}>
+        <Providers session={session} gaEnabled={appEnv() === "production"}>
           <Header session={session} />
           <ProfileCompletionModal session={session} />
           <GlobalListingModal />

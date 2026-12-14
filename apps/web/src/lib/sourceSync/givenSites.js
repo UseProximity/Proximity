@@ -13,64 +13,26 @@
  * on it, so a given portal page only allows pages under its own path.
  */
 import supabase from "@/lib/supabase";
-import { registrableDomain, isPortalHost, isSharedSiteHost, sharedSiteRoot } from "./classify.js";
+import { givenSiteFilter } from "./givenSiteRules.js";
 
-function parse(url) {
-  try {
-    const u = new URL(String(url).trim());
-    if (!/^https?:$/.test(u.protocol)) return null;
-    return u;
-  } catch {
-    return null;
-  }
-}
+export { onGivenSite, givenSiteFilter, offSiteFileAllowed } from "./givenSiteRules.js";
 
-const trimPath = (p) => p.replace(/\/+$/, "");
-
-/* Pure: does `url` fall under one of the `given` URLs? */
-export function onGivenSite(url, given) {
-  const u = parse(url);
-  if (!u) return false;
-  for (const g of given ?? []) {
-    const gu = parse(g);
-    if (!gu) continue;
-    if (isPortalHost(gu.hostname)) {
-      if (u.hostname.replace(/^www\./, "") !== gu.hostname.replace(/^www\./, "")) continue;
-      const base = trimPath(gu.pathname);
-      const path = trimPath(u.pathname);
-      if (path === base || path.startsWith(`${base}/`)) return true;
-      continue;
-    }
-    // A site on a shared host (Google Sites): only its own pages.
-    if (isSharedSiteHost(gu.hostname) || isSharedSiteHost(u.hostname)) {
-      if (u.hostname.replace(/^www\./, "") !== gu.hostname.replace(/^www\./, "")) continue;
-      const root = sharedSiteRoot(gu.pathname);
-      if (root && (u.pathname.toLowerCase() === root || u.pathname.toLowerCase().startsWith(`${root}/`))) return true;
-      continue;
-    }
-    if (registrableDomain(u.hostname) === registrableDomain(gu.hostname)) return true;
-  }
-  return false;
-}
-
-/* A predicate for one listing's given URLs. */
-export function givenSiteFilter(given) {
-  const list = [...new Set((given ?? []).filter(Boolean))];
-  const allow = (url) => onGivenSite(url, list);
-  allow.given = list;
-  return allow;
-}
-
-/* Every URL a landlord gave us for this listing. */
-export async function givenUrlsFor(listingId) {
+async function givenFor(listingId) {
   const [{ data: listing }, { data: monitor }, { data: unitPages }] = await Promise.all([
     supabase.from("listings").select("source_url").eq("id", listingId).maybeSingle(),
     supabase.from("listing_source_monitors").select("source_url, index_url").eq("listing_id", listingId).maybeSingle(),
     supabase.from("listing_unit_pages").select("url").eq("listing_id", listingId).is("deleted_at", null),
   ]);
-  return [listing?.source_url, monitor?.source_url, monitor?.index_url, ...(unitPages ?? []).map((p) => p.url)].filter(Boolean);
+  return { urls: [listing?.source_url, monitor?.source_url, monitor?.index_url, ...(unitPages ?? []).map((p) => p.url)].filter(Boolean), index: monitor?.index_url ?? null };
+}
+
+/* Every URL a landlord gave us for this listing. */
+export async function givenUrlsFor(listingId) {
+  return (await givenFor(listingId)).urls;
 }
 
 export async function givenSiteFilterFor(listingId) {
-  return givenSiteFilter(await givenUrlsFor(listingId));
+  const { urls, index } = await givenFor(listingId);
+  // The company's list page (index_url) is shared by its buildings.
+  return givenSiteFilter(urls, { shared: index ? [index] : [] });
 }

@@ -27,6 +27,7 @@ import { getBaseUrl } from "@/lib/email";
 import { notifyNewChatMessage } from "@/lib/chat/notifyEmail";
 import { notifyNewChatMessagePush } from "@/lib/chat/notifyPush";
 import { screenApplicationLinks } from "@/lib/chat/sendGuards";
+import { isUnscreenedLandlord } from "@/lib/chat/unscreened";
 import { sandboxViewFor } from "./sandbox";
 import { detectTourProposal } from "./tourProposals";
 import { detectListingUpdate } from "@/lib/agents/chatListingUpdates";
@@ -316,7 +317,10 @@ export async function landlordAct({ tourId, landlordId, action, day = null, time
     if (!text) return { error: "Write a message to the student first.", status: 400 };
     // An application link goes on the listing, not to the student (Wyatt,
     // 2026-11-20). An emailed reply has had its links cut already (replyEmail.js).
-    const refusal = await screenApplicationLinks({ userId: landlordId, body: text, threadId: t.thread_id ?? null, listingId: t.listing_id, isLandlord: true });
+    // An unscreened landlord (lib/chat/unscreened.js) may send theirs.
+    const refusal = isUnscreenedLandlord(landlordId)
+      ? null
+      : await screenApplicationLinks({ userId: landlordId, body: text, threadId: t.thread_id ?? null, listingId: t.listing_id, isLandlord: true });
     if (refusal) return { error: refusal.message, status: 422, code: refusal.code, settingsUrl: refusal.settingsUrl, actionLabel: refusal.actionLabel };
     const threadId = await openDirectThread(t);
     const sent = await sendDirectMessage({ threadId, listingId: t.listing_id, senderId: landlordId, body: text, metadata: { tourId: t.id }, via });

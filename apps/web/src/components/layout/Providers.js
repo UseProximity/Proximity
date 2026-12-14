@@ -19,6 +19,7 @@ import { FavoritesProvider } from "@/context/FavoritesContext";
 import { MessagesProvider } from "@/context/MessagesContext";
 import { LeasePreferencesProvider } from "@/context/LeasePreferencesContext";
 import { registerMessagesNavigate } from "@/components/chat/chatEvents";
+import GoogleSignupTracker from "@/components/auth/GoogleSignupTracker";
 
 function MessagesNavigateBridge() {
   const router = useRouter();
@@ -29,9 +30,10 @@ function MessagesNavigateBridge() {
   return null;
 }
 
-export default function Providers({ children, session }) {
+export default function Providers({ children, session, gaEnabled = false }) {
   return (
     <SessionProvider session={session} refetchOnWindowFocus={false}>
+      <GoogleSignupTracker gaEnabled={gaEnabled} />
       <FavoritesProvider>
         <LeasePreferencesProvider>
           <MessagesProvider>

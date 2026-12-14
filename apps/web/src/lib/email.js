@@ -745,6 +745,8 @@ const REMOVED_LABELS = {
  * applicationLink: { message, actionLabel, url } when a landlord's application
  *   link was removed; the message is the same tailored copy the app shows.
  * unrestricted: a tour conversation, where contact details are allowed.
+ * unscreened: a partner's conversation (lib/chat/unscreened.js), where contact
+ *   details and application links are allowed, with no tour to explain it.
  */
 export function buildReplyNoteEmail({
   audience = "student",
@@ -754,6 +756,7 @@ export function buildReplyNoteEmail({
   attachmentsRemoved = false,
   applicationLink = null,
   unrestricted = false,
+  unscreened = false,
   conversationUrl,
 }) {
   const landlord = audience === "landlord";
@@ -765,24 +768,26 @@ export function buildReplyNoteEmail({
   const items = [];
   if (applicationLink) items.push("Your application link");
   for (const label of [...new Set(reasons.map((r) => REMOVED_LABELS[r]).filter(Boolean))]) items.push(label);
-  if (attachmentsRemoved) items.push("An attached file that shares contact details or asks for payment");
+  // An unscreened conversation only removes a file for asking for payment.
+  if (attachmentsRemoved) items.push(unscreened ? "An attached file that asks for payment" : "An attached file that shares contact details or asks for payment");
 
   const always = [
-    ...(landlord ? ["application links"] : []),
-    ...(unrestricted ? [] : ["phone numbers, email addresses, outside links and social media handles", "requests to continue outside Proximity"]),
+    ...(landlord && !unscreened ? ["application links"] : []),
+    ...(unrestricted || unscreened ? [] : ["phone numbers, email addresses, outside links and social media handles", "requests to continue outside Proximity"]),
     "requests for payment through gift cards, wire, cryptocurrency or apps Proximity cannot protect",
     "requests for login details",
     "abusive language and threats",
     "attachments that do any of these",
   ];
   const standing = `Proximity always removes ${always.slice(0, -1).join("; ")}; and ${always[always.length - 1]}.`;
-  const tourNote = unrestricted ? " Contact details are fine in this conversation, since your tour is booked." : "";
-  const why = stayOnProximityNote(audience, "email");
+  const tourNote = unrestricted && !unscreened ? " Contact details are fine in this conversation, since your tour is booked." : "";
+  // Contact details are allowed there, so the case for staying on Proximity is left out.
+  const why = unscreened ? "" : stayOnProximityNote(audience, "email");
   const how = `Reply to Proximity's emails the way you would reply to ${who} directly, and your words land in the conversation.`;
 
   const listText = items.map((i) => `- ${i}`).join("\n");
   const linkText = applicationLink ? `\n\n${applicationLink.message}\n${applicationLink.actionLabel}: ${applicationLink.url}` : "";
-  const text = `${opening}\n\nWhat we removed:\n${listText}${linkText}\n\n${standing}${tourNote}\n\n${why}\n\n${how}\n\nThe conversation on Proximity:\n${conversationUrl}\n\n${POSTAL_ADDRESS}`;
+  const text = `${opening}\n\nWhat we removed:\n${listText}${linkText}\n\n${standing}${tourNote}\n\n${why ? `${why}\n\n` : ""}${how}\n\nThe conversation on Proximity:\n${conversationUrl}\n\n${POSTAL_ADDRESS}`;
 
   const p = (body, extra = "") => `<p style="margin:0 0 14px${extra}">${body}</p>`;
   const html = `
@@ -793,7 +798,7 @@ export function buildReplyNoteEmail({
         ${applicationLink ? `${p(escapeHtml(applicationLink.message))}
         <p style="margin:0 0 18px"><a href="${applicationLink.url}" style="display:inline-block;background:#dc2626;color:#ffffff;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:8px">${escapeHtml(applicationLink.actionLabel)}</a></p>` : ""}
         ${p(escapeHtml(`${standing}${tourNote}`), ";color:#4b5563")}
-        ${p(escapeHtml(why))}
+        ${why ? p(escapeHtml(why)) : ""}
         ${p(escapeHtml(how))}
         ${p(`<a href="${conversationUrl}" style="color:#6b7280">The conversation on Proximity</a>`)}
         <div style="margin-top:32px;padding-top:14px;border-top:1px solid #e5e7eb;color:#9ca3af;font-size:12px;line-height:1.5">
@@ -1430,7 +1435,7 @@ function describeChange(c) {
 }
 
 /* A synced listing worth a line in the digest: it changed, was held or failed, or its leasing portal was not read. */
-export const needsLook = (i) => (i.status !== "unchanged" && i.status !== "ok") || !!i.portalUnread;
+export const needsLook = (i) => !["unchanged", "ok", "skipped"].includes(i.status) || !!i.portalUnread;
 
 /*
  * What a leasing portal that was not read means for the listing. When the
@@ -1444,7 +1449,8 @@ export async function sendSourceSyncDigestEmail({ to, items, baseUrl }) {
   const block = (i) => {
     const link = `${baseUrl}/dashboard/admin/listings?listing=${encodeURIComponent(i.listingId)}`;
     const head = `<p style="margin:16px 0 4px"><strong>${escapeHtml(i.listing)}</strong> <span style="color:#666">(${escapeHtml(i.status)}${i.platform ? `, ${escapeHtml(i.platform)}` : ""}${i.confidence ? `, ${escapeHtml(i.confidence)} confidence` : ""})</span><br><a href="${link}" style="color:#dc2626;font-size:12px">open in admin</a></p>`;
-    if (i.status === "failed") return `${head}<p style="color:#b91c1c;margin:0">Failed: ${escapeHtml(i.error)}</p>`;
+    if (i.status === "failed" || i.status === "empty_read") return `${head}<p style="color:#b91c1c;margin:0">${i.status === "failed" ? "Failed" : "Nothing read"}: ${escapeHtml(i.error)}</p>`;
+    if (i.status === "not_found") return `${head}<p style="color:#b45309;margin:0">${escapeHtml(i.note)}</p>`;
     const applied = (i.applied ?? []).map((c) => `<li>${describeChange(c)}</li>`).join("");
     const held = (i.held ?? []).map((c) => `<li>${describeChange(c)}${c.detail?.judge?.reason ? ` <span style="color:#666">(${escapeHtml(c.detail.judge.reason)})</span>` : ""}</li>`).join("");
     // Denied by the sync itself (lib/sourceImport/syncPolicy.js), with why.

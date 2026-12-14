@@ -1,8 +1,5 @@
 import HomeClient from "./HomeClient";
-import {
-  getCachedListings,
-  getCachedPopularListings,
-} from "@/lib/listings/queryListings";
+import { getCachedPopularListings } from "@/lib/listings/queryListings";
 
 export const metadata = {
   title: "Off-Campus Housing Near WashU & Honest Peer Reviews | Proximity",
@@ -11,18 +8,12 @@ export const metadata = {
   alternates: { canonical: "/" },
 };
 
-// Server shell for the homepage: owns the page metadata and seeds the client
-// experience with listings so the hero's listing cards (and their crawlable
-// /listings/[id] anchors) are present in the first HTML response.
+// Server shell for the homepage: owns the page metadata and seeds the hero
+// with the Popular cards so they (and their crawlable /listings/[id] anchors)
+// are in the first HTML response. Only those few listings are sent: the full
+// listing set made the page about 1.8 MB, which phones had to process before
+// the page responded.
 export default async function HomePage() {
-  const [initialListings, initialPopular] = await Promise.all([
-    getCachedListings(),
-    getCachedPopularListings(),
-  ]);
-  return (
-    <HomeClient
-      initialListings={initialListings}
-      initialPopular={initialPopular}
-    />
-  );
+  const initialPopular = await getCachedPopularListings();
+  return <HomeClient initialPopular={initialPopular} />;
 }
