@@ -60,6 +60,10 @@ ${washuLines}
 
 ${guideLines}
 
+## For landlords and property managers
+
+- [List your rental for WashU students](${SITE_URL}/landlords): Free to list, no subscription. Proximity charges a marketing fee only when a student it introduced signs a lease: 25% of one month's base rent for a lease of 10 months or longer ($300 minimum), 20% for 5 to 10 months, 15% under 5 months, no fee on renewals. Proximity builds the listing from the landlord's website, Zillow or AppFolio page and forwards student inquiries; the landlord shows the unit, screens and chooses the tenant. Proximity is a licensed Missouri real estate broker, not affiliated with WashU.
+
 ## About
 
 - [About Proximity](${SITE_URL}/about): Who builds Proximity and why it exists.

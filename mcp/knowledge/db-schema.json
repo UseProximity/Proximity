@@ -3521,6 +3521,31 @@
         "notes": "status=unreleased (202611050003); fk request_id->agreement_change_requests (restrict); check author_role in (landlord,admin); rls on, service role only"
       },
       {
+        "table": "landlord_leads",
+        "status": "unreleased",
+        "description": "Leads from the public /landlords form (POST /api/landlords/lead): name, email or phone, property address, optional listing link and unit count, plus the visitor's marketing source copied from the prx_msid session. Each lead is also emailed to info@. Migration 202612130001_landlord_leads.sql, not yet applied to either DB.",
+        "columns": [
+          "id:uuid",
+          "name:text",
+          "email:text",
+          "phone:text",
+          "property_address:text",
+          "listing_url:text",
+          "units:text",
+          "role:text",
+          "message:text",
+          "page_path:text",
+          "marketing_session_id:uuid",
+          "source:text",
+          "medium:text",
+          "campaign:text",
+          "user_agent:text",
+          "status:text",
+          "created_at:timestamptz"
+        ],
+        "notes": "status=unreleased; pk id; fk marketing_session_id->marketing_sessions.id (set null); check status in (new,contacted,listing_built,live,lost) | role in (owner,manager,agent,other) | email or phone present; rls on, no policies: service role only"
+      },
+      {
         "table": "landlord_license_disclosures",
         "status": "unreleased",
         "description": "A landlord's current real estate license answer, given right before signing the commission agreement (MREC). Licensees' agent_name, company_name and company_phone show on their listings as 'Listed by'; license_number is never public.",

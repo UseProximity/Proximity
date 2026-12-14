@@ -1,7 +1,7 @@
 {
   "_description": "All Next.js page routes (non-API): URL path and file location.",
-  "_generated": "2026-11-17T06:51:08.502Z",
-  "count": 47,
+  "_generated": "2026-12-14T01:40:54.882Z",
+  "count": 48,
   "pages": [
     {
       "path": "/",
@@ -126,6 +126,10 @@
     {
       "path": "/guides/washu-parent-guide",
       "file": "src/app/guides/washu-parent-guide/page.js"
+    },
+    {
+      "path": "/landlords",
+      "file": "src/app/landlords/page.js"
     },
     {
       "path": "/lease-check",

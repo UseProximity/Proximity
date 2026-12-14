@@ -17,6 +17,7 @@ const NAV_COLS = [
       { label: "On Campus Hub", href: "/CampusHub" },
       { label: "Find Your Place", href: "/find-your-place" },
       { label: "Add Sublease", href: "/add-sublease" },
+      { label: "For Landlords", href: "/landlords" },
     ],
   },
   {

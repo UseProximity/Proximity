@@ -1,7 +1,7 @@
 {
   "_description": "All files in src/lib and src/utils: path + first line of their file header comment.",
-  "_generated": "2026-12-13T21:36:14.353Z",
-  "count": 399,
+  "_generated": "2026-12-14T01:40:54.924Z",
+  "count": 402,
   "utils": [
     {
       "file": "src/lib/admin/adminDb.js",
@@ -846,6 +846,18 @@
     {
       "file": "src/lib/jsonLd.js",
       "description": "Serialize an object for embedding in a <script type=\"application/ld+json\">"
+    },
+    {
+      "file": "src/lib/landlordLeads.js",
+      "description": "Validation for the /landlords lead form (POST /api/landlords/lead)."
+    },
+    {
+      "file": "src/lib/landlords/fee.js",
+      "description": "The standard marketing fee (Marketing Services Agreement, Section 7), for the"
+    },
+    {
+      "file": "src/lib/landlords/stats.js",
+      "description": "The live counts on /landlords: listings, landlords, student reviews and"
     },
     {
       "file": "src/lib/leaseCheck/analyzeLease.js",

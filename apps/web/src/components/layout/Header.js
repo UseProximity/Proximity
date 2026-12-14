@@ -145,6 +145,7 @@ export function Header({ session }) {
     : [findLink, browseLink, leaseLink];
   const moreLinks = [
     ...(isLandlord ? [findLink, leaseLink] : [addLink]),
+    ...(isLandlord ? [] : [{ href: "/landlords", label: "For Landlords" }]),
     { href: "/about", label: "Meet the Founder" },
     { href: "/CampusHub", label: "On Campus Hub" },
     { href: "/review", label: "Add a Review" },
