@@ -1,6 +1,6 @@
 /*
  * The standard marketing fee (Marketing Services Agreement, Section 7), for the
- * calculator on /landlords. Pure, no "@/" imports (Node test runner).
+ * pricing example on /landlords. Pure, no "@/" imports (Node test runner).
  *
  *   10+ month lease: 25% of one month's base rent, $300 minimum
  *   5 to under 10:   20%, $240 minimum

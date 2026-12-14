@@ -29,7 +29,7 @@ function Honeypot() {
   );
 }
 
-export default function LeadForm({ idPrefix = "lead", pagePath = "/landlords", dark = false }) {
+export default function LeadForm({ idPrefix = "lead", pagePath = "/landlords" }) {
   const [state, setState] = useState({ status: "idle", error: "" });
   const [units, setUnits] = useState("");
   const [address, setAddress] = useState("");
@@ -72,7 +72,7 @@ export default function LeadForm({ idPrefix = "lead", pagePath = "/landlords", d
     }
   }
 
-  const label = `mb-1.5 block text-sm font-semibold ${dark ? "text-white" : "text-[#0A0A0A]"}`;
+  const label = `mb-1.5 block text-sm font-semibold text-[#0A0A0A]`;
 
   if (state.status === "done") {
     return (
@@ -159,7 +159,7 @@ export default function LeadForm({ idPrefix = "lead", pagePath = "/landlords", d
         </div>
       </div>
       {units === "25+" && (
-        <p className={`text-sm leading-6 ${dark ? "text-white/80" : "text-black/65"}`}>
+        <p className={`text-sm leading-6 text-black/65`}>
           Managing a larger portfolio? Send this, or{" "}
           <a href={CONTACT.calendly} target="_blank" rel="noopener noreferrer" className="font-semibold underline">
             book a 30 minute call
@@ -168,14 +168,14 @@ export default function LeadForm({ idPrefix = "lead", pagePath = "/landlords", d
         </p>
       )}
       {state.error && (
-        <p role="alert" className={`text-sm font-medium ${dark ? "text-[#F5C5C5]" : "text-[#C0181E]"}`}>
+        <p role="alert" className={`text-sm font-medium text-[#C0181E]`}>
           {state.error}
         </p>
       )}
-      <PillButton type="submit" size="lg" disabled={state.status === "sending"} className="w-full disabled:opacity-60">
-        {state.status === "sending" ? "Sending" : "Get my listing built, free"}
+      <PillButton type="submit" size="lg" disabled={state.status === "sending"} className="w-full whitespace-nowrap disabled:opacity-60">
+        {state.status === "sending" ? "Sending" : "Get listed free"}
       </PillButton>
-      <p className={`text-xs leading-5 ${dark ? "text-white/60" : "text-black/50"}`}>
+      <p className={`text-xs leading-5 text-black/60`}>
         No account, no card. We only use this to contact you about listing your property.
       </p>
     </form>

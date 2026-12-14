@@ -19,9 +19,14 @@ module.exports = {
           "0%, 100%": { opacity: "0" },
           "50%": { opacity: "1" },
         },
+        "lp-rise": {
+          from: { opacity: "0", transform: "translateY(14px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
       },
       animation: {
         "slot-nudge": "slot-nudge 1.2s ease-in-out 2",
+        "lp-rise": "lp-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both",
       },
     },
   },

@@ -1,113 +1,77 @@
 /*
- * The /landlords page sections. Server components; the form, calculator and
- * FAQ accordion are the only client pieces. All wording is in ./content.js.
+ * The /landlords page sections. Server components; the form and the FAQ
+ * accordion are the only client pieces. All wording is in ./content.js and the
+ * product graphics are in ./Visuals.js.
+ *
+ * Layout: a centered headline over one big product graphic, three illustrated
+ * steps, one number, two feature rows, FAQ, form. Light backgrounds only; red
+ * is used for the pricing band and the final call to action (Ben 2026-12-14).
+ * Only the h1 and the final title get the red accent word.
  */
 import Image from "next/image";
-import {
-  CALENDAR,
-  COMPARE,
-  CONTACT,
-  FINAL,
-  HERO,
-  IN_SHORT,
-  LEADS,
-  LEGAL,
-  MATH,
-  STATS_LABELS,
-  STEPS,
-  UPDATED,
-  WHAT_WE_DO,
-} from "./content";
+import { marketingFee } from "@/lib/landlords/fee";
+import { CONTACT, FEATURES, FINAL, HERO, LEGAL, MONEY, STATS_LABELS, STEPS } from "./content";
 import LeadForm from "./LeadForm";
-import FeeCalculator from "./FeeCalculator";
-import { Accent, Badge, Check, Cross, Heading, Label, NumberBox, PillButton, Section } from "./ui";
+import { HeroVisual, LeadsVisual, ProxyVisual, StepAddress, StepInbox, StepListing } from "./Visuals";
+import { Accent, Check, Heading, Label, NumberBox, PANEL, PillButton, Section } from "./ui";
 
-function Title({ parts, className = "" }) {
-  return (
-    <Heading className={className}>
-      {parts[0]}
-      <Accent>{parts[1]}</Accent>
-      {parts[2]}
-    </Heading>
-  );
-}
-
-function ContactLine({ dark = false }) {
-  const muted = dark ? "text-white/70" : "text-black/60";
-  const link = dark ? "text-white" : "text-[#0A0A0A]";
-  return (
-    <p className={`text-sm ${muted}`}>
-      Rather talk?{" "}
-      <a href={CONTACT.smsHref} className={`font-semibold underline-offset-4 hover:underline ${link}`}>
-        Call or text {CONTACT.phoneDisplay}
-      </a>{" "}
-      or{" "}
-      <a
-        href={CONTACT.calendly}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`font-semibold underline-offset-4 hover:underline ${link}`}
-      >
-        book a 30 minute call
-      </a>
-      .
-    </p>
-  );
-}
+const usd = (n) => `$${n.toLocaleString("en-US")}`;
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-[#0A0A0A] px-5 pb-16 pt-12 text-white sm:px-8 md:pb-24 md:pt-20">
-      <div className="mx-auto grid w-full max-w-6xl items-start gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
-        <div>
-          <Badge>{HERO.badge}</Badge>
-          <h1 className="mt-6 text-[40px] font-extrabold uppercase leading-[0.98] tracking-[-0.02em] md:text-[64px]">
-            Rent to WashU students. <span className="text-[#E82027]">Pay nothing until one signs.</span>
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-8 text-white/80">{HERO.body}</p>
-          <ul className="mt-8 flex flex-wrap gap-3">
-            {HERO.chips.map((c) => (
-              <li
-                key={c}
-                className="flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-sm font-semibold"
-              >
-                <Check className="text-[#E82027]" />
-                {c}
-              </li>
-            ))}
-          </ul>
-          <div className="mt-8">
-            <ContactLine dark />
-          </div>
-        </div>
-        <div id="get-listed" className="scroll-mt-28 rounded-3xl bg-white p-6 text-[#0A0A0A] shadow-xl md:p-8">
-          <p className="text-2xl font-extrabold">{HERO.formTitle}</p>
-          <p className="mb-6 mt-2 text-sm leading-6 text-black/60">{HERO.formBody}</p>
-          <LeadForm idPrefix="hero" />
+    <section className="px-5 pb-6 pt-10 sm:px-8 md:pt-14">
+      <div className="mx-auto w-full max-w-6xl text-center">
+        <ul className="flex flex-wrap justify-center gap-1 sm:gap-1.5">
+          {HERO.chips.map((c) => (
+            <li key={c} className="rounded-full bg-[#FDECEC] px-2.5 py-1 text-[11.5px] font-semibold text-[#C0181E] sm:px-3 sm:text-[13px]">
+              {c}
+            </li>
+          ))}
+        </ul>
+        <Heading
+          as="h1"
+          className="mx-auto mt-6 max-w-4xl text-[44px] leading-[1.02] md:text-[76px] md:tracking-[-0.035em]"
+        >
+          {HERO.title[0]}
+          <Accent>{HERO.title[1]}</Accent>
+          {HERO.title[2]}
+        </Heading>
+        <p className="mx-auto mt-5 max-w-2xl text-lg text-black/65 md:text-xl">{HERO.body}</p>
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <PillButton href="#get-listed" size="lg" className="w-full max-w-xs sm:w-auto">
+            {HERO.cta}
+          </PillButton>
+          <PillButton href={CONTACT.calendly} external look="outline" size="lg" className="w-full max-w-xs sm:w-auto">
+            {HERO.secondary}
+          </PillButton>
         </div>
       </div>
+      <figure className="mx-auto mt-10 w-full max-w-6xl">
+        <div aria-hidden className="overflow-hidden rounded-[28px] bg-[#FDECEC]">
+          <HeroVisual />
+        </div>
+        <figcaption className="mt-3 text-center text-xs text-black/60">Example listing and messages.</figcaption>
+      </figure>
     </section>
   );
 }
 
+const STAT_FLOORS = { listings: 50, reviews: 100, conversations: 100 };
+const STAT_COLS = { 1: "grid-cols-1", 2: "grid-cols-2", 3: "grid-cols-3" };
+
 export function StatsStrip({ stats }) {
-  const items = [
-    ["listings", stats.listings],
-    ["landlords", stats.landlords],
-    ["reviews", stats.reviews],
-    ["conversations", stats.conversations],
-  ].filter(([, n]) => typeof n === "number" && n > 0);
+  // A small number undersells; show each count only once it is impressive.
+  const items = Object.entries(STAT_FLOORS)
+    .map(([key, floor]) => [key, stats?.[key], floor])
+    .filter(([, n, floor]) => typeof n === "number" && n >= floor);
   if (!items.length) return null;
   return (
-    <section className="border-b border-black/10 bg-white px-5 py-10 sm:px-8">
-      <dl className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-8 md:grid-cols-4">
+    <section className="px-5 pt-8 sm:px-8">
+      <dl className={`mx-auto grid w-full max-w-4xl gap-4 ${STAT_COLS[items.length]} border-y border-black/10 py-8 text-center`}>
         {items.map(([key, n]) => (
-          <div key={key}>
-            <dt className="sr-only">{STATS_LABELS[key]}</dt>
-            <dd>
-              <p className="text-4xl font-extrabold tabular-nums text-[#0A0A0A] md:text-5xl">{n.toLocaleString("en-US")}</p>
-              <p className="mt-1 text-sm leading-5 text-black/60">{STATS_LABELS[key]}</p>
-            </dd>
+          <div key={key} className="flex flex-col-reverse">
+            <dt className="mt-1 text-[13px] text-black/60 md:text-sm">{STATS_LABELS[key]}</dt>
+            <dd className="text-3xl font-extrabold tabular-nums text-[#0A0A0A] md:text-5xl">{n.toLocaleString("en-US")}</dd>
           </div>
         ))}
       </dl>
@@ -115,222 +79,83 @@ export function StatsStrip({ stats }) {
   );
 }
 
-export function InShort() {
-  return (
-    <Section className="bg-white !pb-0">
-      <div className="max-w-3xl border-l-4 border-[#E82027] pl-6">
-        <h2 className="text-sm font-bold uppercase tracking-[0.12em] text-[#E82027]">{IN_SHORT.title}</h2>
-        <p className="mt-3 text-lg leading-8 text-[#0A0A0A]">{IN_SHORT.body}</p>
-        <p className="mt-3 text-xs text-black/45">Updated {UPDATED}</p>
-      </div>
-    </Section>
-  );
-}
-
-export function TheMath() {
-  return (
-    <Section id="cost" className="bg-[#F7F5F5]">
-      <Label>{MATH.label}</Label>
-      <Title parts={MATH.title} className="max-w-3xl" />
-      <p className="mb-10 mt-5 max-w-2xl text-lg leading-8 text-black/70">{MATH.body}</p>
-      <FeeCalculator />
-      <div className="mt-8 grid gap-4 sm:grid-cols-3">
-        {[
-          ["10 months or longer", "25% of one month", "$300 minimum"],
-          ["5 to 10 months", "20% of one month", "$240 minimum"],
-          ["Under 5 months", "15% of one month", "$180 minimum"],
-        ].map(([lease, rate, min]) => (
-          <div key={lease} className="rounded-2xl bg-white p-5 ring-1 ring-black/5">
-            <p className="text-sm font-semibold text-black/60">{lease}</p>
-            <p className="mt-1 text-xl font-extrabold text-[#0A0A0A]">{rate}</p>
-            <p className="text-sm text-black/60">{min}</p>
-          </div>
-        ))}
-      </div>
-      <p className="mt-6 max-w-3xl text-xs leading-5 text-black/50">
-        No fee on renewals. No monthly fee. {MATH.footnote}
-      </p>
-    </Section>
-  );
-}
+const STEP_VISUALS = [StepAddress, StepListing, StepInbox];
 
 export function HowItWorks() {
   return (
-    <Section id="how-it-works" className="bg-white">
+    <Section id="how-it-works">
       <Label>{STEPS.label}</Label>
-      <Title parts={STEPS.title} className="max-w-3xl" />
-      <ol className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-        {STEPS.items.map((step, i) => (
-          <li key={step.title} className="flex flex-col gap-4">
-            <NumberBox n={i + 1} />
-            <h3 className="text-xl font-extrabold text-[#0A0A0A]">{step.title}</h3>
-            <p className="text-base leading-7 text-black/70">{step.body}</p>
-          </li>
-        ))}
-      </ol>
-    </Section>
-  );
-}
-
-function StudentMessageCard() {
-  const c = LEADS.card;
-  return (
-    <figure className="rounded-3xl bg-[#0A0A0A] p-6 text-white md:p-8">
-      <figcaption className="text-xs font-bold uppercase tracking-[0.12em] text-white/50">{c.caption}</figcaption>
-      <div className="mt-6 rounded-2xl bg-white p-5 text-[#0A0A0A]">
-        <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E82027] text-sm font-extrabold text-white">
-            JL
-          </span>
-          <div>
-            <p className="font-bold">{c.from}</p>
-            <p className="text-sm text-black/55">{c.school}</p>
-          </div>
-        </div>
-        <p className="mt-4 text-[15px] leading-6">{c.message}</p>
-        <p className="mt-4 rounded-lg bg-black/[0.04] px-3 py-2 text-sm text-black/60">About: {c.unit}</p>
-      </div>
-      <p className="mt-4 flex items-center gap-2 text-sm text-white/75">
-        <Check className="text-[#E82027]" />
-        {c.proxy}
-      </p>
-      <p className="mt-2 text-xs text-white/40">Example message. Names changed.</p>
-    </figure>
-  );
-}
-
-export function LeadQuality() {
-  return (
-    <Section id="leads" className="bg-[#F7F5F5]">
-      <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
-        <div>
-          <Label>{LEADS.label}</Label>
-          <Title parts={LEADS.title} />
-          <p className="mt-5 max-w-xl text-lg leading-8 text-black/70">{LEADS.body}</p>
-          <ul className="mt-10 space-y-7">
-            {LEADS.points.map((p, i) => (
-              <li key={p.title} className="flex gap-4">
-                <NumberBox n={i + 1} />
+      <Heading className="max-w-3xl">{STEPS.title}</Heading>
+      <ol className="mt-12 grid gap-12 md:grid-cols-3 md:gap-6">
+        {STEPS.items.map((s, i) => {
+          const Visual = STEP_VISUALS[i];
+          return (
+            <li key={s.title}>
+              <div aria-hidden className={`flex h-[300px] items-center justify-center px-6 ${PANEL}`}>
+                <Visual />
+              </div>
+              <div className="mt-6 flex items-start gap-4">
+                <NumberBox n={i + 1} className="h-9 w-9 text-sm" />
                 <div>
-                  <h3 className="text-lg font-extrabold text-[#0A0A0A]">{p.title}</h3>
-                  <p className="mt-1 text-base leading-7 text-black/70">{p.body}</p>
+                  <h3 className="text-xl font-bold text-[#0A0A0A]">{s.title}</h3>
+                  <p className="mt-1.5 text-base leading-7 text-black/65">{s.body}</p>
                 </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <StudentMessageCard />
-      </div>
-    </Section>
-  );
-}
-
-export function Compare() {
-  return (
-    <Section id="compare" className="bg-white">
-      <Label>{COMPARE.label}</Label>
-      <Title parts={COMPARE.title} className="max-w-3xl" />
-      <p className="mt-5 max-w-2xl text-lg leading-8 text-black/70">{COMPARE.body}</p>
-      <div className="mt-10 overflow-x-auto rounded-2xl ring-1 ring-black/10">
-        <table className="w-full min-w-[760px] border-collapse text-left text-[15px]">
-          <caption className="sr-only">
-            Cost of listing a rental near WashU: Proximity, WashU&apos;s off-campus housing site, student listing sites and a St. Louis leasing agent
-          </caption>
-          <thead>
-            <tr>
-              <th scope="col" className="w-[18%] bg-[#F7F5F5] p-4 text-xs font-bold uppercase tracking-[0.08em] text-black/50">
-                <span className="sr-only">Feature</span>
-              </th>
-              {COMPARE.columns.map((col, i) => (
-                <th
-                  key={col}
-                  scope="col"
-                  className={`p-4 text-sm font-extrabold ${i === 0 ? "bg-[#E82027] text-white" : "bg-[#F7F5F5] text-[#0A0A0A]"}`}
-                >
-                  {col}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {COMPARE.rows.map((row) => (
-              <tr key={row.label} className="border-t border-black/10">
-                <th scope="row" className="p-4 text-sm font-bold text-[#0A0A0A]">
-                  {row.label}
-                </th>
-                {row.cells.map((cell, i) => (
-                  <td key={i} className={`p-4 align-top ${i === 0 ? "bg-[#E82027]/[0.06] font-semibold text-[#0A0A0A]" : "text-black/70"}`}>
-                    {cell}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p className="mt-4 max-w-3xl text-xs leading-5 text-black/50">{COMPARE.footnote}</p>
-    </Section>
-  );
-}
-
-export function Calendar() {
-  return (
-    <Section id="when" className="bg-[#0A0A0A] text-white">
-      <Label>{CALENDAR.label}</Label>
-      <Heading className="max-w-3xl !text-white">
-        {CALENDAR.title[0]}
-        <Accent>{CALENDAR.title[1]}</Accent>
-        {CALENDAR.title[2]}
-      </Heading>
-      <p className="mt-5 max-w-2xl text-lg leading-8 text-white/75">{CALENDAR.body}</p>
-      <ol className="mt-10 grid gap-4 md:grid-cols-4">
-        {CALENDAR.months.map((m) => (
-          <li
-            key={m.name}
-            className={`rounded-2xl p-5 ${m.peak ? "bg-[#E82027] text-white" : "bg-white/[0.06] text-white"}`}
-          >
-            <p className="text-lg font-extrabold">{m.name}</p>
-            <p className={`mt-2 text-sm leading-6 ${m.peak ? "text-white" : "text-white/70"}`}>{m.text}</p>
-          </li>
-        ))}
+              </div>
+            </li>
+          );
+        })}
       </ol>
-      <div className="mt-10">
-        <PillButton href="#get-listed" size="lg">
-          Get listed for this signing season
-        </PillButton>
-      </div>
     </Section>
   );
 }
 
-export function WhatWeDo() {
+export function TheMoney() {
+  const fee = marketingFee(MONEY.rent, MONEY.months);
   return (
-    <Section id="what-we-do" className="bg-white">
-      <Label>{WHAT_WE_DO.label}</Label>
-      <Title parts={WHAT_WE_DO.title} className="max-w-3xl" />
-      <div className="mt-10 grid gap-6 md:grid-cols-2">
-        <div className="rounded-2xl bg-[#F7F5F5] p-6 md:p-8">
-          <h3 className="text-lg font-extrabold text-[#0A0A0A]">We do</h3>
-          <ul className="mt-5 space-y-3">
-            {WHAT_WE_DO.do.map((t) => (
-              <li key={t} className="flex gap-3 text-base leading-7 text-black/80">
-                <Check className="mt-1.5 text-[#E82027]" />
-                {t}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="rounded-2xl bg-[#F7F5F5] p-6 md:p-8">
-          <h3 className="text-lg font-extrabold text-[#0A0A0A]">We don&apos;t</h3>
-          <ul className="mt-5 space-y-3">
-            {WHAT_WE_DO.dont.map((t) => (
-              <li key={t} className="flex gap-3 text-base leading-7 text-black/80">
-                <Cross className="mt-1.5 text-black/40" />
-                {t}
-              </li>
-            ))}
-          </ul>
-        </div>
+    <section id="pricing" className="scroll-mt-28 bg-[#E82027] px-5 py-14 sm:px-8 md:py-16">
+      <div className="mx-auto w-full max-w-4xl rounded-3xl bg-white px-7 py-10 text-center md:px-14 md:py-14">
+        <h2 className="text-2xl font-extrabold tracking-[-0.02em] text-[#0A0A0A] md:text-[32px]">{MONEY.lead}</h2>
+        <p className="mt-2 text-[88px] font-extrabold leading-none tracking-[-0.045em] text-[#E82027] md:text-[128px]">
+          {usd(fee)}
+        </p>
+        <p className="mt-3 text-xl font-bold text-[#0A0A0A]">{MONEY.after}</p>
+        <p className="mx-auto mt-4 max-w-lg text-base leading-7 text-black/65">{MONEY.agent}</p>
+        <p className="mx-auto mt-8 max-w-2xl border-t border-black/10 pt-6 text-sm leading-6 text-black/60">{MONEY.tiers}</p>
+      </div>
+    </section>
+  );
+}
+
+const FEATURE_VISUALS = { leads: LeadsVisual, proxy: ProxyVisual };
+
+export function Features() {
+  return (
+    <Section>
+      <div className="space-y-20">
+        {FEATURES.map((f, i) => {
+          const Visual = FEATURE_VISUALS[f.key];
+          const flip = i % 2 === 1;
+          return (
+            <div key={f.key} className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
+              <div className={flip ? "md:order-2" : ""}>
+                <Label>{f.label}</Label>
+                <Heading>{f.title}</Heading>
+                <p className="mt-5 max-w-md text-[17px] leading-7 text-black/65">{f.body}</p>
+                <ul className="mt-6 space-y-3">
+                  {f.points.map((p) => (
+                    <li key={p} className="flex items-start gap-3 text-base text-[#0A0A0A]">
+                      <Check className="mt-1 text-[#E82027]" />
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div aria-hidden className={`flex justify-center px-5 py-10 md:py-14 ${PANEL}`}>
+                <Visual />
+              </div>
+            </div>
+          );
+        })}
       </div>
     </Section>
   );
@@ -338,16 +163,25 @@ export function WhatWeDo() {
 
 export function FinalCta() {
   return (
-    <section className="bg-[#E82027] px-5 py-16 text-white sm:px-8 md:py-24">
-      <div className="mx-auto grid w-full max-w-6xl items-start gap-10 lg:grid-cols-2">
-        <div>
-          <h2 className="text-[36px] font-extrabold uppercase leading-[1] tracking-[-0.02em] md:text-[52px]">{FINAL.title}</h2>
-          <p className="mt-5 max-w-lg text-lg leading-8 text-white/90">{FINAL.body}</p>
-          <div className="mt-8">
-            <ContactLine dark />
-          </div>
+    <section id="get-listed" className="scroll-mt-28 bg-[#E82027] px-5 py-14 sm:px-8 md:py-20">
+      <div className="mx-auto grid w-full max-w-6xl gap-10 md:grid-cols-2 md:items-start md:gap-16">
+        <div className="text-white md:sticky md:top-28 md:pt-6">
+          <h2 className="text-[36px] font-extrabold leading-[1.05] tracking-[-0.02em] md:text-[52px]">{FINAL.title}</h2>
+          <p className="mt-5 max-w-md text-lg leading-8 text-white/90">{FINAL.body}</p>
+          <p className="mt-6 text-base text-white/90">
+            Managing 25 or more units?{" "}
+            <a href={CONTACT.calendly} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">
+              Book a call
+            </a>
+          </p>
+          <p className="mt-2 text-base text-white/90">
+            Or call or text{" "}
+            <a href={CONTACT.phoneHref} className="font-semibold underline underline-offset-4">
+              {CONTACT.phoneDisplay}
+            </a>
+          </p>
         </div>
-        <div className="rounded-3xl bg-white p-6 text-[#0A0A0A] md:p-8">
+        <div className="rounded-3xl bg-white p-6 md:p-8">
           <LeadForm idPrefix="final" />
         </div>
       </div>
@@ -357,14 +191,14 @@ export function FinalCta() {
 
 export function LegalLine() {
   return (
-    <section className="bg-white px-5 py-10 sm:px-8">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 text-xs leading-5 text-black/55 md:flex-row md:items-center">
+    <section className="px-5 py-8 sm:px-8">
+      <div className="mx-auto flex w-full max-w-6xl items-center gap-4 text-xs leading-5 text-black/60">
         <Image
           src="/assets/equal-housing-opportunity.png"
           alt="Equal Housing Opportunity"
           width={149}
           height={160}
-          className="h-10 w-auto flex-none"
+          className="h-9 w-auto flex-none"
         />
         <p className="max-w-3xl">{LEGAL}</p>
       </div>

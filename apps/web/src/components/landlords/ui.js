@@ -6,14 +6,13 @@
  */
 import Link from "next/link";
 
-export const RED = "#E82027";
+// One neutral panel and one card style for every graphic on the page.
+export const PANEL = "rounded-3xl bg-[#F7F7F7]";
+export const CARD = "rounded-2xl bg-white ring-1 ring-black/5 shadow-[0_16px_40px_-20px_rgba(10,10,10,0.3)]";
 
 const BUTTON_LOOKS = {
-  primary: "bg-[#E82027] text-white hover:bg-[#C0181E]",
-  dark: "bg-[#0A0A0A] text-white hover:bg-black/80",
-  light: "bg-white text-[#0A0A0A] hover:bg-gray-100",
-  outline: "border border-[#0A0A0A] text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white",
-  outlineLight: "border border-white/70 text-white hover:bg-white hover:text-[#0A0A0A]",
+  primary: "bg-[#E82027] text-white [@media(hover:hover)]:hover:bg-[#C0181E]",
+  outline: "border border-[#0A0A0A] text-[#0A0A0A] [@media(hover:hover)]:hover:bg-[#0A0A0A] [@media(hover:hover)]:hover:text-white",
 };
 
 function Arrow() {
@@ -21,7 +20,7 @@ function Arrow() {
     <svg
       aria-hidden
       viewBox="0 0 16 10"
-      className="h-2.5 w-0 opacity-0 transition-all duration-300 group-hover:ml-2 group-hover:w-4 group-hover:opacity-100"
+      className="h-2.5 w-0 opacity-0 transition-all duration-300 motion-reduce:transition-none [@media(hover:hover)]:group-hover:ml-2 [@media(hover:hover)]:group-hover:w-4 [@media(hover:hover)]:group-hover:opacity-100"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.5"
@@ -60,7 +59,7 @@ export function PillButton({ href, children, look = "primary", size = "md", clas
 
 export function Section({ id, className = "", inner = "", children }) {
   return (
-    <section id={id} className={`scroll-mt-28 px-5 py-16 sm:px-8 md:py-24 ${className}`}>
+    <section id={id} className={`scroll-mt-28 px-5 py-14 sm:px-8 md:py-20 ${className}`}>
       <div className={`mx-auto w-full max-w-6xl ${inner}`}>{children}</div>
     </section>
   );
@@ -93,26 +92,11 @@ export function NumberBox({ n, className = "" }) {
   );
 }
 
-export function Badge({ children, className = "" }) {
-  return (
-    <span className={`inline-block rounded-lg bg-[#E82027] px-3 py-1 text-xs font-bold uppercase tracking-[0.06em] text-white ${className}`}>
-      {children}
-    </span>
-  );
-}
 
 export function Check({ className = "" }) {
   return (
     <svg aria-hidden viewBox="0 0 16 16" className={`h-4 w-4 flex-none ${className}`} fill="none" stroke="currentColor" strokeWidth="2">
       <path d="M3 8.5l3.2 3L13 4.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-export function Cross({ className = "" }) {
-  return (
-    <svg aria-hidden viewBox="0 0 16 16" className={`h-4 w-4 flex-none ${className}`} fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="M4 4l8 8M12 4l-8 8" strokeLinecap="round" />
     </svg>
   );
 }

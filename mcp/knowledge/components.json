@@ -1,6 +1,6 @@
 {
   "_description": "All React components in the Proximity app. Update COMPONENT_DESCRIPTIONS in generate-knowledge.mjs when adding new components.",
-  "_generated": "2026-12-14T01:40:54.875Z",
+  "_generated": "2026-12-14T23:50:22.036Z",
   "count": 251,
   "components": [
     {
@@ -644,11 +644,6 @@
       "description": "No description. Run generate after adding a description above."
     },
     {
-      "name": "FeeCalculator",
-      "file": "src/components/landlords/FeeCalculator.js",
-      "description": "No description. Run generate after adding a description above."
-    },
-    {
       "name": "LeadForm",
       "file": "src/components/landlords/LeadForm.js",
       "description": "No description. Run generate after adding a description above."
@@ -656,6 +651,11 @@
     {
       "name": "Sections",
       "file": "src/components/landlords/Sections.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
+      "name": "Visuals",
+      "file": "src/components/landlords/Visuals.js",
       "description": "No description. Run generate after adding a description above."
     },
     {

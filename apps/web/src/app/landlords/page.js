@@ -11,23 +11,19 @@
  */
 import { serializeJsonLd } from "@/lib/jsonLd";
 import { getLandlordPageStats } from "@/lib/landlords/stats";
-import { CONTACT, FAQ, IN_SHORT, UPDATED_ISO } from "@/components/landlords/content";
+import { CONTACT, FAQ, SUMMARY, UPDATED_ISO } from "@/components/landlords/content";
 import Faq from "@/components/landlords/Faq";
 import Footer from "@/components/layout/Footer";
 import {
-  Calendar,
-  Compare,
+  Features,
   FinalCta,
   Hero,
   HowItWorks,
-  InShort,
-  LeadQuality,
   LegalLine,
   StatsStrip,
-  TheMath,
-  WhatWeDo,
+  TheMoney,
 } from "@/components/landlords/Sections";
-import { Accent, Heading, Label, Section } from "@/components/landlords/ui";
+import { Heading, Label, Section } from "@/components/landlords/ui";
 
 export const revalidate = 86400;
 
@@ -36,17 +32,19 @@ const PAGE_URL = `${SITE_URL}/landlords`;
 
 const TITLE = "Rent to WashU Students | Free to List, Pay Only on a Lease | Proximity";
 const DESCRIPTION =
-  "Free to list. We build your listing and send you WashU students who are actually looking. A 25% marketing fee of one month's rent only when one signs. No subscription.";
+  "Free to list near WashU. We build your listing. Pay a one-time marketing fee only when a student we introduced signs: $350 on a $1,400 lease. No subscription.";
 
 export const metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/landlords" },
   openGraph: {
-    title: "Rent to WashU students. Pay nothing until one signs. | Proximity",
+    title: "Fill your rental with WashU students | Proximity",
     description: DESCRIPTION,
     url: "/landlords",
+    images: [{ url: "/og-image.png", width: 1200, height: 630 }],
   },
+  twitter: { card: "summary_large_image" },
 };
 
 function jsonLd() {
@@ -75,7 +73,7 @@ function jsonLd() {
         "@id": `${PAGE_URL}#service`,
         name: "Proximity rental listing and student marketing for landlords",
         serviceType: "Rental listing and marketing to university students",
-        description: IN_SHORT.body,
+        description: SUMMARY,
         provider: {
           "@type": "Organization",
           name: "Proximity",
@@ -95,7 +93,7 @@ function jsonLd() {
           price: "0",
           priceCurrency: "USD",
           description:
-            "Free to list, no subscription. Marketing fee of 25% of one month's base rent only when a student Proximity introduced signs a lease of 10 months or longer ($300 minimum); 20% for 5 to 10 months ($240 minimum); 15% under 5 months ($180 minimum). No fee on renewals.",
+            "Free to list, no subscription. Marketing fee of 25% of one month's base rent only when a student Proximity introduced signs a lease of 10 months or longer ($300 minimum); 20% for 5 to 9 months ($240 minimum); 15% under 5 months ($180 minimum). No fee on renewals.",
         },
       },
       {
@@ -118,20 +116,14 @@ export default async function LandlordsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd()) }} />
       <Hero />
       <StatsStrip stats={stats} />
-      <InShort />
-      <TheMath />
       <HowItWorks />
-      <LeadQuality />
-      <Compare />
-      <Calendar />
-      <WhatWeDo />
-      <Section id="faq" className="bg-white">
-        <Label>{FAQ.label}</Label>
-        <Heading className="mb-10 max-w-3xl">
-          {FAQ.title[0]}
-          <Accent>{FAQ.title[1]}</Accent>
-          {FAQ.title[2]}
-        </Heading>
+      <TheMoney />
+      <Features />
+      <Section id="faq" inner="grid gap-10 md:grid-cols-[1fr_2fr] md:gap-16">
+        <div className="md:sticky md:top-28 md:self-start">
+          <Label>{FAQ.label}</Label>
+          <Heading>{FAQ.title}</Heading>
+        </div>
         <Faq items={FAQ.items} />
       </Section>
       <FinalCta />
