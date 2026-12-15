@@ -186,7 +186,7 @@ The Chat tab (`app/(tabs)/chat.js`) is a placeholder only, with no functionality
 
 **Badges**: `pill` radius, semantic color roles matching `Badge.js`'s existing variant naming (`default`/`secondary`/`outline`).
 
-**Loading states**: skeleton rows for list content (Browse) instead of a single full-screen spinner. Centered spinner reserved for full-screen initial loads and button-level loading (both already correctly scoped today).
+**Loading states**: wherever the coming content's shape is known, a skeleton (`src/components/ui/Skeleton.js`) holds the screen's real layout instead of a full-screen spinner: the screen's own header stays, and grey placeholders take the size of the cards, rows or bubbles that replace them, so nothing moves when the data arrives. Where web has a skeleton for the same content, mobile matches it. One `Skeleton` wraps each placeholder so it pulses as a unit, and it stays still when the phone asks for reduced motion. A spinner is kept for button-level loading, for actions in progress, and for waits whose outcome is unknown (reading the stored session, where the next screen may be the signed-out one).
 
 **Empty states**: icon (Lucide, `textMuted`) + one-line message (`textSecondary`) + optional single action button. Replaces today's bare gray `Text`-only pattern (e.g. "No listings match your search.").
 
