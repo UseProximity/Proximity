@@ -10,12 +10,19 @@ import apiClient from "../../lib/apiClient";
 import { useBrowseHandoffStore } from "../../store/browseHandoffStore";
 import { Button } from "../ui/Button";
 import { MatchCard, MatchCardSkeleton } from "./MatchCard";
+import { Skeleton } from "../ui/Skeleton";
 
 // The longest the skeletons wait on a slow card before the set is shown anyway.
 const REVEAL_WAIT_MS = 2500;
 
 function Skeletons() {
-  return [0, 1, 2, 3].map((i) => <MatchCardSkeleton key={i} />);
+  return (
+    <Skeleton label="Loading your matches">
+      {[0, 1, 2, 3].map((i) => (
+        <MatchCardSkeleton key={i} />
+      ))}
+    </Skeleton>
+  );
 }
 
 function BrowseButton({ browse, className = "" }) {
@@ -80,7 +87,9 @@ function MatchList({ matches, browse }) {
           byId[m.listing_id] ? (
             <MatchCard key={m.listing_id} match={m} listing={byId[m.listing_id]} />
           ) : byId[m.listing_id] === undefined ? (
-            <MatchCardSkeleton key={m.listing_id} />
+            <Skeleton key={m.listing_id} label="Loading this match">
+              <MatchCardSkeleton />
+            </Skeleton>
           ) : null
         )
       ) : (

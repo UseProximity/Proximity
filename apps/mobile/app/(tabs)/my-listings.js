@@ -25,6 +25,8 @@ import { getErrorMessage } from "../../src/lib/apiError";
 import { ERROR_MESSAGES } from "../../src/lib/errorMessages";
 import { showError } from "../../src/lib/showError";
 import { ErrorState } from "../../src/components/ui/ErrorMessage";
+import { Bar, Skeleton, TextBar } from "../../src/components/ui/Skeleton";
+import { ListingCardSkeleton } from "../../src/components/listings/ListingCard";
 import { colors } from "../../src/theme/tokens";
 
 function rangeLabel(values) {
@@ -103,6 +105,28 @@ function MyListingCard({ listing, onToggleAvailability, onDelete, togglingId, de
   );
 }
 
+// MyListingCard's footer while loading: the availability switch and its label,
+// then the delete icon.
+function MyListingFooterSkeleton() {
+  return (
+    <View className="flex-row items-center justify-between mt-3 pt-3 border-t border-gray-100">
+      <View className="flex-row items-center gap-2">
+        <Bar className="h-[31px] w-[51px] rounded-full" />
+        <TextBar size="xs" className="w-16" />
+      </View>
+      <Bar className="h-[18px] w-[18px]" />
+    </View>
+  );
+}
+
+function MyListingsHeader() {
+  return (
+    <View className="flex-row items-center justify-between px-4 py-3 border-b border-gray-100">
+      <Text className="text-lg font-bold text-gray-900">My Listings</Text>
+    </View>
+  );
+}
+
 export default function MyListingsScreen() {
   const router = useRouter();
   const { user, isHydrated } = useAuth();
@@ -178,7 +202,7 @@ export default function MyListingsScreen() {
     );
   };
 
-  if (!isHydrated || (loading && listings.length === 0 && !error)) {
+  if (!isHydrated) {
     return (
       <SafeAreaView className="flex-1 items-center justify-center bg-white">
         <ActivityIndicator size="large" />
@@ -202,11 +226,28 @@ export default function MyListingsScreen() {
     );
   }
 
+  // Checked after the role: only a landlord's listings are ever loaded, so for
+  // anyone else this would never end.
+  if (loading && listings.length === 0 && !error) {
+    return (
+      <SafeAreaView className="flex-1 bg-white" edges={["top"]}>
+        <MyListingsHeader />
+        <View className="flex-1 overflow-hidden">
+          <Skeleton label="Loading your listings" className="p-4">
+            {[0, 1].map((i) => (
+              <ListingCardSkeleton key={i} walk={false}>
+                <MyListingFooterSkeleton />
+              </ListingCardSkeleton>
+            ))}
+          </Skeleton>
+        </View>
+      </SafeAreaView>
+    );
+  }
+
   return (
     <SafeAreaView className="flex-1 bg-white" edges={["top"]}>
-      <View className="flex-row items-center justify-between px-4 py-3 border-b border-gray-100">
-        <Text className="text-lg font-bold text-gray-900">My Listings</Text>
-      </View>
+      <MyListingsHeader />
 
       <FlatList
         data={listings}

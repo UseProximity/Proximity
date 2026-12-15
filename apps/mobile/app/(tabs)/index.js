@@ -1,6 +1,6 @@
 // Browse listings tab (home screen).
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, FlatList, Pressable, RefreshControl, Text, TextInput, View } from "react-native";
+import { FlatList, Pressable, RefreshControl, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useIsFocused } from "expo-router";
 import { Search, SlidersHorizontal, Rows3, Map as MapIcon } from "lucide-react-native";
@@ -16,12 +16,13 @@ import apiClient from "../../src/lib/apiClient";
 import { accessTokenNeedsRefresh } from "../../src/lib/accessTokenExpiry";
 import { useAuthStore } from "../../src/store/authStore";
 import { useBrowseHandoffStore } from "../../src/store/browseHandoffStore";
-import { ListingCard } from "../../src/components/listings/ListingCard";
+import { ListingCard, ListingCardSkeleton } from "../../src/components/listings/ListingCard";
 import { FilterSheet } from "../../src/components/listings/FilterSheet";
 import { BrowseMapView } from "../../src/components/listings/BrowseMapView";
 import { SuggestedSection } from "../../src/components/listings/SuggestedSection";
 import { BackToTopButton } from "../../src/components/ui/BackToTopButton";
 import { ErrorState } from "../../src/components/ui/ErrorMessage";
+import { Skeleton, TextBar } from "../../src/components/ui/Skeleton";
 import { getErrorMessage } from "../../src/lib/apiError";
 import { ERROR_MESSAGES } from "../../src/lib/errorMessages";
 import { colors, shadows } from "../../src/theme/tokens";
@@ -171,14 +172,6 @@ export default function BrowseScreen() {
   );
   const resultCount = listData.length + suggestedIdSet.size;
 
-  if (loading) {
-    return (
-      <SafeAreaView className="flex-1 items-center justify-center bg-white">
-        <ActivityIndicator size="large" />
-      </SafeAreaView>
-    );
-  }
-
   if (error) {
     return (
       <SafeAreaView className="flex-1 bg-white">
@@ -237,9 +230,13 @@ export default function BrowseScreen() {
             looking at, and how) is a real relationship between the two,
             not an arbitrary pairing. */}
         <View className="flex-row items-center justify-between mt-3">
-          <Text className="text-xs text-gray-500">
-            {resultCount} listing{resultCount === 1 ? "" : "s"}
-          </Text>
+          {loading ? (
+            <TextBar size="xs" className="w-16" />
+          ) : (
+            <Text className="text-xs text-gray-500">
+              {resultCount} listing{resultCount === 1 ? "" : "s"}
+            </Text>
+          )}
           <View className="flex-row bg-gray-100 rounded-full p-1">
             {[
               { value: "list", label: "List", icon: Rows3 },
@@ -262,6 +259,15 @@ export default function BrowseScreen() {
 
       {view === "map" ? (
         <BrowseMapView listings={visibleListings} suggestedIds={suggestedIdSet} />
+      ) : loading ? (
+        // The list's own padding, so the first card lands where the skeleton was.
+        <View className="flex-1 overflow-hidden">
+          <Skeleton label="Loading listings" className="px-4">
+            {[0, 1, 2].map((i) => (
+              <ListingCardSkeleton key={i} />
+            ))}
+          </Skeleton>
+        </View>
       ) : (
         <View className="flex-1">
           <FlatList
