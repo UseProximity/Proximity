@@ -36,6 +36,8 @@ import { useProxyThread } from "../../src/hooks/useProxyThread";
 import { useAuthStore } from "../../src/store/authStore";
 import { LoggedOutScreen } from "../../src/components/brand/LoggedOutScreen";
 import { ProxyDraft, ProxyMessage, ProxyTyping } from "../../src/components/proxy/ProxyMessage";
+import { ChatSkeleton } from "../../src/components/chat/ChatSkeleton";
+import { Skeleton, TextBar } from "../../src/components/ui/Skeleton";
 import { TourSheet } from "../../src/components/proxy/TourSheet";
 import { SourceSheet } from "../../src/components/leaseCheck/SourceSheet";
 import { ErrorMessage } from "../../src/components/ui/ErrorMessage";
@@ -288,6 +290,8 @@ export default function ProxyScreen() {
   const title = listing?.title?.trim() || listing?.address?.trim() || "Proxy";
   const address = listing?.title?.trim() && listing?.address?.trim() !== listing?.title?.trim() ? listing?.address : "";
   const blocked = proxy.unavailable || (listingGone ? E.LISTING_GONE : null);
+  // The header holds the listing's name and address; until they arrive it holds their shape.
+  const listingLoading = !listing && !listingError && !listingGone;
 
   return (
     <SafeAreaView className="flex-1 bg-white" edges={["top", "bottom"]}>
@@ -307,8 +311,17 @@ export default function ProxyScreen() {
           accessibilityLabel={`View ${title}`}
           className="mx-1 flex-1"
         >
-          <Text numberOfLines={1} className="text-base font-bold text-gray-900">{title}</Text>
-          {address ? <Text numberOfLines={1} className="text-xs text-gray-400">{address}</Text> : null}
+          {listingLoading ? (
+            <Skeleton label="Loading listing">
+              <TextBar size="base" className="w-3/5" />
+              <TextBar size="xs" className="w-2/5" />
+            </Skeleton>
+          ) : (
+            <>
+              <Text numberOfLines={1} className="text-base font-bold text-gray-900">{title}</Text>
+              {address ? <Text numberOfLines={1} className="text-xs text-gray-400">{address}</Text> : null}
+            </>
+          )}
         </Pressable>
       </View>
       {listingError ? (
@@ -349,9 +362,7 @@ export default function ProxyScreen() {
             <Text className="text-sm text-gray-600">{blocked}</Text>
           </View>
         ) : proxy.loading || !isAuthHydrated ? (
-          <View className="flex-1 items-center justify-center">
-            <ActivityIndicator size="large" />
-          </View>
+          <ChatSkeleton rows={3} proxy />
         ) : (
           <FlatList
             data={rows}

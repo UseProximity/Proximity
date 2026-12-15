@@ -6,7 +6,7 @@
 // the landlord proposed is not offered (the server has no such action).
 // Opened from Profile; signed in only.
 import { useCallback, useState } from "react";
-import { ActivityIndicator, Alert, FlatList, Pressable, RefreshControl, Text, View } from "react-native";
+import { Alert, FlatList, Pressable, RefreshControl, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useFocusEffect, useRouter } from "expo-router";
 import { CalendarDays, ChevronLeft } from "lucide-react-native";
@@ -19,10 +19,25 @@ import { fmtSlot } from "../src/lib/tourTime";
 import { useAuthStore } from "../src/store/authStore";
 import { LoggedOutScreen } from "../src/components/brand/LoggedOutScreen";
 import { ErrorState } from "../src/components/ui/ErrorMessage";
+import { Bar, Skeleton, TextBar } from "../src/components/ui/Skeleton";
 import { colors } from "../src/theme/tokens";
 
 const E = ERROR_MESSAGES.PROXY;
 const SHOWN = ["requested", "proposed", "confirmed"];
+
+// A tour while the list loads: title and status pill, then the lease line, in
+// TourCard's own spacing. Pulses inside a Skeleton.
+function TourCardSkeleton() {
+  return (
+    <View className="rounded-xl border border-gray-200 bg-white p-4">
+      <View className="flex-row items-center justify-between gap-2">
+        <TextBar size="sm" className="flex-1 mr-8" />
+        <Bar className="h-5 w-20 rounded-full" />
+      </View>
+      <TextBar size="xs" className="w-1/2" />
+    </View>
+  );
+}
 
 function TourCard({ tour, busy, onOpenListing, onOpenConversation, onCancel }) {
   const confirmed = tour.status === "confirmed";
@@ -144,8 +159,12 @@ export default function ToursScreen() {
       </View>
 
       {tours === null && !error ? (
-        <View className="flex-1 items-center justify-center">
-          <ActivityIndicator size="large" />
+        <View className="flex-1 overflow-hidden">
+          <Skeleton label="Loading tours" className="gap-3 p-4">
+            {[0, 1, 2].map((i) => (
+              <TourCardSkeleton key={i} />
+            ))}
+          </Skeleton>
         </View>
       ) : (
         <FlatList

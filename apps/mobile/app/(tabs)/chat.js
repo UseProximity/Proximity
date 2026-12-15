@@ -19,7 +19,8 @@ import { ERROR_MESSAGES } from "../../src/lib/errorMessages";
 import { ErrorMessage, ErrorState } from "../../src/components/ui/ErrorMessage";
 import { useAuthStore } from "../../src/store/authStore";
 import { countUnread, fetchInboxThreads, useChatUnreadStore } from "../../src/store/chatUnreadStore";
-import { ThreadRow } from "../../src/components/chat/ThreadRow";
+import { ThreadRow, ThreadRowSkeleton } from "../../src/components/chat/ThreadRow";
+import { Skeleton } from "../../src/components/ui/Skeleton";
 import { Button } from "../../src/components/ui/Button";
 import { LoggedOutScreen } from "../../src/components/brand/LoggedOutScreen";
 import { colors } from "../../src/theme/tokens";
@@ -148,8 +149,15 @@ export default function ChatInboxScreen() {
       </View>
 
       {loading ? (
-        <View className="flex-1 items-center justify-center">
-          <ActivityIndicator size="large" />
+        <View className="flex-1 overflow-hidden">
+          <Skeleton label="Loading conversations">
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <View key={i}>
+                {i > 0 ? <View className="h-px bg-gray-100 ml-[72px]" /> : null}
+                <ThreadRowSkeleton />
+              </View>
+            ))}
+          </Skeleton>
         </View>
       ) : (
         <FlatList
