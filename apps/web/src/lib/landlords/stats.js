@@ -4,6 +4,7 @@
  * Any failure returns null for that count and the page hides the number, so
  * the page never shows a wrong or zero figure.
  */
+import { unstable_cache } from "next/cache";
 import supabase from "@/lib/supabase";
 
 async function count(build) {
@@ -47,7 +48,7 @@ async function liveLandlordCount() {
   }
 }
 
-export async function getLandlordPageStats() {
+async function loadLandlordPageStats() {
   const [listings, landlords, reviews, conversations] = await Promise.all([
     count(() => liveListings()),
     liveLandlordCount(),
@@ -62,3 +63,7 @@ export async function getLandlordPageStats() {
   ]);
   return { listings, landlords, reviews, conversations };
 }
+
+// The site layout reads the session, so every page renders per request. Cache
+// the counts for an hour so visitors do not each trigger four database counts.
+export const getLandlordPageStats = unstable_cache(loadLandlordPageStats, ["landlord-page-stats"], { revalidate: 3600 });

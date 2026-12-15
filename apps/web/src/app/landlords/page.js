@@ -12,18 +12,15 @@
 import { serializeJsonLd } from "@/lib/jsonLd";
 import { getLandlordPageStats } from "@/lib/landlords/stats";
 import { CONTACT, FAQ, SUMMARY, UPDATED_ISO } from "@/components/landlords/content";
-import Faq from "@/components/landlords/Faq";
 import Footer from "@/components/layout/Footer";
-import {
-  Features,
-  FinalCta,
-  Hero,
-  HowItWorks,
-  LegalLine,
-  StatsStrip,
-  TheMoney,
-} from "@/components/landlords/Sections";
-import { Heading, Label, Section } from "@/components/landlords/ui";
+import LegalLine from "@/components/landlords/v3/Legal";
+import Hero from "@/components/landlords/v3/Hero";
+import Leads from "@/components/landlords/v3/Leads";
+import Tour from "@/components/landlords/v3/Tour";
+import HowItWorks from "@/components/landlords/v3/HowItWorks";
+import Pricing from "@/components/landlords/v3/Pricing";
+import Faq from "@/components/landlords/v3/Faq";
+import FinalCta from "@/components/landlords/v3/FinalCta";
 
 export const revalidate = 86400;
 
@@ -114,18 +111,12 @@ export default async function LandlordsPage() {
   return (
     <main className="bg-white text-[#0A0A0A] antialiased">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd()) }} />
-      <Hero />
-      <StatsStrip stats={stats} />
+      <Hero stats={stats} />
+      <Leads />
+      <Tour />
       <HowItWorks />
-      <TheMoney />
-      <Features />
-      <Section id="faq" inner="grid gap-10 md:grid-cols-[1fr_2fr] md:gap-16">
-        <div className="md:sticky md:top-28 md:self-start">
-          <Label>{FAQ.label}</Label>
-          <Heading>{FAQ.title}</Heading>
-        </div>
-        <Faq items={FAQ.items} />
-      </Section>
+      <Pricing stats={stats} />
+      <Faq />
       <FinalCta />
       <LegalLine />
       <Footer />

@@ -1,7 +1,7 @@
 {
   "_description": "All React components in the Proximity app. Update COMPONENT_DESCRIPTIONS in generate-knowledge.mjs when adding new components.",
-  "_generated": "2026-12-14T23:50:22.036Z",
-  "count": 251,
+  "_generated": "2026-12-15T03:34:48.893Z",
+  "count": 261,
   "components": [
     {
       "name": "ErrorReporter",
@@ -639,23 +639,8 @@
       "description": "No description. Run generate after adding a description above."
     },
     {
-      "name": "Faq",
-      "file": "src/components/landlords/Faq.js",
-      "description": "No description. Run generate after adding a description above."
-    },
-    {
       "name": "LeadForm",
       "file": "src/components/landlords/LeadForm.js",
-      "description": "No description. Run generate after adding a description above."
-    },
-    {
-      "name": "Sections",
-      "file": "src/components/landlords/Sections.js",
-      "description": "No description. Run generate after adding a description above."
-    },
-    {
-      "name": "Visuals",
-      "file": "src/components/landlords/Visuals.js",
       "description": "No description. Run generate after adding a description above."
     },
     {
@@ -666,6 +651,71 @@
     {
       "name": "ui",
       "file": "src/components/landlords/ui.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
+      "name": "Faq",
+      "file": "src/components/landlords/v3/Faq.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
+      "name": "FaqParts",
+      "file": "src/components/landlords/v3/FaqParts.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
+      "name": "FinalCta",
+      "file": "src/components/landlords/v3/FinalCta.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
+      "name": "Hero",
+      "file": "src/components/landlords/v3/Hero.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
+      "name": "HeroParts",
+      "file": "src/components/landlords/v3/HeroParts.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
+      "name": "HowItWorks",
+      "file": "src/components/landlords/v3/HowItWorks.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
+      "name": "HowItWorksParts",
+      "file": "src/components/landlords/v3/HowItWorksParts.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
+      "name": "Leads",
+      "file": "src/components/landlords/v3/Leads.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
+      "name": "LeadsParts",
+      "file": "src/components/landlords/v3/LeadsParts.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
+      "name": "Legal",
+      "file": "src/components/landlords/v3/Legal.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
+      "name": "Pricing",
+      "file": "src/components/landlords/v3/Pricing.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
+      "name": "Tour",
+      "file": "src/components/landlords/v3/Tour.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
+      "name": "TourParts",
+      "file": "src/components/landlords/v3/TourParts.js",
       "description": "No description. Run generate after adding a description above."
     },
     {

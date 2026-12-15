@@ -27,60 +27,10 @@ export const CONTACT = {
 export const SUMMARY =
   "Proximity is a student housing marketplace for Washington University in St. Louis (WashU). Landlords and property managers list for free, with no subscription. Proximity charges a marketing fee only when a student it introduced signs a lease: 25% of one month's base rent for a lease of 10 months or longer ($300 minimum), 20% for 5 to 9 months, 15% under 5 months, and nothing on renewals. Proximity builds the listing and forwards student inquiries; the landlord shows the unit, screens applicants and chooses the tenant.";
 
-export const HERO = {
-  chips: ["Non-exclusive", "No subscription", "No fee on renewals"],
-  title: ["Fill your rental with ", "WashU students", "."],
-  body: "Free to list. Pay once, only when a student we introduced signs.",
-  cta: "Get listed free",
-  secondary: "Book a call",
-};
 
-export const STATS_LABELS = {
-  listings: "listings near campus",
-  reviews: "student reviews",
-  conversations: "student conversations",
-};
 
-export const STEPS = {
-  label: "How it works",
-  title: "Three steps. You do the first one.",
-  items: [
-    { title: "Send your address", body: "Or a link to your Zillow, AppFolio or website listing." },
-    { title: "We build the listing", body: "Photos, rents, fees and dates, written for students. You approve it." },
-    { title: "Students reach out", body: "Inquiries land in your inbox. You show the unit and pick your tenant." },
-  ],
-};
 
-export const MONEY = {
-  rent: 1400,
-  months: 12,
-  lead: "$1,400 a month rent. 12-month lease. You pay",
-  after: "Once. Only if a student we introduced signs.",
-  agent: "Leasing agents typically charge $700 to $1,400 for the same tenant. No lease, no fee.",
-  tiers:
-    "25% of one month's rent on leases of 10 months or more ($300 minimum). 20% for 5 to 9 months ($240 minimum), 15% under 5 ($180 minimum). No fee on renewals. Card or bank processing fee added to the invoice.",
-};
 
-export const FEATURES = [
-  {
-    key: "leads",
-    label: "Who messages you",
-    title: "Students who are actually looking.",
-    body: "Every student who messages you has confirmed their email. You see their school and class year.",
-    points: [
-      "They filter by budget, move-in month and lease length first",
-      "Non-exclusive. Keep Zillow and Facebook running",
-      "You set your own screening and guarantor rules",
-    ],
-  },
-  {
-    key: "proxy",
-    label: "Proxy, our AI assistant",
-    title: "Answer each question once.",
-    body: "Parking, pets, utilities, laundry. Proxy answers from your listing, day or night.",
-    points: ["Only uses facts you approved", "Sends anything else straight to you"],
-  },
-];
 
 export const FAQ = {
   label: "FAQ",
@@ -125,10 +75,6 @@ export const FAQ = {
   ],
 };
 
-export const FINAL = {
-  title: "Your next tenant is already looking.",
-  body: "Send your address. We will reach out within one business day.",
-};
 
 export const LEGAL =
   "Proximity LLC is a licensed Missouri real estate broker acting as a transaction broker. It does not represent the owner or the tenant. Proximity is not affiliated with Washington University in St. Louis. Equal Housing Opportunity.";
