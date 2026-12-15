@@ -88,6 +88,7 @@ export const ERROR_MESSAGES = {
     BLOCK_USER: "Couldn't block this user. Please try again.",
     SHARE: "Couldn't open sharing. Please try again.",
     MINE_LOAD: "Couldn't load your listings. Please try again.",
+    SAVED_LOAD: "Couldn't load your saved listings. Please try again.",
     MINE_AVAILABILITY: "Couldn't update availability. Please try again.",
     MINE_DELETE: "Couldn't delete this listing. Please try again.",
     CREATE_NOT_ALLOWED: "Your account can't create listings.",

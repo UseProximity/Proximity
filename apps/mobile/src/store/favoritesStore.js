@@ -1,5 +1,7 @@
 import { create } from "zustand";
 import apiClient from "../lib/apiClient";
+import { getErrorMessage } from "../lib/apiError";
+import { ERROR_MESSAGES } from "../lib/errorMessages";
 
 export const useFavoritesStore = create((set, get) => ({
   // Set of saved listing IDs for fast lookup
@@ -7,7 +9,8 @@ export const useFavoritesStore = create((set, get) => ({
   // Array of full listing objects (for the Saved tab)
   savedListings: [],
   isHydrated: false,
-  isLoading: false,
+  // Why the last load failed, for the Saved tab's error state; null otherwise.
+  loadError: null,
 
   // Initialize favorites from backend
   hydrate: async () => {
@@ -18,20 +21,27 @@ export const useFavoritesStore = create((set, get) => ({
         savedIds: ids,
         savedListings: favorites,
         isHydrated: true,
+        loadError: null,
       });
     } catch (error) {
-      // If not logged in or error, just mark as hydrated with empty state
+      // Hydrated with nothing saved, and the reason kept so the Saved tab can
+      // say the load failed instead of showing an empty list.
       set({
         savedIds: new Set(),
         savedListings: [],
         isHydrated: true,
+        loadError: getErrorMessage(error, ERROR_MESSAGES.LISTINGS.SAVED_LOAD),
       });
     }
   },
 
+  // Try the load again: the Saved tab hydrates whenever this is false.
+  reload: () => {
+    set({ isHydrated: false, loadError: null });
+  },
+
   // Refresh favorites (for pull-to-refresh)
   refresh: async () => {
-    set({ isLoading: true });
     try {
       const favorites = await apiClient.favorites.getFavorites();
       const ids = new Set(favorites.map((listing) => listing._id));
@@ -41,8 +51,6 @@ export const useFavoritesStore = create((set, get) => ({
       });
     } catch (error) {
       console.error("Failed to refresh favorites:", error);
-    } finally {
-      set({ isLoading: false });
     }
   },
 
@@ -129,6 +137,7 @@ export const useFavoritesStore = create((set, get) => ({
       savedIds: new Set(),
       savedListings: [],
       isHydrated: false,
+      loadError: null,
     });
   },
 }));

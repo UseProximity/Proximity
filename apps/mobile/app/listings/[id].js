@@ -36,7 +36,6 @@
 // every pass; only how they're grouped, labeled, and rendered.
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  ActivityIndicator,
   Alert,
   Animated,
   Image,
@@ -100,9 +99,11 @@ import { SITE_TIME_ZONE } from "../../src/lib/listingFormatters";
 import { SectionNav } from "../../src/components/listings/SectionNav";
 import { UnitLeases } from "../../src/components/listings/UnitLeases";
 import { ListingDetailMap } from "../../src/components/listings/ListingDetailMap";
+import { DetailCard } from "../../src/components/listings/DetailCard";
+import { ListingDetailSkeleton } from "../../src/components/listings/ListingDetailSkeleton";
 import { useFavoritesStore } from "../../src/store/favoritesStore";
 import { useAuthStore } from "../../src/store/authStore";
-import { colors, shadows } from "../../src/theme/tokens";
+import { colors } from "../../src/theme/tokens";
 
 function walkTimesList(listing) {
   const pwm = listing.placeWalkMinutes;
@@ -144,21 +145,6 @@ function LabeledFact({ label, value }) {
       <Text className="text-gray-400"> · </Text>
       <Text className="text-gray-500">{value}</Text>
     </Text>
-  );
-}
-
-// The screen's single card treatment: white surface, container radius,
-// a soft near-page-color border, the lighter `shadows.subtle` tier, generous
-// padding. It's used for every major section below (Quick facts, Description,
-// Amenities & Utilities, Location, Reviews, Contact landlord). Deliberately
-// not used for smaller sub-pieces (e.g. a single walk-time row); the goal
-// is a handful of substantial, gently-lifted cards, not a screen full of
-// heavy nested boxes.
-function DetailCard({ children }) {
-  return (
-    <View className="bg-white rounded-2xl border border-gray-50 p-4" style={shadows.subtle}>
-      {children}
-    </View>
   );
 }
 
@@ -497,11 +483,7 @@ export default function ListingDetailScreen() {
   }
 
   if (loading) {
-    return (
-      <SafeAreaView className="flex-1 items-center justify-center bg-gray-50">
-        <ActivityIndicator size="large" />
-      </SafeAreaView>
-    );
+    return <ListingDetailSkeleton onBack={() => router.back()} />;
   }
 
   if (error || !listing) {

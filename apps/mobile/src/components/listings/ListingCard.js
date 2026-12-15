@@ -3,6 +3,7 @@ import { useRouter } from "expo-router";
 import { Star } from "lucide-react-native";
 import { getRentRangeLabel, getCampusWalkMinutes } from "@proximity/shared";
 import { HeartIcon } from "../ui/HeartIcon";
+import { Bar, TextBar } from "../ui/Skeleton";
 import { AvailabilityTags } from "./AvailabilityTags";
 import { useFavoritesStore } from "../../store/favoritesStore";
 import { useAuthStore } from "../../store/authStore";
@@ -58,6 +59,36 @@ export function RatingBadge({ listing }) {
       <Star size={12} color={RED_400} fill={RED_400} strokeWidth={2} />
       <Text className="text-xs font-semibold text-gray-700">{rating.toFixed(1)}</Text>
       <Text className="text-xs text-gray-400">({numReviews})</Text>
+    </View>
+  );
+}
+
+// The card while its listing loads: the same shell and rows as ListingCard, so
+// the real card takes its place without moving. `walk` keeps the walk-times row
+// (cards that show one); `children` adds rows below, for the cards built on this
+// one (My Listings' footer, Find Your Place's reason). Wrap a group of these in
+// one Skeleton so they pulse together.
+export function ListingCardSkeleton({ walk = true, children = null }) {
+  return (
+    <View className="bg-white rounded-2xl border border-gray-100 overflow-hidden mb-4">
+      <View className="aspect-video bg-gray-200" />
+      <View className="p-3">
+        <View className="flex-row items-start justify-between gap-2">
+          <View className="flex-1 min-w-0">
+            <TextBar size="sm" className="w-2/3" />
+            <TextBar size="xs" className="w-1/2 mt-0.5" />
+          </View>
+          <TextBar size="sm" className="w-20" />
+        </View>
+        <TextBar size="xs" className="w-2/5 mt-2" />
+        {walk ? (
+          <View className="flex-row gap-3 mt-1.5">
+            <Bar className="h-3 w-16" />
+            <Bar className="h-3 w-16" />
+          </View>
+        ) : null}
+        {children}
+      </View>
     </View>
   );
 }

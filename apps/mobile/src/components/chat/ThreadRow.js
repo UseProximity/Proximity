@@ -1,6 +1,7 @@
 import { Pressable, Text, View } from "react-native";
 import { CalendarDays, Check } from "lucide-react-native";
 import { ChatAvatar } from "./ChatAvatar";
+import { Bar, TextBar } from "../ui/Skeleton";
 import { colors } from "../../theme/tokens";
 import { formatThreadTime, threadListingLabel, threadPreview } from "../../lib/chatFormat";
 
@@ -11,6 +12,24 @@ import { formatThreadTime, threadListingLabel, threadPreview } from "../../lib/c
 // thread's latest tour whatever its status, so a cancelled or expired one gets
 // no mark (the same live statuses as the Proxy screen's LIVE_TOUR).
 const LIVE_TOUR = new Set(["requested", "proposed", "messaging", "confirmed"]);
+
+// A conversation row while the inbox loads: avatar, name and time, listing,
+// preview, in ThreadRow's own spacing. Pulses inside a Skeleton.
+export function ThreadRowSkeleton() {
+  return (
+    <View className="flex-row items-center px-4 py-3">
+      <Bar className="w-11 h-11 rounded-full" />
+      <View className="flex-1 ml-3">
+        <View className="flex-row items-center justify-between">
+          <TextBar size="base" className="w-2/5" />
+          <TextBar size="xs" className="w-10" />
+        </View>
+        <TextBar size="xs" className="w-1/2 mt-0.5" />
+        <TextBar size="sm" className="w-4/5 mt-0.5" />
+      </View>
+    </View>
+  );
+}
 
 export function ThreadRow({ thread, onPress }) {
   const unread = !!thread.hasUnread;

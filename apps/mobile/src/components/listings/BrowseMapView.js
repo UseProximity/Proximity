@@ -18,7 +18,7 @@
 // The grouping is computed in JS (web's rules, see mapPinGroups) and only
 // redrawn when a zoom change actually regroups the pins.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AccessibilityInfo, Pressable, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { useRouter } from "expo-router";
 import { ChevronRight } from "lucide-react-native";
 import { MAP_CAMPUS_CENTER } from "@proximity/shared";
@@ -36,6 +36,7 @@ import { PinMotionLayer, pinTransition } from "./PinMotionLayer";
 import { ShuttleStopsLayer } from "./ShuttleStopsLayer";
 import { AvailabilityTags } from "./AvailabilityTags";
 import { colors, shadows } from "../../theme/tokens";
+import { useReduceMotion } from "../../hooks/useReduceMotion";
 
 // The one shadow tier design-system/MASTER.md §5 allows, reserved for
 // floating elements lifted off the map surface (this screen's toggle pill
@@ -143,18 +144,9 @@ export function BrowseMapView({ listings, suggestedIds }) {
   );
 
   // Web skips the pin motion when the system asks for reduced motion.
+  // Read through a ref: showPins also runs from camera callbacks.
   const reduceMotionRef = useRef(false);
-  useEffect(() => {
-    AccessibilityInfo.isReduceMotionEnabled()
-      .then((enabled) => {
-        reduceMotionRef.current = enabled;
-      })
-      .catch(() => {});
-    const sub = AccessibilityInfo.addEventListener("reduceMotionChanged", (enabled) => {
-      reduceMotionRef.current = enabled;
-    });
-    return () => sub.remove();
-  }, []);
+  reduceMotionRef.current = useReduceMotion();
 
   // The pins on the map and the motion between the last two sets. Which
   // listings group depends on the zoom, so the pins are rebuilt as it changes,

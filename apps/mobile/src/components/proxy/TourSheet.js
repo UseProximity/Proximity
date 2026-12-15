@@ -26,6 +26,7 @@ import { bookedHours, zoneAbbrev } from "../../lib/proxyShared";
 import { slotsFromPattern } from "../../lib/tourTime";
 import { AvailabilityGrid } from "./AvailabilityGrid";
 import { ErrorMessage } from "../ui/ErrorMessage";
+import { Skeleton } from "../ui/Skeleton";
 import { colors } from "../../theme/tokens";
 
 const E = ERROR_MESSAGES.PROXY;
@@ -36,6 +37,11 @@ function initials(name, email) {
   if (words.length) return words.slice(0, 2).map((w) => w[0]).join("").toUpperCase();
   return String(email || "?").slice(0, 1).toUpperCase();
 }
+
+// The grid while the student's times load: empty and out of reach of touches,
+// so it takes exactly the real grid's space.
+const NO_SLOTS = new Set();
+const ignore = () => {};
 
 function Label({ children, right = null }) {
   return (
@@ -170,21 +176,24 @@ export function TourSheet({ visible, listing, tour, user, onSubmit, onClose }) {
                   Times that work, your time ({zoneAbbrev()})
                 </Label>
                 {loading ? (
-                  <View className="h-[290px] rounded-lg bg-gray-100" />
+                  <Skeleton label="Loading your times">
+                    <View pointerEvents="none">
+                      <AvailabilityGrid selected={NO_SLOTS} onChange={ignore} days={GRID_DAYS} />
+                    </View>
+                  </Skeleton>
                 ) : (
-                  <>
-                    <AvailabilityGrid
-                      selected={selected}
-                      onChange={setSelected}
-                      days={GRID_DAYS}
-                      booked={booked}
-                      onDragging={setDragging}
-                    />
-                    <Text className="mt-1 text-[11px] text-gray-500">
-                      Drag across the hours you can make it.{booked.size > 0 ? " Grey hours are tours you already have booked." : ""}
-                    </Text>
-                  </>
+                  <AvailabilityGrid
+                    selected={selected}
+                    onChange={setSelected}
+                    days={GRID_DAYS}
+                    booked={booked}
+                    onDragging={setDragging}
+                  />
                 )}
+                <Text className="mt-1 text-[11px] text-gray-500">
+                  Drag across the hours you can make it.
+                  {!loading && booked.size > 0 ? " Grey hours are tours you already have booked." : ""}
+                </Text>
               </View>
             ) : (
               <ErrorMessage className="mt-3">{E.TIME_ZONE}</ErrorMessage>

@@ -47,6 +47,7 @@ import {
 } from "../../src/lib/chatPhotos";
 import { pickChatPdfs } from "../../src/lib/chatPdf";
 import { MessageBubble } from "../../src/components/chat/MessageBubble";
+import { ChatSkeleton } from "../../src/components/chat/ChatSkeleton";
 import { HeldRepliesBanner } from "../../src/components/chat/HeldRepliesBanner";
 import { ChatSheets } from "../../src/components/chat/ChatSheets";
 import { ChatPhotoViewer } from "../../src/components/chat/ChatPhotoViewer";
@@ -548,9 +549,7 @@ export default function ChatThreadScreen() {
         keyboardVerticalOffset={8}
       >
         {loading ? (
-          <View className="flex-1 items-center justify-center">
-            <ActivityIndicator size="large" />
-          </View>
+          <ChatSkeleton />
         ) : error && messages.length === 0 ? (
           <ErrorState
             message={error}

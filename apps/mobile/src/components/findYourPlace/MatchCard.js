@@ -6,7 +6,8 @@ import { Image, Pressable, Text, View } from "react-native";
 import { useRouter } from "expo-router";
 import { getRentRangeLabel, getCampusWalkMinutes } from "@proximity/shared";
 import { HeartIcon } from "../ui/HeartIcon";
-import { WalkBadge, RatingBadge } from "../listings/ListingCard";
+import { WalkBadge, RatingBadge, ListingCardSkeleton } from "../listings/ListingCard";
+import { Bar, TextBar } from "../ui/Skeleton";
 import { useFavoritesStore } from "../../store/favoritesStore";
 import { getErrorMessage } from "../../lib/apiError";
 import { ERROR_MESSAGES } from "../../lib/errorMessages";
@@ -20,16 +21,18 @@ const range = (values) => {
   return lo === hi ? String(lo) : `${lo}-${hi}`;
 };
 
+// A match while it loads: the listing card's rows, then why it matched and the
+// Contact row, so the real card is the same height. Pulses inside a Skeleton.
 export function MatchCardSkeleton() {
   return (
-    <View className="bg-white rounded-2xl border border-gray-100 overflow-hidden mb-4" accessibilityElementsHidden>
-      <View className="aspect-video bg-gray-200" />
-      <View className="p-3 gap-2">
-        <View className="h-3.5 w-2/3 rounded bg-gray-200" />
-        <View className="h-3 w-1/2 rounded bg-gray-100" />
-        <View className="h-3 w-5/6 rounded bg-gray-100" />
+    <ListingCardSkeleton>
+      <TextBar size="sm" className="w-full mt-2.5" />
+      <TextBar size="sm" className="w-3/4" />
+      <View className="flex-row items-center justify-between mt-3">
+        <Bar className="h-9 w-24 rounded-full" />
+        <TextBar size="xs" className="w-14" />
       </View>
-    </View>
+    </ListingCardSkeleton>
   );
 }
 
