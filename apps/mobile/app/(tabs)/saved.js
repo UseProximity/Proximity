@@ -6,14 +6,27 @@ import { useRouter } from "expo-router";
 import { Heart } from "lucide-react-native";
 import { useFavoritesStore } from "../../src/store/favoritesStore";
 import { useAuthStore } from "../../src/store/authStore";
-import { ListingCard } from "../../src/components/listings/ListingCard";
+import { ListingCard, ListingCardSkeleton } from "../../src/components/listings/ListingCard";
+import { ErrorState } from "../../src/components/ui/ErrorMessage";
+import { Skeleton } from "../../src/components/ui/Skeleton";
 import { LoggedOutScreen } from "../../src/components/brand/LoggedOutScreen";
 import { colors } from "../../src/theme/tokens";
+
+function SavedHeader({ count = null }) {
+  return (
+    <View className="px-4 py-3 border-b border-gray-100">
+      <Text className="text-lg font-bold text-gray-900">
+        Saved Listings{count == null ? "" : ` (${count})`}
+      </Text>
+    </View>
+  );
+}
 
 export default function SavedScreen() {
   const router = useRouter();
   const user = useAuthStore((state) => state.user);
-  const { savedListings, isHydrated, isLoading, hydrate, refresh } = useFavoritesStore();
+  const isAuthHydrated = useAuthStore((state) => state.isHydrated);
+  const { savedListings, isHydrated, loadError, hydrate, reload, refresh } = useFavoritesStore();
   const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
@@ -28,6 +41,15 @@ export default function SavedScreen() {
     setRefreshing(false);
   };
 
+  // Until the stored session is read, signed in or out is not known yet.
+  if (!isAuthHydrated) {
+    return (
+      <SafeAreaView className="flex-1 items-center justify-center bg-white">
+        <ActivityIndicator size="large" />
+      </SafeAreaView>
+    );
+  }
+
   // Not logged in
   if (!user) {
     return (
@@ -38,11 +60,27 @@ export default function SavedScreen() {
     );
   }
 
-  // Loading initial data
-  if (!isHydrated || (isLoading && savedListings.length === 0)) {
+  // First load. A pull-to-refresh keeps what is on screen under its own indicator.
+  if (!isHydrated) {
     return (
-      <SafeAreaView className="flex-1 items-center justify-center bg-white">
-        <ActivityIndicator size="large" />
+      <SafeAreaView className="flex-1 bg-white" edges={["top"]}>
+        <SavedHeader />
+        <View className="flex-1 overflow-hidden">
+          <Skeleton label="Loading saved listings" className="px-4 pt-2">
+            {[0, 1, 2].map((i) => (
+              <ListingCardSkeleton key={i} />
+            ))}
+          </Skeleton>
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  if (loadError) {
+    return (
+      <SafeAreaView className="flex-1 bg-white" edges={["top"]}>
+        <SavedHeader />
+        <ErrorState message={loadError} onAction={reload} />
       </SafeAreaView>
     );
   }
@@ -51,9 +89,7 @@ export default function SavedScreen() {
   if (savedListings.length === 0) {
     return (
       <SafeAreaView className="flex-1 bg-white" edges={["top"]}>
-        <View className="px-4 py-3 border-b border-gray-100">
-          <Text className="text-lg font-bold text-gray-900">Saved Listings</Text>
-        </View>
+        <SavedHeader />
         <FlatList
           contentContainerStyle={{ flexGrow: 1, justifyContent: "center", padding: 24 }}
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
@@ -82,11 +118,7 @@ export default function SavedScreen() {
   // Has saved listings
   return (
     <SafeAreaView className="flex-1 bg-white" edges={["top"]}>
-      <View className="px-4 py-3 border-b border-gray-100">
-        <Text className="text-lg font-bold text-gray-900">
-          Saved Listings ({savedListings.length})
-        </Text>
-      </View>
+      <SavedHeader count={savedListings.length} />
       <FlatList
         data={savedListings}
         keyExtractor={(item) => item._id}
