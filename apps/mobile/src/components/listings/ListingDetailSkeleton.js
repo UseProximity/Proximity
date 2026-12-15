@@ -35,6 +35,10 @@ function LeaseRowSkeleton() {
 export function ListingDetailSkeleton({ onBack }) {
   return (
     <SafeAreaView className="flex-1 bg-gray-50" edges={["top"]}>
+      {/* In-flow wrapper, as the real screen's KeyboardAvoidingView: an absolute
+          child of SafeAreaView itself would ignore its safe-area padding and sit
+          under the notch. */}
+      <View className="flex-1">
       <View className="absolute top-0 left-0 right-0 z-10 flex-row items-center justify-between h-14 px-3">
         {/* The translucent circles the header's buttons have over the photo. */}
         <Pressable
@@ -91,6 +95,7 @@ export function ListingDetailSkeleton({ onBack }) {
           </DetailCard>
         </View>
       </Skeleton>
+      </View>
     </SafeAreaView>
   );
 }
