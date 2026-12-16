@@ -3,7 +3,7 @@
 -- route, the purge completes and its own scrub of the users row leaves the real
 -- name, email and phone in action_log, on an account the job never selects
 -- again. Without them the old route only times out, which is safe.
--- Dev: applied 2026-12-10. Prod: after the code is on main.
+-- Dev: applied 2026-12-10. Prod: applied 2026-12-13, after #527 put the code on main.
 --
 -- Indexes for the account purge's audit-log redaction (api/cron/purge-accounts).
 --
