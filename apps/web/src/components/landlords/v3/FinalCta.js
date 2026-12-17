@@ -17,7 +17,7 @@ function LogoOutline({ className = "" }) {
   return (
     <svg viewBox="138 138 760 760" fill="none" aria-hidden="true" className={className}>
       {LOGO_PATHS.map((d) => (
-        <path key={d.slice(0, 12)} d={d} stroke="currentColor" strokeWidth="1.5" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+        <path key={d.slice(0, 12)} d={d} stroke="currentColor" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
       ))}
     </svg>
   );
@@ -27,8 +27,8 @@ export default function FinalCta() {
   return (
     <section id="get-listed" aria-labelledby="final-cta-title" className="scroll-mt-28 bg-white px-5 pb-16 pt-8 sm:px-8 md:pb-24">
       <div className="relative mx-auto max-w-[1200px] overflow-hidden rounded-[24px] bg-[#E82027] px-5 py-16 text-center text-white sm:px-10 md:rounded-[28px] md:py-24">
-        <LogoOutline className="pointer-events-none absolute -left-40 -top-24 h-[440px] w-[440px] text-white/25 md:-left-28 md:-top-36 md:h-[620px] md:w-[620px]" />
-        <LogoOutline className="pointer-events-none absolute -bottom-48 -right-44 hidden h-[560px] w-[560px] text-white/20 md:block md:h-[680px] md:w-[680px]" />
+        <LogoOutline className="pointer-events-none absolute -left-28 -top-36 hidden h-[620px] w-[620px] text-white/30 md:block" />
+        <LogoOutline className="pointer-events-none absolute -bottom-32 -right-32 h-[300px] w-[300px] text-white/25 md:-bottom-48 md:-right-44 md:h-[680px] md:w-[680px]" />
         <div className="relative">
           <h2
             id="final-cta-title"

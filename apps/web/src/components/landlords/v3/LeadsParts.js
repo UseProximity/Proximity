@@ -49,20 +49,6 @@ function Avatar({ initials, className = "" }) {
   );
 }
 
-export function ProxyMark({ className = "size-8" }) {
-  return (
-    <span
-      className={`inline-flex shrink-0 items-center justify-center rounded-full bg-[#E82027] shadow-[0_6px_14px_-4px_rgba(232,32,39,0.6)] ${className}`}
-    >
-      <svg viewBox="0 0 24 24" className="size-[62%]" aria-hidden="true">
-        <circle cx="12" cy="12" r="6.5" fill="none" stroke="#fff" strokeWidth="1.7" />
-        <path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" />
-        <path d="M9.2 13.2 12 10.8l2.8 2.4v2.4H9.2z" fill="#fff" />
-      </svg>
-    </span>
-  );
-}
-
 function Check({ className = "size-3.5 text-[#C0181E]" }) {
   return (
     <svg viewBox="0 0 16 16" className={className} aria-hidden="true">
@@ -149,7 +135,6 @@ export function InquiryMock() {
                 <span>Replied 2:07 AM</span>
               </div>
             </div>
-            <ProxyMark className="size-7" />
           </div>
         </div>
       </Halo>

@@ -20,8 +20,8 @@ const CARDS = [
   },
   {
     eyebrow: "Proxy",
-    title: "No repeat questions",
-    line: "Proxy answers rent, dates, utilities and parking from your listing, day or night. Anything it can't answer comes to you.",
+    title: "Your own leasing agent, 24/7",
+    line: "Proxy learns your property from your listings, your website and any files you add, and answers students day or night. A new question comes to you once. Answer it and Proxy remembers it for every student after.",
     tint: "bg-gradient-to-br from-[#FDECEC] via-[#FEF3F3] to-[#FFF9F9]",
     Mock: InquiryMock,
   },

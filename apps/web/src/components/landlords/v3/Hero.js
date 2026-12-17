@@ -46,7 +46,6 @@ export default function Hero() {
 
             <p className="mt-5 max-w-[40rem] text-[18px] leading-[1.5] text-black/70 sm:text-[20px]">
               <strong className="font-bold text-[#0A0A0A]">1,700+ students</strong> search Proximity every month.
-              Free to list.
             </p>
 
             <ul aria-label="Campuses" className="mt-5 flex flex-wrap gap-2">
