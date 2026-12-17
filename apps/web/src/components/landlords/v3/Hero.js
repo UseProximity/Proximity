@@ -6,7 +6,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import GetListed from "@/components/landlords/v3/GetListed";
-import { HeroBackdrop, InquiryCard, StatusCard } from "@/components/landlords/v3/HeroParts";
+import { HeroBackdrop, InquiryCard, PhotoPanel, StatusCard } from "@/components/landlords/v3/HeroParts";
 
 // SLU treated as live (Ben, 2026-12-18). Grad, med and PhD students are covered in the FAQ.
 const CAMPUSES = ["WashU", "WashU Medicine", "SLU", "SLU Medicine"];
@@ -62,6 +62,7 @@ export default function Hero() {
           {/* Right: photo with floating cards */}
           <figure className="mx-auto w-full max-w-[420px] sm:px-10 lg:mr-0 lg:px-0">
             <div className="relative">
+              <PhotoPanel />
               <div className="relative ml-auto aspect-[4/5] w-full overflow-hidden rounded-[20px] bg-[#F7F7F7] shadow-[0_24px_60px_-24px_rgba(10,10,10,0.35)] sm:max-w-[345px]">
                 <Image
                   src="/landlords/hero-landlord.jpg"

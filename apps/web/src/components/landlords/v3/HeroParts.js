@@ -2,9 +2,10 @@
  * Small pieces for the /landlords hero: the icons and the two floating UI
  * cards drawn over the photo. Server components, no state.
  *
- * The cards are illustrations. The names and messages in them are examples,
- * and the hero carries a visible caption saying so.
+ * The cards are illustrations: the names and messages in them are examples
+ * (Ben asked for no caption, 2026-12-17).
  */
+import LogoOutline from "@/components/landlords/v3/LogoOutline";
 
 function PinIcon({ className = "" }) {
   return (
@@ -97,22 +98,21 @@ export function StatusCard({ className = "" }) {
   );
 }
 
-// Soft curved light bands behind the hero, in our blush tints.
+// The hero sits on plain white (Ben, 2026-12-17: the blush gradient looked
+// off). The accent is PhotoPanel instead.
 export function HeroBackdrop() {
+  return <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-white" />;
+}
+
+// A blush panel behind the photo with our logo outline in white, cropped by
+// its bottom left corner so the house shows beside the photo, not behind it.
+export function PhotoPanel() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,#FDECEC_0%,#FEF4F4_55%,#FFFFFF_100%)]" />
-      <svg
-        className="absolute left-1/2 top-0 h-full min-w-[1440px] -translate-x-1/2"
-        viewBox="0 0 1440 720"
-        preserveAspectRatio="xMidYMin slice"
-        fill="none"
-      >
-        <path d="M430 0c-40 220 40 470 250 720h-110C380 480 320 230 330 0z" fill="#fff" fillOpacity="0.55" />
-        <path d="M576 0c-30 250 60 480 260 720H700C520 480 470 240 500 0z" fill="#fff" fillOpacity="0.3" />
-        <path d="M0 290c260 40 470 160 610 430H0z" fill="#fff" fillOpacity="0.35" />
-        <path d="M1440 140c-170 120-200 360-110 580h110z" fill="#fff" fillOpacity="0.45" />
-      </svg>
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute -bottom-8 -left-6 -right-6 -top-8 hidden overflow-hidden rounded-[32px] bg-[#FDECEC] sm:block lg:-left-24"
+    >
+      <LogoOutline className="absolute -bottom-[110px] -left-[110px] h-[400px] w-[400px] text-white" />
     </div>
   );
 }

@@ -214,7 +214,7 @@ export default function HowItWorks() {
           id="how-it-works-title"
           className="text-[44px] font-extrabold leading-[1.02] tracking-[-0.04em] text-[#0A0A0A] sm:text-[60px] lg:text-[80px]"
         >
-          How it <span className="text-[#E82027]">works</span>
+          How it works
         </h2>
       </div>
       <StepSlider steps={STEPS} />
