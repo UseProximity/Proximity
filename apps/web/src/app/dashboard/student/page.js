@@ -7,7 +7,9 @@ import DeleteAccountButton from "@/components/account/DeleteAccountButton";
 import ChangePasswordCard from "@/components/account/ChangePasswordCard";
 import Link from "next/link";
 import { Plus, LayoutGrid } from "lucide-react";
-import { getRentRangeLabel, calcAge } from "@/utils/listingFormatters";
+import { calcAge } from "@/utils/listingFormatters";
+import { listingRentRanges } from "@proximity/shared";
+import RentRanges from "@/components/listings/RentRanges";
 import SubleaseFormPanel from "@/components/listings/SubleaseFormPanel";
 import StudentTours from "@/components/proxy/StudentTours";
 import useAgentsEnabled from "@/components/proxy/useAgentsEnabled";
@@ -16,6 +18,12 @@ import { listingHref, openListingPageOnPhone } from "@/lib/listings/listingLink"
 import LeasePrefsControls from "@/components/listings/LeasePrefsControls";
 import { useLeasePreferences } from "@/context/LeasePreferencesContext";
 import { queueSessionUpdate } from "@/lib/auth/sessionUpdates";
+
+// The listing's price as the browse card shows it, one line per rent basis.
+function ListingPrice({ listing }) {
+  const rents = listingRentRanges(listing.unitTypes);
+  return rents.length ? <RentRanges ranges={rents} suffixClassName="text-xs font-normal" /> : "Contact for Pricing";
+}
 
 function SubleaseCard({ listing, onEdit, onDelete, onRemove, deleting }) {
   const router = useRouter();
@@ -50,11 +58,8 @@ function SubleaseCard({ listing, onEdit, onDelete, onRemove, deleting }) {
             <h3 className="font-bold text-sm text-gray-900 leading-snug truncate">{title}</h3>
             {cityStateZip && <p className="text-xs text-gray-500 mt-0.5 truncate">{cityStateZip}</p>}
           </div>
-          <span className="text-red-500 font-bold text-sm whitespace-nowrap flex-shrink-0">
-            {getRentRangeLabel(listing.unitTypes)}
-            {getRentRangeLabel(listing.unitTypes) !== "Contact for Pricing" && (
-              <span className="text-xs font-normal">/mo</span>
-            )}
+          <span className="text-red-500 font-bold text-sm whitespace-nowrap flex-shrink-0 text-right">
+            <ListingPrice listing={listing} />
           </span>
         </div>
         <div className="flex items-center gap-2 mt-auto pt-2 border-t border-gray-100 flex-wrap">
@@ -460,11 +465,8 @@ function ListingCard({ listing, badge }) {
               <h3 className="font-bold text-sm text-gray-900 leading-snug">{title}</h3>
               {cityStateZip && <p className="text-xs text-gray-500 mt-0.5">{cityStateZip}</p>}
             </div>
-            <span className="text-red-500 font-bold text-sm whitespace-nowrap flex-shrink-0">
-              {getRentRangeLabel(listing.unitTypes)}
-              {getRentRangeLabel(listing.unitTypes) !== "Contact for Pricing" && (
-                <span className="text-xs font-normal">/mo</span>
-              )}
+            <span className="text-red-500 font-bold text-sm whitespace-nowrap flex-shrink-0 text-right">
+              <ListingPrice listing={listing} />
             </span>
           </div>
           <div className="mt-auto pt-2">

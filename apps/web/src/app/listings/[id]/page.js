@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { auth } from "@/auth";
 import { getListing } from "@/lib/listings/getListing";
 import { serializeJsonLd } from "@/lib/jsonLd";
+import { listingRentRanges } from "@proximity/shared";
 import ListingDetailClient from "./ListingDetailClient";
 
 // Same display-name rule as ListingCard: explicit title, else street address.
@@ -10,12 +11,14 @@ function listingDisplayName(listing) {
   return listing.title || listing.address.split(",")[0].trim();
 }
 
+// The price the listing's card shows (listingRentRanges), one range per rent
+// basis: "$900/person", "$1,200–$1,800/mo, $650/person".
 function formatRent(listing) {
-  if (listing.minRent == null) return null;
-  if (listing.maxRent != null && listing.maxRent !== listing.minRent) {
-    return `$${listing.minRent.toLocaleString()}–$${listing.maxRent.toLocaleString()}/mo`;
-  }
-  return `$${listing.minRent.toLocaleString()}/mo`;
+  const ranges = listingRentRanges(listing.unitTypes).map(({ min, max, perPerson }) => {
+    const range = min === max ? `$${min.toLocaleString()}` : `$${min.toLocaleString()}–$${max.toLocaleString()}`;
+    return `${range}${perPerson ? "/person" : "/mo"}`;
+  });
+  return ranges.length ? ranges.join(", ") : null;
 }
 
 function formatRange(min, max, unit) {

@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import LeaseTermPicker from "@/components/listings/LeaseTermPicker";
 import { parseUnitNames, UNIT_NAME_LABEL, UNIT_NAMES_HELP } from "@/utils/unitName";
+import { rentRanges } from "@proximity/shared";
 import InfoTip from "@/components/ui/InfoTip";
 import {
   StepFrame,
@@ -41,12 +42,13 @@ const planLabel = (u) => {
   return u.area !== "" && u.area != null ? `${layout} · ${Number(u.area).toLocaleString()} sq ft` : layout;
 };
 
+// One range per rent basis, so a per-person rent never shares a range with a
+// whole-unit one: "$2,400/mo, $800 to $900/mo per person".
 const rentRange = (leases) => {
-  const rents = leases.map((l) => Number(l.rent)).filter((r) => r > 0);
-  if (!rents.length) return null;
-  const lo = Math.min(...rents);
-  const hi = Math.max(...rents);
-  return lo === hi ? `${money(lo)}/mo` : `${money(lo)} to ${money(hi)}/mo`;
+  const ranges = rentRanges(leases).map(({ min, max, perPerson }) =>
+    `${min === max ? money(min) : `${money(min)} to ${money(max)}`}/mo${perPerson ? " per person" : ""}`
+  );
+  return ranges.length ? ranges.join(", ") : null;
 };
 
 /*

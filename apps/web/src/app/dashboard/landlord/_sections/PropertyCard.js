@@ -19,26 +19,20 @@ import { PublishButton } from "@/components/listings/editor/DraftControls";
 import {
   getUnitValuesLabel,
   getAreaRangeLabel,
-  getRentRangeLabel,
 } from "@/utils/listingFormatters";
+import { listingRentRanges, rentRanges } from "@proximity/shared";
+import RentRanges from "@/components/listings/RentRanges";
 
 /**
- * Rent across the landlord's OWN offerings at a property: the dashboard
- * equivalent of getRentRangeLabel, but scoped to what is actually theirs.
+ * Rent across the landlord's OWN live offerings at a property, one range per
+ * rent basis: the dashboard equivalent of the listing's price, but scoped to
+ * what is actually theirs. null when they have leases here and none is live.
  */
-function myLeaseRentLabel(myLeases = []) {
+function myLeaseRentRanges(myLeases = []) {
   // Nothing on the market is not a price on request. It is no offer at all,
   // and "Contact for Pricing" invites an enquiry students cannot make.
-  if (myLeases.length && !myLeases.some((l) => l.isLive)) return "Not listed";
-  const rents = myLeases
-    .filter((l) => l.isLive && l.rent != null)
-    .map((l) => Number(l.rent))
-    .filter(Number.isFinite);
-  if (!rents.length) return "Contact for Pricing";
-  const lo = Math.min(...rents);
-  const hi = Math.max(...rents);
-  const fmt = (n) => `$${n.toLocaleString("en-US")}`;
-  return lo === hi ? fmt(lo) : `${fmt(lo)}-${fmt(hi)}`;
+  if (myLeases.length && !myLeases.some((l) => l.isLive)) return null;
+  return rentRanges(myLeases.filter((l) => l.isLive));
 }
 
 /*
@@ -63,10 +57,10 @@ export default function PropertyCard({
   const pendingCount = isDraft
     ? 0
     : (property.draftUnitCount ?? 0) + (property.draftLeaseCount ?? 0);
-  const rentLabel =
+  const rents =
     property.ownership === "lease"
-      ? myLeaseRentLabel(property.myLeases)
-      : getRentRangeLabel(property.unitTypes);
+      ? myLeaseRentRanges(property.myLeases)
+      : listingRentRanges(property.unitTypes);
 
   return (
     <Card
@@ -210,10 +204,13 @@ export default function PropertyCard({
           * listing is simply wrong. Show their own offering instead.
           */}
         <div className="text-xl font-bold text-gray-900">
-          {rentLabel}
-          <span className="text-sm font-normal text-gray-500">
-            /month
-          </span>
+          {rents?.length ? (
+            <RentRanges ranges={rents} suffixes={{ unit: "/month", person: "/person" }} suffixClassName="text-sm font-normal text-gray-500" />
+          ) : rents ? (
+            "Contact for Pricing"
+          ) : (
+            "Not listed"
+          )}
         </div>
 
         {/* A draft has had no visitors, and a row of zeroes says nothing. */}
