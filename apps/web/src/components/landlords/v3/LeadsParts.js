@@ -63,14 +63,6 @@ export function ProxyMark({ className = "size-8" }) {
   );
 }
 
-function Toggle() {
-  return (
-    <span className="relative inline-flex h-[18px] w-[32px] shrink-0 items-center rounded-full bg-[#E82027]">
-      <span className="absolute right-[2px] size-[14px] rounded-full bg-white shadow-sm" />
-    </span>
-  );
-}
-
 function Check({ className = "size-3.5 text-[#C0181E]" }) {
   return (
     <svg viewBox="0 0 16 16" className={className} aria-hidden="true">
@@ -149,8 +141,8 @@ export function InquiryMock() {
           <div className="mt-1.5 flex items-end justify-end gap-2.5">
             <div className="max-w-[340px] rounded-xl rounded-br-sm bg-[#FDECEC] px-3 py-2">
               <p className="text-[11.5px] leading-snug text-black">
-                Hi Jordan! Yes, it&apos;s open Aug 1, and heat is included. I&apos;ve sent your showing
-                request to the owner.
+                Hi Jordan! Yes, it&apos;s open Aug 1, and heat is included. Would you like to
+                tour the property?
               </p>
               <div className="mt-1 flex justify-between gap-4 text-[9.5px] text-black/60">
                 <span>From your approved listing</span>
@@ -170,7 +162,8 @@ export function InquiryMock() {
 const FILTERS = [
   ["Budget", "$1,000 to $1,500/mo"],
   ["Move-in", "August"],
-  ["Lease length", "10 to 12 months"],
+  ["Lease length", "12 months"],
+  ["Group size", "3 friends"],
   ["Walk to campus", "Under 15 min"],
 ];
 
@@ -187,7 +180,7 @@ export function FiltersMock() {
                 <circle cx="5.5" cy="8" r="1.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
                 <circle cx="11.5" cy="12" r="1.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
               </svg>
-              Student search
+              Find Your Place
             </p>
             <span className="text-[10px] font-medium text-black/60">Student view</span>
           </div>
@@ -201,14 +194,14 @@ export function FiltersMock() {
                   <p className="text-[11.5px] font-semibold text-black">{k}</p>
                   <p className="text-[10px] text-black/60">{v}</p>
                 </div>
-                <span className="ml-auto">
-                  <Toggle />
+                <span className="ml-auto flex size-5 items-center justify-center rounded-full bg-[#FDECEC]">
+                  <Check className="size-3 text-[#C0181E]" />
                 </span>
               </li>
             ))}
           </ul>
           <span className="mt-1.5 flex h-7 w-[172px] items-center justify-center rounded-lg bg-[#FDECEC] sm:w-auto text-[11px] font-bold text-[#C0181E]">
-            Show 18 places
+            See my 3 matches
           </span>
         </div>
       </Halo>
@@ -229,7 +222,7 @@ export function FiltersMock() {
             <p className="text-[10.5px] text-black/60">2 bd · 1 ba · 12 min walk</p>
             <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-[#FDECEC] px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wide text-[#C0181E]">
               <Check className="size-3 text-[#C0181E]" />
-              Fits all 4 filters
+              Top match
             </span>
           </div>
         </div>

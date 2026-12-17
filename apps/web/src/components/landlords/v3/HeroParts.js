@@ -6,22 +6,7 @@
  * and the hero carries a visible caption saying so.
  */
 
-export function CheckIcon({ className = "" }) {
-  return (
-    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className={className}>
-      <circle cx="10" cy="10" r="10" fill="currentColor" />
-      <path
-        d="M6 10.4l2.6 2.6L14 7.6"
-        stroke="#fff"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-export function PinIcon({ className = "" }) {
+function PinIcon({ className = "" }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
       <path

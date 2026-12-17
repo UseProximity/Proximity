@@ -10,13 +10,11 @@
  * Research behind it: ~/proximity/landlords-page-research/ (2026-12-13).
  */
 import { serializeJsonLd } from "@/lib/jsonLd";
-import { getLandlordPageStats } from "@/lib/landlords/stats";
 import { CONTACT, FAQ, SUMMARY, UPDATED_ISO } from "@/components/landlords/content";
 import Footer from "@/components/layout/Footer";
 import LegalLine from "@/components/landlords/v3/Legal";
 import Hero from "@/components/landlords/v3/Hero";
 import Leads from "@/components/landlords/v3/Leads";
-import Tour from "@/components/landlords/v3/Tour";
 import HowItWorks from "@/components/landlords/v3/HowItWorks";
 import Pricing from "@/components/landlords/v3/Pricing";
 import Faq from "@/components/landlords/v3/Faq";
@@ -29,7 +27,7 @@ const PAGE_URL = `${SITE_URL}/landlords`;
 
 const TITLE = "Rent to WashU Students | Free to List, Pay Only on a Lease | Proximity";
 const DESCRIPTION =
-  "Free to list near WashU. We build your listing. Pay a one-time marketing fee only when a student we introduced signs: $350 on a $1,400 lease. No subscription.";
+  "1,700+ WashU students search Proximity every month. Free to list, no subscription. Pay a one-time marketing fee only when a student we introduced signs.";
 
 export const metadata = {
   title: TITLE,
@@ -76,7 +74,6 @@ function jsonLd() {
           name: "Proximity",
           legalName: "Proximity LLC",
           url: SITE_URL,
-          telephone: CONTACT.phoneHref.replace("tel:", ""),
           email: CONTACT.email,
         },
         areaServed: {
@@ -106,16 +103,14 @@ function jsonLd() {
   };
 }
 
-export default async function LandlordsPage() {
-  const stats = await getLandlordPageStats();
+export default function LandlordsPage() {
   return (
     <main className="bg-white text-[#0A0A0A] antialiased">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd()) }} />
-      <Hero stats={stats} />
+      <Hero />
       <Leads />
-      <Tour />
       <HowItWorks />
-      <Pricing stats={stats} />
+      <Pricing />
       <Faq />
       <FinalCta />
       <LegalLine />

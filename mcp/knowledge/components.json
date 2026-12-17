@@ -1,7 +1,7 @@
 {
   "_description": "All React components in the Proximity app. Update COMPONENT_DESCRIPTIONS in generate-knowledge.mjs when adding new components.",
-  "_generated": "2026-12-15T03:34:48.893Z",
-  "count": 261,
+  "_generated": "2026-12-17T18:44:59.966Z",
+  "count": 258,
   "components": [
     {
       "name": "ErrorReporter",
@@ -639,18 +639,8 @@
       "description": "No description. Run generate after adding a description above."
     },
     {
-      "name": "LeadForm",
-      "file": "src/components/landlords/LeadForm.js",
-      "description": "No description. Run generate after adding a description above."
-    },
-    {
       "name": "content",
       "file": "src/components/landlords/content.js",
-      "description": "No description. Run generate after adding a description above."
-    },
-    {
-      "name": "ui",
-      "file": "src/components/landlords/ui.js",
       "description": "No description. Run generate after adding a description above."
     },
     {
@@ -666,6 +656,11 @@
     {
       "name": "FinalCta",
       "file": "src/components/landlords/v3/FinalCta.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
+      "name": "GetListed",
+      "file": "src/components/landlords/v3/GetListed.js",
       "description": "No description. Run generate after adding a description above."
     },
     {
@@ -706,16 +701,6 @@
     {
       "name": "Pricing",
       "file": "src/components/landlords/v3/Pricing.js",
-      "description": "No description. Run generate after adding a description above."
-    },
-    {
-      "name": "Tour",
-      "file": "src/components/landlords/v3/Tour.js",
-      "description": "No description. Run generate after adding a description above."
-    },
-    {
-      "name": "TourParts",
-      "file": "src/components/landlords/v3/TourParts.js",
       "description": "No description. Run generate after adding a description above."
     },
     {

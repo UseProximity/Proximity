@@ -38,7 +38,6 @@ export const KINDS = {
   new_listing: ["landlords", "New listing notice"],
   co_landlord_added: ["landlords", "Co-landlord added"],
   landlord_review: ["landlords", "New review for landlord"],
-  landlord_lead: ["team", "Landlord lead from /landlords"],
   availability_check: ["landlords", "Availability check"],
   auto_unavailable_review: ["team", "Auto-unavailable review"],
   pms_sync_digest: ["landlords", "PMS sync digest"],

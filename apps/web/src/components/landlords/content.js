@@ -13,12 +13,10 @@
  * Pure data, no "@/" imports.
  */
 
-export const UPDATED_ISO = "2026-12-14";
+export const UPDATED_ISO = "2026-12-17";
 
+// No phone number on the page (Ben, 2026-12-17).
 export const CONTACT = {
-  phoneDisplay: "(914) 584-1003",
-  phoneHref: "tel:+19145841003",
-  smsHref: "sms:+19145841003",
   email: "info@useproximity.org",
   calendly: "https://calendly.com/bengrayflicker/30min",
 };
@@ -32,49 +30,58 @@ export const SUMMARY =
 
 
 
+// Ordered by what landlords ask first on Ben's calls (Granola, Aug to Dec 2026):
+// attribution, cost, what the fee is based on, lead quality, control, exit.
 export const FAQ = {
   label: "FAQ",
   title: "Questions landlords ask.",
   items: [
     {
+      q: "How do you know a lease came from Proximity?",
+      a: "Every message a student sends you through Proximity is logged with a date and time, so there is a clear record for both of us. The fee applies only when a student first found your place or first contacted you through Proximity, then signs a lease during the agreement or within 90 days after it ends. If you think a lease did not come from us, tell us and we will go through the record together.",
+    },
+    {
       q: "How much does it cost to list on Proximity?",
-      a: "Nothing. Listing is free and there is no subscription. You pay a marketing fee only when a student Proximity introduced signs a lease: 25% of one month's base rent for a lease of 10 months or longer ($300 minimum), 20% for 5 to 9 months ($240 minimum) and 15% under 5 months ($180 minimum). Example: a $1,400 a month, 12 month lease costs $350, once. A card or bank processing fee is added to the invoice.",
+      a: "Nothing. Listing is free and there is no subscription. You pay a one-time marketing fee only when a student Proximity introduced signs a lease: 25% of one month's base rent for a lease of 10 months or longer ($300 minimum), 20% for 5 to 9 months ($240 minimum) and 15% under 5 months ($180 minimum). If nobody signs, you pay $0.",
     },
     {
-      q: "Where is the best place to list my rental for college students?",
-      a: "Use more than one. Near WashU that means WashU's off-campus housing site, Facebook groups, Zillow and Proximity. Proximity is built just for WashU students, shows student reviews, and charges nothing unless a student signs. It is non-exclusive, so keep everything else running.",
+      q: "What does that look like for a real lease?",
+      a: "A 2 bed at $1,400 a month on a 12 month lease: 25% of $1,400 is $350, paid once, after the lease is signed. A 4 month summer sublet at $1,000 a month: 15% is $150, so the $180 minimum applies. A renewal with the same tenant is $0.",
     },
     {
-      q: "How do I avoid tire kickers and no-shows?",
-      a: "Every student who contacts you on Proximity has an account with a confirmed email, and each message shows their school and class year. Students can filter by budget, move-in month and lease length before they reach out.",
+      q: "Is the fee based on the deposit or fees too?",
+      a: "No. It is based on one month's base rent only, not the security deposit, utilities or other charges.",
+    },
+    {
+      q: "How are students qualified before they reach me?",
+      a: "Students tell us their budget, move-in month, lease length, group size and how far they will go to campus, and Proximity matches them to places that fit. Every student has an account with a confirmed email, and each message shows their school and class year. Proxy answers the basic questions your listing already covers, so what reaches you is a student who knows the rent, the dates and the walk, and wants to see the place. Proximity does not run credit checks: you screen applicants your usual way.",
     },
     {
       q: "Do I still choose my own tenant?",
       a: "Yes. You show the unit, run your own screening, set your own guarantor rules and sign your own lease. Proximity does not screen applicants, show units or write leases, and never decides who you rent to.",
     },
     {
-      q: "When do WashU students sign leases for next year?",
-      a: "Mostly between November and January for an August move-in. A second wave signs from February to April, along with spring sublets. Summer brings incoming graduate students and late movers.",
-    },
-    {
-      q: "How do you know a lease came from Proximity?",
-      a: "The fee applies when a student first learned about your place through Proximity or first contacted you through Proximity, then signs a lease during the agreement or within 90 days after it ends. Every conversation is logged on Proximity, so there is a clear record for both of us.",
+      q: "Can I cancel?",
+      a: "Yes. Either side can end the agreement with 90 days' written notice. There is no long contract, and you pay nothing unless a lease is signed.",
     },
     {
       q: "Can I keep listing on Zillow and Facebook too?",
       a: "Yes. Proximity is non-exclusive. You only owe the fee when the student who signs found you or first contacted you through Proximity.",
     },
     {
-      q: "Do you charge again when a tenant renews?",
-      a: "No. A renewal or extension with the same tenant is not a new lease, so there is no new fee.",
+      q: "Do I have to keep another listing up to date?",
+      a: "No. Paste a link to your listing or website and we build the Proximity listing from it. Nothing goes live until you approve it.",
     },
     {
-      q: "Can I cancel?",
-      a: "Yes. Either side can end the agreement with 90 days' written notice. Proximity does not guarantee a lease, and you pay nothing unless one is signed.",
+      q: "When do WashU students sign leases for next year?",
+      a: "Mostly between November and January for an August move-in. A second wave signs from February to April, along with spring sublets. Summer brings incoming graduate students and late movers.",
+    },
+    {
+      q: "Where is the best place to list my rental for college students?",
+      a: "Use more than one. Near WashU that means WashU's off-campus housing site, Facebook groups, Zillow and Proximity. Proximity is built just for WashU students, matches them to places that fit, and charges nothing unless a student signs.",
     },
   ],
 };
-
 
 export const LEGAL =
   "Proximity LLC is a licensed Missouri real estate broker acting as a transaction broker. It does not represent the owner or the tenant. Proximity is not affiliated with Washington University in St. Louis. Equal Housing Opportunity.";

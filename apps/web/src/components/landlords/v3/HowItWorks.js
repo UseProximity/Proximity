@@ -33,33 +33,32 @@ function AddressMock() {
   return (
     <>
       <Panel className={RISE}>
-        <p className="text-[13px] font-bold text-[#0A0A0A]">Where is the place?</p>
+        <p className="text-[13px] font-bold text-[#0A0A0A]">Link to your listing or website</p>
         <div className="mt-3 flex items-center gap-2 rounded-lg bg-[#F7F7F7] py-1.5 pl-3 pr-1.5 ring-1 ring-black/10">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-4 w-4 shrink-0 text-black/60">
             <path
-              d="M12 21s-7-6.2-7-11.5a7 7 0 1114 0C19 14.8 12 21 12 21z"
+              d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"
               stroke="currentColor"
               strokeWidth="1.8"
-              strokeLinejoin="round"
+              strokeLinecap="round"
             />
-            <circle cx="12" cy="9.5" r="2.5" stroke="currentColor" strokeWidth="1.8" />
           </svg>
           <span className="min-w-0 flex-1 truncate text-[13px] text-[#0A0A0A] lg:text-[14px]">
-            1234 Example Ave, St. Louis
+            yourwebsite.com/2-bed-unit
             <span className="ml-px inline-block h-[15px] w-px translate-y-[3px] bg-[#0A0A0A] motion-safe:animate-pulse" />
           </span>
-          <span className="shrink-0 rounded-md bg-[#E82027] px-3 py-1.5 text-[12px] font-bold text-white">Send</span>
+          <span className="shrink-0 rounded-md bg-[#E82027] px-3 py-1.5 text-[12px] font-bold text-white">Import</span>
         </div>
       </Panel>
       <div className={`mt-3 flex flex-wrap items-center gap-1.5 delay-150 ${RISE}`}>
-        <span className="mr-1 text-[12px] text-black/60">Or paste a link from</span>
+        <span className="mr-1 text-[12px] text-black/60">Works with</span>
         {["Zillow", "AppFolio", "Your site"].map((t) => (
           <span key={t} className="rounded-full bg-white px-2.5 py-1 text-[12px] font-semibold text-[#0A0A0A] ring-1 ring-black/10">
             {t}
           </span>
         ))}
       </div>
-      <Caption>Example address</Caption>
+      <Caption>Example link</Caption>
     </>
   );
 }
@@ -104,7 +103,7 @@ function InquiryMock() {
             <p className="truncate text-[13px] font-bold leading-4 text-[#0A0A0A]">Example student</p>
             <p className="truncate text-[11px] leading-4 text-black/60">WashU · Class of 2028</p>
           </div>
-          <span className="shrink-0 rounded-full bg-[#FDECEC] px-2 py-0.5 text-[11px] font-bold text-[#C0181E]">Tour request</span>
+          <span className="shrink-0 rounded-full bg-[#FDECEC] px-2 py-0.5 text-[11px] font-bold text-[#C0181E]">Wants to tour</span>
         </div>
         <div className="px-4 py-3 lg:px-5 lg:py-4">
           <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-black/60">2 bed, Unit 2</p>
@@ -154,9 +153,9 @@ function FeeMock() {
 
 const STEPS = [
   {
-    label: "Send your address",
-    sub: "A link or just the street",
-    title: "Paste a link. Or don't.",
+    label: "Paste your link",
+    sub: "Zillow, AppFolio or your website",
+    title: "One link. That's it.",
     mock: <AddressMock />,
   },
   {
@@ -166,9 +165,9 @@ const STEPS = [
     mock: <ListingMock />,
   },
   {
-    label: "Students reach out",
-    sub: "Straight to your inbox",
-    title: "You show it. You pick.",
+    label: "Qualified students reach out",
+    sub: "Matched on budget, dates and lease length",
+    title: "High-intent leads. You pick.",
     mock: <InquiryMock />,
   },
   {
@@ -184,21 +183,15 @@ export default function HowItWorks() {
     <section
       id="how-it-works"
       aria-labelledby="how-it-works-title"
-      className="relative overflow-hidden bg-white pb-16 pt-[60px] lg:pb-[98px] lg:pt-24"
+      className="relative overflow-hidden bg-white pb-12 pt-4 lg:pb-16 lg:pt-6"
     >
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10 xl:px-0">
-        <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#C0181E]">How it works</p>
         <h2
           id="how-it-works-title"
-          className="mt-3 max-w-[820px] text-[36px] font-extrabold leading-[1.05] tracking-[-0.035em] text-[#0A0A0A] sm:text-[46px] lg:text-[56px] lg:leading-[1.08]"
+          className="text-[44px] font-extrabold leading-[1.02] tracking-[-0.04em] text-[#0A0A0A] sm:text-[60px] lg:text-[80px]"
         >
-          Send an address.
-          <br />
-          <span className="text-[#E82027]">Meet students.</span>
+          How it <span className="text-[#E82027]">works</span>
         </h2>
-        <p className="mt-5 max-w-[534px] text-[17px] leading-[1.5] text-[#0A0A0A] lg:mt-[30px] lg:text-[18px] lg:leading-[26px]">
-          Four steps. You only pay at the last one.
-        </p>
       </div>
       <StepSlider steps={STEPS} />
     </section>
