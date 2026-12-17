@@ -1,15 +1,14 @@
 /*
- * /landlords hero: breadcrumb, two-line headline, the monthly student number,
- * one "Get listed free" button, and a photo with two floating UI cards.
- * 1,700+ monthly students is Ben's figure (2026-12-17); campus chips below it.
+ * /landlords hero: breadcrumb, a two-line headline, one line naming the
+ * schools and the monthly student number, one "Get listed free" button, and a
+ * photo with two floating UI cards. Ben chose option A on 2026-12-17: short
+ * headline, schools in the line below, no campus chips. 1,700+ monthly
+ * students is Ben's figure. Grad, med and PhD students are covered in the FAQ.
  */
 import Image from "next/image";
 import Link from "next/link";
 import GetListed from "@/components/landlords/v3/GetListed";
 import { HeroBackdrop, InquiryCard, PhotoPanel, StatusCard } from "@/components/landlords/v3/HeroParts";
-
-// SLU treated as live (Ben, 2026-12-18). Grad, med and PhD students are covered in the FAQ.
-const CAMPUSES = ["WashU", "WashU Medicine", "SLU", "SLU Medicine"];
 
 export default function Hero() {
   return (
@@ -37,24 +36,14 @@ export default function Hero() {
             </nav>
 
             <h1 className="text-[40px] font-extrabold leading-[1.04] tracking-[-0.035em] text-[#0A0A0A] sm:text-[50px] lg:text-[52px] xl:text-[56px]">
-              <span className="block">
-                Rent to WashU <br className="hidden sm:block" />
-                and SLU students.
-              </span>{" "}
-              <span className="block text-[#E82027] lg:whitespace-nowrap">Pay only when one signs.</span>
+              <span className="block">Rent to students.</span>{" "}
+              <span className="block text-balance text-[#E82027] lg:whitespace-nowrap">Pay only when one signs.</span>
             </h1>
 
             <p className="mt-5 max-w-[40rem] text-[18px] leading-[1.5] text-black/70 sm:text-[20px]">
-              <strong className="font-bold text-[#0A0A0A]">1,700+ students</strong> search Proximity every month.
+              <strong className="font-bold text-[#0A0A0A]">1,700+ WashU and SLU students</strong> search Proximity every
+              month.
             </p>
-
-            <ul aria-label="Campuses" className="mt-5 flex flex-wrap gap-2">
-              {CAMPUSES.map((c) => (
-                <li key={c} className="rounded-full bg-white px-3.5 py-1.5 text-[14px] font-semibold text-[#0A0A0A] ring-1 ring-black/[0.08]">
-                  {c}
-                </li>
-              ))}
-            </ul>
 
             <GetListed className="mt-8 w-full sm:mt-10 sm:w-auto" />
           </div>
