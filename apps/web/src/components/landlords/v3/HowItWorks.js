@@ -25,10 +25,6 @@ function Panel({ children, className = "" }) {
   );
 }
 
-function Caption({ children }) {
-  return <p className="mt-3 text-[12px] leading-4 text-black/60">{children}</p>;
-}
-
 function AddressMock() {
   return (
     <>
@@ -58,7 +54,25 @@ function AddressMock() {
           </span>
         ))}
       </div>
-      <Caption>Example link</Caption>
+      <Panel className={`mt-4 !py-2 delay-300 lg:!py-2.5 ${RISE}`}>
+        <p className="py-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-black/60">Imported</p>
+        {[
+          ["2 bed, Unit 2", "Zillow"],
+          ["Studio, Unit 4", "Apartments.com"],
+        ].map(([unit, from]) => (
+          <div key={unit} className="flex items-center justify-between gap-3 border-t border-black/[0.06] py-2">
+            <div className="min-w-0">
+              <p className="truncate text-[13px] font-bold text-[#0A0A0A]">{unit}</p>
+              <p className="text-[11px] text-black/60">From {from}</p>
+            </div>
+            <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[#E82027]">
+              <svg viewBox="0 0 16 16" className="size-3 text-white" aria-hidden="true">
+                <path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+          </div>
+        ))}
+      </Panel>
     </>
   );
 }
@@ -86,34 +100,45 @@ function ListingMock() {
           </div>
         </div>
       </Panel>
-      <Caption>Example listing draft</Caption>
     </>
   );
 }
 
-function InquiryMock() {
+function Bubble({ from, children, className = "" }) {
+  const proxy = from === "proxy";
   return (
-    <>
-      <Panel className={`!p-0 ${RISE}`}>
-        <div className="flex items-center gap-2.5 border-b border-black/[0.06] px-4 py-3 lg:px-5">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0A0A0A] text-[11px] font-bold text-white">
-            AK
-          </span>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-[13px] font-bold leading-4 text-[#0A0A0A]">Example student</p>
-            <p className="truncate text-[11px] leading-4 text-black/60">WashU · Class of 2028</p>
-          </div>
-          <span className="shrink-0 rounded-full bg-[#FDECEC] px-2 py-0.5 text-[11px] font-bold text-[#C0181E]">Wants to tour</span>
+    <div className={`flex ${proxy ? "justify-end" : "justify-start"} ${RISE} ${className}`}>
+      <div className={`max-w-[85%] px-3 py-2 text-[13px] leading-[1.4] text-[#0A0A0A] ${proxy ? "rounded-[12px_12px_4px_12px] bg-[#FDECEC]" : "rounded-[12px_12px_12px_4px] bg-[#F7F7F7]"}`}>
+        {proxy && <p className="mb-0.5 text-[11px] font-bold text-[#C0181E]">Proxy</p>}
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function ConversationMock() {
+  return (
+    <Panel className={`!p-0 ${RISE}`}>
+      <div className="flex items-center gap-2.5 border-b border-black/[0.06] px-4 py-3 lg:px-5">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0A0A0A] text-[11px] font-bold text-white">
+          AK
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-[13px] font-bold leading-4 text-[#0A0A0A]">Alex K.</p>
+          <p className="truncate text-[11px] leading-4 text-black/60">SLU · Class of 2027 · 2 bed, Unit 2</p>
         </div>
-        <div className="px-4 py-3 lg:px-5 lg:py-4">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-black/60">2 bed, Unit 2</p>
-          <p className={`mt-1.5 rounded-[12px_12px_12px_4px] bg-[#F7F7F7] px-3 py-2 text-[13px] leading-[1.4] text-[#0A0A0A] delay-150 ${RISE}`}>
-            Hi! Is this still open for fall? Could I see it Thursday?
-          </p>
+      </div>
+      <div className="space-y-2 px-4 py-3 lg:px-5 lg:py-4">
+        <Bubble from="student">Is parking included?</Bubble>
+        <Bubble from="proxy" className="delay-150">
+          Yes, one off-street spot per unit. Would you like to tour the property?
+        </Bubble>
+        <Bubble from="student" className="delay-300">Yes! Saturday afternoon?</Bubble>
+        <div className={`flex justify-center pt-1 delay-500 ${RISE}`}>
+          <span className="rounded-full bg-[#E82027] px-3 py-1 text-[12px] font-bold text-white">Tour request sent to you</span>
         </div>
-      </Panel>
-      <Caption>Example inquiry</Caption>
-    </>
+      </div>
+    </Panel>
   );
 }
 
@@ -146,7 +171,6 @@ function FeeMock() {
         <span className="text-[13px] text-[#0A0A0A]">Renewal</span>
         <span className="text-[13px] font-bold tabular-nums text-[#0A0A0A]">$0</span>
       </div>
-      <Caption>Example: 25% of one month on a 10+ month lease</Caption>
     </>
   );
 }
@@ -155,7 +179,7 @@ const STEPS = [
   {
     label: "Paste your link",
     sub: "Any existing listing or your website",
-    title: "One link. That's it.",
+    title: "Import your existing listings.",
     mock: <AddressMock />,
   },
   {
@@ -167,8 +191,8 @@ const STEPS = [
   {
     label: "Qualified students reach out",
     sub: "Matched on budget, dates and lease length",
-    title: "High-intent leads. You pick.",
-    mock: <InquiryMock />,
+    title: "High-intent leads.",
+    mock: <ConversationMock />,
   },
   {
     label: "Pay once",

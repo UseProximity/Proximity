@@ -1,5 +1,5 @@
 /*
- * Qualified leads: the reason to list. Monthly demand, how Find Your Place
+ * Qualified leads: the reason to list. How Find Your Place
  * matches students to a unit before they message, and Proxy taking the
  * questions the listing already answers. Ben 2026-12-17: matchmaking first,
  * Proxy second; this sits right under the hero.
@@ -9,12 +9,6 @@
  * student's school and class year, so the cards never imply more.
  */
 import { FiltersMock, InquiryMock } from "@/components/landlords/v3/LeadsParts";
-
-const FACTS = [
-  { value: "1,700+", line: "students search Proximity every month, at WashU, SLU and their medical schools" },
-  { value: "5", line: "questions they answer before we match them: budget, move-in, lease length, group size, walk to campus" },
-  { value: "24/7", line: "Proxy answers the basic questions your listing already covers" },
-];
 
 const CARDS = [
   {
@@ -69,22 +63,11 @@ export default function Leads() {
           <span className="text-[#E82027]">Ready to tour.</span>
         </h2>
 
-        <dl className="mt-10 grid grid-cols-1 divide-y divide-black/10 border-y border-black/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:mt-14">
-          {FACTS.map((f) => (
-            <div key={f.value} className="py-6 sm:px-6 sm:py-8 sm:first:pl-0 lg:px-8">
-              <dt className="text-[44px] font-extrabold leading-none tracking-[-0.04em] text-[#E82027] lg:text-[56px]">{f.value}</dt>
-              <dd className="mt-3 max-w-[22rem] text-[15px] leading-snug text-black/70 lg:text-[16px]">{f.line}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <div className="mt-14 grid grid-cols-1 gap-x-10 gap-y-14 lg:mt-16 lg:grid-cols-2">
+        <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-14 lg:mt-14 lg:grid-cols-2">
           {CARDS.map((c) => (
             <Card key={c.title} {...c} />
           ))}
         </div>
-
-        <p className="mt-6 text-[12px] text-black/60">Names, messages and listing details shown are examples.</p>
       </div>
     </section>
   );

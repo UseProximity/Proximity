@@ -266,7 +266,7 @@ export default function StepSlider({ steps }) {
                 {s.title}
               </h3>
             </div>
-            <div className="mt-8 lg:mt-10">{s.mock}</div>
+            <div className="mt-8 flex flex-1 flex-col justify-center lg:mt-10">{s.mock}</div>
           </article>
         ))}
       </div>

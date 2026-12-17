@@ -80,19 +80,18 @@ export function InquiryCard({ className = "" }) {
 export function StatusCard({ className = "" }) {
   return (
     <Glass className={`${RISE} motion-safe:[animation-delay:550ms] ${className}`}>
-      <div className="p-3 sm:p-3.5">
-        <div className="flex items-center gap-1.5 text-[#0A0A0A]">
+      <div className="p-3.5 sm:p-4">
+        <p className="flex items-center gap-1.5 text-[12px] font-bold text-[#C0181E]">
+          <SparkIcon className="h-3.5 w-3.5" />
+          Proxy
+        </p>
+        <p className="mt-2 text-[13px] font-medium leading-snug text-[#0A0A0A]">
+          Yes, it&apos;s open August 1. I&apos;ve sent your Saturday tour request to the owner.
+        </p>
+        <p className="mt-3 flex items-center gap-1.5 border-t border-black/[0.06] pt-2.5 text-[11.5px] font-semibold text-[#0A0A0A]">
           <CalendarIcon className="h-4 w-4 text-[#E82027]" />
-          <p className="text-[13px] font-bold">Tour request</p>
-        </div>
-        <p className="mt-1.5 text-[12px] font-medium text-black/70">Saturday. Sent to you.</p>
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 border-t border-black/[0.06] pt-2.5">
-          <p className="text-[11.5px] font-medium text-black/70">Parking?</p>
-          <p className="flex items-center gap-1 whitespace-nowrap rounded-full bg-[#FDECEC] px-1.5 py-1 text-[10.5px] font-bold text-[#C0181E]">
-            <SparkIcon className="h-3 w-3" />
-            Answered by Proxy
-          </p>
-        </div>
+          Tour request sent to you
+        </p>
       </div>
     </Glass>
   );

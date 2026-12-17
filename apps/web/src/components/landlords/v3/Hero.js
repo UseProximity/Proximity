@@ -78,9 +78,6 @@ export default function Hero() {
               <StatusCard className="relative ml-auto mr-2 mt-3 w-[230px] sm:absolute sm:bottom-[9%] sm:right-0 sm:mr-0 sm:mt-0 sm:w-[212px] lg:-right-12 lg:w-[240px]" />
             </div>
 
-            <figcaption className="mt-3 text-right text-[12px] text-black/60">
-              Example inquiry. Names are illustrative.
-            </figcaption>
           </figure>
         </div>
       </div>
