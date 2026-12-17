@@ -2,8 +2,8 @@
 
 /*
  * The one call to action on /landlords. "Get listed free" asks how many units
- * the visitor owns or manages: 1 to 4 go to the add-a-listing flow, 5 or more
- * book a call with Ben (Ben, 2026-12-17).
+ * the visitor owns: 1 to 4 go straight to the add-a-listing flow, anything
+ * bigger books a demo call with Ben (Ben, 2026-12-17).
  */
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -22,15 +22,18 @@ function Arrow() {
   );
 }
 
-function Choice({ href, external, title, line }) {
+const CHOICES = [
+  { label: "1 to 4 units", href: "/add-listing" },
+  { label: "5 to 24 units", href: CONTACT.calendly, external: true },
+  { label: "25+ units", href: CONTACT.calendly, external: true },
+];
+
+function Choice({ href, external, label }) {
   const cls =
-    "flex w-full items-center justify-between gap-4 rounded-2xl px-5 py-4 text-left ring-1 ring-black/10 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E82027] [@media(hover:hover)]:hover:bg-[#FDECEC] [@media(hover:hover)]:hover:ring-[#E82027]/40";
+    "flex w-full items-center justify-between gap-4 rounded-2xl px-5 py-[18px] text-left ring-1 ring-black/10 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E82027] [@media(hover:hover)]:hover:bg-[#FDECEC] [@media(hover:hover)]:hover:ring-[#E82027]/40";
   const body = (
     <>
-      <span>
-        <span className="block text-[18px] font-extrabold tracking-tight text-[#0A0A0A]">{title}</span>
-        <span className="mt-0.5 block text-[14px] text-black/65">{line}</span>
-      </span>
+      <span className="text-[18px] font-extrabold tracking-tight text-[#0A0A0A]">{label}</span>
       <span className="text-[#E82027]">
         <Arrow />
       </span>
@@ -91,7 +94,7 @@ export default function GetListed({ look = "red", className = "" }) {
           >
             <div className="flex items-start justify-between gap-4">
               <h2 id="get-listed-title" className="text-[24px] font-extrabold leading-tight tracking-[-0.02em] text-[#0A0A0A]">
-                How many units do you own or manage?
+                How many units do you own?
               </h2>
               <button
                 type="button"
@@ -105,10 +108,10 @@ export default function GetListed({ look = "red", className = "" }) {
               </button>
             </div>
             <div className="mt-6 space-y-3">
-              <Choice href="/add-listing" title="1 to 4 units" line="Paste any listing link. Live once you approve it." />
-              <Choice href={CONTACT.calendly} external title="5 or more" line="Book a 30 minute call to walk through your units." />
+              {CHOICES.map((c) => (
+                <Choice key={c.label} {...c} />
+              ))}
             </div>
-            <p className="mt-5 text-[13px] text-black/55">Free to list. You pay only if a student we introduced signs.</p>
           </div>
         </div>
       )}
