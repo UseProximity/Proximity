@@ -1,5 +1,5 @@
 /*
- * /landlords: the public page for landlords and property managers near WashU.
+ * /landlords: the public page for landlords and property managers near WashU and SLU.
  *
  * Built for three readers: a landlord who arrives from a call, email or ad and
  * decides in one screen; Google; and AI assistants, which quote plain sentences,
@@ -25,16 +25,16 @@ export const revalidate = 86400;
 const SITE_URL = "https://useproximity.org";
 const PAGE_URL = `${SITE_URL}/landlords`;
 
-const TITLE = "Rent to WashU Students | Free to List, Pay Only on a Lease | Proximity";
+const TITLE = "Rent to WashU and SLU Students | Free to List, Pay Only on a Lease | Proximity";
 const DESCRIPTION =
-  "1,700+ WashU students search Proximity every month. Free to list, no subscription. Pay a one-time marketing fee only when a student we introduced signs.";
+  "1,700+ students search Proximity every month, at WashU, SLU and their medical schools. Free to list, no subscription. Pay a one-time marketing fee only when a student we introduced signs.";
 
 export const metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/landlords" },
   openGraph: {
-    title: "Fill your rental with WashU students | Proximity",
+    title: "Fill your rental with WashU and SLU students | Proximity",
     description: DESCRIPTION,
     url: "/landlords",
     images: [{ url: "/og-image.png", width: 1200, height: 630 }],
@@ -78,7 +78,7 @@ function jsonLd() {
         },
         areaServed: {
           "@type": "Place",
-          name: "Neighborhoods near Washington University in St. Louis, Missouri",
+          name: "Neighborhoods near Washington University in St. Louis, WashU Medicine, Saint Louis University and SLU School of Medicine, Missouri",
         },
         audience: { "@type": "BusinessAudience", audienceType: "Landlords and property managers" },
         offers: {

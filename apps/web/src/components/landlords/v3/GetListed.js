@@ -105,7 +105,7 @@ export default function GetListed({ look = "red", className = "" }) {
               </button>
             </div>
             <div className="mt-6 space-y-3">
-              <Choice href="/add-listing" title="1 to 4 units" line="Paste your listing link. Live once you approve it." />
+              <Choice href="/add-listing" title="1 to 4 units" line="Paste any listing link. Live once you approve it." />
               <Choice href={CONTACT.calendly} external title="5 or more" line="Book a 30 minute call to walk through your units." />
             </div>
             <p className="mt-5 text-[13px] text-black/55">Free to list. You pay only if a student we introduced signs.</p>

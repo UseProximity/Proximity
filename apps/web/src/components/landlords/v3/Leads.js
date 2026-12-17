@@ -11,7 +11,7 @@
 import { FiltersMock, InquiryMock } from "@/components/landlords/v3/LeadsParts";
 
 const FACTS = [
-  { value: "1,700+", line: "WashU students search Proximity every month" },
+  { value: "1,700+", line: "students search Proximity every month, at WashU, SLU and their medical schools" },
   { value: "5", line: "questions they answer before we match them: budget, move-in, lease length, group size, walk to campus" },
   { value: "24/7", line: "Proxy answers the basic questions your listing already covers" },
 ];

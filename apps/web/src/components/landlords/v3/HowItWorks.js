@@ -33,7 +33,7 @@ function AddressMock() {
   return (
     <>
       <Panel className={RISE}>
-        <p className="text-[13px] font-bold text-[#0A0A0A]">Link to your listing or website</p>
+        <p className="text-[13px] font-bold text-[#0A0A0A]">Link to any listing of yours</p>
         <div className="mt-3 flex items-center gap-2 rounded-lg bg-[#F7F7F7] py-1.5 pl-3 pr-1.5 ring-1 ring-black/10">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-4 w-4 shrink-0 text-black/60">
             <path
@@ -51,8 +51,8 @@ function AddressMock() {
         </div>
       </Panel>
       <div className={`mt-3 flex flex-wrap items-center gap-1.5 delay-150 ${RISE}`}>
-        <span className="mr-1 text-[12px] text-black/60">Works with</span>
-        {["Zillow", "AppFolio", "Your site"].map((t) => (
+        <span className="mr-1 text-[12px] text-black/60">Paste one from</span>
+        {["Zillow", "Apartments.com", "Furnished Finder", "Your site"].map((t) => (
           <span key={t} className="rounded-full bg-white px-2.5 py-1 text-[12px] font-semibold text-[#0A0A0A] ring-1 ring-black/10">
             {t}
           </span>
@@ -154,7 +154,7 @@ function FeeMock() {
 const STEPS = [
   {
     label: "Paste your link",
-    sub: "Zillow, AppFolio or your website",
+    sub: "Any existing listing or your website",
     title: "One link. That's it.",
     mock: <AddressMock />,
   },
