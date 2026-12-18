@@ -27,7 +27,7 @@ export default function Pricing() {
             id="pricing-title"
             className="mt-3 text-[36px] font-extrabold leading-[1.05] tracking-[-0.035em] text-[#0A0A0A] sm:text-[46px] lg:text-[56px]"
           >
-            Pay per signed lease. <span className="text-[#E82027]">No monthly fees.</span>
+            Pay per signed lease. <span className="text-[#E82027]">No flat fees.</span>
           </h2>
           <p className="mt-4 max-w-[36rem] text-[17px] leading-[1.5] text-black/70 lg:text-[18px]">
             A one-time share of one month&apos;s rent, charged only when a student we introduced signs.
