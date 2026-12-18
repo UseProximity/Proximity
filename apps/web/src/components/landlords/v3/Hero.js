@@ -35,9 +35,9 @@ export default function Hero() {
               </ol>
             </nav>
 
-            <h1 className="text-[40px] font-extrabold leading-[1.04] tracking-[-0.035em] text-[#0A0A0A] sm:text-[50px] lg:text-[52px] xl:text-[56px]">
-              <span className="block">Rent to students.</span>{" "}
-              <span className="block text-balance text-[#E82027] lg:whitespace-nowrap">Pay only when one signs.</span>
+            <h1 className="text-[40px] font-extrabold leading-[1.04] tracking-[-0.035em] text-[#0A0A0A] sm:text-[50px] lg:text-[40px] xl:text-[52px]">
+              <span className="block text-balance">Rent to St.&nbsp;Louis students.</span>{" "}
+              <span className="block text-balance text-[#E82027]">Pay only when one signs.</span>
             </h1>
 
             <p className="mt-5 max-w-[40rem] text-[18px] leading-[1.5] text-black/70 sm:text-[20px]">

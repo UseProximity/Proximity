@@ -110,7 +110,7 @@ export function PhotoPanel() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute -bottom-8 -left-6 -right-6 -top-8 hidden overflow-hidden rounded-[32px] bg-[#FDECEC] sm:block lg:-left-24"
+      className="pointer-events-none absolute -bottom-8 -left-6 -right-6 -top-8 hidden overflow-hidden rounded-[32px] bg-[#FDECEC] sm:block xl:-left-24"
     >
       <LogoOutline className="absolute -bottom-[110px] -left-[110px] h-[400px] w-[400px] text-white" />
     </div>
