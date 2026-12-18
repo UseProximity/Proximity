@@ -5,11 +5,19 @@
  */
 import GetListed from "@/components/landlords/v3/GetListed";
 import LogoOutline from "@/components/landlords/v3/LogoOutline";
+import Reveal from "@/components/landlords/v3/Reveal";
 
 export default function FinalCta() {
   return (
-    <section id="get-listed" aria-labelledby="final-cta-title" className="scroll-mt-28 bg-white px-5 pb-16 pt-8 sm:px-8 md:pb-24">
-      <div className="relative mx-auto max-w-[1200px] overflow-hidden rounded-[24px] bg-[#E82027] px-5 py-16 text-center text-white sm:px-10 md:rounded-[28px] md:py-24">
+    <section
+      id="get-listed"
+      aria-labelledby="final-cta-title"
+      className="scroll-mt-28 bg-white px-5 pb-16 pt-8 sm:px-8 md:pb-24"
+    >
+      <Reveal
+        variant="scale"
+        className="relative mx-auto max-w-[1200px] overflow-hidden rounded-[24px] bg-[#E82027] px-5 py-16 text-center text-white sm:px-10 md:rounded-[28px] md:py-24"
+      >
         <LogoOutline className="pointer-events-none absolute -left-28 -top-36 hidden h-[620px] w-[620px] text-white/30 md:block" />
         <LogoOutline className="pointer-events-none absolute -bottom-32 -right-32 h-[300px] w-[300px] text-white/25 md:-bottom-48 md:-right-44 md:h-[680px] md:w-[680px]" />
         <div className="relative">
@@ -24,7 +32,7 @@ export default function FinalCta() {
           </p>
           <GetListed look="white" className="mt-9" />
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

@@ -1,12 +1,11 @@
 /*
- * /landlords hero: breadcrumb, a two-line headline, one line naming the
+ * /landlords hero: a two-line headline, one line naming the
  * schools and the monthly student number, one "Get listed free" button, and a
  * photo with two floating UI cards. Ben chose option A on 2026-12-17: short
  * headline, schools in the line below, no campus chips. 1,700+ monthly
  * students is Ben's figure. Grad, med and PhD students are covered in the FAQ.
  */
 import Image from "next/image";
-import Link from "next/link";
 import GetListed from "@/components/landlords/v3/GetListed";
 import { HeroBackdrop, InquiryCard, PhotoPanel, StatusCard } from "@/components/landlords/v3/HeroParts";
 
@@ -19,33 +18,17 @@ export default function Hero() {
         <div className="grid items-center gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
           {/* Left: copy and capture */}
           <div className="max-w-[680px]">
-            <nav aria-label="Breadcrumb" className="mb-5 sm:mb-6">
-              <ol className="flex items-center text-[14px] font-medium leading-[18px] text-black/70">
-                <li className="border-r border-black/25 pr-3">
-                  <Link
-                    href="/"
-                    className="transition-colors duration-300 [@media(hover:hover)]:hover:text-[#E82027]"
-                  >
-                    Home
-                  </Link>
-                </li>
-                <li className="pl-3" aria-current="page">
-                  For landlords
-                </li>
-              </ol>
-            </nav>
-
             <h1 className="text-[40px] font-extrabold leading-[1.04] tracking-[-0.035em] text-[#0A0A0A] sm:text-[50px] lg:text-[40px] xl:text-[52px]">
               <span className="block text-balance">Rent to St.&nbsp;Louis students.</span>{" "}
               <span className="block text-balance text-[#E82027]">Pay only when one signs.</span>
             </h1>
 
-            <p className="mt-5 max-w-[40rem] text-[18px] leading-[1.5] text-black/70 sm:text-[20px]">
+            <p className="mt-6 max-w-[40rem] text-[18px] leading-[1.5] text-black/70 sm:text-[20px]">
               <strong className="font-bold text-[#0A0A0A]">1,700+ WashU and SLU students</strong> search Proximity every
               month.
             </p>
 
-            <GetListed className="mt-8 w-full sm:mt-10 sm:w-auto" />
+            <GetListed className="mt-8 w-full sm:mt-11 sm:w-auto" />
           </div>
 
           {/* Right: photo with floating cards */}

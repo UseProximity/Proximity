@@ -9,6 +9,7 @@
  * student's school and class year, so the cards never imply more.
  */
 import { FiltersMock, InquiryMock } from "@/components/landlords/v3/LeadsParts";
+import Reveal from "@/components/landlords/v3/Reveal";
 
 const CARDS = [
   {
@@ -27,9 +28,9 @@ const CARDS = [
   },
 ];
 
-function Card({ eyebrow, title, line, tint, Mock }) {
+function Card({ eyebrow, title, line, tint, Mock, delay }) {
   return (
-    <article className="flex flex-col">
+    <Reveal as="article" delay={delay} className="flex flex-col">
       <div
         className={`relative aspect-[6/5] w-full overflow-hidden rounded-3xl sm:aspect-[29/20] ${tint}`}
         aria-hidden="true"
@@ -45,27 +46,33 @@ function Card({ eyebrow, title, line, tint, Mock }) {
         </h3>
         <p className="mt-2 text-base leading-relaxed text-black/70 sm:text-lg">{line}</p>
       </div>
-    </article>
+    </Reveal>
   );
 }
 
 export default function Leads() {
   return (
-    <section id="leads" aria-labelledby="leads-title" className="bg-white px-6 pb-16 pt-16 sm:px-10 lg:pb-24 lg:pt-24 xl:px-0">
+    <section
+      id="leads"
+      aria-labelledby="leads-title"
+      className="bg-white px-6 pb-16 pt-16 sm:px-10 lg:pb-24 lg:pt-24 xl:px-0"
+    >
       <div className="mx-auto w-full max-w-[75rem]">
-        <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#C0181E]">Qualified leads</p>
-        <h2
-          id="leads-title"
-          className="mt-3 max-w-[46rem] text-[36px] font-extrabold leading-[1.05] tracking-[-0.035em] text-[#0A0A0A] lg:text-[56px]"
-        >
-          Students who already fit.
-          <br />
-          <span className="text-[#E82027]">Ready to tour.</span>
-        </h2>
+        <Reveal>
+          <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#C0181E]">Qualified leads</p>
+          <h2
+            id="leads-title"
+            className="mt-3 max-w-[46rem] text-[36px] font-extrabold leading-[1.05] tracking-[-0.035em] text-[#0A0A0A] lg:text-[56px]"
+          >
+            Students who already fit.
+            <br />
+            <span className="text-[#E82027]">Ready to tour.</span>
+          </h2>
+        </Reveal>
 
         <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-14 lg:mt-14 lg:grid-cols-2">
-          {CARDS.map((c) => (
-            <Card key={c.title} {...c} />
+          {CARDS.map((c, i) => (
+            <Card key={c.title} delay={i * 150} {...c} />
           ))}
         </div>
       </div>

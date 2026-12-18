@@ -8,6 +8,7 @@
 import Image from "next/image";
 import { marketingFee } from "@/lib/landlords/fee";
 import StepSlider from "@/components/landlords/v3/HowItWorksParts";
+import Reveal from "@/components/landlords/v3/Reveal";
 
 const RENT = 1400;
 const MONTHS = 12;
@@ -19,7 +20,9 @@ const RISE =
 
 function Panel({ children, className = "" }) {
   return (
-    <div className={`rounded-[10px] bg-white p-4 shadow-[0_1px_2px_rgba(10,10,10,0.06)] ring-1 ring-black/[0.06] lg:p-5 ${className}`}>
+    <div
+      className={`rounded-[10px] bg-white p-4 shadow-[0_1px_2px_rgba(10,10,10,0.06)] ring-1 ring-black/[0.06] lg:p-5 ${className}`}
+    >
       {children}
     </div>
   );
@@ -49,7 +52,10 @@ function AddressMock() {
       <div className={`mt-3 flex flex-wrap items-center gap-1.5 delay-150 ${RISE}`}>
         <span className="mr-1 text-[12px] text-black/60">Paste one from</span>
         {["Zillow", "Apartments.com", "Furnished Finder", "Your site"].map((t) => (
-          <span key={t} className="rounded-full bg-white px-2.5 py-1 text-[12px] font-semibold text-[#0A0A0A] ring-1 ring-black/10">
+          <span
+            key={t}
+            className="rounded-full bg-white px-2.5 py-1 text-[12px] font-semibold text-[#0A0A0A] ring-1 ring-black/10"
+          >
             {t}
           </span>
         ))}
@@ -67,7 +73,14 @@ function AddressMock() {
             </div>
             <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[#E82027]">
               <svg viewBox="0 0 16 16" className="size-3 text-white" aria-hidden="true">
-                <path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                <path
+                  d="M3.5 8.5l3 3 6-7"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
               </svg>
             </span>
           </div>
@@ -82,13 +95,21 @@ function ListingMock() {
     <>
       <Panel className={`flex gap-3 lg:gap-4 ${RISE}`}>
         <div className="relative aspect-[4/5] w-[34%] shrink-0 overflow-hidden rounded-md">
-          <Image src="/landlords/living-room.jpg" alt="" fill sizes="(min-width: 1024px) 170px, 110px" className="object-cover" />
+          <Image
+            src="/landlords/living-room.jpg"
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 170px, 110px"
+            className="object-cover"
+          />
         </div>
         <div className="flex min-w-0 flex-1 flex-col">
           <span className="self-start rounded-full bg-[#FDECEC] px-2 py-0.5 text-[11px] font-bold text-[#C0181E]">
             Draft. Waiting on you
           </span>
-          <p className="mt-2 text-[14px] font-extrabold leading-tight tracking-tight text-[#0A0A0A] lg:text-[16px]">2 bed, 1 bath</p>
+          <p className="mt-2 text-[14px] font-extrabold leading-tight tracking-tight text-[#0A0A0A] lg:text-[16px]">
+            2 bed, 1 bath
+          </p>
           <p className="mt-0.5 text-[12px] leading-4 text-black/60 lg:text-[13px]">{money(RENT)}/mo · 8 min walk</p>
           <div className="mt-2 hidden space-y-1.5 sm:block">
             <span className="block h-1.5 w-full rounded-full bg-black/[0.07]" />
@@ -96,7 +117,9 @@ function ListingMock() {
           </div>
           <div className={`mt-auto flex gap-1.5 pt-3 delay-200 ${RISE}`}>
             <span className="rounded-md bg-[#E82027] px-3 py-1.5 text-[12px] font-bold text-white">Approve</span>
-            <span className="rounded-md px-3 py-1.5 text-[12px] font-bold text-[#0A0A0A] ring-1 ring-black/15">Edit</span>
+            <span className="rounded-md px-3 py-1.5 text-[12px] font-bold text-[#0A0A0A] ring-1 ring-black/15">
+              Edit
+            </span>
           </div>
         </div>
       </Panel>
@@ -108,7 +131,9 @@ function Bubble({ from, children, className = "" }) {
   const proxy = from === "proxy";
   return (
     <div className={`flex ${proxy ? "justify-end" : "justify-start"} ${RISE} ${className}`}>
-      <div className={`max-w-[85%] px-3 py-2 text-[13px] leading-[1.4] text-[#0A0A0A] ${proxy ? "rounded-[12px_12px_4px_12px] bg-[#FDECEC]" : "rounded-[12px_12px_12px_4px] bg-[#F7F7F7]"}`}>
+      <div
+        className={`max-w-[85%] px-3 py-2 text-[13px] leading-[1.4] text-[#0A0A0A] ${proxy ? "rounded-[12px_12px_4px_12px] bg-[#FDECEC]" : "rounded-[12px_12px_12px_4px] bg-[#F7F7F7]"}`}
+      >
         {proxy && <p className="mb-0.5 text-[11px] font-bold text-[#C0181E]">Proxy</p>}
         {children}
       </div>
@@ -133,9 +158,13 @@ function ConversationMock() {
         <Bubble from="proxy" className="delay-150">
           Yes, one off-street spot per unit. Would you like to tour the property?
         </Bubble>
-        <Bubble from="student" className="delay-300">Yes! Saturday afternoon?</Bubble>
+        <Bubble from="student" className="delay-300">
+          Yes! Saturday afternoon?
+        </Bubble>
         <div className={`flex justify-center pt-1 delay-500 ${RISE}`}>
-          <span className="rounded-full bg-[#E82027] px-3 py-1 text-[12px] font-bold text-white">Tour request sent to you</span>
+          <span className="rounded-full bg-[#E82027] px-3 py-1 text-[12px] font-bold text-white">
+            Tour request sent to you
+          </span>
         </div>
       </div>
     </Panel>
@@ -157,7 +186,9 @@ function FeeMock() {
             <dd className="font-semibold tabular-nums text-[#0A0A0A]">{MONTHS} months</dd>
           </div>
         </dl>
-        <div className={`mt-3 flex items-end justify-between border-t border-dashed border-black/15 pt-3 delay-150 ${RISE}`}>
+        <div
+          className={`mt-3 flex items-end justify-between border-t border-dashed border-black/15 pt-3 delay-150 ${RISE}`}
+        >
           <div>
             <p className="text-[13px] font-bold text-[#0A0A0A]">Marketing fee</p>
             <p className="text-[11px] text-black/60">Once. When the lease is signed.</p>
@@ -167,7 +198,9 @@ function FeeMock() {
           </p>
         </div>
       </Panel>
-      <div className={`mt-2.5 flex items-center justify-between rounded-[10px] bg-white/70 px-4 py-2.5 ring-1 ring-black/[0.06] delay-300 ${RISE}`}>
+      <div
+        className={`mt-2.5 flex items-center justify-between rounded-[10px] bg-white/70 px-4 py-2.5 ring-1 ring-black/[0.06] delay-300 ${RISE}`}
+      >
         <span className="text-[13px] text-[#0A0A0A]">Renewal</span>
         <span className="text-[13px] font-bold tabular-nums text-[#0A0A0A]">$0</span>
       </div>
@@ -189,14 +222,14 @@ const STEPS = [
     mock: <ListingMock />,
   },
   {
-    label: "Qualified students reach out",
-    sub: "Matched on budget, dates and lease length",
+    label: "Students reach out",
+    sub: "Matched on budget and dates",
     title: "High-intent leads.",
     mock: <ConversationMock />,
   },
   {
-    label: "Pay once",
-    sub: "Only if a student signs",
+    label: "Pay per lease",
+    sub: "Only when a student signs",
     title: "One fee. Only on a lease.",
     mock: <FeeMock />,
   },
@@ -210,14 +243,18 @@ export default function HowItWorks() {
       className="relative overflow-hidden bg-white pb-12 pt-4 lg:pb-16 lg:pt-6"
     >
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10 xl:px-0">
-        <h2
-          id="how-it-works-title"
-          className="text-[44px] font-extrabold leading-[1.02] tracking-[-0.04em] text-[#0A0A0A] sm:text-[60px] lg:text-[80px]"
-        >
-          How it works
-        </h2>
+        <Reveal>
+          <h2
+            id="how-it-works-title"
+            className="text-[44px] font-extrabold leading-[1.02] tracking-[-0.04em] text-[#0A0A0A] sm:text-[60px] lg:text-[80px]"
+          >
+            How it works
+          </h2>
+        </Reveal>
       </div>
-      <StepSlider steps={STEPS} />
+      <Reveal delay={120}>
+        <StepSlider steps={STEPS} />
+      </Reveal>
     </section>
   );
 }
