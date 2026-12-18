@@ -87,7 +87,7 @@ export function StatusCard({ className = "" }) {
           Proxy
         </p>
         <p className="mt-2 text-[13px] font-medium leading-snug text-[#0A0A0A]">
-          Yes, it&apos;s open August 1. I&apos;ve sent your Saturday tour request to the owner.
+          Yes, it&apos;s open August 1. I&apos;ve sent your Saturday tour request.
         </p>
         <p className="mt-3 flex items-center gap-1.5 border-t border-black/[0.06] pt-2.5 text-[11.5px] font-semibold text-[#0A0A0A]">
           <CalendarIcon className="h-4 w-4 text-[#E82027]" />
