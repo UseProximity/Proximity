@@ -272,7 +272,7 @@ const STEPS = [
   {
     label: "Pay per lease",
     sub: "Only when a student signs",
-    title: "One fee. Only on a lease.",
+    title: "Lease signed. Then you pay.",
     mock: <FeeMock />,
   },
 ];
