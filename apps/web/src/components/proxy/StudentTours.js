@@ -50,7 +50,7 @@ export default function StudentTours() {
                 {t.status === "confirmed" ? "Confirmed" : t.status === "proposed" ? "Pick a time" : "Waiting on landlord"}
               </span>
             </div>
-            {t.lease && <p className="text-xs text-gray-500">{t.lease.unit}{t.lease.rent ? ` at $${Number(t.lease.rent).toLocaleString("en-US")}/mo` : ""}</p>}
+            {t.lease && <p className="text-xs text-gray-500">{t.lease.unit}{t.lease.rent ? ` at $${Number(t.lease.rent).toLocaleString("en-US")}${t.lease.rentIsPerPerson ? "/person" : "/mo"}` : ""}</p>}
             {t.status === "confirmed" && (
               <div className="mt-1 text-gray-700">
                 <p className="font-medium">{fmtSlot(t.confirmedSlot)}</p>

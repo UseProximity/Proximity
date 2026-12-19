@@ -1,7 +1,7 @@
 {
   "_description": "All React components in the Proximity app. Update COMPONENT_DESCRIPTIONS in generate-knowledge.mjs when adding new components.",
-  "_generated": "2026-12-11T00:55:10.374Z",
-  "count": 245,
+  "_generated": "2026-12-17T12:29:07.821Z",
+  "count": 246,
   "components": [
     {
       "name": "ErrorReporter",
@@ -851,6 +851,11 @@
     {
       "name": "PropertyUnitPicker",
       "file": "src/components/listings/PropertyUnitPicker.js",
+      "description": "No description. Run generate after adding a description above."
+    },
+    {
+      "name": "RentRanges",
+      "file": "src/components/listings/RentRanges.js",
       "description": "No description. Run generate after adding a description above."
     },
     {

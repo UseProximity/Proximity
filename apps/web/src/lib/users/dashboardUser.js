@@ -133,6 +133,7 @@ function serializeListing(l, currentUserId = null, coOwnerMap = {}, metricsMap =
             bedrooms: u.bedrooms ?? null,
             bathrooms: u.bathrooms ?? null,
             rent: lease.rent != null ? Number(lease.rent) : null,
+            rentIsPerPerson: lease.rent_is_per_person ?? null,
             leaseTermMonths: Array.isArray(lease.lease_term_months)
               ? lease.lease_term_months.map(Number)
               : [],

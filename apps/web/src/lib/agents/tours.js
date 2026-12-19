@@ -72,7 +72,7 @@ export async function saveAvailability(userId, pattern) {
 
 /* ---- requests --------------------------------------------------------- */
 
-const TOUR_SELECT = "id, listing_id, lease_id, student_id, landlord_id, status, student_slots, landlord_slots, confirmed_slot, confirmed_at, student_contact, landlord_contact, student_phone, proxy_thread_id, thread_id, cancelled_by, cancel_reason, created_at, last_activity_at, listings!listing_id(title, address), unit_leases!lease_id(rent, owner_id, listing_units!unit_id(name, bedrooms, bathrooms))";
+const TOUR_SELECT = "id, listing_id, lease_id, student_id, landlord_id, status, student_slots, landlord_slots, confirmed_slot, confirmed_at, student_contact, landlord_contact, student_phone, proxy_thread_id, thread_id, cancelled_by, cancel_reason, created_at, last_activity_at, listings!listing_id(title, address), unit_leases!lease_id(rent, rent_is_per_person, owner_id, listing_units!unit_id(name, bedrooms, bathrooms))";
 
 function shape(t, viewer) {
   const unit = t.unit_leases?.listing_units;
@@ -80,7 +80,7 @@ function shape(t, viewer) {
   return {
     id: t.id, listingId: t.listing_id, leaseId: t.lease_id, status: t.status,
     listingTitle: t.listings?.title || t.listings?.address || "Listing", listingAddress: t.listings?.address ?? null,
-    lease: unitLabel ? { unit: unitLabel, rent: t.unit_leases?.rent ?? null } : null,
+    lease: unitLabel ? { unit: unitLabel, rent: t.unit_leases?.rent ?? null, rentIsPerPerson: t.unit_leases?.rent_is_per_person ?? null } : null,
     studentSlots: t.student_slots ?? [], landlordSlots: t.landlord_slots ?? [],
     confirmedSlot: t.confirmed_slot, confirmedAt: t.confirmed_at,
     availability: availabilityDays(t.student_slots ?? []),

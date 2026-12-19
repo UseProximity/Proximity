@@ -15,8 +15,10 @@
  *             some are; a standard lease is never labelled
  *   beds      each size listed: "studio, 1, 2 bed"
  *   lengths   gaps listed, runs of 3 or more joined: "4, 6, 10 to 12 months"
- *   price     the priced leases' range, "$1,350 to $2,950/month", "per person"
- *             only when every priced lease is; nothing when none is priced
+ *   price     the priced leases' range, "$1,350 to $2,950/month", with "per
+ *             person" on per-person rents. A landlord with both kinds gets
+ *             one range each, whole-unit first: "$1,450/month, $725 to
+ *             $850/month per person". Nothing when none is priced
  *   move-in   the earliest: "available now" once any has started, else
  *             "from Dec 19"; leases with no date are left out
  * Parts are joined with " · " and a part with nothing to say is left out.
@@ -78,13 +80,16 @@ function bedsText(beds) {
   return [list[0] === 0 ? "studio" : null, sizes.length ? `${sizes.join(", ")} bed` : null].filter(Boolean).join(", ");
 }
 
+// One range per rent basis, so a per-person rent never shares a range with a
+// whole-unit one. A rent whose basis was never recorded reads as whole-unit.
 function priceText(leases) {
-  const priced = leases.filter((l) => Number(l?.rent) > 0);
-  if (!priced.length) return null;
-  const rents = priced.map((l) => Number(l.rent));
-  const [lo, hi] = [Math.min(...rents), Math.max(...rents)];
-  const range = lo === hi ? money(lo) : `${money(lo)} to ${money(hi)}`;
-  return `${range}/month${priced.every(perPersonOf) ? " per person" : ""}`;
+  const ranges = [false, true].flatMap((perPerson) => {
+    const rents = leases.filter((l) => Number(l?.rent) > 0 && perPersonOf(l) === perPerson).map((l) => Number(l.rent));
+    if (!rents.length) return [];
+    const [lo, hi] = [Math.min(...rents), Math.max(...rents)];
+    return [`${lo === hi ? money(lo) : `${money(lo)} to ${money(hi)}`}/month${perPerson ? " per person" : ""}`];
+  });
+  return ranges.length ? ranges.join(", ") : null;
 }
 
 // The earliest start: "available now", "from Dec 19" (with the year when it is

@@ -265,7 +265,7 @@ function QuestionCard({ item, extra, folded, onToggle, canFold, replying, onRepl
 function TourCard({ item, extra, viewAsId, onDone, folded, onToggle, canFold, replying, onReply, highlight, readOnly = false }) {
   const t = item.tour;
   const first = t.studentName?.split(" ")[0] || "them";
-  const unit = t.lease ? ` ${t.lease.unit}${t.lease.rent ? ` at $${Number(t.lease.rent).toLocaleString("en-US")}/mo` : ""}` : "";
+  const unit = t.lease ? ` ${t.lease.unit}${t.lease.rent ? ` at $${Number(t.lease.rent).toLocaleString("en-US")}${t.lease.rentIsPerPerson ? "/person" : "/mo"}` : ""}` : "";
   const openChat = t.threadId ? <Link href={`/?messages=1&thread=${t.threadId}`} className="inline-flex rounded-lg bg-gray-900 px-3 py-1.5 text-xs font-semibold text-white">Open the chat with {first}</Link> : null;
   const label = t.status === "confirmed" ? "Confirmed" : t.status === "messaging" ? "Talking directly" : t.status === "cancelled" ? (t.cancelledByMe ? "Declined" : "Cancelled") : t.status === "expired" ? "Expired" : null;
   return (

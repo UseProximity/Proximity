@@ -12,8 +12,12 @@ import {
   formatAvailableFrom,
   getCampusWalkMinutes,
   getListingHeading,
-  getRentRangeLabel,
 } from "@/utils/listingFormatters";
+import { listingRentRanges } from "@proximity/shared";
+import RentRanges from "@/components/listings/RentRanges";
+
+// The deck's own spacing: "$1,200 /mo".
+const DECK_SUFFIXES = { unit: " /mo", person: " /person" };
 
 /*
  * The homepage hero's rotating stack of listing cards. It shows whatever
@@ -36,8 +40,7 @@ function DeckCard({ listing, tag, priority, onOpen }) {
   const imageUrl = listing.images?.[0];
   const imageCount = listing.images?.length || 0;
   const { title, subtitle } = getListingHeading(listing);
-  const rent = getRentRangeLabel(listing.unitTypes);
-  const priced = rent !== "Contact for Pricing";
+  const rents = listingRentRanges(listing.unitTypes);
   const numReviews = Number(listing.numReviews) || 0;
   const rating = Number(listing.rating);
   const hasRating = numReviews > 0 && Number.isFinite(rating) && rating > 0;
@@ -104,9 +107,12 @@ function DeckCard({ listing, tag, priority, onOpen }) {
       <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5 text-white sm:p-6">
         <div className="flex items-end justify-between gap-3">
           <h3 className="min-w-0 truncate text-xl font-bold leading-tight sm:text-2xl">{title}</h3>
-          <span className="flex-shrink-0 whitespace-nowrap text-xl font-bold sm:text-2xl">
-            {priced ? rent : <span className="text-sm font-semibold">{rent}</span>}
-            {priced && <span className="text-sm font-normal text-white/80"> /mo</span>}
+          <span className="flex-shrink-0 whitespace-nowrap text-right text-xl font-bold sm:text-2xl">
+            {rents.length ? (
+              <RentRanges ranges={rents} suffixes={DECK_SUFFIXES} suffixClassName="text-sm font-normal text-white/80" />
+            ) : (
+              <span className="text-sm font-semibold">Contact for Pricing</span>
+            )}
           </span>
         </div>
         {subtitle && <p className="mt-1 truncate text-sm text-white/80">{subtitle}</p>}

@@ -8,8 +8,9 @@ import {
   formatAvailableFrom,
   getCampusWalkMinutes,
   getListingHeading,
-  getRentRangeLabel,
 } from "@/utils/listingFormatters";
+import { listingRentRanges } from "@proximity/shared";
+import RentRanges from "@/components/listings/RentRanges";
 import { trackEvent, getListingSource } from "@/utils/analytics";
 
 // Modifier/middle clicks fall through to the browser (open in new tab);
@@ -53,6 +54,7 @@ export function ListingCard({ listing, session, onCardClick, isSelected = false,
   }, []);
   const imageCount = listing.images?.length || 0;
   const { title, subtitle: cityStateZip } = getListingHeading(listing);
+  const rents = listingRentRanges(listing.unitTypes);
   const bedValues = listing.unitTypes
     .map((u) => u.bedrooms)
     .filter(Number.isFinite);
@@ -189,11 +191,8 @@ export function ListingCard({ listing, session, onCardClick, isSelected = false,
               </p>
             )}
           </div>
-          <span className={`font-bold whitespace-nowrap flex-shrink-0 text-sm ${listing.unavailable ? "text-gray-400" : "text-[#3C4142]"}`}>
-            {getRentRangeLabel(listing.unitTypes)}
-            {getRentRangeLabel(listing.unitTypes) !== "Contact for Pricing" && (
-              <span className="text-xs font-normal">/mo</span>
-            )}
+          <span className={`font-bold whitespace-nowrap flex-shrink-0 text-right text-sm ${listing.unavailable ? "text-gray-400" : "text-[#3C4142]"}`}>
+            {rents.length ? <RentRanges ranges={rents} suffixClassName="text-xs font-normal" /> : "Contact for Pricing"}
           </span>
         </div>
         <div className="flex items-center justify-between mt-auto pt-2 min-w-0 gap-2">

@@ -55,6 +55,48 @@ export const getRentRangeDisplay = (unitTypes = []) => {
   return { label: formatRentRange(range.min, range.max), hasPrice: true };
 };
 
+/*
+ * Prices by what they cover: one range per rent basis, never mixing a
+ * per-person rent with a whole-unit one. Reads { rent, rentIsPerPerson } from
+ * each item (leases, usually) and returns [{ min, max, label, perPerson }],
+ * whole-unit first, leaving out a basis with nothing priced. A rent whose
+ * basis was never recorded counts as whole-unit, as the listing page's lease
+ * rows show it ("/mo").
+ */
+export function rentRanges(items = []) {
+  return [false, true].flatMap((perPerson) => {
+    const range = computeRentRange((items ?? []).filter((i) => !!i?.rentIsPerPerson === perPerson));
+    return range ? [{ ...range, label: formatRentRange(range.min, range.max), perPerson }] : [];
+  });
+}
+
+/*
+ * A listing's price, the same on every surface that shows one: for each unit,
+ * its cheapest live lease of each basis, then a range across the units per
+ * basis. For a listing that is all whole-unit this is the browse card's long
+ * standing "cheapest offering per unit" range. A unit offering both kinds of
+ * lease counts in both ranges.
+ *
+ * Reads unitTypes[].leases[]. The browse feed and the listing detail send only
+ * live leases; the dashboard shape also carries withdrawn (unavailable) and
+ * draft ones, and draft units, which are skipped so it agrees with the card.
+ */
+export function listingRentRanges(unitTypes = []) {
+  const cheapest = [];
+  for (const unit of unitTypes ?? []) {
+    if (unit?.isDraft) continue;
+    const best = new Map();
+    for (const lease of unit?.leases ?? []) {
+      const rent = Number(lease?.rent);
+      if (lease?.unavailable || lease?.isDraft || !(rent > 0)) continue;
+      const perPerson = !!lease.rentIsPerPerson;
+      if (!best.has(perPerson) || rent < best.get(perPerson).rent) best.set(perPerson, { rent, rentIsPerPerson: perPerson });
+    }
+    cheapest.push(...best.values());
+  }
+  return rentRanges(cheapest);
+}
+
 export const getUnitValuesLabel = (unitTypes = [], field) => {
   const values = unitTypes
     .map((unit) => Number(unit?.[field]))
