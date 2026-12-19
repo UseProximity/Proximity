@@ -23,10 +23,15 @@ module.exports = {
           from: { opacity: "0", transform: "translateY(14px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
+        "lp-fill": {
+          from: { transform: "scaleX(0)" },
+          to: { transform: "scaleX(1)" },
+        },
       },
       animation: {
         "slot-nudge": "slot-nudge 1.2s ease-in-out 2",
         "lp-rise": "lp-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both",
+        "lp-fill": "lp-fill 6s linear both",
       },
     },
   },

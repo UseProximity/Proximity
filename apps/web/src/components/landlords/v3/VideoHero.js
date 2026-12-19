@@ -7,7 +7,7 @@
 import GetListed from "@/components/landlords/v3/GetListed";
 import VideoPlaceholder from "@/components/landlords/v3/VideoPlaceholder";
 
-export default function VideoHero() {
+export default function VideoHero({ video = <VideoPlaceholder /> }) {
   return (
     <section id="hero" className="relative isolate overflow-hidden bg-white">
       <div className="relative mx-auto w-full max-w-[1200px] px-5 pb-12 pt-10 sm:px-8 sm:pt-14 lg:px-10 lg:pb-16 lg:pt-14">
@@ -24,7 +24,7 @@ export default function VideoHero() {
         </div>
 
         <div className="relative mx-auto mt-12 max-w-[840px] lg:mt-14">
-          <VideoPlaceholder />
+          {video}
         </div>
       </div>
     </section>
