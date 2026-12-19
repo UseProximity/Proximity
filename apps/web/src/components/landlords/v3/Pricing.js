@@ -18,7 +18,7 @@ export default function Pricing() {
     <section
       id="pricing"
       aria-labelledby="pricing-title"
-      className="bg-white px-5 pb-16 pt-8 sm:px-8 lg:px-10 lg:pb-20 lg:pt-10"
+      className="bg-white px-5 pt-8 sm:px-8 lg:px-10 lg:pt-10"
     >
       <div className="mx-auto max-w-[1200px]">
         <Reveal>
@@ -62,7 +62,7 @@ export default function Pricing() {
           ))}
         </ul>
 
-        <Reveal className="mt-6 flex flex-col gap-5 rounded-3xl bg-[#F7F7F7] p-7 sm:flex-row sm:items-center sm:justify-between lg:px-9">
+        <Reveal className="mt-8 flex flex-col gap-5 rounded-3xl lg:mt-12 bg-[#F7F7F7] p-7 sm:flex-row sm:items-center sm:justify-between lg:px-9">
           <p className="text-[24px] font-extrabold tracking-[-0.02em] text-[#0A0A0A] lg:text-[28px]">
             If nobody signs, you pay <span className="text-[#E82027]">$0</span>.
           </p>

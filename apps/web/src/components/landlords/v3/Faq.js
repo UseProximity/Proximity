@@ -7,7 +7,7 @@ import Reveal from "@/components/landlords/v3/Reveal";
 // on the right. Shares the page's 1200px wrapper and h2 type scale.
 export default function Faq() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="bg-white px-5 pb-20 pt-16 sm:px-8 lg:pb-16 lg:pt-16">
+    <section id="faq" aria-labelledby="faq-title" className="bg-white px-5 pb-20 pt-8 sm:px-8 lg:pb-16 lg:pt-12">
       <div className="mx-auto max-w-[1200px] lg:grid lg:grid-cols-[360px_minmax(0,1fr)] lg:items-start lg:gap-16">
         <Reveal className="lg:sticky lg:top-28">
           <p className="mb-3.5 text-sm font-semibold uppercase tracking-[0.08em] text-[#C0181E] lg:mb-2.5 lg:text-lg lg:leading-[26px]">
