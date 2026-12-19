@@ -21,7 +21,7 @@ export const metadata = {
 };
 
 const FLUID = [
-  "[--lp-max:min(92vw,1760px)]",
+  "lg:[--lp-max:min(92vw,1760px)]",
   "[--lp-h1:clamp(60px,4vw,84px)]",
   "[--lp-h1-side:clamp(56px,3.4vw,72px)]",
   "[--lp-h2:clamp(56px,3.4vw,76px)]",

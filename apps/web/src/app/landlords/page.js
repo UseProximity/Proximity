@@ -103,9 +103,26 @@ function jsonLd() {
   };
 }
 
+// Ben, 2026-12-18: bigger type, smaller side margins. The sections read these
+// CSS variables and fall back to the fixed 1200px layout without them.
+// /landlords/wide also turns on the side-by-side hero for big screens.
+const FLUID = [
+  "lg:[--lp-max:min(92vw,1760px)]",
+  "[--lp-h1:clamp(60px,4.6vw,88px)]",
+  "[--lp-h2:clamp(56px,4vw,80px)]",
+  "[--lp-leads-h2:none]",
+  "[--lp-hiw:clamp(80px,5.6vw,116px)]",
+  "[--lp-card:clamp(568px,40vw,800px)]",
+  "[--lp-faq:clamp(360px,27vw,540px)]",
+  "[--lp-video:clamp(840px,62vw,1200px)]",
+  "min-[1280px]:[--lp-mock:1.08]",
+  "min-[1600px]:[--lp-mock:1.18]",
+  "min-[1900px]:[--lp-mock:1.3]",
+].join(" ");
+
 export default function LandlordsPage() {
   return (
-    <main className="bg-white text-[#0A0A0A] antialiased">
+    <main className={`bg-white text-[#0A0A0A] antialiased ${FLUID}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd()) }} />
       <VideoHero />
       <Leads />
