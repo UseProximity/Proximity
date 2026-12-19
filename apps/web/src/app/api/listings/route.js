@@ -202,6 +202,9 @@ export function buildListing(row, owner = null) {
     })(),
     images: coverPool.map((img) => img.url),
     imageFromStreetView: coverPool[0]?.source === "street_view",
+    // Real photos only. The automatic Street View shot is not one, so a listing
+    // that has nothing else is never promoted (lib/listings/promotable.js).
+    photoCount: coverPool.filter((img) => img.source !== "street_view").length,
     // On the feed too, so the panel's video tile is there before the detail fetch lands.
     videoUrl: row.video_url ?? null,
     videoLoopUrl: row.video_loop_url ?? null,

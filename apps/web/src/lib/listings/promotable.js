@@ -6,7 +6,9 @@ import { coverageFor } from "@/lib/billing/agreements";
  * Which listings the homepage and /browse may promote ("Suggested for you" and
  * "Popular"), Wyatt 2026-12-13:
  *
- *   - a listing with no photos is never promoted;
+ *   - a listing with no photos is never promoted. The automatic Street View
+ *     shot does not count (Wyatt, 2026-12-14): a Google picture of the outside
+ *     is the card this rule exists to hide, fallback included;
  *   - listings covered by a signed marketing agreement are preferred: when at
  *     least MIN_COVERED of the candidates are covered, only covered ones show;
  *   - when fewer than that are covered, the photo rule alone applies.
@@ -20,7 +22,10 @@ import { coverageFor } from "@/lib/billing/agreements";
  */
 export const MIN_COVERED = 2;
 
-export const hasPhotos = (listing) => Array.isArray(listing?.images) && listing.images.length > 0;
+// photoCount comes from buildListing (api/listings/route.js). A listing built
+// without it has no way to tell a real photo from Street View, so it is not
+// promoted.
+export const hasPhotos = (listing) => (listing?.photoCount ?? 0) > 0;
 
 // Landlords coverageFor is run for at once.
 const BATCH = 5;
