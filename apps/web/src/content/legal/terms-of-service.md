@@ -1,7 +1,7 @@
 # Proximity Terms of Service
 
 **Effective date:** September 18, 2026
-**Last updated:** December 5, 2026
+**Last updated:** December 18, 2026
 
 These Terms of Service ("Terms") are an agreement between you and **Proximity LLC**
 ("Proximity," "we," "us," or "our"), a limited liability company organized under the laws of
@@ -461,6 +461,30 @@ block another user, from within the Services. We may act on a report as these Te
 allow, but we do not promise a response time or outcome. Blocking changes what you can
 see and send in relation to that person; it does not remove content that is already
 published. To undo a block, email info@useproximity.org.
+
+## 11A. Text messages (SMS terms)
+
+If you give us a mobile number and agree to receive texts, Proximity will send you text
+messages about your activity on the Services. Agreeing to texts is optional. It is not a
+condition of using Proximity or of renting, buying, or paying for anything.
+
+- **What we send.** A text when a landlord replies to your message; tour reminders and
+  changes; a follow-up asking whether you signed a lease at a place you contacted through
+  Proximity, with a link to confirm it and claim any reward we are offering; and updates on
+  that reward.
+- **How often.** Message frequency varies with your activity. Most students receive a few
+  texts a month.
+- **Cost.** Message and data rates may apply, depending on your mobile plan.
+- **How to stop.** Reply **STOP** to any text and we will send one message confirming you
+  are unsubscribed, then no more. You can also turn texts off in your profile settings.
+  Reply **START** to turn them back on.
+- **Help.** Reply **HELP** to any text, or email info@useproximity.org.
+- **Your number.** You confirm that the mobile number you give us is yours, and you agree
+  to tell us or update your profile if it changes.
+- **Delivery.** Mobile carriers are not liable for delayed or undelivered messages.
+
+How we handle your mobile number is described in Privacy Policy §1.10. We do not sell it or
+share it with third parties for their marketing.
 
 ## 12. Acceptable use
 
