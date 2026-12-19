@@ -206,59 +206,45 @@ function ConversationMock() {
   );
 }
 
-// A 12-month lease as 12 tiles; the fee (25% of one month) is the red sliver
-// in the first. No dollar figure on purpose (Ben, 2026-12-18): it reads as
-// small. 25% of 1 of 12 months is about 2.1% of the lease.
+// Two bars, one per lease year (Ben, 2026-12-18: less text, no dollar
+// figure). The fee is the thin red sliver at the start of the first lease
+// (25% of 1 of 12 months, about 2%); the renewal bar has none.
+function LeaseBar({ label, value, fee, className = "" }) {
+  return (
+    <div className={className}>
+      <div className="flex items-baseline justify-between gap-3">
+        <p className="text-[13px] font-bold text-[#0A0A0A] lg:text-[14px]">
+          {label}
+        </p>
+        <p
+          className={`text-[13px] font-extrabold lg:text-[14px] ${fee ? "text-[#E82027]" : "text-[#0A0A0A]"}`}
+        >
+          {value}
+        </p>
+      </div>
+      <div className="relative mt-2 h-7 overflow-hidden rounded-lg bg-[#FDECEC] ring-1 ring-black/[0.05] lg:h-8">
+        <span
+          aria-hidden="true"
+          className="absolute inset-0 bg-[repeating-linear-gradient(to_right,transparent_0,transparent_calc(100%/12-1px),rgba(10,10,10,0.08)_calc(100%/12-1px),rgba(10,10,10,0.08)_calc(100%/12))]"
+        />
+        {fee && (
+          <span className="absolute inset-y-0 left-0 w-[3%] min-w-[8px] origin-left bg-[#E82027] motion-safe:transition-transform motion-safe:delay-500 motion-safe:duration-700 group-data-[seen=false]/card:scale-x-0" />
+        )}
+      </div>
+    </div>
+  );
+}
+
 function FeeMock() {
   return (
-    <>
-      <Panel className={RISE}>
-        <div className="flex items-baseline justify-between gap-3">
-          <p className="text-[13px] font-bold text-[#0A0A0A]">A year of rent</p>
-          <p className="text-[11px] text-black/60">12-month lease</p>
-        </div>
-        <div className="mt-3 grid grid-cols-6 gap-1.5 lg:gap-2">
-          {Array.from({ length: 12 }, (_, i) => (
-            <span
-              key={i}
-              className="relative aspect-square overflow-hidden rounded-md bg-[#FDECEC] ring-1 ring-black/[0.05]"
-            >
-              {i === 0 && (
-                <span className="absolute inset-y-0 left-0 w-1/4 origin-left bg-[#E82027] motion-safe:transition-transform motion-safe:delay-500 motion-safe:duration-700 group-data-[seen=false]/card:scale-x-0" />
-              )}
-            </span>
-          ))}
-        </div>
-        <div className="mt-3 flex items-center gap-4 text-[11px] text-black/60">
-          <span className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-sm bg-[#E82027]" />
-            Our fee
-          </span>
-          <span className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-sm bg-[#FDECEC] ring-1 ring-black/10" />
-            Yours to keep
-          </span>
-        </div>
-        <div
-          className={`mt-3 border-t border-dashed border-black/15 pt-3 delay-150 ${RISE}`}
-        >
-          <p className="text-[15px] font-extrabold leading-snug tracking-[-0.01em] text-[#0A0A0A] lg:text-[17px]">
-            Our fee is the red sliver.
-          </p>
-          <p className="mt-0.5 text-[12px] text-black/60">
-            About 2% of a 12-month lease. Once, when it&apos;s signed.
-          </p>
-        </div>
-      </Panel>
-      <div
-        className={`mt-2.5 flex items-center justify-between rounded-[10px] bg-white/70 px-4 py-2.5 ring-1 ring-black/[0.06] delay-300 ${RISE}`}
-      >
-        <span className="text-[13px] text-[#0A0A0A]">Renewal</span>
-        <span className="text-[13px] font-bold tabular-nums text-[#0A0A0A]">
-          $0
-        </span>
-      </div>
-    </>
+    <Panel className={RISE}>
+      <LeaseBar label="First lease" value="One fee, at signing" fee />
+      <LeaseBar
+        label="Renewal"
+        value="$0"
+        className={`mt-5 delay-150 ${RISE}`}
+      />
+    </Panel>
   );
 }
 
