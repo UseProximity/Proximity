@@ -13,7 +13,7 @@ import { serializeJsonLd } from "@/lib/jsonLd";
 import { CONTACT, FAQ, SUMMARY, UPDATED_ISO } from "@/components/landlords/content";
 import Footer from "@/components/layout/Footer";
 import LegalLine from "@/components/landlords/v3/Legal";
-import Hero from "@/components/landlords/v3/Hero";
+import VideoHero from "@/components/landlords/v3/VideoHero";
 import Leads from "@/components/landlords/v3/Leads";
 import HowItWorks from "@/components/landlords/v3/HowItWorks";
 import Pricing from "@/components/landlords/v3/Pricing";
@@ -107,7 +107,7 @@ export default function LandlordsPage() {
   return (
     <main className="bg-white text-[#0A0A0A] antialiased">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd()) }} />
-      <Hero />
+      <VideoHero />
       <Leads />
       <HowItWorks />
       <Pricing />

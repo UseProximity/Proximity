@@ -1,5 +1,8 @@
 /*
- * /landlords hero: a two-line headline, one line naming the
+ * NOT USED since 2026-12-18: /landlords now uses VideoHero.js. Kept so the
+ * photo hero (photo, Maya P. and Proxy cards, pink logo panel) can come back.
+ *
+ * Photo hero: a two-line headline, one line naming the
  * schools and the monthly student number, one "Get listed free" button, and a
  * photo with two floating UI cards. Ben chose option A on 2026-12-17: short
  * headline, schools in the line below, no campus chips. 1,700+ monthly
