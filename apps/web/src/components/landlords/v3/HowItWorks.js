@@ -6,12 +6,10 @@
  * Every name, unit and message in the mocks is an example and is captioned so.
  */
 import Image from "next/image";
-import { marketingFee } from "@/lib/landlords/fee";
 import StepSlider from "@/components/landlords/v3/HowItWorksParts";
 import Reveal from "@/components/landlords/v3/Reveal";
 
 const RENT = 1400;
-const MONTHS = 12;
 const money = (n) => `$${n.toLocaleString("en-US")}`;
 
 // Mock pieces rise in the first time their card scrolls into view (see StepSlider).
@@ -208,38 +206,47 @@ function ConversationMock() {
   );
 }
 
+// A 12-month lease as 12 tiles; the fee (25% of one month) is the red sliver
+// in the first. No dollar figure on purpose (Ben, 2026-12-18): it reads as
+// small. 25% of 1 of 12 months is about 2.1% of the lease.
 function FeeMock() {
-  const fee = marketingFee(RENT, MONTHS);
   return (
     <>
       <Panel className={RISE}>
-        <dl className="space-y-2 text-[13px]">
-          <div className="flex justify-between">
-            <dt className="text-black/60">Rent</dt>
-            <dd className="font-semibold tabular-nums text-[#0A0A0A]">
-              {money(RENT)}/mo
-            </dd>
-          </div>
-          <div className="flex justify-between">
-            <dt className="text-black/60">Lease</dt>
-            <dd className="font-semibold tabular-nums text-[#0A0A0A]">
-              {MONTHS} months
-            </dd>
-          </div>
-        </dl>
+        <div className="flex items-baseline justify-between gap-3">
+          <p className="text-[13px] font-bold text-[#0A0A0A]">A year of rent</p>
+          <p className="text-[11px] text-black/60">12-month lease</p>
+        </div>
+        <div className="mt-3 grid grid-cols-6 gap-1.5 lg:gap-2">
+          {Array.from({ length: 12 }, (_, i) => (
+            <span
+              key={i}
+              className="relative aspect-square overflow-hidden rounded-md bg-[#FDECEC] ring-1 ring-black/[0.05]"
+            >
+              {i === 0 && (
+                <span className="absolute inset-y-0 left-0 w-1/4 origin-left bg-[#E82027] motion-safe:transition-transform motion-safe:delay-500 motion-safe:duration-700 group-data-[seen=false]/card:scale-x-0" />
+              )}
+            </span>
+          ))}
+        </div>
+        <div className="mt-3 flex items-center gap-4 text-[11px] text-black/60">
+          <span className="flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-sm bg-[#E82027]" />
+            Our fee
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="h-2.5 w-2.5 rounded-sm bg-[#FDECEC] ring-1 ring-black/10" />
+            Yours to keep
+          </span>
+        </div>
         <div
-          className={`mt-3 flex items-end justify-between border-t border-dashed border-black/15 pt-3 delay-150 ${RISE}`}
+          className={`mt-3 border-t border-dashed border-black/15 pt-3 delay-150 ${RISE}`}
         >
-          <div>
-            <p className="text-[13px] font-bold text-[#0A0A0A]">
-              Marketing fee
-            </p>
-            <p className="text-[11px] text-black/60">
-              Once. When the lease is signed.
-            </p>
-          </div>
-          <p className="text-[30px] font-extrabold leading-none tracking-[-0.03em] text-[#E82027] tabular-nums lg:text-[36px]">
-            {money(fee)}
+          <p className="text-[15px] font-extrabold leading-snug tracking-[-0.01em] text-[#0A0A0A] lg:text-[17px]">
+            Our fee is the red sliver.
+          </p>
+          <p className="mt-0.5 text-[12px] text-black/60">
+            About 2% of a 12-month lease. Once, when it&apos;s signed.
           </p>
         </div>
       </Panel>

@@ -28,7 +28,7 @@ export default function FinalCta() {
             Your next tenant is already looking.
           </h2>
           <p className="mx-auto mt-4 max-w-[540px] text-pretty text-[17px] font-medium leading-[26px] md:text-lg">
-            Free to list. If nobody signs, you pay $0.
+            If nobody signs, you pay $0.
           </p>
           <GetListed look="white" className="mt-9" />
         </div>
