@@ -386,9 +386,9 @@ a tour or let you cancel it, to ask whether you signed a lease at a place you co
 through Proximity and how to claim any reward for confirming it, and to tell you the
 status of that reward.
 
-**We do not sell your mobile number or your consent to receive texts, and we do not share
-them with third parties or affiliates for their marketing or promotional purposes.** We
-share them only with the providers that deliver the texts for us (Section 6.3).
+**We do not sell or share your SMS opt-in data or personal information with third parties
+for marketing purposes.** That includes your mobile number and your consent to receive
+texts. We share them only with the providers that deliver the texts for us (Section 6.3).
 
 You can stop texts at any time by replying **STOP** to any text, or by turning texts off in
 your profile settings. Reply **HELP** for help, or email info@useproximity.org. Our text

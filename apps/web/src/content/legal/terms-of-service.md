@@ -462,7 +462,7 @@ allow, but we do not promise a response time or outcome. Blocking changes what y
 see and send in relation to that person; it does not remove content that is already
 published. To undo a block, email info@useproximity.org.
 
-## 11A. Text messages
+## 11A. Text messages (SMS terms)
 
 If you give us a mobile number and agree to receive texts, Proximity will send you text
 messages about your activity on the Services. Agreeing to texts is optional. It is not a
