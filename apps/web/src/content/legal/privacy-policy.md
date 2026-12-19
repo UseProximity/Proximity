@@ -1,7 +1,7 @@
 # Proximity Privacy Policy
 
 **Effective date:** September 18, 2026
-**Last updated:** December 5, 2026
+**Last updated:** December 18, 2026
 
 Proximity LLC ("Proximity," "we," "us," or "our"), a limited liability company organized
 under the laws of the State of Missouri, United States, operates the Proximity website at
@@ -371,6 +371,29 @@ information. You do not need an account, and you do not need to explain why. We 
 confirm when it is done. If you receive an invitation email from us and do not want
 another, replying to say so is enough.
 
+### 1.10 Text messages (SMS)
+
+Text messages from Proximity are optional. We text you only if you give us a mobile number
+and agree to receive texts on the website. If you do, we collect:
+
+- **Your mobile number**, and a record of **when and where you agreed** and the wording you
+  agreed to.
+- **The texts we send you and any reply you send back**, such as STOP, HELP, or an answer to
+  a question we asked, with delivery reports from the phone carriers.
+
+We use these to tell you when a landlord has replied to your message, to remind you about
+a tour or let you cancel it, to ask whether you signed a lease at a place you contacted
+through Proximity and how to claim any reward for confirming it, and to tell you the
+status of that reward.
+
+**We do not sell or share your SMS opt-in data or personal information with third parties
+for marketing purposes.** That includes your mobile number and your consent to receive
+texts. We share them only with the providers that deliver the texts for us (Section 6.3).
+
+You can stop texts at any time by replying **STOP** to any text, or by turning texts off in
+your profile settings. Reply **HELP** for help, or email info@useproximity.org. Our text
+message terms are in Section 11A of the Terms of Service.
+
 ---
 
 ## 2. How we use your information
@@ -685,6 +708,7 @@ and only for the purposes we specify:
 | **Vercel (AI Gateway) and TypeSafe AI** | Landlords' messages to students that may change a listing; text from property web pages | Checking a listing change before it is applied (Section 4) |
 | **Google** | Sign-in identity; property street addresses (Street View imagery for listing photos and for pages of reviewed properties that are not listed); website usage (analytics) | Authentication, listing imagery, analytics |
 | **Expo, Apple, and Google (Firebase Cloud Messaging)** | Your device's push token, your device platform, and the content of any notification we send you. Expo's push service forwards notifications to Apple's push notification service (iOS) or Google's Firebase Cloud Messaging (Android). | Delivering push notifications to the mobile apps |
+| **Twilio** | Your mobile number, the content of the texts we send you and your replies, and delivery reports. Twilio passes texts to the phone carriers for delivery. | Sending and receiving text messages (Section 1.10) |
 | **Mapbox** | Map and geocoding requests from your browser or app, which include the map area you are viewing and your IP address | Maps, geocoding, and walking/driving times |
 | **Airtable** | New account name, email address, account identifier, sign-up date, and role; new listing details | Internal customer-relationship system for onboarding and support |
 | **Google Workspace** | Recipient email addresses and message content | Sending other transactional and inquiry email, and as a fallback for message alerts |
@@ -852,6 +876,8 @@ the end of that period instead:
   the app in your device settings at any time.
 - **Email notifications.** On the website you can turn off emails about new messages in
   your profile settings. The mobile apps do not have this setting.
+- **Text messages.** Texts are sent only if you opted in. Reply STOP to any text to stop
+  them, or turn them off in your profile settings (Section 1.10).
 - **Emails about Proximity.** Our announcements and other promotional emails say so, and you
   can stop them by replying "unsubscribe" or emailing info@useproximity.org. Emails about
   your account, listings, invoices or agreements are still sent.
