@@ -14,7 +14,7 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowLeft, Check, ChevronLeft, ChevronRight, Minus, X } from "lucide-react";
-import { buildUnitTabs } from "@proximity/shared";
+import { buildUnitTabs, rentRanges } from "@proximity/shared";
 import HeartIcon from "@/components/ui/HeartIcon";
 import AmenityPill, { AMENITY_LABELS, UTILITY_LABELS } from "@/components/listings/AmenityPill";
 import { Winner, bestRows } from "@/components/listings/compareBest";
@@ -51,9 +51,7 @@ function compareRows(listing, unit) {
   // said the rent is per person, "/mo" otherwise. Each basis is its own range, so
   // a unit whose leases disagree shows both, side by side, instead of a range that
   // mixes per-person and whole-unit rents.
-  const rents = [false, true]
-    .map((perPerson) => [perPerson, getRentRangeLabel(leases.filter((l) => !!l.rentIsPerPerson === perPerson))])
-    .filter(([, rent]) => rent !== "Contact for Pricing");
+  const rents = rentRanges(leases);
 
   /*
    * The "Better" pill compares whole-unit rent (compareBest.js). Where the
@@ -95,10 +93,10 @@ function compareRows(listing, unit) {
       "Price:",
       rents.length ? (
         <span>
-          {rents.map(([perPerson, rent], i) => (
-            <span key={perPerson}>
+          {rents.map(({ perPerson, label }, i) => (
+            <span key={String(perPerson)}>
               {i > 0 && " · "}
-              <span className="font-bold">{rent}</span>
+              <span className="font-bold">{label}</span>
               {perPerson ? "/person" : "/mo"}
             </span>
           ))}

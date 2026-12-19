@@ -5,7 +5,8 @@ import Image from "next/image";
 import { Star } from "lucide-react";
 import HeartIcon from "@/components/ui/HeartIcon";
 import { WalkScale } from "@/components/listings/MapPopupCard";
-import { getRentRangeLabel } from "@/utils/listingFormatters";
+import { listingRentRanges } from "@proximity/shared";
+import RentRanges from "@/components/listings/RentRanges";
 import { campusWalkMinutes } from "@/utils/washuPlaces";
 
 const range = (values) => {
@@ -150,14 +151,14 @@ function MatchCardBody({ match, position, signedIn, onOpen, onContact, onLocked,
   const beds = range(units.map((u) => u.bedrooms));
   const baths = range(units.map((u) => u.bathrooms));
   // The matched lease's price when the search sent one (null = not published);
-  // the listing's range only for matches saved before it did.
-  const rent =
+  // the listing's price, as the browse card shows it, only for matches saved
+  // before it did.
+  const rents =
     match.price === undefined
-      ? getRentRangeLabel(units)
+      ? listingRentRanges(units)
       : match.price
-      ? `$${match.price.amount.toLocaleString("en-US")}`
-      : "Contact for Pricing";
-  const per = match.price?.per === "person" ? "/person" : "/mo";
+      ? [{ label: `$${match.price.amount.toLocaleString("en-US")}`, perPerson: match.price.per === "person" }]
+      : [];
   const numReviews = Number(listing.numReviews) || 0;
   const rating = Number(listing.rating);
   const walk = campusWalkMinutes(listing);
@@ -205,9 +206,8 @@ function MatchCardBody({ match, position, signedIn, onOpen, onContact, onLocked,
       <div className="flex min-w-0 flex-1 flex-col p-3">
         <div className="flex flex-shrink-0 items-start justify-between gap-2">
           <h3 className="min-w-0 truncate text-sm font-bold leading-snug text-gray-900">{title}</h3>
-          <span className="flex-shrink-0 whitespace-nowrap text-sm font-bold text-[#3C4142]">
-            {rent}
-            {rent !== "Contact for Pricing" && <span className="text-xs font-normal">{per}</span>}
+          <span className="flex-shrink-0 whitespace-nowrap text-right text-sm font-bold text-[#3C4142]">
+            {rents.length ? <RentRanges ranges={rents} suffixClassName="text-xs font-normal" /> : "Contact for Pricing"}
           </span>
         </div>
         {/* Same lines, in the same order, as the browse listing card: address,

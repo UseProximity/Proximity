@@ -40,7 +40,7 @@ function StatusCard({ tour, onCancel, onPick, onEdit, busy }) {
         <CalendarDays className="h-4 w-4 text-red-600" />
         {tour.status === "confirmed" ? "Tour confirmed" : tour.status === "proposed" ? "The landlord proposed other times" : tour.status === "requested" ? "Tour requested" : `Tour ${tour.status}`}
       </div>
-      {tour.lease && <p className="text-xs text-gray-500">{tour.lease.unit}{tour.lease.rent ? ` at $${Number(tour.lease.rent).toLocaleString("en-US")}/mo` : ""}</p>}
+      {tour.lease && <p className="text-xs text-gray-500">{tour.lease.unit}{tour.lease.rent ? ` at $${Number(tour.lease.rent).toLocaleString("en-US")}${tour.lease.rentIsPerPerson ? "/person" : "/mo"}` : ""}</p>}
       {tour.status === "requested" && (
         <p className="mt-1 text-gray-700">Waiting on the landlord. You offered {tour.studentSlots.length} time{tour.studentSlots.length === 1 ? "" : "s"}; they can confirm one or propose others.</p>
       )}

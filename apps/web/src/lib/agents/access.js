@@ -22,6 +22,12 @@ import { getAgent } from "./store";
 
 export async function proxyActor(req) {
   const user = await getRequestUser(req);
+  // A Bearer header that did not resolve to a user (an expired or invalid mobile
+  // access token) is a 401, not a new visitor, so the app refreshes and retries,
+  // as app/api/favorites does. Web never sends one.
+  if (!user && req.headers.get("authorization")?.startsWith("Bearer ")) {
+    return { bearerRejected: true };
+  }
   let visitorId = readVisitorId(req);
   let minted = null;
   if (!user && !visitorId) {

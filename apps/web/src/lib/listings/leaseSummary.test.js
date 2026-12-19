@@ -56,7 +56,17 @@ test("lengths: gaps listed, runs of three or more joined", () => {
 test("beds, kind, price and move-in edge cases", () => {
   assert.equal(landlordSummary([o(0, { leaseTermMonths: [12] })], TODAY), "Studio · 12 months");
   const mixed = [o(2, { sublease: true, rent: 900, rentIsPerPerson: true }), o(2, { rent: 2400 })];
-  assert.equal(landlordSummary(mixed, TODAY), "2 leases · includes a sublease · 2 bed · $900 to $2,400/month");
+  // A per-person rent never shares a range with a whole-unit one.
+  assert.equal(landlordSummary(mixed, TODAY), "2 leases · includes a sublease · 2 bed · $2,400/month, $900/month per person");
+  // The ICON as the database rows have it: per-person rooms beside whole-unit studios.
+  const icon = [
+    o(4, { rent: 675, rent_is_per_person: true }),
+    o(4, { rent: 725, rent_is_per_person: false }),
+    o(2, { rent: 920, rent_is_per_person: true }),
+    o(0, { rent: 2700, rent_is_per_person: false }),
+    o(0, { rent: 1450, rent_is_per_person: null }),
+  ];
+  assert.equal(landlordSummary(icon, TODAY), "5 leases · studio, 2, 4 bed · $725 to $2,700/month, $675 to $920/month per person");
   const somePriced = [o(1, { rent: 1500 }), o(1, { rent: null })];
   assert.equal(landlordSummary(somePriced, TODAY), "2 leases · 1 bed · $1,500/month");
   const nextYear = [o(1, { availableFrom: "2027-08-01" }), o(1, { availableFrom: "2027-09-01" })];

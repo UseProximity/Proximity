@@ -94,7 +94,7 @@ function leaseChoices(listing) {
   for (const u of listing?.unitTypes ?? []) {
     const unitLabel = u.name || ((u.bedrooms ?? 0) === 0 ? "Studio" : `${u.bedrooms ?? "?"} bed / ${u.bathrooms ?? "?"} bath`);
     for (const l of u.leases ?? []) {
-      out.push({ id: l.id, label: `${unitLabel}${l.rent ? ` at ${money(l.rent)}/mo` : ""}` });
+      out.push({ id: l.id, label: `${unitLabel}${l.rent ? ` at ${money(l.rent)}${l.rentIsPerPerson ? "/person" : "/mo"}` : ""}` });
     }
   }
   return out;

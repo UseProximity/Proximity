@@ -37,7 +37,7 @@ const rangeLines = (slots) => availabilityText((slots ?? []).filter((s) => Date.
 
 async function loadTour(tourId) {
   const { data: t } = await supabase.from("tour_requests")
-    .select("*, listings!listing_id(title, address), unit_leases!lease_id(rent, listing_units!unit_id(name, bedrooms, bathrooms))")
+    .select("*, listings!listing_id(title, address), unit_leases!lease_id(rent, rent_is_per_person, listing_units!unit_id(name, bedrooms, bathrooms))")
     .eq("id", tourId).maybeSingle();
   if (!t) return null;
   const [student, landlord] = await Promise.all([
@@ -53,7 +53,7 @@ async function loadTour(tourId) {
     firstName: String(student.data?.name ?? "").trim().split(/\s+/)[0] || null,
     listingLabel: t.listings?.title || t.listings?.address || "the listing",
     address: t.listings?.address ?? "",
-    leaseLabel: unit ? `${unit.name || `${unit.bedrooms ?? "?"} bed, ${unit.bathrooms ?? "?"} bath`}${t.unit_leases?.rent ? ` at $${Number(t.unit_leases.rent).toLocaleString("en-US")}/mo` : ""}` : null,
+    leaseLabel: unit ? `${unit.name || `${unit.bedrooms ?? "?"} bed, ${unit.bathrooms ?? "?"} bath`}${t.unit_leases?.rent ? ` at $${Number(t.unit_leases.rent).toLocaleString("en-US")}${t.unit_leases.rent_is_per_person ? "/person" : "/mo"}` : ""}` : null,
   };
 }
 
