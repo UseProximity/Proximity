@@ -12,9 +12,21 @@ const LOGO_PATHS = [
 
 export default function LogoOutline({ className = "" }) {
   return (
-    <svg viewBox="138 138 760 760" fill="none" aria-hidden="true" className={className}>
+    <svg
+      viewBox="138 138 760 760"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
       {LOGO_PATHS.map((d) => (
-        <path key={d.slice(0, 12)} d={d} stroke="currentColor" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+        <path
+          key={d.slice(0, 12)}
+          d={d}
+          stroke="currentColor"
+          strokeWidth="2"
+          vectorEffect="non-scaling-stroke"
+          strokeLinejoin="round"
+        />
       ))}
     </svg>
   );

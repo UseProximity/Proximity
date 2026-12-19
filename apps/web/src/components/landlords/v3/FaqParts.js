@@ -14,7 +14,9 @@ export default function FaqItem({ index, q, a }) {
   return (
     <div
       className={`group border-b py-5 transition-colors duration-[260ms] ease-out motion-reduce:transition-none lg:py-7 ${
-        open ? "border-[#0A0A0A]" : "border-black/20 [@media(hover:hover)]:hover:border-[#0A0A0A]"
+        open
+          ? "border-[#0A0A0A]"
+          : "border-black/20 [@media(hover:hover)]:hover:border-[#0A0A0A]"
       }`}
     >
       <h3>
@@ -29,7 +31,10 @@ export default function FaqItem({ index, q, a }) {
           <span className="text-lg font-semibold leading-[1.25] tracking-[-0.01em] text-[#0A0A0A] lg:text-[22px] lg:leading-[28px]">
             {q}
           </span>
-          <span aria-hidden="true" className="relative block h-3.5 w-3.5 shrink-0">
+          <span
+            aria-hidden="true"
+            className="relative block h-3.5 w-3.5 shrink-0"
+          >
             <span
               className={`absolute left-0 top-1/2 -mt-px block h-0.5 w-full transition-colors duration-[280ms] ease-out motion-reduce:transition-none ${
                 open ? "bg-[#E82027]" : "bg-[#0A0A0A]"

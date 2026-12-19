@@ -10,7 +10,12 @@
  */
 import Image from "next/image";
 import GetListed from "@/components/landlords/v3/GetListed";
-import { HeroBackdrop, InquiryCard, PhotoPanel, StatusCard } from "@/components/landlords/v3/HeroParts";
+import {
+  HeroBackdrop,
+  InquiryCard,
+  PhotoPanel,
+  StatusCard,
+} from "@/components/landlords/v3/HeroParts";
 
 export default function Hero() {
   return (
@@ -22,13 +27,19 @@ export default function Hero() {
           {/* Left: copy and capture */}
           <div className="max-w-[680px]">
             <h1 className="text-[40px] font-extrabold leading-[1.04] tracking-[-0.035em] text-[#0A0A0A] sm:text-[50px] lg:text-[40px] xl:text-[52px]">
-              <span className="block text-balance">Rent to St.&nbsp;Louis students.</span>{" "}
-              <span className="block text-balance text-[#E82027]">Pay only when one signs.</span>
+              <span className="block text-balance">
+                Rent to St.&nbsp;Louis students.
+              </span>{" "}
+              <span className="block text-balance text-[#E82027]">
+                Pay only when one signs.
+              </span>
             </h1>
 
             <p className="mt-6 max-w-[40rem] text-[18px] leading-[1.5] text-black/70 sm:text-[20px]">
-              <strong className="font-bold text-[#0A0A0A]">1,700+ WashU and SLU students</strong> search Proximity every
-              month.
+              <strong className="font-bold text-[#0A0A0A]">
+                1,700+ WashU and SLU students
+              </strong>{" "}
+              search Proximity every month.
             </p>
 
             <GetListed className="mt-8 w-full sm:mt-11 sm:w-auto" />
@@ -52,7 +63,6 @@ export default function Hero() {
               <InquiryCard className="relative -mt-16 ml-4 w-[240px] sm:absolute sm:left-0 sm:top-[6%] sm:ml-0 sm:mt-0 sm:w-[232px] lg:-left-[64px] lg:top-[12%]" />
               <StatusCard className="relative ml-auto mr-2 mt-3 w-[230px] sm:absolute sm:bottom-[9%] sm:right-0 sm:mr-0 sm:mt-0 sm:w-[212px] lg:-right-12 lg:w-[240px]" />
             </div>
-
           </figure>
         </div>
       </div>

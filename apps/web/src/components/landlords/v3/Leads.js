@@ -35,16 +35,20 @@ function Card({ eyebrow, title, line, tint, Mock, delay }) {
         className={`relative aspect-[6/5] w-full overflow-hidden rounded-3xl sm:aspect-[29/20] ${tint}`}
         aria-hidden="true"
       >
-        <div className="absolute left-1/2 top-1/2 h-[340px] w-[480px] -translate-x-1/2 -translate-y-1/2 scale-[0.68] min-[420px]:scale-75 sm:scale-100 lg:scale-[0.84] xl:scale-100">
+        <div className="absolute left-1/2 top-1/2 h-[340px] w-[480px] -translate-x-1/2 -translate-y-1/2 scale-[0.68] min-[420px]:scale-75 sm:scale-100 lg:scale-[0.84] xl:scale-[var(--lp-mock,1)]">
           <Mock />
         </div>
       </div>
       <div className="mt-6 sm:pr-8">
-        <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#C0181E]">{eyebrow}</p>
+        <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#C0181E]">
+          {eyebrow}
+        </p>
         <h3 className="mt-2 text-2xl font-extrabold leading-[1.15] tracking-tight text-[#0A0A0A] sm:text-[2rem]">
           {title}
         </h3>
-        <p className="mt-2 text-base leading-relaxed text-black/70 sm:text-lg">{line}</p>
+        <p className="mt-2 text-base leading-relaxed text-black/70 sm:text-lg">
+          {line}
+        </p>
       </div>
     </Reveal>
   );
@@ -57,12 +61,14 @@ export default function Leads() {
       aria-labelledby="leads-title"
       className="bg-white px-6 pb-16 pt-16 sm:px-10 lg:pb-24 lg:pt-24 xl:px-0"
     >
-      <div className="mx-auto w-full max-w-[75rem]">
+      <div className="mx-auto w-full max-w-[var(--lp-max,1200px)]">
         <Reveal>
-          <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#C0181E]">Qualified leads</p>
+          <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#C0181E]">
+            Qualified leads
+          </p>
           <h2
             id="leads-title"
-            className="mt-3 max-w-[46rem] text-[36px] font-extrabold leading-[1.05] tracking-[-0.035em] text-[#0A0A0A] lg:text-[56px]"
+            className="mt-3 max-w-[var(--lp-leads-h2,46rem)] text-[36px] font-extrabold leading-[1.05] tracking-[-0.035em] text-[#0A0A0A] lg:text-[length:var(--lp-h2,56px)]"
           >
             Students who already fit.
             <br />

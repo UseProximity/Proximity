@@ -11,7 +11,13 @@ const TIERS = [
   { pct: "15%", lease: "Leases under 5 months", min: "$180 minimum" },
 ];
 
-const TERMS = ["Free to list", "No subscription", "No fee on renewals", "Non-exclusive", "Cancel with 90 days' notice"];
+const TERMS = [
+  "Free to list",
+  "No subscription",
+  "No fee on renewals",
+  "Non-exclusive",
+  "Cancel with 90 days' notice",
+];
 
 export default function Pricing() {
   return (
@@ -20,17 +26,21 @@ export default function Pricing() {
       aria-labelledby="pricing-title"
       className="bg-white px-5 pt-8 sm:px-8 lg:px-10 lg:pt-10"
     >
-      <div className="mx-auto max-w-[1200px]">
+      <div className="mx-auto max-w-[var(--lp-max,1200px)]">
         <Reveal>
-          <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#C0181E]">Pricing</p>
+          <p className="text-[13px] font-bold uppercase tracking-[0.12em] text-[#C0181E]">
+            Pricing
+          </p>
           <h2
             id="pricing-title"
-            className="mt-3 text-[36px] font-extrabold leading-[1.05] tracking-[-0.035em] text-[#0A0A0A] sm:text-[46px] lg:text-[56px]"
+            className="mt-3 text-[36px] font-extrabold leading-[1.05] tracking-[-0.035em] text-[#0A0A0A] sm:text-[46px] lg:text-[length:var(--lp-h2,56px)]"
           >
-            Pay per signed lease. <span className="text-[#E82027]">No flat fees.</span>
+            Pay per signed lease.{" "}
+            <span className="text-[#E82027]">No flat fees.</span>
           </h2>
           <p className="mt-4 max-w-[36rem] text-[17px] leading-[1.5] text-black/70 lg:text-[18px]">
-            A one-time share of one month&apos;s rent, charged only when a student we introduced signs.
+            A one-time share of one month&apos;s rent, charged only when a
+            student we introduced signs.
           </p>
         </Reveal>
 
@@ -46,7 +56,9 @@ export default function Pricing() {
                 {t.pct}
               </p>
               <div className="sm:contents">
-                <p className={`text-[15px] font-bold sm:order-1 ${i === 0 ? "text-white/85" : "text-[#C0181E]"}`}>
+                <p
+                  className={`text-[15px] font-bold sm:order-1 ${i === 0 ? "text-white/85" : "text-[#C0181E]"}`}
+                >
                   {t.lease}
                 </p>
                 <p
@@ -54,7 +66,9 @@ export default function Pricing() {
                 >
                   of one month&apos;s rent
                 </p>
-                <p className={`mt-0.5 text-[13px] sm:order-4 sm:mt-1 ${i === 0 ? "text-white/75" : "text-black/55"}`}>
+                <p
+                  className={`mt-0.5 text-[13px] sm:order-4 sm:mt-1 ${i === 0 ? "text-white/75" : "text-black/55"}`}
+                >
                   {t.min}
                 </p>
               </div>

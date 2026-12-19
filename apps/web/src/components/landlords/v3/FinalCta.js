@@ -16,7 +16,7 @@ export default function FinalCta() {
     >
       <Reveal
         variant="scale"
-        className="relative mx-auto max-w-[1200px] overflow-hidden rounded-[24px] bg-[#E82027] px-5 py-16 text-center text-white sm:px-10 md:rounded-[28px] md:py-24"
+        className="relative mx-auto max-w-[var(--lp-max,1200px)] overflow-hidden rounded-[24px] bg-[#E82027] px-5 py-16 text-center text-white sm:px-10 md:rounded-[28px] md:py-24"
       >
         <LogoOutline className="pointer-events-none absolute -left-28 -top-36 hidden h-[620px] w-[620px] text-white/30 md:block" />
         <LogoOutline className="pointer-events-none absolute -bottom-32 -right-32 h-[300px] w-[300px] text-white/25 md:-bottom-48 md:-right-44 md:h-[680px] md:w-[680px]" />

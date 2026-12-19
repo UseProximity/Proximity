@@ -83,7 +83,7 @@ function EdgeArrow({ side, hidden, onClick }) {
       className={`absolute top-1/2 z-10 hidden h-14 w-14 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[#0A0A0A] shadow-[0_12px_30px_-10px_rgba(10,10,10,0.35)] ring-1 ring-black/10 transition-[opacity,background-color,color] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E82027] lg:flex [@media(hover:hover)]:hover:bg-[#E82027] [@media(hover:hover)]:hover:text-white ${
         next
           ? "right-6 xl:right-10"
-          : "left-[max(1rem,calc((100%-1200px)/2-28px))]"
+          : "left-[max(1rem,calc((100%-var(--lp-max,1200px))/2-28px))]"
       } ${hidden ? "pointer-events-none opacity-0" : "opacity-100"}`}
     >
       <Chevron flip={!next} />
@@ -92,7 +92,7 @@ function EdgeArrow({ side, hidden, onClick }) {
 }
 
 const SCROLL_PAD =
-  "pl-5 pr-5 scroll-pl-5 sm:pl-8 sm:pr-8 sm:scroll-pl-8 lg:pl-[max(2.5rem,calc((100%-1200px)/2))] lg:pr-[max(2.5rem,calc((100%-1200px)/2))] lg:scroll-pl-[max(2.5rem,calc((100%-1200px)/2))]";
+  "pl-5 pr-5 scroll-pl-5 sm:pl-8 sm:pr-8 sm:scroll-pl-8 lg:pl-[max(2.5rem,calc((100%-var(--lp-max,1200px))/2))] lg:pr-[max(2.5rem,calc((100%-var(--lp-max,1200px))/2))] lg:scroll-pl-[max(2.5rem,calc((100%-var(--lp-max,1200px))/2))]";
 
 export default function StepSlider({ steps }) {
   const [active, setActive] = useState(0);
@@ -243,7 +243,7 @@ export default function StepSlider({ steps }) {
       onBlurCapture={() => setPaused(false)}
     >
       {/* Timeline */}
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10 xl:px-0">
+      <div className="mx-auto max-w-[var(--lp-max,1200px)] px-5 sm:px-8 lg:px-10 xl:px-0">
         {/* Full timeline on desktop; phones get the compact counter in the arrow row. */}
         <ol aria-label="Steps" className="mt-[74px] hidden lg:flex">
           {steps.map((s, i) => {
@@ -382,7 +382,7 @@ export default function StepSlider({ steps }) {
               data-seen={seen ? String(seen[i]) : undefined}
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${steps.length}: ${s.title}`}
-              className="group/card relative flex w-[min(82vw,340px)] shrink-0 snap-start flex-col justify-start overflow-hidden rounded-[8px_8px_8px_22px] bg-[#FDECEC] p-5 sm:w-[440px] lg:w-[568px] lg:rounded-[12px_12px_12px_30px] lg:p-[30px]"
+              className="group/card relative flex w-[min(82vw,340px)] shrink-0 snap-start flex-col justify-start overflow-hidden rounded-[8px_8px_8px_22px] bg-[#FDECEC] p-5 sm:w-[440px] lg:w-[var(--lp-card,568px)] lg:rounded-[12px_12px_12px_30px] lg:p-[30px]"
             >
               <CheckBadge />
               <div>

@@ -18,16 +18,25 @@ const HIDDEN = {
   scale: "data-[reveal=hidden]:scale-[0.94] data-[reveal=hidden]:opacity-0",
 };
 
-export default function Reveal({ as: Tag = "div", delay = 0, variant = "rise", className = "", children, ...rest }) {
+export default function Reveal({
+  as: Tag = "div",
+  delay = 0,
+  variant = "rise",
+  className = "",
+  children,
+  ...rest
+}) {
   const ref = useRef(null);
   const [state, setState] = useState("idle");
 
   useEffect(() => {
     const el = ref.current;
     if (!el || typeof IntersectionObserver === "undefined") return undefined;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return undefined;
     // Already on screen when the page loads: leave it alone.
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return undefined;
+    if (el.getBoundingClientRect().top < window.innerHeight * 0.9)
+      return undefined;
 
     setState("hidden");
     const io = new IntersectionObserver(
@@ -46,7 +55,11 @@ export default function Reveal({ as: Tag = "div", delay = 0, variant = "rise", c
     <Tag
       ref={ref}
       data-reveal={state}
-      style={state === "shown" && delay ? { transitionDelay: `${delay}ms` } : undefined}
+      style={
+        state === "shown" && delay
+          ? { transitionDelay: `${delay}ms` }
+          : undefined
+      }
       className={`transition-[opacity,transform] duration-[900ms] ease-[cubic-bezier(0.2,0.7,0.2,1)] ${HIDDEN[variant]} ${className}`}
       {...rest}
     >

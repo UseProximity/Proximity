@@ -14,7 +14,8 @@ const LIFT =
 
 // Frosted outer frame with a white card inside: the layered "halo" window.
 // `depth` replaces the default shadow and ring (used by a card layered in front).
-const HALO_DEPTH = "shadow-[0_28px_60px_-24px_rgba(192,24,30,0.35)] ring-1 ring-white";
+const HALO_DEPTH =
+  "shadow-[0_28px_60px_-24px_rgba(192,24,30,0.35)] ring-1 ring-white";
 
 function Halo({ className = "", depth = HALO_DEPTH, children }) {
   return (
@@ -53,7 +54,14 @@ function Check({ className = "size-3.5 text-[#C0181E]" }) {
   return (
     <svg viewBox="0 0 16 16" className={className} aria-hidden="true">
       <circle cx="8" cy="8" r="7" fill="currentColor" opacity="0.12" />
-      <path d="m5 8.2 2 2 4-4.4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d="m5 8.2 2 2 4-4.4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
@@ -91,14 +99,18 @@ export function InquiryMock() {
           <Avatar initials="JL" />
           <div className="min-w-0">
             <p className="text-[12.5px] font-semibold text-black">Jordan L.</p>
-            <p className="text-[10.5px] text-black/60">Inquiry · Unit 2B, 2 bed</p>
+            <p className="text-[10.5px] text-black/60">
+              Inquiry · Unit 2B, 2 bed
+            </p>
           </div>
           <span className="ml-auto">
             <SchoolChip>WashU · Class of 2028</SchoolChip>
           </span>
         </div>
         <div className="mt-3 flex gap-4 border-b border-black/[0.07] text-[10.5px] text-black/60">
-          <span className="border-b-2 border-[#E82027] pb-1.5 font-semibold text-[#C0181E]">Conversation</span>
+          <span className="border-b-2 border-[#E82027] pb-1.5 font-semibold text-[#C0181E]">
+            Conversation
+          </span>
           <span className="pb-1.5">Listing</span>
           <span className="pb-1.5">Notes</span>
         </div>
@@ -122,13 +134,15 @@ export function InquiryMock() {
 
           <div className="mt-3 flex items-center justify-end gap-1.5">
             <p className="text-[11.5px] font-semibold text-black">Proxy</p>
-            <span className="rounded-full bg-[#F7F7F7] px-1.5 py-px text-[9px] font-semibold text-black/60">AI</span>
+            <span className="rounded-full bg-[#F7F7F7] px-1.5 py-px text-[9px] font-semibold text-black/60">
+              AI
+            </span>
           </div>
           <div className="mt-1.5 flex items-end justify-end gap-2.5">
             <div className="max-w-[340px] rounded-xl rounded-br-sm bg-[#FDECEC] px-3 py-2">
               <p className="text-[11.5px] leading-snug text-black">
-                Hi Jordan! Yes, it&apos;s open Aug 1, and heat is included. Would you like to
-                tour the property?
+                Hi Jordan! Yes, it&apos;s open Aug 1, and heat is included.
+                Would you like to tour the property?
               </p>
               <div className="mt-1 flex justify-between gap-4 text-[9.5px] text-black/60">
                 <span>From your approved listing</span>
@@ -160,14 +174,42 @@ export function FiltersMock() {
           <div className="flex items-center justify-between border-b border-black/[0.07] pb-2.5">
             <p className="flex items-center gap-1.5 text-[12.5px] font-semibold text-[#C0181E]">
               <svg viewBox="0 0 16 16" className="size-4" aria-hidden="true">
-                <path d="M2 4h7M12 4h2M2 8h2M7 8h7M2 12h8M13 12h1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                <circle cx="10.5" cy="4" r="1.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-                <circle cx="5.5" cy="8" r="1.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-                <circle cx="11.5" cy="12" r="1.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                <path
+                  d="M2 4h7M12 4h2M2 8h2M7 8h7M2 12h8M13 12h1"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+                <circle
+                  cx="10.5"
+                  cy="4"
+                  r="1.5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                />
+                <circle
+                  cx="5.5"
+                  cy="8"
+                  r="1.5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                />
+                <circle
+                  cx="11.5"
+                  cy="12"
+                  r="1.5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                />
               </svg>
               Find Your Place
             </p>
-            <span className="text-[10px] font-medium text-black/60">Student view</span>
+            <span className="text-[10px] font-medium text-black/60">
+              Student view
+            </span>
           </div>
           <ul className="mt-1">
             {FILTERS.map(([k, v], i) => (
@@ -197,14 +239,24 @@ export function FiltersMock() {
       >
         <div className="p-2.5">
           <div className="relative h-[92px] overflow-hidden rounded-xl">
-            <Image src="/landlords/building.jpg" alt="" fill sizes="180px" className="object-cover" />
+            <Image
+              src="/landlords/building.jpg"
+              alt=""
+              fill
+              sizes="180px"
+              className="object-cover"
+            />
             <span className="absolute left-2 top-2 rounded-full bg-white/95 px-2 py-0.5 text-[9.5px] font-semibold text-black">
               Your unit
             </span>
           </div>
           <div className="px-1 pb-0.5 pt-2">
-            <p className="text-[13px] font-extrabold tracking-tight text-black">$1,400/mo</p>
-            <p className="text-[10.5px] text-black/60">2 bd · 1 ba · 12 min walk</p>
+            <p className="text-[13px] font-extrabold tracking-tight text-black">
+              $1,400/mo
+            </p>
+            <p className="text-[10.5px] text-black/60">
+              2 bd · 1 ba · 12 min walk
+            </p>
             <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-[#FDECEC] px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wide text-[#C0181E]">
               <Check className="size-3 text-[#C0181E]" />
               Top match
